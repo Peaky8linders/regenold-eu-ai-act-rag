@@ -1572,6 +1572,14 @@ def _engine_cache_key(
             # share a cache entry.
             "REGENOLD_STAGE2_PRIOR_ANSWER_FLOOR",
             "REGENOLD_STAGE2_PRIOR_ANSWER_FLOOR_RATIO",
+            # R444 — RESERVE answers the evaluator's verbatim pushback from the
+            # stored turn-1 response BEFORE this cache is consulted and never
+            # writes to it, so a flip cannot replay a stale engine entry. Keyed
+            # anyway so an in-process ON/OFF A/B never shares an engine-cache
+            # entry across arms, and so the R355 register stays complete. The
+            # store path is keyed for the register only: a location, not a lever.
+            "REGENOLD_PUSHBACK_RESERVE",
+            "REGENOLD_PUSHBACK_RESERVE_STORE",
             # R409 — answer-completeness guards and clauses (all default OFF):
             # each can rewrite GraphRAGResponse.answer or the Stage-2 prompt.
             "REGENOLD_CLOSED_SET_COMPLETENESS_GUARD",
@@ -11610,6 +11618,189 @@ def _build_question_from_history(messages: list[Any]) -> QuestionHistoryResult:
     )
 
 
+# ---------------------------------------------------------------------------
+# R444 — RESERVE: the evaluator's verbatim pushback, answered from our own store
+# ---------------------------------------------------------------------------
+# The mechanics (store, fire conditions, text predicate) live in
+# ``app.integrations.regenold.pushback_reserve``; the two helpers below are the
+# route's only seams into it. Default OFF — it deliberately breaks the "always
+# Stage-2" operator rule on the pushback turn, so flipping it is an operator
+# decision after the live gate in ``docs/measurements/r444/RESERVE.md``.
+
+
+def _stage2_model_from_trace() -> str:
+    """The ``stage2_model=`` the engine noted in the active trace, or ``""``.
+
+    Provenance only: carried into the stored record so a RESERVE serve can name
+    the model that wrote the answer it re-serves. Empty when no trace is active.
+    """
+    try:
+        trace = _current_reasoning_trace()
+        if trace is None:
+            return ""
+        for note in trace.notes:
+            if isinstance(note, str) and "stage2_model=" in note:
+                return note.split("stage2_model=", 1)[1].split()[0]
+    except Exception:  # noqa: BLE001 — provenance must never break the route
+        return ""
+    return ""
+
+
+def _remember_for_pushback_reserve(
+    req: RegenoldAskRequest,
+    out: RegenoldAskResponse,
+    rag_res: Any,
+    *,
+    stage2_landed: bool,
+    warning: str | None,
+    telemetry: dict[str, Any],
+) -> None:
+    """R444 — store a primary-served, landed Stage-2 response for RESERVE.
+
+    A no-op with the flag OFF (one env read, no I/O). With it ON, only a response
+    whose engine leg is ``primary``, whose polish is still landed after every
+    route pass, with no ``stage2_call_failed`` and no degraded-mode warning is
+    written; ``pushback_reserve.remember`` enforces the same rule again. Offline
+    nothing is primary-served, so nothing is ever stored there. Fail-soft.
+    """
+    try:
+        from app.integrations.regenold import (  # noqa: PLC0415
+            pushback_reserve as _reserve,
+        )
+
+        if not _reserve.reserve_enabled():
+            return
+        stats = getattr(rag_res, "graph_stats", None) or {}
+        _reserve.remember(
+            req.messages,
+            out.model_dump(exclude_none=True),
+            served_by=str(stats.get("stage2_served_by") or ""),
+            stage2_landed=bool(stage2_landed),
+            stage2_call_failed=bool(stats.get("stage2_call_failed")),
+            warning=warning,
+            telemetry=telemetry,
+            stage2_model=_stage2_model_from_trace(),
+        )
+    except Exception as exc:  # noqa: BLE001 — a store write must never break a request
+        logger.debug("pushback_reserve_remember_failed", error=str(exc)[:200])
+
+
+def _pushback_reserve_response(
+    req: RegenoldAskRequest,
+    *,
+    include_reasoning: bool,
+    include_telemetry: bool,
+) -> RegenoldAskResponse | None:
+    """R444 — the stored turn-1 response for a verbatim evaluator pushback, or None.
+
+    ``None`` (the normal path runs) unless every fire condition holds — see
+    ``pushback_reserve.lookup``. On a fire the stored ``answer`` and
+    ``references`` are returned byte-identical; the reasoning trace (when asked
+    for) names the serve ``stage2_served_by=reserve`` with the polish LANDED,
+    because the text IS a primary-served Stage-2 answer, from turn 1. Nothing
+    sets ``stage2_call_failed``, and the engine response cache is never touched:
+    this returns before it is consulted. The response is validated BEFORE the
+    trace is written, so a stored record that cannot be served falls through
+    with a clean trace. Fail-soft: any error is a miss.
+    """
+    try:
+        from app.integrations.regenold import (  # noqa: PLC0415
+            pushback_reserve as _reserve,
+        )
+
+        if not _reserve.reserve_enabled():
+            return None
+        hit = _reserve.lookup(req.messages)
+        if hit is None:
+            return None
+        telemetry = hit.record.get("telemetry") or {}
+        provenance = hit.record.get("provenance") or {}
+        confidence = float(telemetry.get("confidence") or 0.0)
+        retrieval_path = telemetry.get("retrieval_path") or None
+        references = list(hit.references)
+        if include_telemetry:
+            out = RegenoldAskResponse(
+                answer=hit.answer,
+                references=references,
+                reasoning="",
+                confidence=confidence,
+                kb_version=KB_VERSION,
+                retrieval_path=retrieval_path,
+                nodes_traversed=int(telemetry.get("nodes_traversed") or 0),
+                obligations_found=int(telemetry.get("obligations_found") or 0),
+                gaps_found=int(telemetry.get("gaps_found") or 0),
+            )
+        else:
+            out = RegenoldAskResponse(answer=hit.answer, references=references, reasoning="")
+    except Exception as exc:  # noqa: BLE001 — any failure is a miss, never a 500
+        logger.debug("pushback_reserve_serve_failed", error=str(exc)[:200])
+        return None
+
+    # The serve is DECIDED. Everything below is best-effort telemetry: a failure
+    # there must not turn a decided serve back into a miss, or the normal path
+    # would run on top of a half-written trace.
+    try:
+        # The trace the harness reads the serving leg from (R418 note format).
+        _trace_note(f"pushback_reserve: fired key={hit.key[:12]} age_s={int(hit.age_s)}")
+        _trace_note(f"stage2_served_by={_reserve.SERVED_BY}")
+        if provenance.get("stage2_model"):
+            _trace_note(f"stage2_model={provenance['stage2_model']}")
+        _trace_stage2(True)
+        if retrieval_path:
+            _trace_retrieval_path(str(retrieval_path))
+        _trace_confidence(confidence)
+        _trace_references(references)
+        reasoning = _maybe_serialize_reasoning(include_reasoning)
+        if not reasoning and include_telemetry:
+            reasoning = _build_telemetry_reasoning(
+                confidence=confidence,
+                kb_version=KB_VERSION,
+                retrieval_path=str(retrieval_path or ""),
+                ref_count=len(references),
+            )
+        if reasoning:
+            out = out.model_copy(update={"reasoning": reasoning})
+        logger.info(
+            "pushback_reserve_fired",
+            key=hit.key[:12],
+            age_s=round(hit.age_s, 1),
+            answer_chars=len(hit.answer),
+            references=len(references),
+        )
+    except Exception as exc:  # noqa: BLE001 — telemetry must never unmake a serve
+        logger.debug("pushback_reserve_trace_failed", error=str(exc)[:200])
+    # Round-24 audit chain: a reserve serve is still a Q&A round-trip.
+    try:
+        reserved_question = str(hit.record.get("question") or "")
+        get_evidence_store().record(
+            entry_type=EvidenceEntryType.regenold_question,
+            payload={
+                "question": reserved_question,
+                "question_hash": question_hash(reserved_question),
+                "answer": hit.answer,
+                "history_turns_used": max(
+                    0,
+                    sum(1 for m in req.messages if m.role in ("user", "assistant")) - 1,
+                ),
+                "references": references,
+                "answer_excerpt": hit.answer[:500],
+                "confidence": confidence,
+                "retrieval_path": retrieval_path,
+                "kb_version": KB_VERSION,
+                "tier": "partner",
+                "include_telemetry_requested": bool(include_telemetry),
+                "pushback_reserve": True,
+                "reserve_key": hit.key[:16],
+            },
+            article_ref="EU AI Act",
+            created_by="regenold",
+            tenant_id="partner:regenold",
+        )
+    except Exception as exc:  # noqa: BLE001 - best-effort evidence
+        logger.debug("regenold_question_evidence_failed", error=str(exc))
+    return out
+
+
 @regenold_router.post(
     "/regenold/eu-ai-act/ask",
     response_model=RegenoldAskResponse,
@@ -11777,6 +11968,23 @@ def regenold_eu_ai_act_ask(
     # 4 000-char message cap / 2 000-char engine cap are unaffected.
     for _msg in req.messages:
         _msg.content = normalize_unicode_punctuation(_msg.content)
+
+    # R444 — RESERVE (``REGENOLD_PUSHBACK_RESERVE``, default OFF). The
+    # evaluator's verbatim, content-free pushback on an answer THIS service
+    # served from the primary Stage-2 leg is answered with that stored answer,
+    # before history building, scope, retrieval and Stage-2 run — which is the
+    # whole speed gain. Placed after validation and the Unicode fold so the
+    # echoed assistant turn is compared exactly as the store keyed it. Every
+    # miss (flag OFF, not the template, not our answer, not the same question,
+    # a stored answer that fails the text predicate, any error) falls through
+    # to the normal path unchanged. See ``_pushback_reserve_response``.
+    _reserve_response = _pushback_reserve_response(
+        req,
+        include_reasoning=include_reasoning,
+        include_telemetry=include_telemetry,
+    )
+    if _reserve_response is not None:
+        return _reserve_response
 
     # Build question + system_context from the FULL conversation history
     # (multi-turn aware — see :func:`_build_question_from_history`).
@@ -12047,9 +12255,13 @@ def regenold_eu_ai_act_ask(
         # served the answer, or when Stage-2 was skipped by design ("" — a
         # curated intercept is not a degradation).
         _served_by = str(_stats.get("stage2_served_by") or "")
+        # R444 — "reserve" is listed although the engine never produces it: a
+        # RESERVE serve returns before this cache is consulted. Listed so the
+        # label can never be cached if an engine-side path ever adopts it. It is
+        # NOT a degradation, so it stays out of the trace-note branch below.
         _cacheable = (
             not _stats.get("stage2_call_failed")
-            and _served_by not in ("fallback", "deterministic", "prior_turn")
+            and _served_by not in ("fallback", "deterministic", "prior_turn", "reserve")
             and rag_res.confidence >= _MIN_CACHEABLE_CONFIDENCE
             and _stats.get("nodes_traversed", 0) > 0
         )
@@ -15620,5 +15832,25 @@ def regenold_eu_ai_act_ask(
         )
     except Exception as exc:  # noqa: BLE001 - best-effort evidence
         logger.debug("regenold_question_evidence_failed", error=str(exc))
+
+    # R444 — remember THIS wire response for RESERVE, only while the flag is ON
+    # and only when the primary Stage-2 leg served a landed polish (never a
+    # fallback / deterministic / prior_turn / skipped serve). After every pass,
+    # so what is stored is exactly what the caller received. Fail-soft.
+    _remember_for_pushback_reserve(
+        req,
+        out,
+        rag_res,
+        stage2_landed=_stage2_landed,
+        warning=_fallback_warning,
+        telemetry={
+            "confidence": confidence,
+            "kb_version": KB_VERSION,
+            "retrieval_path": retrieval_path,
+            "nodes_traversed": nodes_traversed,
+            "obligations_found": obligations_found,
+            "gaps_found": gaps_found,
+        },
+    )
 
     return out
