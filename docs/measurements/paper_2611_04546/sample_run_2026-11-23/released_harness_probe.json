@@ -1,0 +1,40 @@
+{
+  "parser_split": [
+    "Not make system available",
+    "If risk as per Art 79",
+    "inform the authorities"
+  ],
+  "judge_short_list": "IndexError: list index out of range",
+  "judge_extra_items_loose": 66.66666666666667,
+  "summarizer_strict_with_failed_row": 50.0,
+  "summarizer_strict_when_failed_row_has_empty_judgement": 100.0,
+  "empty_answer_conciseness_ratio": 0.0,
+  "ref_expected_head_plus_leaf": {
+    "loose_found_pct": 1.0,
+    "loose_extra_pct": 0.0,
+    "strict_found_pct": 1.0,
+    "strict_extra_pct": 1.0
+  },
+  "ref_expected_head_leaf_only": {
+    "loose_found_pct": 1.0,
+    "loose_extra_pct": 0.0,
+    "strict_found_pct": 1.0,
+    "strict_extra_pct": 0.0
+  },
+  "ref_expected_leaf_plus_head": {
+    "loose_found_pct": 1.0,
+    "loose_extra_pct": 0.0,
+    "strict_found_pct": 1.0,
+    "strict_extra_pct": 0.0
+  },
+  "ref_trailing_period": {
+    "loose_found_pct": 0.0,
+    "loose_extra_pct": 1.0,
+    "strict_found_pct": 0.0,
+    "strict_extra_pct": 1.0
+  },
+  "words_plain_vs_markdown": [
+    6,
+    7
+  ]
+}

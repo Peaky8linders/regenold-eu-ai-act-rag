@@ -175,6 +175,60 @@ Full record: `docs/measurements/r447/CHECKPOINT.md`.
   A blanket curated skip regressed rg_040's conciseness, so the skip is scoped to this
   one intercept.
 
+## ⛔ R475 — the released benchmark is the instrument; our length targets were set on the wrong key
+
+Full record: `docs/reviews/2026-11-23-released-benchmark-review.md` (with its 8 December
+addendum), `docs/measurements/r475/` (`PROTOCOL.md`, `CHECKPOINT.md`).
+
+* **Score with the released code, not a reconstruction.** regenold published the runner,
+  scorers and annotated workbook (`regenold-GmbH/eu-ai-act-benchmark-2026` at `033e98f`).
+  `docs/measurements/paper_2611_04546/setup_bench_env.sh <dir>` rebuilds its pinned environment;
+  `sample_run_2026-11-23/run_released_runner.py` runs the released `main()` unchanged against a
+  local service and swaps only the judge transport (`wrapper:MODEL`, `bedrock:MODEL` or
+  `deferred`). Our `summarize_published_runs` matches the released summarizer exactly on
+  judged files. The KEY is what is wrong locally: `score_arm` still loads the r388
+  reconstruction, which equals the released expected references on 47 of 110 rows and whose
+  reference answers run 1.55x longer (98.5 vs 63.6 words).
+* **The released key stops at the first sublevel** (40 heads, 88 first-sublevel, 0 deeper) and
+  the released scorer truncates predictions to it. A level-2 rewrite (R425 / R429 / R431)
+  cannot move the official reference scores unless it changes the first sublevel.
+* **Answer conciseness is words against a short reference.** `100 / max(1, answer_words /
+  reference_words)`; the released references have a median of 52.5 words. Our Stage-2 contract
+  states about 120 words on every question group (and allows 180 on scenario asks, whose
+  references are the shortest: median 36.5). If replies land at 1.3x the stated target, that
+  projects to 39.8; a 7-row live sample measured 39.9. The two rows that made R423.1 raise the
+  no-signal floor to 650 chars (`rg_010`, `rg_106`) have ONE released criterion each.
+* **`REGENOLD_NEED_TARGET_PROFILE=released` (default `r423`, unchanged).** States each group's
+  own released median: 34 words (yes/no), 55 (open, one question), 95 (open, several), plus 4
+  words per engaged item, capped at 110; scenario asks lose the 180-word ceiling. Verified on
+  the dispatched user message; projected 68 on the released formula at the same overshoot.
+  **Screened on 20 rows, not gated** (`docs/measurements/r475/CHECKPOINT.md`): answer conciseness
+  61.3 → 77.1 with no criterion lost; the default is unchanged.
+* **The best length is about 12 words per required point, and the question's shape says how
+  many points to expect** (9 December, `docs/measurements/r475/CHECKPOINT.md`). Generated answers
+  land at 1.05x the stated target and conciseness only rewards a shorter answer, so the criteria
+  are the only lower bound. `REGENOLD_NEED_TARGET_PROFILE=shape` states 30 / 44 / 58 words
+  (+30 for a list ask) by `ask_shape`. Opt-in; held-out check positive on every answer axis and
+  not significant at n = 24 (flag table).
+* **A list question needs room for its detail.** The Article 17(1) question (thirteen elements,
+  criteria such as "testing procedures including their frequency") passed 3 of 5 criteria at 70
+  words, 4 at 90 and 5 at 119.
+* **Three prepared answers were wrong against the released key, and two of the errors came from
+  the reconstructed one.** `tech_doc_certificate` was given Article 44 content for criteria the
+  released key does not have and lacked the second sentence of Annex VII point 4.6, which it does;
+  `systemic_risk_scope` cited Article 3(65) in its text and not on the wire;
+  `deepfake_artistic_disclosure` never said in one place that some disclosure is still required.
+  All three are repaired by default (`tests/test_r475_prepared_answer_repairs.py`,
+  `tests/test_r475_prepared_verdict_trim.py`).
+* **A probe that stops a level early must say so in its summary.** `dose_analysis.py` first
+  averaged over "rows with every level", which silently became 9 rows once the 0.45x level was
+  stopped; it now summarises complete levels only and lists the partial one per row.
+* **A pull does not happen by itself.** The 23 November sample ran on a local `main` three
+  commits behind production. Run `git fetch` and compare with `/healthz` before a live run.
+* **A document builder that asserts its facts catches its author.** The first build stopped on
+  "third example is now in the set": the review had said one of the three published example
+  questions was not a scored item. It is row 73, with a sentence added.
+
 ## ⛔ R474 — the R473 agent work (Codex analysis, Antigravity implementation), audited by execution
 
 Full record and instruments: `docs/measurements/r474/CHECKPOINT.md` (`pool.py`,
@@ -2107,6 +2161,10 @@ the branch arm, at n≥30 per split, before the benchmark window.
 | `REGENOLD_ACT_TERMS_CLAUSE` | **`1`** | R454. When the live question uses a marking term (`mark`, `label`, `watermark`; not `CE marking`), the Stage-2 user message gets an ACT TERMS clause: machine-readable marking is the provider's Article 50(2) duty; a deployer's duty is disclosure (50(3), 50(4)); for an artistic work 50(4) LIMITS the duty to disclosing the content's existence without hampering enjoyment, it does not remove it. Appended after every wholesale user-message replacement; verified on the dispatched bytes (present ON, absent OFF / CE marking / unrelated). Fires on 1 of the official 110 (rg_075, Q74). Prompt-side, so invariant #5 applies; shipped on the operator's instruction. Deny-list; registered in `_engine_cache_key` |
 | `REGENOLD_REF_GRAIN_DEPTH` | `1` | R388 — maximum sub-level depth for grain deepening (1 = paragraph/item level e.g. `Article 13.3`, >1 = sub-points like `13.3.a`). Defaults to `1` as verified by zero-variance replay against the official rubric answer key. Registered in `_engine_cache_key`. |
 | `REGENOLD_WHOLE_HEAD_FLOOR` | **`1`** | R442 floor, gated in R447. Raises the Stage-2 ANSWER SHAPE target to the 650-char no-signal floor when the ask names a bare listed head, nothing is engaged, and the ask is not a NARROW verdict ask (yes/no with no open request in any sentence; "What is Annex X about?", rg_105). R442 shipped it ungated, and it also fired on verdict questions ("Does Article 26 require deployers to keep logs?" 375 → 650). Route replay: 0 answer-shape changes on the official 110; 3 probe rows, all yes/no. Deny-list; `=0` restores R439's proportional target. Registered in `_engine_cache_key` |
+| `REGENOLD_NEED_TARGET_PROFILE` | **`r423`** | R475. Which calibration the ANSWER SHAPE and LENGTH LIMIT clauses state. `r423` (default, and any unrecognised value, which also logs a warning): the shipped targets, about 120 words on most asks. `released`: each group's own median in the RELEASED workbook, 34 words (yes/no), 55 (open, one question), 95 (open, several), plus 4 words per engaged item, capped at 110, at 6.5 chars per word; scenario asks lose the 180-word ceiling. Verified on the dispatched user message (`tests/test_r475_released_target_profile.py`). Projected on the released formula at a 1.3x overshoot: answer conciseness 39.8 → 68.3. Prompt-side, so invariant #5 applies. **Screened, not gated**: 20 seeded official rows, easy mode, released runner, judge `claude-sonnet-5-5` over the wrapper: answer conciseness 61.3 → 77.1 (12 better / 0 worse, p = 0.0005), criteria passed 95.8 → 97.0, all reference axes level, released overall 84.2 → 87.2. Prepared (curated) answers ignore it. Twenty rows do not meet `docs/measurements/r475/PROTOCOL.md`, so the default is unchanged. **`shape`** (R475, 9 December): targets by question shape (`answer_need.ask_shape`): 30 words for one yes/no question, 44 for a yes/no with one follow-up, 58 for anything else, 30 more for a list or conditions ask; the number of provisions named is not used. Derived from a measured floor of about 12 words per criterion (36 questions generated at up to four stated lengths: under 8 words per criterion 2 of 2 answers lost one, 8-12: 4 of 10, above 12: 3 of 69) and the criteria counts per shape in the released key. Projected on the 110 released reference lengths: conciseness 76.4 against 75.7 for `released`, with 3 rows under 12 words per criterion against 22. Held-out check, 24 seeded rows not used to derive it, `released` → `shape` plus the trim, final code: answer conciseness 68.1 → 71.7, criteria passed 93.1 → 95.0, all criteria 83.3 → 87.5, reference conciseness 62.2 → 65.0, released overall 83.8 → 85.6, no row worse on criteria, **nothing significant at n = 24**; a first run before two answer repairs read 82.1 → 83.4. Hard mode not run. Registered in `_engine_cache_key` |
+| `REGENOLD_NEED_TARGET_SCALE` | `1.0` | R475. A multiplier on the `released` and `shape` word targets, clamped to [0.25, 2]; the dose knob of `docs/measurements/r475/dose_response.py`. No effect under the default profile. Unset, blank or unparsable is 1.0. Registered in `_engine_cache_key` |
+| `REGENOLD_PREPARED_VERDICT_TRIM` | **`0`** | R475. A prepared (curated) answer to ONE yes/no question (`ask_shape == ("verdict", 1)`) keeps its leading whole sentences within 45 words (a bare "No." takes its reason whatever the length; the first sentence is never cut), and only the references the kept text names. Last pass, after the R467 pin; pinned statutory verdicts are exempt, and it applies only when the shipped answer is the engine's prepared text. Sentence-prefix judging of 14 prepared answers (`truncation_probe.py`): the three single yes/no ones pass every criterion on their lead (the systemic-risk answer is 144 words against a 9-word reference and its first 13 words pass); every prepared answer to an open question or one with a second ask needed all its sentences. Changes six released rows (1, 4, 5, 22, 30, 31); 1, 4 and 22 judged at the trimmed length, the rest not. Default OFF, allow-list. Registered in `_engine_cache_key` |
+| `REGENOLD_BARE_HEAD_PROSE_LEAF` | **`1`** | R475. A wire head that is the only reference of its parent and is still bare after the grain passes becomes the FIRST sub-point of it the answer's prose names (`Article 1` beside "Article 1(1) states ..." → `Article 1.1`), if the Regulation has that coordinate. 1:1 in place, same parent, `_stage2_landed`-gated. Replay over 82 recorded live answers with the RELEASED scorer (`docs/measurements/r475/prose_grain_replay.py`): strict 86.0 → 91.5, reference conciseness and loose unchanged, 0 answers lower; every wider variant lost more conciseness than it gained. Deny-list; `=0` restores the bare head. Registered in `_engine_cache_key` |
 | `REGENOLD_CURATED_ENUMERATED_HEADS` | **`1`** | R473/R474. A curated head declared with 3+ leaves (`Article 26` + 26.1/.2/.5/.6 on the hospital verdict, `Article 65` + 65.3/.4/.5/.7 on the AI-board verdict) is exempt from the R386 grain deepener, so the wire carries the bare head instead of one arbitrary paragraph. Head-invariant by construction (1,733-question replay: 0 heads lost); but a bare head satisfies no sub-point key, so against the deepened paragraph it can only ever COST Ref. Strict. R473 shipped it with no switch; R474 added this one (default = the merged behaviour), registered it in `_engine_cache_key` together with the previously unregistered `REGENOLD_INTERCEPT_LEAF_COLLAPSE`. Deny-list (blank or unexpected keeps it ON). Needs a gold-bearing paired gate before the default is revisited. See § R474 |
 | `REGENOLD_CURATED_KEEP_DECLARED_LEAVES` | **`1`** | R447. For a curated authoritative intercept, R87-C does not re-emit a head whose declared leaves have no dominating member (`_undominated_leaf_heads`). Otherwise, at a compound-role budget of 12, R287 folded those leaves into the manufactured head and the deepener kept one: the Art. 50 information route cited `Article 50.4` alone, and the role route never cited `Article 3.4`. A bare copy of such a head added by another pass (`expand_citations` on scenario shapes) is dropped before R287 while its leaves are listed. Dominated clusters (`Annex III.8` over `8.a`/`8.b`) still fold. A blanket skip cost rg_012 Ref. Conciseness 1.00 → 0.33. Two-arm replay (`docs/measurements/r447/curated_leaves_replay.py`) and a 1,077-variant sweep: every change a win or neutral, 0 on the official 110. Deny-list; registered in `_engine_cache_key` |
 | `REGENOLD_ROLE_DIFFERENCE_SKIP_INTENT_BOOST` | **`1`** | R447b. The provider-vs-deployer curated verdict skips the R66-E Stage-0 intent boost. Live, the classifier labels that definitional contrast `role_obligations` (0.93, anchor `Art. 26`, stable over repeated calls); the boost injected `Article 26` and production shipped `Article 26.5`, the unrequested duty citation the R447 rewrite removed. The classifier does not run offline, so no offline probe or review saw it. A blanket skip for every curated intercept was measured and rejected: rg_040's injected `Article 43` happens to knock `Annex VII.4` off the wire and match its reconstructed gold, so the blanket skip cost that official row Ref. Conciseness 1.00 → 0.50 (`docs/measurements/r447/curated_intent_boost_replay.py`). The detector fires on 0 official and 0 davidath rows. Deny-list; registered in `_engine_cache_key` |

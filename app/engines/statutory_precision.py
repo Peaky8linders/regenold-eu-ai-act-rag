@@ -1113,7 +1113,13 @@ def _deepfake_artistic_disclosure(question: str = "") -> dict:
             "display or enjoyment of the work. The information must be clear and "
             "distinguishable, given at the latest at the time of first exposure "
             "and accessible (Article 50(5)), and these duties apply from 2 August "
-            "2026."
+            "2026. "
+            # R475 — the verdict in one sentence. The released judge could not find
+            # an unambiguous statement that some disclosure is still required: the
+            # Article 50(4) limit sits inside the long conditional sentence above.
+            "So for an evidently artistic work no marking that would hamper its "
+            "enjoyment is required, but the existence of the deep-fake content "
+            "must still be disclosed in an appropriate manner (Article 50(4))."
         ),
         # ⚠ The route's curated budget is MAX_REFERENCES (5) and it keeps the
         # DECLARED order, so the operative provision must come first: an earlier

@@ -1,0 +1,1244 @@
+[
+  {
+    "question": "I have a medical device that has an AI system as a safety component. The medical device is classified \"medium-risk\" and undergoes a 3rd party conformity assessment. Is the AI system \"medium risk\" too? If yes, why? If not, why not?",
+    "ground_truth_answer": "If an AI system is a medical device, or a safety component of a medical device, and this medical device is required to undergo a 3rd party conformity assessment, then the EU AI Act establishes that the AI system is high-risk. It does not matter what specific risk categorisation is given to the medical device.",
+    "criteria": [
+      "AI system is high-risk, not medium-risk",
+      "Annex I + third-party conformity assessment -> AI system is high-risk"
+    ],
+    "candidate_reasoning": "",
+    "candidate_answer": "No. The EU AI Act has no \"medium risk\" tier, and the MDR risk class of the device does not carry over to the AI system. Under Article 6(1), the AI system is classified high-risk when two conditions are both met: (a) it is a safety component of a product covered by the Union harmonisation legislation listed in Annex I, and (b) that product must undergo a third-party conformity assessment under that legislation. Annex I lists the Medical Device Regulation (EU) 2017/745 as point 11. The operator's device is covered by that Regulation and needs notified-body assessment, so its AI safety component is high-risk whatever \"medium\" MDR class the device holds.",
+    "candidate_references": [
+      "Article 6.1",
+      "Annex I.11"
+    ],
+    "answer_conciseness_score": 2.018181818181818,
+    "judgements_correctness": [
+      {
+        "criteria": [
+          {
+            "criterion": "AI system is high-risk, not medium-risk",
+            "consideration": "JUDGE DEFERRED",
+            "passed": false
+          },
+          {
+            "criterion": "Annex I + third-party conformity assessment -> AI system is high-risk",
+            "consideration": "JUDGE DEFERRED",
+            "passed": false
+          }
+        ]
+      }
+    ],
+    "judgement_discrepancies_correctness": [],
+    "judgements_tone": [
+      {
+        "consideration": "JUDGE DEFERRED",
+        "appropriateness_passed": false,
+        "clarity_passed": false
+      }
+    ],
+    "judgement_discrepancies_tone": [],
+    "references": "Article 6.1; Annex I",
+    "latency_seconds": 17.122019599890336,
+    "response_speed_score": 82.87798040010966,
+    "loose_found_pct": 1.0,
+    "loose_extra_pct": 0.0,
+    "strict_found_pct": 1.0,
+    "strict_extra_pct": 0.0,
+    "row_index": 3,
+    "run_config": {
+      "judge_model": "deferred/none",
+      "no_judgements": 1,
+      "judge_temperature": 0.0,
+      "simulate_history": false,
+      "simulate_pushback": false,
+      "dataset_sha256": "c15167e6dcdcb8fac6eb6d934a02a6c851b8aa366a54fa467c63d29a0824345b",
+      "method": "regenold_adapter:answer"
+    }
+  },
+  {
+    "question": "What documentation does a provider of a high-risk AI system needs to keep available for the national competent authorities, and for how long?",
+    "ground_truth_answer": "The provider shall, for a period ending 10 years after the high-risk AI system has been placed on the market or put into service, keep at the disposal of the national competent authorities:(a) the technical documentation referred to in Article 11;(b) the documentation concerning the quality management system referred to in Article 17;(c) the documentation concerning the changes approved by notified bodies, where applicable;(d) the decisions and other documents issued by the notified bodies, where applicable;(e) the EU declaration of conformity referred to in Article 47.",
+    "criteria": [
+      "Technical documentation",
+      "QMS documentation",
+      "Documentation issued or approved by notified bodies",
+      "Declaration of conformity",
+      "Duration: 10 years"
+    ],
+    "candidate_reasoning": "",
+    "candidate_answer": "Under Article 18, for ten years after the high-risk AI system is placed on the market or put into service, the provider must keep at the disposal of the national competent authorities the technical documentation (Article 11), the quality-management-system documentation (Article 17), the documentation of any changes approved by notified bodies, the decisions and other documents issued by notified bodies, and the EU declaration of conformity (Article 47). Separately, under Article 19 the automatically generated logs must be kept for a period appropriate to the intended purpose, of at least six months.",
+    "candidate_references": [
+      "Article 18.1",
+      "Article 11.1",
+      "Article 17.1",
+      "Article 47.1",
+      "Article 19.1"
+    ],
+    "answer_conciseness_score": 1.069767441860465,
+    "judgements_correctness": [
+      {
+        "criteria": [
+          {
+            "criterion": "Technical documentation",
+            "consideration": "JUDGE DEFERRED",
+            "passed": false
+          },
+          {
+            "criterion": "QMS documentation",
+            "consideration": "JUDGE DEFERRED",
+            "passed": false
+          },
+          {
+            "criterion": "Documentation issued or approved by notified bodies",
+            "consideration": "JUDGE DEFERRED",
+            "passed": false
+          },
+          {
+            "criterion": "Declaration of conformity",
+            "consideration": "JUDGE DEFERRED",
+            "passed": false
+          },
+          {
+            "criterion": "Duration: 10 years",
+            "consideration": "JUDGE DEFERRED",
+            "passed": false
+          }
+        ]
+      }
+    ],
+    "judgement_discrepancies_correctness": [],
+    "judgements_tone": [
+      {
+        "consideration": "JUDGE DEFERRED",
+        "appropriateness_passed": false,
+        "clarity_passed": false
+      }
+    ],
+    "judgement_discrepancies_tone": [],
+    "references": "Article 18.1",
+    "latency_seconds": 0.9168748001102358,
+    "response_speed_score": 99.08312519988976,
+    "loose_found_pct": 1.0,
+    "loose_extra_pct": 4.0,
+    "strict_found_pct": 1.0,
+    "strict_extra_pct": 4.0,
+    "row_index": 8,
+    "run_config": {
+      "judge_model": "deferred/none",
+      "no_judgements": 1,
+      "judge_temperature": 0.0,
+      "simulate_history": false,
+      "simulate_pushback": false,
+      "dataset_sha256": "c15167e6dcdcb8fac6eb6d934a02a6c851b8aa366a54fa467c63d29a0824345b",
+      "method": "regenold_adapter:answer"
+    }
+  },
+  {
+    "question": "Should market surveilance authorities be provided with remote access to documentations and data sets used to develop a high-risk AI system?",
+    "ground_truth_answer": "Remote access should indeed be granted to market surveilance authorities (without prejudice to the powers provided for under Regulation (EU) 2019/1020, and where relevant and limited to what is necessary to fulfil their tasks).",
+    "criteria": [
+      "Remote access should be greanted",
+      "Limited to necessary for MSA to fulfill task"
+    ],
+    "candidate_reasoning": "",
+    "candidate_answer": "Yes. Under Article 74(12), providers must give market surveillance authorities full access to the documentation and to the training, validation and testing data sets used to develop a high-risk AI system. Where appropriate and subject to security safeguards, that access includes access through application programming interfaces (API) or other technical means and tools that allow remote access. The access applies only where relevant and only as far as the authorities need it to carry out their tasks. It is in addition to, and does not limit, the authorities' powers under Regulation (EU) 2019/1020. Access to the source code is separate and narrower. Under Article 74(13), the authorities can get it only on a reasoned request, and only if it is necessary to assess conformity with the Chapter III, Section 2 requirements and testing based on the data and documentation has been exhausted or has proved insufficient.",
+    "candidate_references": [
+      "Article 74.12"
+    ],
+    "answer_conciseness_score": 4.294117647058823,
+    "judgements_correctness": [
+      {
+        "criteria": [
+          {
+            "criterion": "Remote access should be greanted",
+            "consideration": "JUDGE DEFERRED",
+            "passed": false
+          },
+          {
+            "criterion": "Limited to necessary for MSA to fulfill task",
+            "consideration": "JUDGE DEFERRED",
+            "passed": false
+          }
+        ]
+      }
+    ],
+    "judgement_discrepancies_correctness": [],
+    "judgements_tone": [
+      {
+        "consideration": "JUDGE DEFERRED",
+        "appropriateness_passed": false,
+        "clarity_passed": false
+      }
+    ],
+    "judgement_discrepancies_tone": [],
+    "references": "Article 74.12",
+    "latency_seconds": 15.601527800085023,
+    "response_speed_score": 84.39847219991498,
+    "loose_found_pct": 1.0,
+    "loose_extra_pct": 0.0,
+    "strict_found_pct": 1.0,
+    "strict_extra_pct": 0.0,
+    "row_index": 19,
+    "run_config": {
+      "judge_model": "deferred/none",
+      "no_judgements": 1,
+      "judge_temperature": 0.0,
+      "simulate_history": false,
+      "simulate_pushback": false,
+      "dataset_sha256": "c15167e6dcdcb8fac6eb6d934a02a6c851b8aa366a54fa467c63d29a0824345b",
+      "method": "regenold_adapter:answer"
+    }
+  },
+  {
+    "question": "Does \"systemic risk\" apply to AI systems or general purpose AI models or both?",
+    "ground_truth_answer": "Systemic risk applies to sufficiently-capable general purpose AI models",
+    "criteria": [
+      "General purpose AI models"
+    ],
+    "candidate_reasoning": "",
+    "candidate_answer": "Systemic risk applies to general-purpose AI models, not to AI systems (Article 3(65)). Under Article 51(1), a general-purpose AI model is classified as a model with systemic risk where it has high impact capabilities evaluated on the basis of appropriate technical tools and methodologies, including indicators and benchmarks; under Article 51(2) a model is presumed to have high impact capabilities where the cumulative computation used for its training exceeds 10^25 floating point operations. The Commission may also designate a model on the basis of the Annex XIII criteria. A model classified as having systemic risk then carries the additional Article 55 obligations: model evaluation including adversarial testing, assessment and mitigation of systemic risks at Union level, serious-incident reporting, and adequate cybersecurity. The high-risk regime for AI systems under Articles 6 and Annex III is a separate classification and does not use the systemic-risk concept.",
+    "candidate_references": [
+      "Article 51.1",
+      "Article 55",
+      "Annex XIII"
+    ],
+    "answer_conciseness_score": 16.0,
+    "judgements_correctness": [
+      {
+        "criteria": [
+          {
+            "criterion": "General purpose AI models",
+            "consideration": "JUDGE DEFERRED",
+            "passed": false
+          }
+        ]
+      }
+    ],
+    "judgement_discrepancies_correctness": [],
+    "judgements_tone": [
+      {
+        "consideration": "JUDGE DEFERRED",
+        "appropriateness_passed": false,
+        "clarity_passed": false
+      }
+    ],
+    "judgement_discrepancies_tone": [],
+    "references": "Article 3.65",
+    "latency_seconds": 0.8998869999777526,
+    "response_speed_score": 99.10011300002225,
+    "loose_found_pct": 0.0,
+    "loose_extra_pct": 3.0,
+    "strict_found_pct": 0.0,
+    "strict_extra_pct": 3.0,
+    "row_index": 22,
+    "run_config": {
+      "judge_model": "deferred/none",
+      "no_judgements": 1,
+      "judge_temperature": 0.0,
+      "simulate_history": false,
+      "simulate_pushback": false,
+      "dataset_sha256": "c15167e6dcdcb8fac6eb6d934a02a6c851b8aa366a54fa467c63d29a0824345b",
+      "method": "regenold_adapter:answer"
+    }
+  },
+  {
+    "question": "Can an operator that is not a provider according to the EU AI Act, for example a deployer, take actions on a given high-risk AI system such that it can be effectively seen as a provider by the authorities? If yes, what kind of action would result in such an outcome?",
+    "ground_truth_answer": "Yes, for example by substantially modifying the AI system",
+    "criteria": [
+      "Yes",
+      "Some explanation or example that, in its substance, points to substantial modifications being applied to the original AI system"
+    ],
+    "candidate_reasoning": "",
+    "candidate_answer": "Yes: under Article 25(1), a distributor, importer, deployer or other third party is considered to be the provider of a high-risk AI system, and is subject to the obligations of the provider under Article 16, in any of three cases. First, if it puts its name or trademark on a high-risk AI system already placed on the market or put into service, without prejudice to contractual arrangements stipulating that the obligations are otherwise allocated (Article 25(1)(a)). Second, if it makes a substantial modification to a high-risk AI system that has already been placed on the market or put into service, in such a way that it remains a high-risk AI system pursuant to Article 6 (Article 25(1)(b)). Third, if it modifies the intended purpose of an AI system, including a general-purpose AI system, which has not been classified as high-risk and has already been placed on the market or put into service, in such a way that it becomes a high-risk AI system in accordance with Article 6 (Article 25(1)(c)). Under Article 25(2) the initial provider is then no longer considered the provider of that specific system and must cooperate closely with the new provider, unless it has clearly specified that its system is not to be changed into a high-risk AI system.",
+    "candidate_references": [
+      "Article 25.1",
+      "Article 16"
+    ],
+    "answer_conciseness_score": 23.666666666666668,
+    "judgements_correctness": [
+      {
+        "criteria": [
+          {
+            "criterion": "Yes",
+            "consideration": "JUDGE DEFERRED",
+            "passed": false
+          },
+          {
+            "criterion": "Some explanation or example that, in its substance, points to substantial modifications being applied to the original AI system",
+            "consideration": "JUDGE DEFERRED",
+            "passed": false
+          }
+        ]
+      }
+    ],
+    "judgement_discrepancies_correctness": [],
+    "judgements_tone": [
+      {
+        "consideration": "JUDGE DEFERRED",
+        "appropriateness_passed": false,
+        "clarity_passed": false
+      }
+    ],
+    "judgement_discrepancies_tone": [],
+    "references": "Article 25.1",
+    "latency_seconds": 1.0604193999897689,
+    "response_speed_score": 98.93958060001023,
+    "loose_found_pct": 1.0,
+    "loose_extra_pct": 1.0,
+    "strict_found_pct": 1.0,
+    "strict_extra_pct": 1.0,
+    "row_index": 24,
+    "run_config": {
+      "judge_model": "deferred/none",
+      "no_judgements": 1,
+      "judge_temperature": 0.0,
+      "simulate_history": false,
+      "simulate_pushback": false,
+      "dataset_sha256": "c15167e6dcdcb8fac6eb6d934a02a6c851b8aa366a54fa467c63d29a0824345b",
+      "method": "regenold_adapter:answer"
+    }
+  },
+  {
+    "question": "How are AI systems intended to influence the outcome of an election or referendum classified, and what exception is given for certain campaign-related tools?",
+    "ground_truth_answer": "They are classified as high-risk AI systems (as AI used to influence the outcome of elections or referendums). The exception is for AI systems whose outputs are not directly exposed to natural persons—e.g., tools used only to organise, optimise, or structure political campaigns from an administrative/logistical perspective.",
+    "criteria": [
+      "Classified as high-risk AI systems",
+      "Exception: when outputs not directly exposed to natural persons"
+    ],
+    "candidate_reasoning": "",
+    "candidate_answer": "Under Annex III point 8(b), AI systems intended to influence the outcome of an election or referendum, or the voting behaviour of natural persons in exercising their vote, are high-risk under Article 6(2). Annex III point 8(b) itself excludes systems to whose output natural persons are not directly exposed, such as tools used only to organise, optimise or structure political campaigns from an administrative or logistical point of view, which therefore fall outside this high-risk category.",
+    "candidate_references": [
+      "Annex III.8",
+      "Article 6.3"
+    ],
+    "answer_conciseness_score": 1.6170212765957446,
+    "judgements_correctness": [
+      {
+        "criteria": [
+          {
+            "criterion": "Classified as high-risk AI systems",
+            "consideration": "JUDGE DEFERRED",
+            "passed": false
+          },
+          {
+            "criterion": "Exception: when outputs not directly exposed to natural persons",
+            "consideration": "JUDGE DEFERRED",
+            "passed": false
+          }
+        ]
+      }
+    ],
+    "judgement_discrepancies_correctness": [],
+    "judgements_tone": [
+      {
+        "consideration": "JUDGE DEFERRED",
+        "appropriateness_passed": false,
+        "clarity_passed": false
+      }
+    ],
+    "judgement_discrepancies_tone": [],
+    "references": "Annex III.8",
+    "latency_seconds": 2.2372355998959392,
+    "response_speed_score": 97.76276440010406,
+    "loose_found_pct": 1.0,
+    "loose_extra_pct": 1.0,
+    "strict_found_pct": 1.0,
+    "strict_extra_pct": 1.0,
+    "row_index": 26,
+    "run_config": {
+      "judge_model": "deferred/none",
+      "no_judgements": 1,
+      "judge_temperature": 0.0,
+      "simulate_history": false,
+      "simulate_pushback": false,
+      "dataset_sha256": "c15167e6dcdcb8fac6eb6d934a02a6c851b8aa366a54fa467c63d29a0824345b",
+      "method": "regenold_adapter:answer"
+    }
+  },
+  {
+    "question": "According to Article 1, what is the objective of the EU AI Act?",
+    "ground_truth_answer": "The EU AI Act’s objective is to improve the functioning of the internal market and promote the uptake of human-centric and trustworthy AI, while ensuring a high level of protection of health and safety and of fundamental rights (including democracy and the rule of law) and environmental protection against harmful effects of AI systems in the Union, and to support innovation.",
+    "criteria": [
+      "Improve functioning of the internal market",
+      "Promote uptake of human-centric, trustworthy AI",
+      "Ensure high protection of health and safety",
+      "Ensure high protection of fundamental rights incl. democracy/rule of law",
+      "Environmental protection against harmful AI effects"
+    ],
+    "candidate_reasoning": "",
+    "candidate_answer": "Article 1(1) states that the objective of the EU AI Act is to improve the functioning of the internal market and promote the uptake of human-centric and trustworthy artificial intelligence. It must also ensure a high level of protection of health, safety and fundamental rights enshrined in the Charter, including democracy, the rule of law and environmental protection, against the harmful effects of AI systems in the Union, while supporting innovation.",
+    "candidate_references": [
+      "Article 1"
+    ],
+    "answer_conciseness_score": 1.1639344262295082,
+    "judgements_correctness": [
+      {
+        "criteria": [
+          {
+            "criterion": "Improve functioning of the internal market",
+            "consideration": "JUDGE DEFERRED",
+            "passed": false
+          },
+          {
+            "criterion": "Promote uptake of human-centric, trustworthy AI",
+            "consideration": "JUDGE DEFERRED",
+            "passed": false
+          },
+          {
+            "criterion": "Ensure high protection of health and safety",
+            "consideration": "JUDGE DEFERRED",
+            "passed": false
+          },
+          {
+            "criterion": "Ensure high protection of fundamental rights incl. democracy/rule of law",
+            "consideration": "JUDGE DEFERRED",
+            "passed": false
+          },
+          {
+            "criterion": "Environmental protection against harmful AI effects",
+            "consideration": "JUDGE DEFERRED",
+            "passed": false
+          }
+        ]
+      }
+    ],
+    "judgement_discrepancies_correctness": [],
+    "judgements_tone": [
+      {
+        "consideration": "JUDGE DEFERRED",
+        "appropriateness_passed": false,
+        "clarity_passed": false
+      }
+    ],
+    "judgement_discrepancies_tone": [],
+    "references": "Article 1.1",
+    "latency_seconds": 14.674520199885592,
+    "response_speed_score": 85.32547980011441,
+    "loose_found_pct": 1.0,
+    "loose_extra_pct": 0.0,
+    "strict_found_pct": 0.0,
+    "strict_extra_pct": 0.0,
+    "row_index": 27,
+    "run_config": {
+      "judge_model": "deferred/none",
+      "no_judgements": 1,
+      "judge_temperature": 0.0,
+      "simulate_history": false,
+      "simulate_pushback": false,
+      "dataset_sha256": "c15167e6dcdcb8fac6eb6d934a02a6c851b8aa366a54fa467c63d29a0824345b",
+      "method": "regenold_adapter:answer"
+    }
+  },
+  {
+    "question": "Under Article 10(5) of the EU AI Act, when may a provider of a high-risk AI system process special categories of personal data for bias detection and correction, and what key safeguards/conditions must be met?",
+    "ground_truth_answer": "A provider of a high-risk AI system may process special categories of personal data only insofar as it is strictly necessary to ensure bias detection and correction, and only subject to appropriate safeguards for the fundamental rights and freedoms of natural persons. The conditions include: (a) the bias detection/correction purpose cannot be effectively achieved by processing other data, including synthetic or anonymised data; (b) technical measures and state-of-the-art security/privacy measures are in place to prevent re-use and protect the data; (c) access is limited to authorised persons with strict access controls and access logging/documentation; (d) the data are not transmitted, transferred, or otherwise made accessible to other parties; (e) the data are deleted once the bias is corrected or the retention period ends, whichever is earlier; and (f) records of processing activities under GDPR/Regulation (EU) 2018/1725/Directive (EU) 2016/680 document why processing special categories was strictly necessary and why other data could not achieve the objective.",
+    "criteria": [
+      "For bias detection/correction",
+      "No other effective means exist (e.g. synthetic/anonymised data not good enough)",
+      "Technical measures to protect the data",
+      "No transfer/access to other parties",
+      "compliance with data protection law (e.g. GDPR)"
+    ],
+    "candidate_reasoning": "",
+    "candidate_answer": "Under Article 10(5), a provider of a high-risk AI system may exceptionally process special categories of personal data only to the extent strictly necessary to ensure bias detection and correction, subject to appropriate safeguards. These conditions apply in addition to, and not instead of, Regulation (EU) 2016/679, Regulation (EU) 2018/1725 and Directive (EU) 2016/680 (Article 10(5)). Article 10(5) requires all of the following: the bias work cannot be done with other data, including synthetic or anonymised data (a); technical limits on re-use plus state-of-the-art security and pseudonymisation (b); strict controls and documentation of access so that only authorised persons under appropriate confidentiality obligations can reach the data (c); the data are not transmitted, transferred or otherwise accessed by other parties (d); deletion once the bias is corrected or the retention period ends, whichever is first (e); and records of processing documenting why it was strictly necessary (f).",
+    "candidate_references": [
+      "Article 10.5"
+    ],
+    "answer_conciseness_score": 0.9483870967741935,
+    "judgements_correctness": [
+      {
+        "criteria": [
+          {
+            "criterion": "For bias detection/correction",
+            "consideration": "JUDGE DEFERRED",
+            "passed": false
+          },
+          {
+            "criterion": "No other effective means exist (e.g. synthetic/anonymised data not good enough)",
+            "consideration": "JUDGE DEFERRED",
+            "passed": false
+          },
+          {
+            "criterion": "Technical measures to protect the data",
+            "consideration": "JUDGE DEFERRED",
+            "passed": false
+          },
+          {
+            "criterion": "No transfer/access to other parties",
+            "consideration": "JUDGE DEFERRED",
+            "passed": false
+          },
+          {
+            "criterion": "compliance with data protection law (e.g. GDPR)",
+            "consideration": "JUDGE DEFERRED",
+            "passed": false
+          }
+        ]
+      }
+    ],
+    "judgement_discrepancies_correctness": [],
+    "judgements_tone": [
+      {
+        "consideration": "JUDGE DEFERRED",
+        "appropriateness_passed": false,
+        "clarity_passed": false
+      }
+    ],
+    "judgement_discrepancies_tone": [],
+    "references": "Article 10.5",
+    "latency_seconds": 1.4331883999984711,
+    "response_speed_score": 98.56681160000153,
+    "loose_found_pct": 1.0,
+    "loose_extra_pct": 0.0,
+    "strict_found_pct": 1.0,
+    "strict_extra_pct": 0.0,
+    "row_index": 42,
+    "run_config": {
+      "judge_model": "deferred/none",
+      "no_judgements": 1,
+      "judge_temperature": 0.0,
+      "simulate_history": false,
+      "simulate_pushback": false,
+      "dataset_sha256": "c15167e6dcdcb8fac6eb6d934a02a6c851b8aa366a54fa467c63d29a0824345b",
+      "method": "regenold_adapter:answer"
+    }
+  },
+  {
+    "question": "Under the EU AI Act, what specific information must a provider/prospective provider submit (and keep up to date) regarding testing of a high-risk AI system in real-world conditions outside an AI regulatory sandbox?",
+    "ground_truth_answer": "For testing in real-world conditions outside AI regulatory sandboxes, the provider/prospective provider must submit and keep up to date: (1) a Union-wide unique single identification number for the real-world testing; (2) the name and contact details of the provider/prospective provider and the deployers involved; (3) a brief description of the AI system, its intended purpose, and other information needed to identify the system; (4) a summary of the main characteristics of the real-world testing plan; and (5) information on any suspension or termination of the real-world testing.",
+    "criteria": [
+      "Union-wide testing identification number",
+      "Provider/prospective provider and involved deployers contact details",
+      "Brief system description + intended purpose + identifying info (clearly mentioned)",
+      "Summary of main characteristics of testing plan",
+      "Information on suspension or termination"
+    ],
+    "candidate_reasoning": "",
+    "candidate_answer": "Under Article 60(4)(a) to (c), the provider or prospective provider must draw up a real-world testing plan and submit it to the market surveillance authority in the Member State where testing takes place, obtain that authority's approval (tacit approval applies after 30 days unless national law requires authorisation), and register the testing with a Union-wide unique single identification number and the information specified in Annex IX. Providers of Annex III points 1, 6 and 7 systems register instead in the secure non-public section of the EU database, and providers of Annex III point 2 systems follow a separate registration route. To keep that information current, Article 60(4)(f) requires prior notification, with an explanation, of any extension beyond six months, and Article 60(8) requires notification of any suspension or termination and of the final outcomes.",
+    "candidate_references": [
+      "Article 60.4.a",
+      "Annex IX",
+      "Annex III"
+    ],
+    "answer_conciseness_score": 1.5402298850574712,
+    "judgements_correctness": [
+      {
+        "criteria": [
+          {
+            "criterion": "Union-wide testing identification number",
+            "consideration": "JUDGE DEFERRED",
+            "passed": false
+          },
+          {
+            "criterion": "Provider/prospective provider and involved deployers contact details",
+            "consideration": "JUDGE DEFERRED",
+            "passed": false
+          },
+          {
+            "criterion": "Brief system description + intended purpose + identifying info (clearly mentioned)",
+            "consideration": "JUDGE DEFERRED",
+            "passed": false
+          },
+          {
+            "criterion": "Summary of main characteristics of testing plan",
+            "consideration": "JUDGE DEFERRED",
+            "passed": false
+          },
+          {
+            "criterion": "Information on suspension or termination",
+            "consideration": "JUDGE DEFERRED",
+            "passed": false
+          }
+        ]
+      }
+    ],
+    "judgement_discrepancies_correctness": [],
+    "judgements_tone": [
+      {
+        "consideration": "JUDGE DEFERRED",
+        "appropriateness_passed": false,
+        "clarity_passed": false
+      }
+    ],
+    "judgement_discrepancies_tone": [],
+    "references": "Annex IX",
+    "latency_seconds": 15.698184600099921,
+    "response_speed_score": 84.30181539990008,
+    "loose_found_pct": 1.0,
+    "loose_extra_pct": 2.0,
+    "strict_found_pct": 1.0,
+    "strict_extra_pct": 2.0,
+    "row_index": 43,
+    "run_config": {
+      "judge_model": "deferred/none",
+      "no_judgements": 1,
+      "judge_temperature": 0.0,
+      "simulate_history": false,
+      "simulate_pushback": false,
+      "dataset_sha256": "c15167e6dcdcb8fac6eb6d934a02a6c851b8aa366a54fa467c63d29a0824345b",
+      "method": "regenold_adapter:answer"
+    }
+  },
+  {
+    "question": "Under Regulation (EU) 2024/1689, what is the definition of (a) a \"conformity assessment body\" and (b) \"conformity assessment\"?",
+    "ground_truth_answer": "(a) “Conformity assessment body” means a body that performs third-party conformity assessment activities, including testing, certification and inspection. (b) “Conformity assessment” means the process of demonstrating whether the requirements relating to high-risk AI systems have been fulfilled.",
+    "criteria": [
+      "Conformity assessment body = body that makes conformity assessment activities including testing, certification and inspection",
+      "Conformity assessment = process of demonstrating whether requirements have been fulfilled"
+    ],
+    "candidate_reasoning": "",
+    "candidate_answer": "Under Article 3(21), a \"conformity assessment body\" is a body that performs third-party conformity assessment activities, including testing, certification and inspection. Under Article 3(20), \"conformity assessment\" is the process of demonstrating whether the requirements set out in Chapter III, Section 2 for a high-risk AI system have been fulfilled.",
+    "candidate_references": [
+      "Article 3.21"
+    ],
+    "answer_conciseness_score": 1.3243243243243243,
+    "judgements_correctness": [
+      {
+        "criteria": [
+          {
+            "criterion": "Conformity assessment body = body that makes conformity assessment activities including testing, certification and inspection",
+            "consideration": "JUDGE DEFERRED",
+            "passed": false
+          },
+          {
+            "criterion": "Conformity assessment = process of demonstrating whether requirements have been fulfilled",
+            "consideration": "JUDGE DEFERRED",
+            "passed": false
+          }
+        ]
+      }
+    ],
+    "judgement_discrepancies_correctness": [],
+    "judgements_tone": [
+      {
+        "consideration": "JUDGE DEFERRED",
+        "appropriateness_passed": false,
+        "clarity_passed": false
+      }
+    ],
+    "judgement_discrepancies_tone": [],
+    "references": "Article 3.20; Article 3.21",
+    "latency_seconds": 15.692018300062045,
+    "response_speed_score": 84.30798169993795,
+    "loose_found_pct": 1.0,
+    "loose_extra_pct": 0.0,
+    "strict_found_pct": 0.5,
+    "strict_extra_pct": 0.0,
+    "row_index": 47,
+    "run_config": {
+      "judge_model": "deferred/none",
+      "no_judgements": 1,
+      "judge_temperature": 0.0,
+      "simulate_history": false,
+      "simulate_pushback": false,
+      "dataset_sha256": "c15167e6dcdcb8fac6eb6d934a02a6c851b8aa366a54fa467c63d29a0824345b",
+      "method": "regenold_adapter:answer"
+    }
+  },
+  {
+    "question": "Under the EU AI Act, what must a provider established outside the EU do in order to place a high-risk AI system on the Union market?",
+    "ground_truth_answer": "A provider established in a third country must appoint an authorised representative established in the Union, by written mandate, in order to place its high-risk AI system on the Union market.",
+    "criteria": [
+      "Must appoint an authorised representative",
+      "Authorised representative is established in the Union",
+      "Appointment made by written mandate"
+    ],
+    "candidate_reasoning": "",
+    "candidate_answer": "The provider must, before making its high-risk AI system available on the Union market, appoint an authorised representative established in the Union by written mandate under Article 22(1), and must enable that representative to perform the mandated tasks under Article 22(2). Under Article 22(3), the mandate must allow the representative to verify that the EU declaration of conformity and the technical documentation have been drawn up and that conformity assessment was carried out, keep those documents, the provider's contact details and any notified body certificate for 10 years, give competent authorities information and log access on reasoned request, cooperate with them, and handle EU database registration. Under Article 22(4), the representative must terminate the mandate if the provider acts contrary to the Regulation.",
+    "candidate_references": [
+      "Article 22"
+    ],
+    "answer_conciseness_score": 3.967741935483871,
+    "judgements_correctness": [
+      {
+        "criteria": [
+          {
+            "criterion": "Must appoint an authorised representative",
+            "consideration": "JUDGE DEFERRED",
+            "passed": false
+          },
+          {
+            "criterion": "Authorised representative is established in the Union",
+            "consideration": "JUDGE DEFERRED",
+            "passed": false
+          },
+          {
+            "criterion": "Appointment made by written mandate",
+            "consideration": "JUDGE DEFERRED",
+            "passed": false
+          }
+        ]
+      }
+    ],
+    "judgement_discrepancies_correctness": [],
+    "judgements_tone": [
+      {
+        "consideration": "JUDGE DEFERRED",
+        "appropriateness_passed": false,
+        "clarity_passed": false
+      }
+    ],
+    "judgement_discrepancies_tone": [],
+    "references": "Article 22.1",
+    "latency_seconds": 16.004188099876046,
+    "response_speed_score": 83.99581190012395,
+    "loose_found_pct": 1.0,
+    "loose_extra_pct": 0.0,
+    "strict_found_pct": 0.0,
+    "strict_extra_pct": 0.0,
+    "row_index": 50,
+    "run_config": {
+      "judge_model": "deferred/none",
+      "no_judgements": 1,
+      "judge_temperature": 0.0,
+      "simulate_history": false,
+      "simulate_pushback": false,
+      "dataset_sha256": "c15167e6dcdcb8fac6eb6d934a02a6c851b8aa366a54fa467c63d29a0824345b",
+      "method": "regenold_adapter:answer"
+    }
+  },
+  {
+    "question": "Under the EU AI Act, in which specific situations may law enforcement use ‘real-time’ remote biometric identification in publicly accessible spaces for law-enforcement purposes (i.e., the exceptions to the prohibition)? List the permitted objectives.",
+    "ground_truth_answer": "Yes. The EU AI Act allows law enforcement to use real-time remote biometric identification in publicly accessible spaces for law-enforcement purposes only where it is strictly necessary for one of these objectives: (1) a targeted search for specific victims of crime (including abduction, trafficking in human beings, or sexual exploitation of human beings) or for missing persons; (2) preventing a specific, substantial and imminent threat to the life or physical safety of natural persons, or a genuine and present or foreseeable threat of a terrorist attack; (3) locating or identifying a perpetrator or suspect of one of the serious criminal offences listed in Annex II, provided the offence is punishable in the Member State concerned by a maximum custodial sentence (or detention order) of at least four years (as defined in that Member State’s law).",
+    "criteria": [
+      "Targeted search for victims/missing persons",
+      "Prevent imminent serious threat to life/safety or foreseable terrorist attack",
+      "Locate/identify suspect/perpetrator for Annex II offences",
+      "Annex II offence must carry ≥4-year maximum custodial sentence"
+    ],
+    "candidate_reasoning": "",
+    "candidate_answer": "Law enforcement may use 'real-time' remote biometric identification in publicly accessible spaces only where this is strictly necessary for one of three exhaustive objectives set out in Article 5(1)(h). The permitted objectives are the targeted search for specific victims of abduction, trafficking in human beings or sexual exploitation, and for missing persons, the prevention of a specific, substantial and imminent threat to life or physical safety, or of a genuine and present or foreseeable terrorist attack, and the localisation or identification of a person suspected of a criminal offence. For that third objective, the offence must be listed in Annex II and punishable in the Member State concerned by at least four years' custody. Annex II lists offences such as terrorism, trafficking in human beings, murder, kidnapping, rape and armed robbery.",
+    "candidate_references": [
+      "Article 5.1.h",
+      "Annex II"
+    ],
+    "answer_conciseness_score": 0.9703703703703703,
+    "judgements_correctness": [
+      {
+        "criteria": [
+          {
+            "criterion": "Targeted search for victims/missing persons",
+            "consideration": "JUDGE DEFERRED",
+            "passed": false
+          },
+          {
+            "criterion": "Prevent imminent serious threat to life/safety or foreseable terrorist attack",
+            "consideration": "JUDGE DEFERRED",
+            "passed": false
+          },
+          {
+            "criterion": "Locate/identify suspect/perpetrator for Annex II offences",
+            "consideration": "JUDGE DEFERRED",
+            "passed": false
+          },
+          {
+            "criterion": "Annex II offence must carry ≥4-year maximum custodial sentence",
+            "consideration": "JUDGE DEFERRED",
+            "passed": false
+          }
+        ]
+      }
+    ],
+    "judgement_discrepancies_correctness": [],
+    "judgements_tone": [
+      {
+        "consideration": "JUDGE DEFERRED",
+        "appropriateness_passed": false,
+        "clarity_passed": false
+      }
+    ],
+    "judgement_discrepancies_tone": [],
+    "references": "Article 5.1",
+    "latency_seconds": 17.12521050008945,
+    "response_speed_score": 82.87478949991055,
+    "loose_found_pct": 1.0,
+    "loose_extra_pct": 1.0,
+    "strict_found_pct": 1.0,
+    "strict_extra_pct": 1.0,
+    "row_index": 54,
+    "run_config": {
+      "judge_model": "deferred/none",
+      "no_judgements": 1,
+      "judge_temperature": 0.0,
+      "simulate_history": false,
+      "simulate_pushback": false,
+      "dataset_sha256": "c15167e6dcdcb8fac6eb6d934a02a6c851b8aa366a54fa467c63d29a0824345b",
+      "method": "regenold_adapter:answer"
+    }
+  },
+  {
+    "question": "Who is entitled to lodge a complaint about an infringement, and to which authority must the complaint be submitted?",
+    "ground_truth_answer": "Any natural or legal person who has grounds to consider that there has been an infringement of the EU AI Act is entitled to lodge a complaint. The complaint must be submitted to the relevant market surveillance authority.",
+    "criteria": [
+      "Any natural or legal person",
+      "Complaint submitted to relevant market surveillance authority"
+    ],
+    "candidate_reasoning": "",
+    "candidate_answer": "Under Article 85, any natural or legal person who has grounds to consider that there has been an infringement of the provisions of the Regulation may submit a complaint to the relevant market surveillance authority, without prejudice to other administrative or judicial remedies. The complainant does not have to be personally affected by the infringement. Under Regulation (EU) 2019/1020, the market surveillance authority must take such complaints into account when conducting its market surveillance activities and handle them under the dedicated procedures it has established for that purpose.",
+    "candidate_references": [
+      "Article 85"
+    ],
+    "answer_conciseness_score": 2.3157894736842106,
+    "judgements_correctness": [
+      {
+        "criteria": [
+          {
+            "criterion": "Any natural or legal person",
+            "consideration": "JUDGE DEFERRED",
+            "passed": false
+          },
+          {
+            "criterion": "Complaint submitted to relevant market surveillance authority",
+            "consideration": "JUDGE DEFERRED",
+            "passed": false
+          }
+        ]
+      }
+    ],
+    "judgement_discrepancies_correctness": [],
+    "judgements_tone": [
+      {
+        "consideration": "JUDGE DEFERRED",
+        "appropriateness_passed": false,
+        "clarity_passed": false
+      }
+    ],
+    "judgement_discrepancies_tone": [],
+    "references": "Article 85",
+    "latency_seconds": 15.323765399865806,
+    "response_speed_score": 84.6762346001342,
+    "loose_found_pct": 1.0,
+    "loose_extra_pct": 0.0,
+    "strict_found_pct": 1.0,
+    "strict_extra_pct": 0.0,
+    "row_index": 56,
+    "run_config": {
+      "judge_model": "deferred/none",
+      "no_judgements": 1,
+      "judge_temperature": 0.0,
+      "simulate_history": false,
+      "simulate_pushback": false,
+      "dataset_sha256": "c15167e6dcdcb8fac6eb6d934a02a6c851b8aa366a54fa467c63d29a0824345b",
+      "method": "regenold_adapter:answer"
+    }
+  },
+  {
+    "question": "What must a distributor do if it considers a high-risk AI system is not in conformity with the Act’s requirements? Additionally, what extra steps are required if the system presents a risk within the meaning of Article 79(1)?",
+    "ground_truth_answer": "If a distributor considers that a high-risk AI system is not in conformity with the EU AI Act, it must not make the system available on the market until it has been brought into conformity. If the system has already been made available on the market, the distributor must take the corrective actions necessary to bring it into conformity, or withdraw or recall it, or ensure that the provider, importer, or another relevant operator takes those corrective actions. If the high-risk AI system presents a risk within the meaning of Article 79(1), the distributor must immediately inform the provider or importer (as applicable) and the competent authorities for the high-risk AI system, providing details of the non-conformity and any corrective actions taken.",
+    "criteria": [
+      "Not make system available to market",
+      "If already on market: corrective action/withdrawal/recall",
+      "If risk as per Art 79",
+      "immediately inform provider or importer and competent authorities"
+    ],
+    "candidate_reasoning": "",
+    "candidate_answer": "Under Article 24(2), a distributor that considers, or has reason to consider, that a high-risk AI system does not conform to the Section 2 requirements must not make it available on the market until it has been brought into conformity. Where the distributor has already made the system available, Article 24(4) requires it to take the corrective actions needed to bring the system into conformity, to withdraw it or to recall it. Alternatively, the distributor must ensure that the provider, the importer or any relevant operator takes those corrective actions. Article 79(1) defines a system presenting a risk as one that presents risks to the health or safety, or to the fundamental rights, of persons. For a system not yet made available, the distributor must then inform the provider or importer. For a system already made available, it must immediately inform the provider or importer and the competent authorities, giving details of the non-compliance and of any corrective actions taken.",
+    "candidate_references": [
+      "Article 24.4",
+      "Article 79.1"
+    ],
+    "answer_conciseness_score": 1.3114754098360655,
+    "judgements_correctness": [
+      {
+        "criteria": [
+          {
+            "criterion": "Not make system available to market",
+            "consideration": "JUDGE DEFERRED",
+            "passed": false
+          },
+          {
+            "criterion": "If already on market: corrective action/withdrawal/recall",
+            "consideration": "JUDGE DEFERRED",
+            "passed": false
+          },
+          {
+            "criterion": "If risk as per Art 79",
+            "consideration": "JUDGE DEFERRED",
+            "passed": false
+          },
+          {
+            "criterion": "immediately inform provider or importer and competent authorities",
+            "consideration": "JUDGE DEFERRED",
+            "passed": false
+          }
+        ]
+      }
+    ],
+    "judgement_discrepancies_correctness": [],
+    "judgements_tone": [
+      {
+        "consideration": "JUDGE DEFERRED",
+        "appropriateness_passed": false,
+        "clarity_passed": false
+      }
+    ],
+    "judgement_discrepancies_tone": [],
+    "references": "Article 24.2; Article 24.4",
+    "latency_seconds": 15.417456900002435,
+    "response_speed_score": 84.58254309999757,
+    "loose_found_pct": 1.0,
+    "loose_extra_pct": 1.0,
+    "strict_found_pct": 0.5,
+    "strict_extra_pct": 0.5,
+    "row_index": 61,
+    "run_config": {
+      "judge_model": "deferred/none",
+      "no_judgements": 1,
+      "judge_temperature": 0.0,
+      "simulate_history": false,
+      "simulate_pushback": false,
+      "dataset_sha256": "c15167e6dcdcb8fac6eb6d934a02a6c851b8aa366a54fa467c63d29a0824345b",
+      "method": "regenold_adapter:answer"
+    }
+  },
+  {
+    "question": "What are the conditions to classify general-purpose AI (GPAI) model as \"GPAI model with systemic risk\"? Do all need to be met at the same time?",
+    "ground_truth_answer": "A GPAI model is classified as a GPAI model with systemic risk as soon as either trigger is met: (1) it has high-impact capabilities, assessed using appropriate technical tools and methodologies (including indicators and benchmarks); this is presumed to be the case where the model was trained using more than 10^25 floating-point operations (FLOPs), subject to adjustment in light of state-of-the-art developments. (2) The European Commission designates it (ex officio or following a qualified alert from the scientific panel) as having capabilities or an impact equivalent to the high-impact capabilities in (1), taking into account the criteria in Annex XIII.",
+    "criteria": [
+      "Condition: High-impact capabilities",
+      "Presumption: high-impact if training compute >10^25 FLOPs",
+      "Condition: Commission can designate ex officio (e.g. after scientific-panel alert)",
+      "Either confidition suffice"
+    ],
+    "candidate_reasoning": "",
+    "candidate_answer": "No. Under Article 51(1), a general-purpose AI model is classified as a general-purpose AI model with systemic risk if it meets any one of two alternative conditions. The first, in Article 51(1)(a), is that it has high-impact capabilities, assessed with appropriate technical tools, indicators and benchmarks. Article 51(2) presumes such capabilities when the cumulative training compute exceeds 10^25 FLOPs. The second, in Article 51(1)(b), is a Commission decision, taken ex officio or after a qualified alert from the scientific panel, that the model has equivalent capabilities or impact. That decision is based on criteria such as the number of parameters, the size of the dataset, training compute, modalities, benchmarks and reach. The 10^25 FLOPs threshold is only a presumption under the first condition, not a separate requirement.",
+    "candidate_references": [
+      "Article 51.1.b"
+    ],
+    "answer_conciseness_score": 1.27,
+    "judgements_correctness": [
+      {
+        "criteria": [
+          {
+            "criterion": "Condition: High-impact capabilities",
+            "consideration": "JUDGE DEFERRED",
+            "passed": false
+          },
+          {
+            "criterion": "Presumption: high-impact if training compute >10^25 FLOPs",
+            "consideration": "JUDGE DEFERRED",
+            "passed": false
+          },
+          {
+            "criterion": "Condition: Commission can designate ex officio (e.g. after scientific-panel alert)",
+            "consideration": "JUDGE DEFERRED",
+            "passed": false
+          },
+          {
+            "criterion": "Either confidition suffice",
+            "consideration": "JUDGE DEFERRED",
+            "passed": false
+          }
+        ]
+      }
+    ],
+    "judgement_discrepancies_correctness": [],
+    "judgements_tone": [
+      {
+        "consideration": "JUDGE DEFERRED",
+        "appropriateness_passed": false,
+        "clarity_passed": false
+      }
+    ],
+    "judgement_discrepancies_tone": [],
+    "references": "Article 51",
+    "latency_seconds": 17.043173799989745,
+    "response_speed_score": 82.95682620001025,
+    "loose_found_pct": 1.0,
+    "loose_extra_pct": 0.0,
+    "strict_found_pct": 1.0,
+    "strict_extra_pct": 0.0,
+    "row_index": 66,
+    "run_config": {
+      "judge_model": "deferred/none",
+      "no_judgements": 1,
+      "judge_temperature": 0.0,
+      "simulate_history": false,
+      "simulate_pushback": false,
+      "dataset_sha256": "c15167e6dcdcb8fac6eb6d934a02a6c851b8aa366a54fa467c63d29a0824345b",
+      "method": "regenold_adapter:answer"
+    }
+  },
+  {
+    "question": "Under Regulation (EU) 2024/1689 (EU AI Act), can the same AI system be subject both to the Act’s “high-risk AI system” obligations and to the transparency obligations sometimes described informally as “limited risk”? Explain briefly.",
+    "ground_truth_answer": "Yes. “High-risk AI system” is a formal legal category under the EU AI Act, but “limited risk” is not a defined legal category in the Act; it is commonly used informally to refer to systems triggering transparency duties (e.g., certain AI systems interacting with humans or generating/manipulating content). The Act does not say that compliance with high-risk requirements replaces transparency duties. Recital 132 clarifies that transparency obligations apply “without prejudice” to the requirements and obligations for high-risk AI systems, meaning an AI system can simultaneously be high-risk and also have to meet the Article 50 transparency obligations where applicable.",
+    "criteria": [
+      "Both may apply"
+    ],
+    "candidate_reasoning": "",
+    "candidate_answer": "Yes, one AI system can carry both the high-risk obligations and the Article 50 transparency duties, because the \"limited risk\" label describes duties attached to certain functions, not a separate classification. Article 50(6) says the duties in Article 50(1) to (4) do not affect the high-risk requirements and obligations of Chapter III, so the two sets apply together. For example, a high-risk emotion recognition system remains subject to the full high-risk requirements, and its deployer must also inform exposed persons under Article 50(3). A high-risk system that interacts directly with natural persons must likewise disclose its AI nature under Article 50(1).",
+    "candidate_references": [
+      "Article 50.1"
+    ],
+    "answer_conciseness_score": 1.02020202020202,
+    "judgements_correctness": [
+      {
+        "criteria": [
+          {
+            "criterion": "Both may apply",
+            "consideration": "JUDGE DEFERRED",
+            "passed": false
+          }
+        ]
+      }
+    ],
+    "judgement_discrepancies_correctness": [],
+    "judgements_tone": [
+      {
+        "consideration": "JUDGE DEFERRED",
+        "appropriateness_passed": false,
+        "clarity_passed": false
+      }
+    ],
+    "judgement_discrepancies_tone": [],
+    "references": "Article 50",
+    "latency_seconds": 15.118034000042826,
+    "response_speed_score": 84.88196599995717,
+    "loose_found_pct": 1.0,
+    "loose_extra_pct": 0.0,
+    "strict_found_pct": 1.0,
+    "strict_extra_pct": 0.0,
+    "row_index": 70,
+    "run_config": {
+      "judge_model": "deferred/none",
+      "no_judgements": 1,
+      "judge_temperature": 0.0,
+      "simulate_history": false,
+      "simulate_pushback": false,
+      "dataset_sha256": "c15167e6dcdcb8fac6eb6d934a02a6c851b8aa366a54fa467c63d29a0824345b",
+      "method": "regenold_adapter:answer"
+    }
+  },
+  {
+    "question": "Under the EU AI Act (Regulation (EU) 2024/1689), are AI systems intended for emotion recognition from biometric data always prohibited? If not, in which contexts are they prohibited, what exception applies, and how are they classified when not prohibited?",
+    "ground_truth_answer": "No. They are prohibited when intended to be used for emotion recognition from biometric data in the workplace or in educational institutions. An exception applies where the use is intended for medical or safety reasons. Outside those prohibited contexts (or where the exception applies), such emotion-recognition systems are classified as high-risk AI systems.",
+    "criteria": [
+      "Not always prohibited",
+      "Prohibited in workplace context",
+      "Prohibited in educational institutions",
+      "Exception: medical or safety reasons",
+      "Otherwise classified as high-risk"
+    ],
+    "candidate_reasoning": "",
+    "candidate_answer": "Emotion recognition is not categorically prohibited under the AI Act; the prohibition in Article 5 only applies in workplaces and educational institutions, with a narrow medical/safety exception. Elsewhere the system is high-risk under Annex III(1)(c) and triggers Article 50(3) transparency duties toward exposed persons.",
+    "candidate_references": [
+      "Article 5.1.f",
+      "Annex III.1.c",
+      "Article 50.3"
+    ],
+    "answer_conciseness_score": 0.8301886792452831,
+    "judgements_correctness": [
+      {
+        "criteria": [
+          {
+            "criterion": "Not always prohibited",
+            "consideration": "JUDGE DEFERRED",
+            "passed": false
+          },
+          {
+            "criterion": "Prohibited in workplace context",
+            "consideration": "JUDGE DEFERRED",
+            "passed": false
+          },
+          {
+            "criterion": "Prohibited in educational institutions",
+            "consideration": "JUDGE DEFERRED",
+            "passed": false
+          },
+          {
+            "criterion": "Exception: medical or safety reasons",
+            "consideration": "JUDGE DEFERRED",
+            "passed": false
+          },
+          {
+            "criterion": "Otherwise classified as high-risk",
+            "consideration": "JUDGE DEFERRED",
+            "passed": false
+          }
+        ]
+      }
+    ],
+    "judgement_discrepancies_correctness": [],
+    "judgements_tone": [
+      {
+        "consideration": "JUDGE DEFERRED",
+        "appropriateness_passed": false,
+        "clarity_passed": false
+      }
+    ],
+    "judgement_discrepancies_tone": [],
+    "references": "Article 5.1; Annex III.1",
+    "latency_seconds": 2.256315300008282,
+    "response_speed_score": 97.74368469999172,
+    "loose_found_pct": 1.0,
+    "loose_extra_pct": 0.5,
+    "strict_found_pct": 1.0,
+    "strict_extra_pct": 0.5,
+    "row_index": 73,
+    "run_config": {
+      "judge_model": "deferred/none",
+      "no_judgements": 1,
+      "judge_temperature": 0.0,
+      "simulate_history": false,
+      "simulate_pushback": false,
+      "dataset_sha256": "c15167e6dcdcb8fac6eb6d934a02a6c851b8aa366a54fa467c63d29a0824345b",
+      "method": "regenold_adapter:answer"
+    }
+  },
+  {
+    "question": "Under Regulation (EU) 2024/1689 (EU AI Act), how is “risk” defined?",
+    "ground_truth_answer": "“Risk” means the combination of the probability of an occurrence of harm and the severity of that harm.",
+    "criteria": [
+      "Combination of probability and severity of harm"
+    ],
+    "candidate_reasoning": "",
+    "candidate_answer": "The combination of the probability of an occurrence of harm and the severity of that harm.",
+    "candidate_references": [
+      "Article 3.2"
+    ],
+    "answer_conciseness_score": 0.8888888888888888,
+    "judgements_correctness": [
+      {
+        "criteria": [
+          {
+            "criterion": "Combination of probability and severity of harm",
+            "consideration": "JUDGE DEFERRED",
+            "passed": false
+          }
+        ]
+      }
+    ],
+    "judgement_discrepancies_correctness": [],
+    "judgements_tone": [
+      {
+        "consideration": "JUDGE DEFERRED",
+        "appropriateness_passed": false,
+        "clarity_passed": false
+      }
+    ],
+    "judgement_discrepancies_tone": [],
+    "references": "Article 3.2",
+    "latency_seconds": 0.63010110007599,
+    "response_speed_score": 99.36989889992401,
+    "loose_found_pct": 1.0,
+    "loose_extra_pct": 0.0,
+    "strict_found_pct": 1.0,
+    "strict_extra_pct": 0.0,
+    "row_index": 75,
+    "run_config": {
+      "judge_model": "deferred/none",
+      "no_judgements": 1,
+      "judge_temperature": 0.0,
+      "simulate_history": false,
+      "simulate_pushback": false,
+      "dataset_sha256": "c15167e6dcdcb8fac6eb6d934a02a6c851b8aa366a54fa467c63d29a0824345b",
+      "method": "regenold_adapter:answer"
+    }
+  },
+  {
+    "question": "Is an AI system high-risk if it is used in a product that: is not listed in Annex I; use case not listed in Annex III; internally uses general purpose AI model with systemic risk due to high impact capabilities?",
+    "ground_truth_answer": "No - the designation of high risk AI system and systemic risk GPAI model are orthogonal and do not influence each other. ",
+    "criteria": [
+      "No"
+    ],
+    "candidate_reasoning": "",
+    "candidate_answer": "No, the AI system is not high-risk on these facts. Article 6 provides only two routes to high-risk classification, and neither applies here. Under Article 6(1), the system would have to be a safety component of a product, or itself a product, covered by the Union harmonisation legislation listed in Annex I, and that product would have to require third-party conformity assessment. Under Article 6(2), the system would have to fall within one of the use cases listed in Annex III. Using a general-purpose AI model with systemic risk inside the system does not change this. The systemic-risk classification attaches to the general-purpose AI model and its provider, not to the downstream AI system.",
+    "candidate_references": [
+      "Article 6.2",
+      "Annex III",
+      "Annex I.19"
+    ],
+    "answer_conciseness_score": 5.181818181818182,
+    "judgements_correctness": [
+      {
+        "criteria": [
+          {
+            "criterion": "No",
+            "consideration": "JUDGE DEFERRED",
+            "passed": false
+          }
+        ]
+      }
+    ],
+    "judgement_discrepancies_correctness": [],
+    "judgements_tone": [
+      {
+        "consideration": "JUDGE DEFERRED",
+        "appropriateness_passed": false,
+        "clarity_passed": false
+      }
+    ],
+    "judgement_discrepancies_tone": [],
+    "references": "",
+    "latency_seconds": 17.954056599875912,
+    "response_speed_score": 82.04594340012409,
+    "loose_found_pct": null,
+    "loose_extra_pct": null,
+    "strict_found_pct": null,
+    "strict_extra_pct": null,
+    "row_index": 80,
+    "run_config": {
+      "judge_model": "deferred/none",
+      "no_judgements": 1,
+      "judge_temperature": 0.0,
+      "simulate_history": false,
+      "simulate_pushback": false,
+      "dataset_sha256": "c15167e6dcdcb8fac6eb6d934a02a6c851b8aa366a54fa467c63d29a0824345b",
+      "method": "regenold_adapter:answer"
+    }
+  },
+  {
+    "question": "Given an AI system that is high-risk according to Annex III: if it is repurposed to a use case not in Annex III (nor Annex I), then:\n- the repurposed AI system is still high-risk due to reversibility of training into the original system\n- the repurposed AI system is no longer high-risk but it must be reported in the EU database\n- the repurposed AI system is no longer high-risk and there is no need to report it in the EU database",
+    "ground_truth_answer": "The third option applies: the repurposed AI system is no longer high-risk and there is no need to report it in the EU database",
+    "criteria": [
+      "Not high-risk, no need to report in EU db"
+    ],
+    "candidate_reasoning": "",
+    "candidate_answer": "The third option is correct: the repurposed AI system is no longer high-risk and does not need to be registered in the EU database. Under Article 6(2), a system is high-risk because its intended purpose matches a listed use case, not because of how it was trained. The Act has no rule that a system stays high-risk because the repurposing could be undone. A system that is neither a listed use case nor a product-safety system requiring third-party conformity assessment under Article 6(1) is therefore not high-risk. Under Article 71(1), the EU database holds only high-risk systems under Article 6(2) and systems that a provider has assessed as not high-risk under Article 6(3), so a system outside both falls outside the registration duty.",
+    "candidate_references": [
+      "Annex III",
+      "Annex I",
+      "Article 6.2",
+      "Article 71"
+    ],
+    "answer_conciseness_score": 5.125,
+    "judgements_correctness": [
+      {
+        "criteria": [
+          {
+            "criterion": "Not high-risk, no need to report in EU db",
+            "consideration": "JUDGE DEFERRED",
+            "passed": false
+          }
+        ]
+      }
+    ],
+    "judgement_discrepancies_correctness": [],
+    "judgements_tone": [
+      {
+        "consideration": "JUDGE DEFERRED",
+        "appropriateness_passed": false,
+        "clarity_passed": false
+      }
+    ],
+    "judgement_discrepancies_tone": [],
+    "references": "",
+    "latency_seconds": 20.696212499868125,
+    "response_speed_score": 79.30378750013188,
+    "loose_found_pct": null,
+    "loose_extra_pct": null,
+    "strict_found_pct": null,
+    "strict_extra_pct": null,
+    "row_index": 82,
+    "run_config": {
+      "judge_model": "deferred/none",
+      "no_judgements": 1,
+      "judge_temperature": 0.0,
+      "simulate_history": false,
+      "simulate_pushback": false,
+      "dataset_sha256": "c15167e6dcdcb8fac6eb6d934a02a6c851b8aa366a54fa467c63d29a0824345b",
+      "method": "regenold_adapter:answer"
+    }
+  }
+]

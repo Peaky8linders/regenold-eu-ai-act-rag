@@ -46,6 +46,7 @@ from construction.
 """
 from __future__ import annotations
 
+import logging
 import os
 import re
 from dataclasses import dataclass
@@ -67,6 +68,7 @@ from app.engines.answer_completeness import (
 
 _ENV = "REGENOLD_NEED_PROPORTIONAL_CONTRACT"
 _FALSY = frozenset({"0", "false", "no", "off"})
+logger = logging.getLogger(__name__)
 
 #: Target-length calibration. MEASURED, and the first version of it was WRONG in
 #: a way worth recording (``docs/measurements/r423/need_proportional_probe.py``):
@@ -140,6 +142,204 @@ _MAX_ITEMS = 12
 #: defect this module's FIRST calibration actually was (see ``_TARGET_BASE_CHARS``
 #: above).
 _TARGET_NO_SIGNAL_CHARS = 650
+
+#: R475 — ``REGENOLD_NEED_TARGET_PROFILE``: which calibration the targets above use.
+#:
+#: ``r423`` (default, and any unrecognised value): every constant above, unchanged.
+#:
+#: ``released``: the lengths of the RELEASED benchmark's own reference answers
+#: (regenold-GmbH/eu-ai-act-benchmark-2026 @ 033e98f, 110 rows). The constants above
+#: were calibrated on reconstructed reference answers that run 1.55x longer (98.5 vs
+#: 63.6 words) and are counted in characters; the released metric is
+#: ``100 / max(1, answer_words / reference_words)``. Running THIS estimator over the
+#: 110 released questions, the stated target is 120 words on every subgroup while the
+#: references read:
+#:
+#:     yes/no asks              n=31  median 34 words
+#:     open asks, one question  n=61  median 55 words
+#:     open asks, several       n=18  median 95 words
+#:     scenario asks            n=12  median 36.5 words  (the R448 ceiling gives them 180)
+#:
+#: Each group is told its OWN median, not a common lower figure: the metric caps at
+#: 100 once the reply is no longer than the reference, so a target below a group's
+#: reference buys nothing and risks a criterion. If replies land at 1.3x the stated
+#: target (the R448 diagnosis: 1.2-1.8x), the shipped targets project to 39.8 on the
+#: released formula (a 7-row live sample measured 39.9) and these to about 68.
+#:
+#: ``items`` still does not predict the length (items=1: median 50, items=12: median
+#: 67), so it stays a mild monotone allowance, 4 words per engaged item beyond the
+#: first, capped at 110 words. 6.5 characters per word is the released references'
+#: own ratio (417 chars / 63.6 words). Prompt-side, so it is in ``_engine_cache_key``
+#: and it is NOT reference-neutral (AGENTS.md invariant 5): gate it before flipping.
+_TARGET_PROFILE_ENV = "REGENOLD_NEED_TARGET_PROFILE"
+_PROFILE_SHIPPED = "r423"
+_PROFILE_RELEASED = "released"
+#: ``shape``: targets by question shape, the fewest words that still cover the most
+#: criteria a question of that shape carries in the released key. Measured in
+#: ``docs/measurements/r475``: generated answers land at 1.05x the stated target;
+#: conciseness (``min(1, reference/answer)``) only ever rewards a shorter answer; and
+#: over 36 questions generated at four stated lengths an answer lost a required point
+#: only below about 12 words per criterion. Criteria counts by shape in the key:
+#:
+#:     one yes/no question            n=18  median 1, 16 of 18 have at most 2  -> 30 words
+#:     yes/no with one follow-up      n=19  median 2, 17 of 19 have at most 3  -> 44
+#:     anything else                  n=73  up to 5                             -> 58
+#:
+#: A list or conditions ask (``asks_list``) gets 30 words more: within every shape its
+#: references are about twice as long (open, one ask: 93.5 against 41 words) and its
+#: criteria carry detail ("procedures, including their frequency"). Measured on the
+#: held-out QMS question (Article 17(1), thirteen elements, five criteria): 70 words
+#: passed 3 of 5, 90 passed 4, 119 passed 5. Thirty words puts every released list
+#: question at 18 or more words per criterion. The number of provisions an ask names
+#: is NOT used: it does not predict reference length or criteria count once the shape
+#: is known (r = +0.08 and +0.11).
+#: ``target_table_fit.py`` reproduces the three figures (leave-one-out ranges 24-36,
+#: 36-46, 36-58). Projected on the 110 released reference lengths: conciseness 76.4
+#: against 75.7 for ``released``, with 3 rows under 12 words per criterion against 22.
+_PROFILE_SHAPE = "shape"
+_SHAPE_VERDICT_WORDS = 30
+_SHAPE_VERDICT_FOLLOW_UP_WORDS = 44
+_SHAPE_OPEN_WORDS = 58
+_SHAPE_LIST_EXTRA_WORDS = 30
+_NON_SHIPPED_PROFILES = (_PROFILE_RELEASED, _PROFILE_SHAPE)
+_RELEASED_YES_NO_WORDS = 34
+_RELEASED_OPEN_WORDS = 55
+_RELEASED_MULTI_PART_WORDS = 95
+_RELEASED_PER_ITEM_WORDS = 4
+_RELEASED_MAX_WORDS = 110
+_RELEASED_CHARS_PER_WORD = 6.5
+
+
+def target_profile() -> str:
+    """The active target calibration: ``"r423"``, ``"released"`` or ``"shape"``.
+
+    Read fresh on every call. A value that is neither name keeps the shipped
+    targets and logs a warning: a typo must not silently run an experiment arm on
+    the shipped prompt (the R379 P2-7 shape), nor half-apply a profile.
+    """
+    raw = os.environ.get(_TARGET_PROFILE_ENV, "").strip().lower()
+    if raw in ("", _PROFILE_SHIPPED):
+        return _PROFILE_SHIPPED
+    if raw in _NON_SHIPPED_PROFILES:
+        return raw
+    logger.warning(
+        "%s=%r is not one of (%r, %r, %r); keeping the shipped targets",
+        _TARGET_PROFILE_ENV, raw, _PROFILE_SHIPPED, _PROFILE_RELEASED, _PROFILE_SHAPE,
+    )
+    return _PROFILE_SHIPPED
+
+
+#: R475 — the SHAPE of a question, for sizing. Measured on the 110 released rows
+#: (``docs/measurements/r475/length_ratio_analysis.py``): the number of criteria the
+#: key requires follows two things readable off the question, whether the first thing
+#: asked is a yes/no question and how many separate things are asked:
+#:
+#:     verdict-led  1 ask  n=17  criteria median 1  reference median 28 words
+#:     verdict-led  2      n=19                  2                   54
+#:     verdict-led  3+     n= 9                  3                   44
+#:     open         1      n=31                  3                   50
+#:     open         2      n=25                  3                   80
+#:     open         3+     n= 9                  4                   135
+#:
+#: Wider than ``is_yes_no_question`` on purpose. That detector gates a DEMAND (open
+#: with Yes or No), so it rejects any sentence containing "or", "what", "which" or
+#: "how": 16 of the 45 verdict-led released questions ("... such as LIME or SHAP ...?").
+#: Strict is right for demanding a lead and wrong for sizing.
+_SHAPE_AUX = (
+    r"(?:is|are|does|do|can|could|should|must|may|will|would|has|have|shall|did|was|were|am)"
+)
+_SHAPE_AUX_LEAD_RE = re.compile(rf"^(?:[^,?]{{0,80}},\s*)?{_SHAPE_AUX}\b", re.IGNORECASE)
+_SHAPE_REQUEST_RE = re.compile(r"^(?:[^,?]{0,80},\s*)?(?:can|could|would|will)\s+you\b", re.IGNORECASE)
+_SHAPE_TAG_RE = re.compile(
+    r"\b(?:isn't\s+it|is\s+it\s+not|doesn't\s+it|aren't\s+they|is\s+that\s+(?:right|correct))\s*\?\s*$",
+    re.IGNORECASE,
+)
+_SHAPE_WH = (
+    r"(?:what|which|who|whom|whose|how|when|where|why|under\s+what|under\s+which|to\s+what|"
+    r"to\s+whom|by\s+whom|for\s+how\s+long|in\s+which|in\s+what|if\s+so|if\s+not)"
+)
+_SHAPE_COORD_RE = re.compile(rf"\band\s+(?:,\s*)?{_SHAPE_WH}\b|;\s*{_SHAPE_WH}\b", re.IGNORECASE)
+_SHAPE_SERIES_RE = re.compile(rf",\s*{_SHAPE_WH}\b", re.IGNORECASE)
+_SHAPE_WH_RE = re.compile(rf"\b{_SHAPE_WH}\b", re.IGNORECASE)
+_SHAPE_IMPERATIVE_RE = re.compile(
+    r"^(?:please\s+)?(?:name|list|explain|describe|state|give|identify|outline|summari[sz]e|"
+    r"specify|define|provide|enumerate|compare|tell\s+me)\b",
+    re.IGNORECASE,
+)
+
+
+def ask_shape(question: str) -> tuple[str, int]:
+    """``(lead, asks)`` of the live ask: ``"verdict"`` or ``"open"``, and how many things it asks.
+
+    An ask is an interrogative sentence, an imperative ("Name the areas ..."), or a
+    further wh- clause joined inside one ("..., and for how long?"). The lead is the
+    first ask: "verdict" when it is a yes/no question (not a "can you explain" request).
+    A text with no ask at all is one open ask. Never raises.
+    """
+    try:
+        text = _ask_text(question or "").strip()
+        sentences = [s.strip() for s in _sentences(text) if s.strip()]
+        ask_sentences = [
+            s for s in sentences if s.endswith("?") or _SHAPE_IMPERATIVE_RE.match(s)
+        ]
+        if not ask_sentences:
+            return "open", 1
+        count = 0
+        for sentence in ask_sentences:
+            count += 1 + len(_SHAPE_COORD_RE.findall(sentence))
+            first_wh = _SHAPE_WH_RE.search(sentence)
+            if first_wh:  # ", what ..." continues a series only after an earlier wh- clause
+                count += len(_SHAPE_SERIES_RE.findall(sentence[first_wh.end():]))
+        first = ask_sentences[0]
+        verdict = first.endswith("?") and (
+            bool(_SHAPE_TAG_RE.search(first))
+            or (bool(_SHAPE_AUX_LEAD_RE.match(first)) and not _SHAPE_REQUEST_RE.match(first))
+        )
+        return ("verdict" if verdict else "open"), count
+    except Exception:  # noqa: BLE001 — advisory; never fatal
+        return "open", 1
+
+
+#: R475 — a multiplier on the ``released`` targets, the dose knob of the length
+#: experiment in ``docs/measurements/r475`` (how far below a group's reference median
+#: can the stated target go before a required point drops). Applies under the
+#: ``released`` profile only; unset, blank or unparsable is 1.0; clamped to [0.25, 2].
+_TARGET_SCALE_ENV = "REGENOLD_NEED_TARGET_SCALE"
+_TARGET_SCALE_MIN = 0.25
+_TARGET_SCALE_MAX = 2.0
+
+
+def target_scale() -> float:
+    raw = os.environ.get(_TARGET_SCALE_ENV, "").strip()
+    if not raw:
+        return 1.0
+    try:
+        value = float(raw)
+    except ValueError:
+        logger.warning("%s=%r is not a number; using 1.0", _TARGET_SCALE_ENV, raw)
+        return 1.0
+    return min(_TARGET_SCALE_MAX, max(_TARGET_SCALE_MIN, value))
+
+
+def _released_target_words(items: int, is_yes_no: bool, question_marks: int) -> int:
+    if is_yes_no:
+        base = _RELEASED_YES_NO_WORDS
+    elif question_marks >= 2:
+        base = _RELEASED_MULTI_PART_WORDS
+    else:
+        base = _RELEASED_OPEN_WORDS
+    return min(_RELEASED_MAX_WORDS, base + _RELEASED_PER_ITEM_WORDS * (items - 1))
+
+
+def _shape_target_words(lead: str, asks: int, asks_list: bool) -> int:
+    if lead == "verdict" and asks <= 1:
+        base = _SHAPE_VERDICT_WORDS
+    elif lead == "verdict" and asks == 2:
+        base = _SHAPE_VERDICT_FOLLOW_UP_WORDS
+    else:
+        base = _SHAPE_OPEN_WORDS
+    return base + (_SHAPE_LIST_EXTRA_WORDS if asks_list else 0)
+
 
 #: R438.1 — the UNSETTLED-POINT bullet, rendered from the ONE shared rule string.
 #:
@@ -215,6 +415,10 @@ class AnswerNeed:
     #: a NO-SIGNAL state (R423.1), not a small ask: the contract must not
     #: compress or forbid on it, only answer normally.
     anchored: bool = True
+    #: R475 — the question's shape (:func:`ask_shape`): what leads it and how many
+    #: separate things it asks. Sizes the answer under the ``shape`` profile.
+    lead: str = "open"
+    asks: int = 1
 
     @property
     def scope(self) -> str:
@@ -473,17 +677,32 @@ def answer_need(question: str, references: str = "") -> AnswerNeed:
             if anchored and not whole_head
             else max(proportional, _TARGET_NO_SIGNAL_CHARS)
         )
+        target_words = max(40, round(target / _CHARS_PER_WORD))
+        asks_list = is_list_question(question)
+        lead, asks = ask_shape(question)
+        profile = target_profile()
+        if profile in _NON_SHIPPED_PROFILES:
+            # R475 — the released references' own lengths; see _TARGET_PROFILE_ENV.
+            target_words = (
+                _shape_target_words(lead, asks, asks_list)
+                if profile == _PROFILE_SHAPE
+                else _released_target_words(items, is_yes_no, ask.count("?"))
+            )
+            target_words = max(6, round(target_words * target_scale()))
+            target = round(target_words * _RELEASED_CHARS_PER_WORD)
         return AnswerNeed(
             asked=tuple(_deepest(ask_coords)),
             engaged=tuple(engaged),
             items=items,
             target_chars=target,
-            target_words=max(40, round(target / _CHARS_PER_WORD)),
-            asks_list=is_list_question(question),
+            target_words=target_words,
+            asks_list=asks_list,
             asks_exception=asks_exception,
             asks_conditions=asks_conditions,
             is_yes_no=is_yes_no,
             anchored=anchored,
+            lead=lead,
+            asks=asks,
         )
     except Exception:  # noqa: BLE001 — the estimate is advisory; never fatal
         # Fail OPEN on the anchor: an estimator that could not run has no
@@ -646,6 +865,16 @@ def concise_limits(need: AnswerNeed, question: str = "") -> tuple[int, int]:
     deciding branch fits. The sentence ceiling allows the lead, one sentence
     per engaged item and one for an exception or condition.
     """
+    if target_profile() == _PROFILE_SHAPE:
+        # R475 — the lead plus one sentence per further ask; an open question gets one
+        # more (its criteria run to five), and so does a list.
+        sentences = min(4, need.asks + (1 if need.lead == "verdict" else 2))
+        return need.target_words, sentences + (1 if need.asks_list else 0)
+    if target_profile() == _PROFILE_RELEASED:
+        # R475 — released scenario asks have the SHORTEST references (median 36.5
+        # words), so the scenario allowance does not apply: every ask's ceiling is
+        # its own target, in the lead plus one sentence per engaged item.
+        return need.target_words, min(4, max(2, need.items + 1))
     if is_scenario_question(question):
         # Keep the v3 scenario allowance a hard ceiling. The need estimate can
         # round 1,000 characters up to 185 words, but that must not exceed 180.
