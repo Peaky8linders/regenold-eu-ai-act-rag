@@ -239,3 +239,35 @@ arm b) is the two answer repairs. Latency in `confirm` is not comparable between
   `PROTOCOL.md`.
 
 Full suite on the final code: 10309 passed, 23 skipped, 11 warnings (system Python).
+
+## Open items, second pass (9 December 2026, after PR 514 was merged)
+
+PR 514 merged as `f271a910`; production `/healthz` reported commit `f271a91083d0`.
+Targeted checks are in `targeted_checks.jsonl` (`ask_and_judge.py`: one released question,
+one running service, the released correctness prompt), replays in `lead_leaf_replay.py`.
+
+| Open item | Cause | Fix | Result |
+|---|---|---|---|
+| Rows 87, 89 (logs) | The answer never said the log duty belongs to high-risk systems | `REGENOLD_ACT_TERMS_LOGS` (default ON): a "logs" term in the ACT TERMS clause | 1/3 and 2/3 -> 3/3 and 3/3, under the default profile and under `shape` |
+| Row 43 (Annex IX) | Annex IX text was not in the evidence; Article 60(4)(c) only points to it | `REGENOLD_DELEGATED_ANNEX_TEXT` (default ON) | 2/5 -> 5/5 twice, both profiles; 1 of 110 released questions affected |
+| Row 51 (13-element list) | 88 words is not enough for a whole-list ask | `shape`: +60 words when the ask demands the whole list | 4/5 -> 5/5 twice at 125 words |
+| Three-part yes/no target | Fitted at 58 to cover 5-criteria rows | `shape`: 44 | 9 questions: same criteria at 44 as at 58 (96.3 %, 8 of 9 in full), conciseness 50.4 -> 64.5 |
+| Rows 61, 47 (one of two paragraphs cited) | R431's append needs the question to share the paragraph's wording | `REGENOLD_LEAD_PROSE_LEAF`, `REGENOLD_DEFINITION_ASK_CITE` (default ON) | 144 recorded answers: strict 86.1 -> 89.6 (6 better, 0 worse), conciseness 69.5 -> 69.1; definition rule changes row 47 only |
+
+`shape` after this pass: 30 words (one yes/no question), 44 (yes/no with follow-ups),
+58 (open), +30 (list ask), +60 (whole-list ask). Projected on the 110 released reference
+lengths: conciseness 77.1 (`released` 75.7), 6 rows under 12 words per criterion
+(`released` 22), three of them three-part yes/no questions measured to pass.
+
+Not fixed, and why:
+- Row 74 (pinned artistic deep-fake answer, 287 words against 58) and row 0 (one 63-word
+  sentence against 23): expert-reviewed or indivisible text; shortening is an authoring
+  decision.
+- The answer-replacement cascade seen once on 8 December (a prepared draft shipped in
+  place of the generated answer) has no reproduction and was not investigated in this pass.
+- `evals/official/score_arm.py` still reads the reconstructed key. The released runner
+  wrapper (`run_released_runner.py`) is the instrument for released scores; rewiring
+  `score_arm` -> sidecar -> `paired_ab` is a separate change.
+- Hard mode: `run_hard.sh` (16 rows, seed 476, shipped default against `shape` plus the
+  trim) was started and stopped after one row at the operator's request, to save quota. No
+  hard-mode number exists for any R475 change.
