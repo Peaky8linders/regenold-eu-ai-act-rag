@@ -1,0 +1,75 @@
+{
+  "benchmark_commit": "033e98fdfb6befc0be442c2d26f9851882d9cd80",
+  "released_tests_passed": 46,
+  "answer_conciseness_if_every_answer_had_60_words": 73.8,
+  "easy_overall_from_table3": [
+    [
+      "Pharos Labs",
+      91.66
+    ],
+    [
+      "Ansvar AI",
+      86.62
+    ],
+    [
+      "gpt-5.5 + rag",
+      84.24
+    ],
+    [
+      "gpt-5.5 + web search",
+      82.62
+    ],
+    [
+      "Antifragile AI",
+      75.83
+    ],
+    [
+      "search-integrated LLM",
+      70.69
+    ],
+    [
+      "Anonymous 1",
+      64.94
+    ],
+    [
+      "Anonymous 2",
+      61.42
+    ]
+  ],
+  "criteria_released": 288,
+  "criteria_authored": 287,
+  "short_reference_answers": 11,
+  "keys": 128,
+  "head_keys": 40,
+  "our_easy_rank_table3": 5,
+  "moved_reference_axes": {
+    "easy": [
+      [
+        89.4,
+        92.4
+      ],
+      [
+        68.3,
+        70.8
+      ],
+      [
+        50.4,
+        50.9
+      ]
+    ],
+    "hard": [
+      [
+        89.5,
+        92.6
+      ],
+      [
+        70.7,
+        72.2
+      ],
+      [
+        49.8,
+        49.9
+      ]
+    ]
+  }
+}

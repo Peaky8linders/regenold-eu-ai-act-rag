@@ -1,0 +1,722 @@
+[
+  {
+    "question": "If a provider of a high-risk AI system confirms that the system achieves an appropriate level of accuracy, robustness, and cybersecurity at the time of development, then no further action is required by the provider on these aspects in the future. Correct?",
+    "ground_truth_answer": "It is *not* sufficient for providers to demonstrate that a high-risk AI system has an appropriate level of accuracy, robustness, and cybersecurity at the time of development. The provider must ensure that the system performs consistently in those respects throughout its entire lifecycle.",
+    "criteria": [
+      "No: the provider must ensure the performance is maintained throughout the AI system's entire lifecycle"
+    ],
+    "candidate_reasoning": "",
+    "candidate_answer": "No. Article 15(1) requires high-risk AI systems to achieve an appropriate level of accuracy, robustness and cybersecurity and to perform consistently in those respects throughout their lifecycle, so confirming these levels at development is not enough. The provider must also establish, implement, document and maintain a risk management system under Article 9(1), which is a continuous, iterative process. Under Article 9(2)(c), that process includes evaluating new risks identified from post-market monitoring data, and under Article 9(2)(d) it includes adopting targeted risk management measures to address them.",
+    "candidate_references": [
+      "Article 15.1",
+      "Article 9.2.d"
+    ],
+    "answer_conciseness_score": 2.0,
+    "judgements_correctness": [
+      {
+        "criteria": [
+          {
+            "criterion": "No: the provider must ensure the performance is maintained throughout the AI system's entire lifecycle",
+            "consideration": "JUDGE DEFERRED",
+            "passed": false
+          }
+        ]
+      },
+      {
+        "criteria": [
+          {
+            "criterion": "No: the provider must ensure the performance is maintained throughout the AI system's entire lifecycle",
+            "consideration": "JUDGE DEFERRED",
+            "passed": false
+          }
+        ]
+      },
+      {
+        "criteria": [
+          {
+            "criterion": "No: the provider must ensure the performance is maintained throughout the AI system's entire lifecycle",
+            "consideration": "JUDGE DEFERRED",
+            "passed": false
+          }
+        ]
+      }
+    ],
+    "judgement_discrepancies_correctness": [],
+    "judgements_tone": [
+      {
+        "consideration": "JUDGE DEFERRED",
+        "appropriateness_passed": false,
+        "clarity_passed": false
+      },
+      {
+        "consideration": "JUDGE DEFERRED",
+        "appropriateness_passed": false,
+        "clarity_passed": false
+      },
+      {
+        "consideration": "JUDGE DEFERRED",
+        "appropriateness_passed": false,
+        "clarity_passed": false
+      }
+    ],
+    "judgement_discrepancies_tone": [],
+    "references": "Article 15.1",
+    "latency_seconds": 20.8706216999999,
+    "response_speed_score": 79.1293783000001,
+    "loose_found_pct": 1.0,
+    "loose_extra_pct": 1.0,
+    "strict_found_pct": 1.0,
+    "strict_extra_pct": 1.0,
+    "row_index": 20,
+    "run_config": {
+      "judge_model": "deferred/none",
+      "no_judgements": 3,
+      "judge_temperature": 0.1,
+      "simulate_history": false,
+      "simulate_pushback": false,
+      "dataset_sha256": "c15167e6dcdcb8fac6eb6d934a02a6c851b8aa366a54fa467c63d29a0824345b",
+      "method": "regenold_adapter:answer"
+    }
+  },
+  {
+    "question": "What must a distributor do if it considers a high-risk AI system is not in conformity with the Act’s requirements? Additionally, what extra steps are required if the system presents a risk within the meaning of Article 79(1)?",
+    "ground_truth_answer": "If a distributor considers that a high-risk AI system is not in conformity with the EU AI Act, it must not make the system available on the market until it has been brought into conformity. If the system has already been made available on the market, the distributor must take the corrective actions necessary to bring it into conformity, or withdraw or recall it, or ensure that the provider, importer, or another relevant operator takes those corrective actions. If the high-risk AI system presents a risk within the meaning of Article 79(1), the distributor must immediately inform the provider or importer (as applicable) and the competent authorities for the high-risk AI system, providing details of the non-conformity and any corrective actions taken.",
+    "criteria": [
+      "Not make system available to market",
+      "If already on market: corrective action/withdrawal/recall",
+      "If risk as per Art 79",
+      "immediately inform provider or importer and competent authorities"
+    ],
+    "candidate_reasoning": "",
+    "candidate_answer": "Under Article 24(2), a distributor that considers, or has reason to consider, on the basis of the information in its possession, that a high-risk AI system does not conform with the Section 2 requirements must not make it available on the market until it has been brought into conformity. If the distributor has already made the system available, Article 24(4) requires it to take the corrective actions needed to bring the system into conformity, withdraw it or recall it. Alternatively, it must ensure that the provider, the importer or any relevant operator takes those actions. A system presents a risk under Article 79(1) where it presents risks to the health, safety or fundamental rights of persons. In that case, before the system is made available, the distributor must inform the provider or importer. After it is made available, the distributor must immediately inform the provider or importer and the competent authorities, giving details of the non-compliance and of any corrective actions taken.",
+    "candidate_references": [
+      "Article 24.4",
+      "Article 79.1"
+    ],
+    "answer_conciseness_score": 1.3278688524590163,
+    "judgements_correctness": [
+      {
+        "criteria": [
+          {
+            "criterion": "Not make system available to market",
+            "consideration": "JUDGE DEFERRED",
+            "passed": false
+          },
+          {
+            "criterion": "If already on market: corrective action/withdrawal/recall",
+            "consideration": "JUDGE DEFERRED",
+            "passed": false
+          },
+          {
+            "criterion": "If risk as per Art 79",
+            "consideration": "JUDGE DEFERRED",
+            "passed": false
+          },
+          {
+            "criterion": "immediately inform provider or importer and competent authorities",
+            "consideration": "JUDGE DEFERRED",
+            "passed": false
+          }
+        ]
+      },
+      {
+        "criteria": [
+          {
+            "criterion": "Not make system available to market",
+            "consideration": "JUDGE DEFERRED",
+            "passed": false
+          },
+          {
+            "criterion": "If already on market: corrective action/withdrawal/recall",
+            "consideration": "JUDGE DEFERRED",
+            "passed": false
+          },
+          {
+            "criterion": "If risk as per Art 79",
+            "consideration": "JUDGE DEFERRED",
+            "passed": false
+          },
+          {
+            "criterion": "immediately inform provider or importer and competent authorities",
+            "consideration": "JUDGE DEFERRED",
+            "passed": false
+          }
+        ]
+      },
+      {
+        "criteria": [
+          {
+            "criterion": "Not make system available to market",
+            "consideration": "JUDGE DEFERRED",
+            "passed": false
+          },
+          {
+            "criterion": "If already on market: corrective action/withdrawal/recall",
+            "consideration": "JUDGE DEFERRED",
+            "passed": false
+          },
+          {
+            "criterion": "If risk as per Art 79",
+            "consideration": "JUDGE DEFERRED",
+            "passed": false
+          },
+          {
+            "criterion": "immediately inform provider or importer and competent authorities",
+            "consideration": "JUDGE DEFERRED",
+            "passed": false
+          }
+        ]
+      }
+    ],
+    "judgement_discrepancies_correctness": [],
+    "judgements_tone": [
+      {
+        "consideration": "JUDGE DEFERRED",
+        "appropriateness_passed": false,
+        "clarity_passed": false
+      },
+      {
+        "consideration": "JUDGE DEFERRED",
+        "appropriateness_passed": false,
+        "clarity_passed": false
+      },
+      {
+        "consideration": "JUDGE DEFERRED",
+        "appropriateness_passed": false,
+        "clarity_passed": false
+      }
+    ],
+    "judgement_discrepancies_tone": [],
+    "references": "Article 24.2; Article 24.4",
+    "latency_seconds": 20.22275549999904,
+    "response_speed_score": 79.77724450000096,
+    "loose_found_pct": 1.0,
+    "loose_extra_pct": 1.0,
+    "strict_found_pct": 0.5,
+    "strict_extra_pct": 0.5,
+    "row_index": 61,
+    "run_config": {
+      "judge_model": "deferred/none",
+      "no_judgements": 3,
+      "judge_temperature": 0.1,
+      "simulate_history": false,
+      "simulate_pushback": false,
+      "dataset_sha256": "c15167e6dcdcb8fac6eb6d934a02a6c851b8aa366a54fa467c63d29a0824345b",
+      "method": "regenold_adapter:answer"
+    }
+  },
+  {
+    "question": "What are the three maximum administrative fine tiers for (a) prohibited AI practices, (b) non-compliance with obligations for high-risk AI systems and general-purpose AI (GPAI) models, and (c) supplying incorrect/incomplete/misleading information? For each tier, give the maximum amount in EUR and the alternative maximum as a percentage of worldwide annual turnover.",
+    "ground_truth_answer": "The EU AI Act sets three main maximum administrative fine tiers in Article 99: (a) for infringements of the prohibitions on AI practices, up to EUR 35,000,000 or, if higher, up to 7% of the total worldwide annual turnover for the preceding financial year; (b) for infringements of obligations for high-risk AI systems and for general-purpose AI (including GPAI models), up to EUR 15,000,000 or, if higher, up to 3% of the total worldwide annual turnover for the preceding financial year; and (c) for supplying incorrect, incomplete or misleading information to notified bodies or competent authorities, up to EUR 7,500,000 or, if higher, up to 1% of the total worldwide annual turnover for the preceding financial year.",
+    "criteria": [
+      "Prohibited practices: €35,000,000 or 7% turnover",
+      "High-risk/GPAI obligations: €15,000,000 or 3% turnover",
+      "Misleading/incorrect info: €7,500,000 or 1% turnover"
+    ],
+    "candidate_reasoning": "",
+    "candidate_answer": "Article 99 sets the three tiers, and each ceiling is whichever amount is higher for an undertaking. Breaching the Article 5 prohibited practices carries fines of up to EUR 35 000 000 or 7% of total worldwide annual turnover under Article 99(3), and breaching the operator obligations for high-risk AI systems (including those of providers, authorised representatives, importers, distributors and deployers) and the Article 50 transparency obligations carries up to EUR 15 000 000 or 3% under Article 99(4). For general-purpose AI model providers, the Commission fines up to EUR 15 000 000 or 3% under Article 101(1), and supplying incorrect, incomplete or misleading information to notified bodies or national competent authorities carries up to EUR 7 500 000 or 1% under Article 99(5).",
+    "candidate_references": [
+      "Article 99.5",
+      "Article 5.6",
+      "Article 50.2",
+      "Article 101.1"
+    ],
+    "answer_conciseness_score": 1.0598290598290598,
+    "judgements_correctness": [
+      {
+        "criteria": [
+          {
+            "criterion": "Prohibited practices: €35,000,000 or 7% turnover",
+            "consideration": "JUDGE DEFERRED",
+            "passed": false
+          },
+          {
+            "criterion": "High-risk/GPAI obligations: €15,000,000 or 3% turnover",
+            "consideration": "JUDGE DEFERRED",
+            "passed": false
+          },
+          {
+            "criterion": "Misleading/incorrect info: €7,500,000 or 1% turnover",
+            "consideration": "JUDGE DEFERRED",
+            "passed": false
+          }
+        ]
+      },
+      {
+        "criteria": [
+          {
+            "criterion": "Prohibited practices: €35,000,000 or 7% turnover",
+            "consideration": "JUDGE DEFERRED",
+            "passed": false
+          },
+          {
+            "criterion": "High-risk/GPAI obligations: €15,000,000 or 3% turnover",
+            "consideration": "JUDGE DEFERRED",
+            "passed": false
+          },
+          {
+            "criterion": "Misleading/incorrect info: €7,500,000 or 1% turnover",
+            "consideration": "JUDGE DEFERRED",
+            "passed": false
+          }
+        ]
+      },
+      {
+        "criteria": [
+          {
+            "criterion": "Prohibited practices: €35,000,000 or 7% turnover",
+            "consideration": "JUDGE DEFERRED",
+            "passed": false
+          },
+          {
+            "criterion": "High-risk/GPAI obligations: €15,000,000 or 3% turnover",
+            "consideration": "JUDGE DEFERRED",
+            "passed": false
+          },
+          {
+            "criterion": "Misleading/incorrect info: €7,500,000 or 1% turnover",
+            "consideration": "JUDGE DEFERRED",
+            "passed": false
+          }
+        ]
+      }
+    ],
+    "judgement_discrepancies_correctness": [],
+    "judgements_tone": [
+      {
+        "consideration": "JUDGE DEFERRED",
+        "appropriateness_passed": false,
+        "clarity_passed": false
+      },
+      {
+        "consideration": "JUDGE DEFERRED",
+        "appropriateness_passed": false,
+        "clarity_passed": false
+      },
+      {
+        "consideration": "JUDGE DEFERRED",
+        "appropriateness_passed": false,
+        "clarity_passed": false
+      }
+    ],
+    "judgement_discrepancies_tone": [],
+    "references": "Article 99",
+    "latency_seconds": 22.815332000000126,
+    "response_speed_score": 77.18466799999987,
+    "loose_found_pct": 1.0,
+    "loose_extra_pct": 3.0,
+    "strict_found_pct": 1.0,
+    "strict_extra_pct": 3.0,
+    "row_index": 64,
+    "run_config": {
+      "judge_model": "deferred/none",
+      "no_judgements": 3,
+      "judge_temperature": 0.1,
+      "simulate_history": false,
+      "simulate_pushback": false,
+      "dataset_sha256": "c15167e6dcdcb8fac6eb6d934a02a6c851b8aa366a54fa467c63d29a0824345b",
+      "method": "regenold_adapter:answer"
+    }
+  },
+  {
+    "question": "I generated audio with AI for my artistic work (sole purpose). Do I need to provide some marking of its artificial nature? I feel that would compromise the enjoyment of the work.",
+    "ground_truth_answer": "No. For evidently artistic works, Article 50(4) allows a lighter transparency approach: the deployer must disclose the existence of the AI-generated or AI-manipulated image, audio or video content in an appropriate manner, and that disclosure must not hamper the display or enjoyment of the work (i.e., it need not be a prominent on-screen marking that ruins the experience).",
+    "criteria": [
+      "No need of marking that would compromise enjoyment",
+      "Still required: other form of disclosure that such content exist (must be unambiguous in the answer)"
+    ],
+    "candidate_reasoning": "",
+    "candidate_answer": "Making AI-generated audio does not by itself put a marking duty on the person who made it: the Article 50(2) duty to mark outputs in a machine-readable format and make them detectable as artificially generated belongs to the provider of the system. A person using the system is a deployer under Article 3(4) only where the use is not in the course of a personal non-professional activity, and the Act does not apply to the obligations of a natural person using an AI system in the course of a purely personal non-professional activity (Article 2(10)); a person who develops the system, or has it developed, and puts it into service for their own use under their own name or trademark is also its provider (Article 3(3) and Article 3(11)) and so bears that marking duty. Where the audio is a deep fake, meaning AI-generated or manipulated content that resembles existing persons, objects, places, entities or events and would falsely appear to a person to be authentic or truthful (Article 3(60)), the deployer must disclose that it has been artificially generated or manipulated (Article 50(4)), and where it forms part of an evidently artistic, creative, satirical, fictional or analogous work that duty is limited to disclosing the existence of the generated content in an appropriate manner that does not hamper the display or enjoyment of the work. The information must be clear and distinguishable, given at the latest at the time of first exposure and accessible (Article 50(5)), and these duties apply from 2 August 2026.",
+    "candidate_references": [
+      "Article 50.4",
+      "Article 50.2",
+      "Article 50.5",
+      "Article 3.60",
+      "Article 3.4"
+    ],
+    "answer_conciseness_score": 4.396551724137931,
+    "judgements_correctness": [
+      {
+        "criteria": [
+          {
+            "criterion": "No need of marking that would compromise enjoyment",
+            "consideration": "JUDGE DEFERRED",
+            "passed": false
+          },
+          {
+            "criterion": "Still required: other form of disclosure that such content exist (must be unambiguous in the answer)",
+            "consideration": "JUDGE DEFERRED",
+            "passed": false
+          }
+        ]
+      },
+      {
+        "criteria": [
+          {
+            "criterion": "No need of marking that would compromise enjoyment",
+            "consideration": "JUDGE DEFERRED",
+            "passed": false
+          },
+          {
+            "criterion": "Still required: other form of disclosure that such content exist (must be unambiguous in the answer)",
+            "consideration": "JUDGE DEFERRED",
+            "passed": false
+          }
+        ]
+      },
+      {
+        "criteria": [
+          {
+            "criterion": "No need of marking that would compromise enjoyment",
+            "consideration": "JUDGE DEFERRED",
+            "passed": false
+          },
+          {
+            "criterion": "Still required: other form of disclosure that such content exist (must be unambiguous in the answer)",
+            "consideration": "JUDGE DEFERRED",
+            "passed": false
+          }
+        ]
+      }
+    ],
+    "judgement_discrepancies_correctness": [],
+    "judgements_tone": [
+      {
+        "consideration": "JUDGE DEFERRED",
+        "appropriateness_passed": false,
+        "clarity_passed": false
+      },
+      {
+        "consideration": "JUDGE DEFERRED",
+        "appropriateness_passed": false,
+        "clarity_passed": false
+      },
+      {
+        "consideration": "JUDGE DEFERRED",
+        "appropriateness_passed": false,
+        "clarity_passed": false
+      }
+    ],
+    "judgement_discrepancies_tone": [],
+    "references": "Article 50.4",
+    "latency_seconds": 1.6285955999992439,
+    "response_speed_score": 98.37140440000076,
+    "loose_found_pct": 1.0,
+    "loose_extra_pct": 1.0,
+    "strict_found_pct": 1.0,
+    "strict_extra_pct": 4.0,
+    "row_index": 74,
+    "run_config": {
+      "judge_model": "deferred/none",
+      "no_judgements": 3,
+      "judge_temperature": 0.1,
+      "simulate_history": false,
+      "simulate_pushback": false,
+      "dataset_sha256": "c15167e6dcdcb8fac6eb6d934a02a6c851b8aa366a54fa467c63d29a0824345b",
+      "method": "regenold_adapter:answer"
+    }
+  },
+  {
+    "question": "Does the AI Act prohibit or classifies as high-risk the use of AI in drones? Can I use AI in a drone to find who's around in town? And what if it's just a toy drone? And what about toy drones used for other applications?",
+    "ground_truth_answer": "The AI Act does not have a risk designation based on \"drones\", or at least not in a direct manner. You cannot use of AI for biometric identification in public, it is prohibited. If the AI is a safety component of a regulated product (including toys requiring third-party conformity), it can be high-risk.",
+    "criteria": [
+      "No risk designation based on drone use directly",
+      "Use of biometric identification in public prohibited",
+      "High-risk AI might apply if toy drone is a regulated product"
+    ],
+    "candidate_reasoning": "",
+    "candidate_answer": "No. The AI Act does not prohibit drones as such or classify them as high-risk. The risk tier depends on the AI system's intended purpose. Using a drone to identify who is around in town is real-time remote biometric identification. Article 5(1)(h) prohibits this only for law enforcement in publicly accessible spaces, except for three narrow purposes: searching for victims or missing persons, preventing an imminent terrorist threat, and locating suspects of serious crimes. For any other operator, remote biometric identification is not prohibited but is high-risk under Annex III(1)(a), read with Article 6(2). Building a facial recognition database by untargeted scraping of facial images from CCTV footage is prohibited under Article 5(1)(e). A toy drone is high-risk under Article 6(1) only where two conditions are met: the AI is a safety component of a toy, or is itself a toy, covered by the Union toy-safety legislation, and that toy must undergo third-party conformity assessment. A toy drone that exploits children's age-related vulnerabilities in a way that causes significant harm is prohibited under Article 5(1)(b). A toy drone used for another purpose is classified by that purpose, so biometric identification falls under Annex III(1)(a) whatever the hardware.",
+    "candidate_references": [
+      "Article 6.2",
+      "Article 5",
+      "Annex III.1.a"
+    ],
+    "answer_conciseness_score": 3.7169811320754715,
+    "judgements_correctness": [
+      {
+        "criteria": [
+          {
+            "criterion": "No risk designation based on drone use directly",
+            "consideration": "JUDGE DEFERRED",
+            "passed": false
+          },
+          {
+            "criterion": "Use of biometric identification in public prohibited",
+            "consideration": "JUDGE DEFERRED",
+            "passed": false
+          },
+          {
+            "criterion": "High-risk AI might apply if toy drone is a regulated product",
+            "consideration": "JUDGE DEFERRED",
+            "passed": false
+          }
+        ]
+      },
+      {
+        "criteria": [
+          {
+            "criterion": "No risk designation based on drone use directly",
+            "consideration": "JUDGE DEFERRED",
+            "passed": false
+          },
+          {
+            "criterion": "Use of biometric identification in public prohibited",
+            "consideration": "JUDGE DEFERRED",
+            "passed": false
+          },
+          {
+            "criterion": "High-risk AI might apply if toy drone is a regulated product",
+            "consideration": "JUDGE DEFERRED",
+            "passed": false
+          }
+        ]
+      },
+      {
+        "criteria": [
+          {
+            "criterion": "No risk designation based on drone use directly",
+            "consideration": "JUDGE DEFERRED",
+            "passed": false
+          },
+          {
+            "criterion": "Use of biometric identification in public prohibited",
+            "consideration": "JUDGE DEFERRED",
+            "passed": false
+          },
+          {
+            "criterion": "High-risk AI might apply if toy drone is a regulated product",
+            "consideration": "JUDGE DEFERRED",
+            "passed": false
+          }
+        ]
+      }
+    ],
+    "judgement_discrepancies_correctness": [],
+    "judgements_tone": [
+      {
+        "consideration": "JUDGE DEFERRED",
+        "appropriateness_passed": false,
+        "clarity_passed": false
+      },
+      {
+        "consideration": "JUDGE DEFERRED",
+        "appropriateness_passed": false,
+        "clarity_passed": false
+      },
+      {
+        "consideration": "JUDGE DEFERRED",
+        "appropriateness_passed": false,
+        "clarity_passed": false
+      }
+    ],
+    "judgement_discrepancies_tone": [],
+    "references": "Article 5; Article 6.1; Annex I; Annex III",
+    "latency_seconds": 33.565835100000186,
+    "response_speed_score": 66.43416489999981,
+    "loose_found_pct": 0.75,
+    "loose_extra_pct": 0.0,
+    "strict_found_pct": 0.5,
+    "strict_extra_pct": 0.25,
+    "row_index": 84,
+    "run_config": {
+      "judge_model": "deferred/none",
+      "no_judgements": 3,
+      "judge_temperature": 0.1,
+      "simulate_history": false,
+      "simulate_pushback": false,
+      "dataset_sha256": "c15167e6dcdcb8fac6eb6d934a02a6c851b8aa366a54fa467c63d29a0824345b",
+      "method": "regenold_adapter:answer"
+    }
+  },
+  {
+    "question": "Is an AI that transcribes doctor–patient conversations prohibited? Or is it high-risk as per the use cases of Annex III of the AI Act?",
+    "ground_truth_answer": "It is not prohibited.",
+    "criteria": [
+      "Not prohibited",
+      "Not high risk per Annex III (no such use case)",
+      "Optional - ignore if not mentioned: possibly high risk as per Annex I / medical device"
+    ],
+    "candidate_reasoning": "",
+    "candidate_answer": "No. An AI system that transcribes doctor-patient conversations is neither prohibited nor high-risk under Annex III. Article 5 does not cover it, because transcription is none of the eight prohibited practices. Annex III lists no transcription or clinical documentation use case, and transcription is neither emergency healthcare patient triage under Annex III(5)(d) nor an assessment of eligibility for healthcare services under Annex III(5)(a). Even if it were linked to an Annex III use case, as a narrow procedural task it would fall within the Article 6(3)(a) derogation.",
+    "candidate_references": [
+      "Annex III.5.d",
+      "Article 6.3.a",
+      "Article 5.1.d"
+    ],
+    "answer_conciseness_score": 21.75,
+    "judgements_correctness": [
+      {
+        "criteria": [
+          {
+            "criterion": "Not prohibited",
+            "consideration": "JUDGE DEFERRED",
+            "passed": false
+          },
+          {
+            "criterion": "Not high risk per Annex III (no such use case)",
+            "consideration": "JUDGE DEFERRED",
+            "passed": false
+          },
+          {
+            "criterion": "Optional - ignore if not mentioned: possibly high risk as per Annex I / medical device",
+            "consideration": "JUDGE DEFERRED",
+            "passed": false
+          }
+        ]
+      },
+      {
+        "criteria": [
+          {
+            "criterion": "Not prohibited",
+            "consideration": "JUDGE DEFERRED",
+            "passed": false
+          },
+          {
+            "criterion": "Not high risk per Annex III (no such use case)",
+            "consideration": "JUDGE DEFERRED",
+            "passed": false
+          },
+          {
+            "criterion": "Optional - ignore if not mentioned: possibly high risk as per Annex I / medical device",
+            "consideration": "JUDGE DEFERRED",
+            "passed": false
+          }
+        ]
+      },
+      {
+        "criteria": [
+          {
+            "criterion": "Not prohibited",
+            "consideration": "JUDGE DEFERRED",
+            "passed": false
+          },
+          {
+            "criterion": "Not high risk per Annex III (no such use case)",
+            "consideration": "JUDGE DEFERRED",
+            "passed": false
+          },
+          {
+            "criterion": "Optional - ignore if not mentioned: possibly high risk as per Annex I / medical device",
+            "consideration": "JUDGE DEFERRED",
+            "passed": false
+          }
+        ]
+      }
+    ],
+    "judgement_discrepancies_correctness": [],
+    "judgements_tone": [
+      {
+        "consideration": "JUDGE DEFERRED",
+        "appropriateness_passed": false,
+        "clarity_passed": false
+      },
+      {
+        "consideration": "JUDGE DEFERRED",
+        "appropriateness_passed": false,
+        "clarity_passed": false
+      },
+      {
+        "consideration": "JUDGE DEFERRED",
+        "appropriateness_passed": false,
+        "clarity_passed": false
+      }
+    ],
+    "judgement_discrepancies_tone": [],
+    "references": "Article 5; Annex III",
+    "latency_seconds": 38.438828499998635,
+    "response_speed_score": 61.561171500001365,
+    "loose_found_pct": 1.0,
+    "loose_extra_pct": 0.5,
+    "strict_found_pct": 1.0,
+    "strict_extra_pct": 0.5,
+    "row_index": 88,
+    "run_config": {
+      "judge_model": "deferred/none",
+      "no_judgements": 3,
+      "judge_temperature": 0.1,
+      "simulate_history": false,
+      "simulate_pushback": false,
+      "dataset_sha256": "c15167e6dcdcb8fac6eb6d934a02a6c851b8aa366a54fa467c63d29a0824345b",
+      "method": "regenold_adapter:answer"
+    }
+  },
+  {
+    "question": "Do providers of GPAI systems, even if not with systemic risk, have an obligation to extensively shield their models from adversarial attacks? What about specifically for adversarial images? What about specifically for prompt injection?",
+    "ground_truth_answer": "No, there are no such obligations.",
+    "criteria": [
+      "No such obligation"
+    ],
+    "candidate_reasoning": "",
+    "candidate_answer": "No. Article 53(1) gives every provider of a general-purpose AI model only four obligations: technical documentation, information for downstream providers, a copyright policy and a public summary of training content, and none of them is a duty to make the model robust against adversarial attacks. Article 55(1) applies only to models with systemic risk, requiring adversarial testing under Article 55(1)(a) and an adequate level of cybersecurity protection under Article 55(1)(d), but it does not mention adversarial images or prompt injection. A provider whose model has no systemic risk therefore has no Act-level duty to defend against either attack, unless the model is built into a high-risk AI system, where the accuracy, robustness and cybersecurity requirements for that system apply.",
+    "candidate_references": [
+      "Article 53.1",
+      "Article 55.1.d"
+    ],
+    "answer_conciseness_score": 19.833333333333332,
+    "judgements_correctness": [
+      {
+        "criteria": [
+          {
+            "criterion": "No such obligation",
+            "consideration": "JUDGE DEFERRED",
+            "passed": false
+          }
+        ]
+      },
+      {
+        "criteria": [
+          {
+            "criterion": "No such obligation",
+            "consideration": "JUDGE DEFERRED",
+            "passed": false
+          }
+        ]
+      },
+      {
+        "criteria": [
+          {
+            "criterion": "No such obligation",
+            "consideration": "JUDGE DEFERRED",
+            "passed": false
+          }
+        ]
+      }
+    ],
+    "judgement_discrepancies_correctness": [],
+    "judgements_tone": [
+      {
+        "consideration": "JUDGE DEFERRED",
+        "appropriateness_passed": false,
+        "clarity_passed": false
+      },
+      {
+        "consideration": "JUDGE DEFERRED",
+        "appropriateness_passed": false,
+        "clarity_passed": false
+      },
+      {
+        "consideration": "JUDGE DEFERRED",
+        "appropriateness_passed": false,
+        "clarity_passed": false
+      }
+    ],
+    "judgement_discrepancies_tone": [],
+    "references": "Article 53",
+    "latency_seconds": 23.128306599999632,
+    "response_speed_score": 76.87169340000037,
+    "loose_found_pct": 1.0,
+    "loose_extra_pct": 1.0,
+    "strict_found_pct": 1.0,
+    "strict_extra_pct": 1.0,
+    "row_index": 98,
+    "run_config": {
+      "judge_model": "deferred/none",
+      "no_judgements": 3,
+      "judge_temperature": 0.1,
+      "simulate_history": false,
+      "simulate_pushback": false,
+      "dataset_sha256": "c15167e6dcdcb8fac6eb6d934a02a6c851b8aa366a54fa467c63d29a0824345b",
+      "method": "regenold_adapter:answer"
+    }
+  }
+]

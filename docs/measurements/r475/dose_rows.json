@@ -1,0 +1,866 @@
+[
+ {
+  "row": 3,
+  "k": 2,
+  "ref_words": 55,
+  "lead": "verdict",
+  "asks": 3,
+  "levels": {
+   "A": {
+    "words": 111,
+    "passed": 2
+   },
+   "B": {
+    "words": 42,
+    "passed": 2
+   },
+   "s045": {
+    "words": 17,
+    "passed": 2
+   },
+   "s070": {
+    "words": 27,
+    "passed": 2
+   }
+  },
+  "best": 2,
+  "floor": 17
+ },
+ {
+  "row": 7,
+  "k": 2,
+  "ref_words": 31,
+  "lead": "verdict",
+  "asks": 2,
+  "levels": {
+   "A": {
+    "words": 101,
+    "passed": 2
+   },
+   "B": {
+    "words": 91,
+    "passed": 2
+   },
+   "s045": {
+    "words": 42,
+    "passed": 2
+   },
+   "s070": {
+    "words": 74,
+    "passed": 2
+   }
+  },
+  "best": 2,
+  "floor": 42
+ },
+ {
+  "row": 15,
+  "k": 1,
+  "ref_words": 33,
+  "lead": "open",
+  "asks": 1,
+  "levels": {
+   "A": {
+    "words": 71,
+    "passed": 1
+   },
+   "B": {
+    "words": 65,
+    "passed": 1
+   },
+   "s045": {
+    "words": 27,
+    "passed": 1
+   },
+   "s070": {
+    "words": 39,
+    "passed": 1
+   }
+  },
+  "best": 1,
+  "floor": 27
+ },
+ {
+  "row": 16,
+  "k": 3,
+  "ref_words": 65,
+  "lead": "open",
+  "asks": 1,
+  "levels": {
+   "A": {
+    "words": 77,
+    "passed": 3
+   },
+   "B": {
+    "words": 55,
+    "passed": 3
+   },
+   "s045": {
+    "words": 25,
+    "passed": 3
+   },
+   "s070": {
+    "words": 38,
+    "passed": 3
+   }
+  },
+  "best": 3,
+  "floor": 25
+ },
+ {
+  "row": 19,
+  "k": 2,
+  "ref_words": 34,
+  "lead": "verdict",
+  "asks": 1,
+  "levels": {
+   "A": {
+    "words": 146,
+    "passed": 2
+   },
+   "B": {
+    "words": 34,
+    "passed": 2
+   },
+   "s045": {
+    "words": 15,
+    "passed": 1
+   },
+   "s070": {
+    "words": 33,
+    "passed": 1
+   }
+  },
+  "best": 2,
+  "floor": 34
+ },
+ {
+  "row": 27,
+  "k": 5,
+  "ref_words": 61,
+  "lead": "open",
+  "asks": 1,
+  "levels": {
+   "A": {
+    "words": 71,
+    "passed": 5
+   },
+   "B": {
+    "words": 62,
+    "passed": 5
+   },
+   "s045": {
+    "words": 30,
+    "passed": 3
+   },
+   "s070": {
+    "words": 53,
+    "passed": 5
+   }
+  },
+  "best": 5,
+  "floor": 53
+ },
+ {
+  "row": 29,
+  "k": 1,
+  "ref_words": 21,
+  "lead": "open",
+  "asks": 1,
+  "levels": {
+   "A": {
+    "words": 109,
+    "passed": 1
+   },
+   "B": {
+    "words": 62,
+    "passed": 1
+   },
+   "s045": {
+    "words": 27,
+    "passed": 1
+   },
+   "s070": {
+    "words": 49,
+    "passed": 1
+   }
+  },
+  "best": 1,
+  "floor": 27
+ },
+ {
+  "row": 33,
+  "k": 2,
+  "ref_words": 39,
+  "lead": "open",
+  "asks": 2,
+  "levels": {
+   "A": {
+    "words": 107,
+    "passed": 2
+   },
+   "B": {
+    "words": 42,
+    "passed": 2
+   },
+   "s045": {
+    "words": 31,
+    "passed": 2
+   },
+   "s070": {
+    "words": 38,
+    "passed": 2
+   }
+  },
+  "best": 2,
+  "floor": 31
+ },
+ {
+  "row": 43,
+  "k": 5,
+  "ref_words": 87,
+  "lead": "open",
+  "asks": 1,
+  "levels": {
+   "A": {
+    "words": 134,
+    "passed": 2
+   },
+   "B": {
+    "words": 61,
+    "passed": 2
+   },
+   "s045": {
+    "words": 56,
+    "passed": 2
+   },
+   "s070": {
+    "words": 50,
+    "passed": 3
+   }
+  },
+  "best": 3,
+  "floor": 50
+ },
+ {
+  "row": 46,
+  "k": 3,
+  "ref_words": 56,
+  "lead": "open",
+  "asks": 1,
+  "levels": {
+   "A": {
+    "words": 115,
+    "passed": 3
+   },
+   "B": {
+    "words": 55,
+    "passed": 3
+   },
+   "s070": {
+    "words": 72,
+    "passed": 3
+   }
+  },
+  "best": 3,
+  "floor": 55
+ },
+ {
+  "row": 47,
+  "k": 2,
+  "ref_words": 37,
+  "lead": "open",
+  "asks": 1,
+  "levels": {
+   "A": {
+    "words": 49,
+    "passed": 2
+   },
+   "B": {
+    "words": 47,
+    "passed": 2
+   },
+   "s070": {
+    "words": 46,
+    "passed": 2
+   }
+  },
+  "best": 2,
+  "floor": 46
+ },
+ {
+  "row": 50,
+  "k": 3,
+  "ref_words": 31,
+  "lead": "open",
+  "asks": 1,
+  "levels": {
+   "A": {
+    "words": 123,
+    "passed": 3
+   },
+   "B": {
+    "words": 65,
+    "passed": 3
+   },
+   "s070": {
+    "words": 38,
+    "passed": 3
+   }
+  },
+  "best": 3,
+  "floor": 38
+ },
+ {
+  "row": 54,
+  "k": 4,
+  "ref_words": 135,
+  "lead": "open",
+  "asks": 2,
+  "levels": {
+   "A": {
+    "words": 131,
+    "passed": 4
+   },
+   "B": {
+    "words": 79,
+    "passed": 4
+   },
+   "s070": {
+    "words": 43,
+    "passed": 4
+   }
+  },
+  "best": 4,
+  "floor": 43
+ },
+ {
+  "row": 56,
+  "k": 2,
+  "ref_words": 38,
+  "lead": "open",
+  "asks": 1,
+  "levels": {
+   "A": {
+    "words": 88,
+    "passed": 2
+   },
+   "B": {
+    "words": 58,
+    "passed": 2
+   },
+   "s070": {
+    "words": 39,
+    "passed": 2
+   }
+  },
+  "best": 2,
+  "floor": 39
+ },
+ {
+  "row": 57,
+  "k": 2,
+  "ref_words": 55,
+  "lead": "open",
+  "asks": 2,
+  "levels": {
+   "A": {
+    "words": 128,
+    "passed": 2
+   },
+   "B": {
+    "words": 55,
+    "passed": 2
+   },
+   "s070": {
+    "words": 38,
+    "passed": 2
+   }
+  },
+  "best": 2,
+  "floor": 38
+ },
+ {
+  "row": 61,
+  "k": 4,
+  "ref_words": 122,
+  "lead": "open",
+  "asks": 2,
+  "levels": {
+   "A": {
+    "words": 160,
+    "passed": 3
+   },
+   "B": {
+    "words": 134,
+    "passed": 4
+   },
+   "s070": {
+    "words": 112,
+    "passed": 4
+   }
+  },
+  "best": 4,
+  "floor": 112
+ },
+ {
+  "row": 65,
+  "k": 5,
+  "ref_words": 184,
+  "lead": "open",
+  "asks": 3,
+  "levels": {
+   "A": {
+    "words": 128,
+    "passed": 3
+   },
+   "B": {
+    "words": 61,
+    "passed": 4
+   },
+   "s070": {
+    "words": 44,
+    "passed": 2
+   }
+  },
+  "best": 4,
+  "floor": 61
+ },
+ {
+  "row": 66,
+  "k": 4,
+  "ref_words": 100,
+  "lead": "open",
+  "asks": 2,
+  "levels": {
+   "A": {
+    "words": 127,
+    "passed": 4
+   },
+   "B": {
+    "words": 97,
+    "passed": 4
+   },
+   "s070": {
+    "words": 67,
+    "passed": 4
+   }
+  },
+  "best": 4,
+  "floor": 67
+ },
+ {
+  "row": 67,
+  "k": 2,
+  "ref_words": 45,
+  "lead": "open",
+  "asks": 2,
+  "levels": {
+   "A": {
+    "words": 113,
+    "passed": 2
+   },
+   "B": {
+    "words": 152,
+    "passed": 0
+   },
+   "s070": {
+    "words": 42,
+    "passed": 2
+   }
+  },
+  "best": 2,
+  "floor": 42
+ },
+ {
+  "row": 68,
+  "k": 3,
+  "ref_words": 61,
+  "lead": "verdict",
+  "asks": 2,
+  "levels": {
+   "A": {
+    "words": 130,
+    "passed": 3
+   },
+   "B": {
+    "words": 34,
+    "passed": 2
+   },
+   "s070": {
+    "words": 24,
+    "passed": 2
+   }
+  },
+  "best": 3,
+  "floor": 130
+ },
+ {
+  "row": 70,
+  "k": 1,
+  "ref_words": 99,
+  "lead": "verdict",
+  "asks": 2,
+  "levels": {
+   "A": {
+    "words": 101,
+    "passed": 1
+   },
+   "B": {
+    "words": 38,
+    "passed": 1
+   },
+   "s070": {
+    "words": 26,
+    "passed": 1
+   }
+  },
+  "best": 1,
+  "floor": 26
+ },
+ {
+  "row": 72,
+  "k": 2,
+  "ref_words": 54,
+  "lead": "verdict",
+  "asks": 2,
+  "levels": {
+   "A": {
+    "words": 125,
+    "passed": 2
+   },
+   "B": {
+    "words": 58,
+    "passed": 2
+   },
+   "s070": {
+    "words": 42,
+    "passed": 2
+   }
+  },
+  "best": 2,
+  "floor": 42
+ },
+ {
+  "row": 76,
+  "k": 1,
+  "ref_words": 50,
+  "lead": "open",
+  "asks": 1,
+  "levels": {
+   "A": {
+    "words": 96,
+    "passed": 1
+   },
+   "B": {
+    "words": 53,
+    "passed": 1
+   },
+   "s070": {
+    "words": 38,
+    "passed": 1
+   }
+  },
+  "best": 1,
+  "floor": 38
+ },
+ {
+  "row": 78,
+  "k": 2,
+  "ref_words": 6,
+  "lead": "verdict",
+  "asks": 1,
+  "levels": {
+   "A": {
+    "words": 142,
+    "passed": 2
+   },
+   "B": {
+    "words": 106,
+    "passed": 2
+   },
+   "s070": {
+    "words": 76,
+    "passed": 2
+   }
+  },
+  "best": 2,
+  "floor": 76
+ },
+ {
+  "row": 79,
+  "k": 3,
+  "ref_words": 67,
+  "lead": "open",
+  "asks": 1,
+  "levels": {
+   "A": {
+    "words": 162,
+    "passed": 3
+   },
+   "B": {
+    "words": 97,
+    "passed": 3
+   },
+   "s070": {
+    "words": 55,
+    "passed": 3
+   }
+  },
+  "best": 3,
+  "floor": 55
+ },
+ {
+  "row": 80,
+  "k": 1,
+  "ref_words": 22,
+  "lead": "verdict",
+  "asks": 1,
+  "levels": {
+   "A": {
+    "words": 114,
+    "passed": 1
+   },
+   "B": {
+    "words": 38,
+    "passed": 1
+   },
+   "s070": {
+    "words": 56,
+    "passed": 1
+   }
+  },
+  "best": 1,
+  "floor": 38
+ },
+ {
+  "row": 82,
+  "k": 1,
+  "ref_words": 24,
+  "lead": "open",
+  "asks": 1,
+  "levels": {
+   "A": {
+    "words": 123,
+    "passed": 1
+   },
+   "B": {
+    "words": 64,
+    "passed": 1
+   },
+   "s070": {
+    "words": 43,
+    "passed": 1
+   }
+  },
+  "best": 1,
+  "floor": 43
+ },
+ {
+  "row": 83,
+  "k": 1,
+  "ref_words": 11,
+  "lead": "verdict",
+  "asks": 1,
+  "levels": {
+   "A": {
+    "words": 115,
+    "passed": 1
+   },
+   "B": {
+    "words": 35,
+    "passed": 1
+   },
+   "s070": {
+    "words": 26,
+    "passed": 1
+   }
+  },
+  "best": 1,
+  "floor": 26
+ },
+ {
+  "row": 86,
+  "k": 2,
+  "ref_words": 5,
+  "lead": "open",
+  "asks": 2,
+  "levels": {
+   "A": {
+    "words": 130,
+    "passed": 2
+   },
+   "B": {
+    "words": 88,
+    "passed": 2
+   },
+   "s070": {
+    "words": 71,
+    "passed": 2
+   }
+  },
+  "best": 2,
+  "floor": 71
+ },
+ {
+  "row": 92,
+  "k": 2,
+  "ref_words": 2,
+  "lead": "verdict",
+  "asks": 3,
+  "levels": {
+   "A": {
+    "words": 121,
+    "passed": 2
+   },
+   "B": {
+    "words": 30,
+    "passed": 2
+   },
+   "s070": {
+    "words": 22,
+    "passed": 2
+   }
+  },
+  "best": 2,
+  "floor": 22
+ },
+ {
+  "row": 93,
+  "k": 5,
+  "ref_words": 9,
+  "lead": "verdict",
+  "asks": 3,
+  "levels": {
+   "A": {
+    "words": 169,
+    "passed": 5
+   },
+   "B": {
+    "words": 95,
+    "passed": 5
+   },
+   "s070": {
+    "words": 66,
+    "passed": 5
+   }
+  },
+  "best": 5,
+  "floor": 66
+ },
+ {
+  "row": 94,
+  "k": 2,
+  "ref_words": 28,
+  "lead": "open",
+  "asks": 3,
+  "levels": {
+   "A": {
+    "words": 123,
+    "passed": 2
+   },
+   "B": {
+    "words": 95,
+    "passed": 2
+   },
+   "s070": {
+    "words": 63,
+    "passed": 2
+   }
+  },
+  "best": 2,
+  "floor": 63
+ },
+ {
+  "row": 97,
+  "k": 1,
+  "ref_words": 37,
+  "lead": "open",
+  "asks": 1,
+  "levels": {
+   "A": {
+    "words": 90,
+    "passed": 1
+   },
+   "B": {
+    "words": 70,
+    "passed": 1
+   },
+   "s070": {
+    "words": 55,
+    "passed": 1
+   }
+  },
+  "best": 1,
+  "floor": 55
+ },
+ {
+  "row": 99,
+  "k": 2,
+  "ref_words": 42,
+  "lead": "verdict",
+  "asks": 2,
+  "levels": {
+   "A": {
+    "words": 152,
+    "passed": 2
+   },
+   "B": {
+    "words": 36,
+    "passed": 2
+   },
+   "s070": {
+    "words": 24,
+    "passed": 2
+   }
+  },
+  "best": 2,
+  "floor": 24
+ },
+ {
+  "row": 102,
+  "k": 3,
+  "ref_words": 86,
+  "lead": "verdict",
+  "asks": 3,
+  "levels": {
+   "A": {
+    "words": 121,
+    "passed": 3
+   },
+   "B": {
+    "words": 36,
+    "passed": 3
+   },
+   "s070": {
+    "words": 112,
+    "passed": 3
+   }
+  },
+  "best": 3,
+  "floor": 36
+ },
+ {
+  "row": 107,
+  "k": 2,
+  "ref_words": 16,
+  "lead": "verdict",
+  "asks": 2,
+  "levels": {
+   "A": {
+    "words": 61,
+    "passed": 2
+   },
+   "B": {
+    "words": 36,
+    "passed": 2
+   },
+   "s070": {
+    "words": 27,
+    "passed": 2
+   }
+  },
+  "best": 2,
+  "floor": 27
+ }
+]

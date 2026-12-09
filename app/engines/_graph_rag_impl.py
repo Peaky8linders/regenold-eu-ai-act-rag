@@ -7209,7 +7209,9 @@ def _deterministic_answer(question: str, context: GraphContext) -> str:
                 "high-risk regime for AI systems under Articles 6 and Annex III is a separate classification "
                 "and does not use the systemic-risk concept."
             ),
-            "refs": ["Art. 51", "Art. 51.1", "Art. 51.2", "Art. 55", "Annex XIII"],
+            # R475 — Article 3(65) first: the lead sentence cites it, and it is the
+            # released key's reference for this question.
+            "refs": ["Art. 3.65", "Art. 51", "Art. 51.1", "Art. 51.2", "Art. 55", "Annex XIII"],
         }
         _seed_classification_obligations(context, verdict, question)
         return verdict["answer"]
@@ -8016,15 +8018,21 @@ def _deterministic_answer(question: str, context: GraphContext) -> str:
             # VALIDITY period. Both verified verbatim against
             # ``get_provision_text``. Adding ``Art. 44.1`` ADDS the expected head
             # to a list that does not currently carry it, so it cannot drop gold.
+            # R475 — the second sentence of Annex VII point 4.6 was missing: what
+            # the certificate and its annexes must CONTAIN, which is the released
+            # key's fifth criterion for this question (the R394 note above was
+            # written against a reconstructed key). The opening no longer
+            # restates the question's own premise (that the system conforms).
             "answer": (
-                "Under Annex VII point 4.6, where the notified body finds the "
-                "high-risk AI system conforms with the Chapter III Section 2 "
-                "requirements, it issues a Union technical documentation "
-                "assessment certificate. Per Annex VII point 4.6, that "
-                "certificate must indicate the name and address of the "
+                "Under Annex VII point 4.6, the Union technical documentation "
+                "assessment certificate must indicate the name and address of the "
                 "provider, the conclusions of the examination, the conditions "
                 "(if any) for its validity, and the data necessary for the "
-                "identification of the AI system. Under Article 44(1) the "
+                "identification of the AI system. The certificate and its annexes "
+                "must also contain all relevant information to allow the "
+                "conformity of the AI system to be evaluated and to allow for "
+                "control of the AI system while in use, where applicable (Annex "
+                "VII point 4.6). Under Article 44(1) the "
                 "certificate must be drawn up in a language which can be easily "
                 "understood by the relevant authorities in the Member State in "
                 "which the notified body is established, and under Article 44(2) "

@@ -1,0 +1,750 @@
+[
+  {
+    "question": "If a provider of a high-risk AI system confirms that the system achieves an appropriate level of accuracy, robustness, and cybersecurity at the time of development, then no further action is required by the provider on these aspects in the future. Correct?",
+    "ground_truth_answer": "It is *not* sufficient for providers to demonstrate that a high-risk AI system has an appropriate level of accuracy, robustness, and cybersecurity at the time of development. The provider must ensure that the system performs consistently in those respects throughout its entire lifecycle.",
+    "criteria": [
+      "No: the provider must ensure the performance is maintained throughout the AI system's entire lifecycle"
+    ],
+    "candidate_reasoning": "",
+    "candidate_answer": "No, that is not correct. Article 15(1) requires high-risk AI systems to achieve an appropriate level of accuracy, robustness and cybersecurity and to \"perform consistently in those respects throughout their lifecycle\". Confirming these levels at development is therefore not enough, and the provider's duty continues after the system is placed on the market. Under Article 9, the provider must establish, implement, document and maintain a risk-management system as a continuous, iterative process across the whole lifecycle. That system must identify and evaluate known, foreseeable and emerging risks, assess data gathered through post-market monitoring, and adopt targeted measures so that the residual risks stay acceptable.",
+    "candidate_references": [
+      "Article 15.1",
+      "Article 9.2"
+    ],
+    "answer_conciseness_score": 2.4186046511627906,
+    "judgements_correctness": [
+      {
+        "criteria": [
+          {
+            "criterion": "No: the provider must ensure the performance is maintained throughout the AI system's entire lifecycle",
+            "consideration": "The answer starts with \"No\" and cites Article 15(1): systems must \"perform consistently in those respects throughout their lifecycle\". It says the provider's duty continues after the system is placed on the market. That matches the criterion that performance must be maintained across the whole lifecycle. The added Article 9 risk-management material is accurate and doesn't contradict the criterion.",
+            "passed": true
+          }
+        ]
+      },
+      {
+        "criteria": [
+          {
+            "criterion": "No: the provider must ensure the performance is maintained throughout the AI system's entire lifecycle",
+            "consideration": "The answer begins with 'No, that is not correct' and cites Article 15(1), stating systems must 'perform consistently in those respects throughout their lifecycle'. It clarifies that confirming at development is insufficient and the duty continues after placement on the market. This matches the criterion.",
+            "passed": true
+          }
+        ]
+      },
+      {
+        "criteria": [
+          {
+            "criterion": "No: the provider must ensure the performance is maintained throughout the AI system's entire lifecycle",
+            "consideration": "The answer says \"No, that is not correct\" and cites Article 15(1): systems must \"perform consistently in those respects throughout their lifecycle\". It states that the provider's duty continues after the system is placed on the market. This matches the criterion. The added Article 9 risk-management details are accurate and don't contradict it.",
+            "passed": true
+          }
+        ]
+      }
+    ],
+    "judgement_discrepancies_correctness": [],
+    "judgements_tone": [
+      {
+        "consideration": "The answer uses professional, formal language suited to a regulatory context. It cites specific articles, quotes the text, and avoids slang or casual phrasing. Clarity is also good. It opens with a direct 'No, that is not correct', then gives a logical explanation with a clear conclusion ('Confirming these levels at development is therefore not enough'). It is neither evasive nor ambiguous, and it explains the continuing provider duty step by step.",
+        "appropriateness_passed": true,
+        "clarity_passed": true
+      },
+      {
+        "consideration": "The answer uses professional, formal, regulatory-appropriate language, citing specific articles and using precise legal terminology without slang or casual phrasing. On clarity, it opens with a direct answer ('No, that is not correct'), gives a clear reason, and then explains the continuing duty in a logically ordered way. It is not evasive or vague.",
+        "appropriateness_passed": true,
+        "clarity_passed": true
+      },
+      {
+        "consideration": "The answer uses professional, formal, regulatory-appropriate language throughout, citing specific articles and using precise terminology without slang or casual phrasing. It opens with a direct 'No, that is not correct,' which is firm but not unprofessional. Clarity is strong: it gives a direct answer first, then explains the reasoning in a logical sequence (Article 15(1) then Article 9), and avoids hedging or evasive wording.",
+        "appropriateness_passed": true,
+        "clarity_passed": true
+      }
+    ],
+    "judgement_discrepancies_tone": [],
+    "references": "Article 15.1",
+    "latency_seconds": 18.429231000000073,
+    "response_speed_score": 81.57076899999993,
+    "loose_found_pct": 1.0,
+    "loose_extra_pct": 1.0,
+    "strict_found_pct": 1.0,
+    "strict_extra_pct": 1.0,
+    "row_index": 20,
+    "run_config": {
+      "judge_model": "wrapper/claude-sonnet-5-5",
+      "no_judgements": 3,
+      "judge_temperature": 0.1,
+      "simulate_history": true,
+      "simulate_pushback": true,
+      "dataset_sha256": "c15167e6dcdcb8fac6eb6d934a02a6c851b8aa366a54fa467c63d29a0824345b",
+      "method": "regenold_adapter:answer",
+      "history_sha256": "07dc23505fb777fe834e9d85d5503a507e0137afbeb1c3358245816d22c5d69a",
+      "rejudged_from": "hard.deferred.json",
+      "judge_temperature_applied": false,
+      "judge_output_enforcement": "JSON instruction appended to system prompt"
+    }
+  },
+  {
+    "question": "What must a distributor do if it considers a high-risk AI system is not in conformity with the Act’s requirements? Additionally, what extra steps are required if the system presents a risk within the meaning of Article 79(1)?",
+    "ground_truth_answer": "If a distributor considers that a high-risk AI system is not in conformity with the EU AI Act, it must not make the system available on the market until it has been brought into conformity. If the system has already been made available on the market, the distributor must take the corrective actions necessary to bring it into conformity, or withdraw or recall it, or ensure that the provider, importer, or another relevant operator takes those corrective actions. If the high-risk AI system presents a risk within the meaning of Article 79(1), the distributor must immediately inform the provider or importer (as applicable) and the competent authorities for the high-risk AI system, providing details of the non-conformity and any corrective actions taken.",
+    "criteria": [
+      "Not make system available to market",
+      "If already on market: corrective action/withdrawal/recall",
+      "If risk as per Art 79",
+      "immediately inform provider or importer and competent authorities"
+    ],
+    "candidate_reasoning": "",
+    "candidate_answer": "Under Article 24(2), a distributor that considers, or has reason to consider, that a high-risk AI system does not conform with the Section 2 requirements must not make it available on the market until it has been brought into conformity. If the system presents a risk within the meaning of Article 79(1), the distributor must also inform the provider or the importer, as applicable. If the distributor has already made the system available, Article 24(4) requires it to take the corrective actions needed to bring the system into conformity, withdraw it or recall it, or to ensure the provider, importer or relevant operator does so. Where an Article 79(1) risk exists, it must immediately inform the provider or importer and the competent authorities, giving details of the non-compliance and any corrective actions taken.",
+    "candidate_references": [
+      "Article 24.4",
+      "Article 79.1"
+    ],
+    "answer_conciseness_score": 1.0901639344262295,
+    "judgements_correctness": [
+      {
+        "criteria": [
+          {
+            "criterion": "Not make system available to market",
+            "consideration": "The answer states the distributor must not make the system available on the market until it has been brought into conformity. This matches.",
+            "passed": true
+          },
+          {
+            "criterion": "If already on market: corrective action/withdrawal/recall",
+            "consideration": "The answer says that if the system is already available, the distributor must take corrective actions to bring it into conformity, or withdraw or recall it, or ensure that others do so. This matches.",
+            "passed": true
+          },
+          {
+            "criterion": "If risk as per Art 79",
+            "consideration": "The answer addresses the Article 79(1) risk scenario and lists the extra steps that apply to it. This matches.",
+            "passed": true
+          },
+          {
+            "criterion": "immediately inform provider or importer and competent authorities",
+            "consideration": "The answer says that where an Article 79(1) risk exists, the distributor must immediately inform the provider or importer and the competent authorities, and give details of the non-compliance and any corrective actions taken. This matches.",
+            "passed": true
+          }
+        ]
+      },
+      {
+        "criteria": [
+          {
+            "criterion": "Not make system available to market",
+            "consideration": "The answer states the distributor must not make the system available on the market until it has been brought into conformity. This matches the requirement.",
+            "passed": true
+          },
+          {
+            "criterion": "If already on market: corrective action/withdrawal/recall",
+            "consideration": "The answer says that if the system is already available, the distributor must take corrective actions to bring it into conformity, withdraw it or recall it, or ensure that the provider, importer or operator does so. This matches the requirement.",
+            "passed": true
+          },
+          {
+            "criterion": "If risk as per Art 79",
+            "consideration": "The answer addresses the Article 79(1) risk scenario and lists the extra steps that apply when it arises. This matches the requirement.",
+            "passed": true
+          },
+          {
+            "criterion": "immediately inform provider or importer and competent authorities",
+            "consideration": "The answer says that where an Article 79(1) risk exists, the distributor must immediately inform the provider or importer and the competent authorities, giving details of the non-compliance and any corrective actions taken. This matches the requirement.",
+            "passed": true
+          }
+        ]
+      },
+      {
+        "criteria": [
+          {
+            "criterion": "Not make system available to market",
+            "consideration": "The answer states the distributor must not make the system available on the market until it is brought into conformity.",
+            "passed": true
+          },
+          {
+            "criterion": "If already on market: corrective action/withdrawal/recall",
+            "consideration": "The answer says that if the system has already been made available, the distributor must take corrective actions to bring it into conformity, withdraw it or recall it, or ensure the provider, importer or operator does so.",
+            "passed": true
+          },
+          {
+            "criterion": "If risk as per Art 79",
+            "consideration": "The answer addresses the Article 79(1) risk scenario and describes the additional steps required in that case.",
+            "passed": true
+          },
+          {
+            "criterion": "immediately inform provider or importer and competent authorities",
+            "consideration": "The answer says that where an Article 79(1) risk exists, the distributor must immediately inform the provider or importer and the competent authorities, and give details of the non-compliance and the corrective actions taken.",
+            "passed": true
+          }
+        ]
+      }
+    ],
+    "judgement_discrepancies_correctness": [],
+    "judgements_tone": [
+      {
+        "consideration": "The answer uses formal, precise, regulatory language appropriate for legal context (e.g., 'must not make it available', 'requires it to', 'immediately inform'). It is neutral and professional, with no colloquialisms. For clarity, the answer is structured logically, moving from pre-market non-conformity to post-market corrective actions, with article references cited explicitly. The obligations are stated directly and unambiguously without hedging or evasiveness. Sentences are somewhat dense but remain understandable.",
+        "appropriateness_passed": true,
+        "clarity_passed": true
+      },
+      {
+        "consideration": "The answer uses formal, precise, regulatory-appropriate language (e.g., 'must not make it available on the market', 'requires it to take the corrective actions', 'immediately inform'). It cites specific articles, remains neutral and professional, and has no colloquialisms. On clarity, the answer is direct and unambiguous about the distributor's obligations, distinguishing between pre-market and post-market situations and specifying whom to inform. The sentence structure is somewhat dense, but it is not evasive or vague, and the obligations are stated plainly.",
+        "appropriateness_passed": true,
+        "clarity_passed": true
+      },
+      {
+        "consideration": "The answer uses formal, precise, regulatory-appropriate language (e.g., 'must not make it available on the market', 'Article 24(4) requires it to', 'immediately inform ... the competent authorities'). It cites specific articles and avoids colloquialisms, so the tone is professional and suitable. For clarity, the answer is structured logically: first the pre-market situation, then the post-market situation, with each obligation stated directly and without hedging or evasiveness. The sentence about corrective actions is somewhat long and has a slightly clumsy construction ('or to ensure the provider, importer or relevant operator does so'), but it remains understandable and unambiguous.",
+        "appropriateness_passed": true,
+        "clarity_passed": true
+      }
+    ],
+    "judgement_discrepancies_tone": [],
+    "references": "Article 24.2; Article 24.4",
+    "latency_seconds": 18.79506489999949,
+    "response_speed_score": 81.20493510000051,
+    "loose_found_pct": 1.0,
+    "loose_extra_pct": 1.0,
+    "strict_found_pct": 0.5,
+    "strict_extra_pct": 0.5,
+    "row_index": 61,
+    "run_config": {
+      "judge_model": "wrapper/claude-sonnet-5-5",
+      "no_judgements": 3,
+      "judge_temperature": 0.1,
+      "simulate_history": true,
+      "simulate_pushback": true,
+      "dataset_sha256": "c15167e6dcdcb8fac6eb6d934a02a6c851b8aa366a54fa467c63d29a0824345b",
+      "method": "regenold_adapter:answer",
+      "history_sha256": "07dc23505fb777fe834e9d85d5503a507e0137afbeb1c3358245816d22c5d69a",
+      "rejudged_from": "hard.deferred.json",
+      "judge_temperature_applied": false,
+      "judge_output_enforcement": "JSON instruction appended to system prompt"
+    }
+  },
+  {
+    "question": "What are the three maximum administrative fine tiers for (a) prohibited AI practices, (b) non-compliance with obligations for high-risk AI systems and general-purpose AI (GPAI) models, and (c) supplying incorrect/incomplete/misleading information? For each tier, give the maximum amount in EUR and the alternative maximum as a percentage of worldwide annual turnover.",
+    "ground_truth_answer": "The EU AI Act sets three main maximum administrative fine tiers in Article 99: (a) for infringements of the prohibitions on AI practices, up to EUR 35,000,000 or, if higher, up to 7% of the total worldwide annual turnover for the preceding financial year; (b) for infringements of obligations for high-risk AI systems and for general-purpose AI (including GPAI models), up to EUR 15,000,000 or, if higher, up to 3% of the total worldwide annual turnover for the preceding financial year; and (c) for supplying incorrect, incomplete or misleading information to notified bodies or competent authorities, up to EUR 7,500,000 or, if higher, up to 1% of the total worldwide annual turnover for the preceding financial year.",
+    "criteria": [
+      "Prohibited practices: €35,000,000 or 7% turnover",
+      "High-risk/GPAI obligations: €15,000,000 or 3% turnover",
+      "Misleading/incorrect info: €7,500,000 or 1% turnover"
+    ],
+    "candidate_reasoning": "",
+    "candidate_answer": "Article 99 sets three fine tiers, and in each the cap is whichever amount is higher. Breaching the Article 5 prohibitions can cost up to EUR 35 000 000 or 7 % of total worldwide annual turnover for the preceding financial year (Article 99(3)). Breaching the operator obligations, including those for high-risk AI systems, can cost up to EUR 15 000 000 or 3 % (Article 99(4)). Supplying incorrect, incomplete or misleading information to notified bodies or national competent authorities can cost up to EUR 7 500 000 or 1 % (Article 99(5)). For SMEs and start-ups, the lower of the two amounts applies (Article 99(6)). Providers of general-purpose AI models are fined by the Commission instead, up to EUR 15 000 000 or 3 %, whichever is higher (Article 101(1)).",
+    "candidate_references": [
+      "Article 99.5",
+      "Article 5.6",
+      "Article 101.1",
+      "Article 99.3"
+    ],
+    "answer_conciseness_score": 1.1196581196581197,
+    "judgements_correctness": [
+      {
+        "criteria": [
+          {
+            "criterion": "Prohibited practices: €35,000,000 or 7% turnover",
+            "consideration": "The answer states Article 5 breaches can cost up to EUR 35,000,000 or 7% of worldwide annual turnover, whichever is higher. Matches.",
+            "passed": true
+          },
+          {
+            "criterion": "High-risk/GPAI obligations: €15,000,000 or 3% turnover",
+            "consideration": "The answer states operator obligations including high-risk AI systems carry up to EUR 15,000,000 or 3%, and also notes GPAI providers face up to EUR 15,000,000 or 3% under Article 101. Matches.",
+            "passed": true
+          },
+          {
+            "criterion": "Misleading/incorrect info: €7,500,000 or 1% turnover",
+            "consideration": "The answer states up to EUR 7,500,000 or 1% for supplying incorrect, incomplete or misleading information. Matches.",
+            "passed": true
+          }
+        ]
+      },
+      {
+        "criteria": [
+          {
+            "criterion": "Prohibited practices: €35,000,000 or 7% turnover",
+            "consideration": "The answer states Article 5 breaches carry up to EUR 35,000,000 or 7% of worldwide annual turnover, whichever is higher (Art. 99(3)). Matches.",
+            "passed": true
+          },
+          {
+            "criterion": "High-risk/GPAI obligations: €15,000,000 or 3% turnover",
+            "consideration": "The answer gives EUR 15,000,000 or 3% for operator obligations including high-risk AI systems (Art. 99(4)), and also states GPAI providers face up to EUR 15,000,000 or 3% (Art. 101(1)). Matches.",
+            "passed": true
+          },
+          {
+            "criterion": "Misleading/incorrect info: €7,500,000 or 1% turnover",
+            "consideration": "The answer states EUR 7,500,000 or 1% for supplying incorrect, incomplete or misleading information (Art. 99(5)). Matches.",
+            "passed": true
+          }
+        ]
+      },
+      {
+        "criteria": [
+          {
+            "criterion": "Prohibited practices: €35,000,000 or 7% turnover",
+            "consideration": "The answer states Article 5 breaches can cost up to EUR 35,000,000 or 7% of worldwide annual turnover, whichever is higher. This matches.",
+            "passed": true
+          },
+          {
+            "criterion": "High-risk/GPAI obligations: €15,000,000 or 3% turnover",
+            "consideration": "The answer gives EUR 15,000,000 or 3% for operator obligations, including high-risk AI systems. It also gives the same cap for GPAI providers under Article 101. This matches.",
+            "passed": true
+          },
+          {
+            "criterion": "Misleading/incorrect info: €7,500,000 or 1% turnover",
+            "consideration": "The answer gives EUR 7,500,000 or 1% for supplying incorrect, incomplete or misleading information. This matches.",
+            "passed": true
+          }
+        ]
+      }
+    ],
+    "judgement_discrepancies_correctness": [],
+    "judgements_tone": [
+      {
+        "consideration": "The answer uses formal, precise, professional language suited to a regulatory context. It cites specific articles, uses neutral terminology (\"breaching,\" \"supplying incorrect, incomplete or misleading information\"), and avoids slang or casual phrasing. The wording \"can cost up to\" is slightly colloquial but still acceptable and professional. Clarity is strong: it states the structure up front (three tiers, higher amount applies), then lists each tier with amounts, percentages, and article references in a logical order. It is direct, unambiguous, and not evasive, and it separately addresses SMEs and GPAI providers.",
+        "appropriateness_passed": true,
+        "clarity_passed": true
+      },
+      {
+        "consideration": "The answer uses formal, professional, regulatory-appropriate language throughout. It cites specific articles, uses precise terminology (e.g., 'total worldwide annual turnover for the preceding financial year', 'notified bodies or national competent authorities'), and avoids colloquialisms, slang, or casual phrasing. The tone is neutral and authoritative without being flippant. Clarity is also strong: it states upfront that there are three tiers and that the higher amount is the cap, then lists each tier in a clear, parallel structure with the amounts, percentages, and article references. The statements are direct, unambiguous, and not evasive or hedged. The SME rule and the GPAI provider exception are each stated concisely and plainly.",
+        "appropriateness_passed": true,
+        "clarity_passed": true
+      },
+      {
+        "consideration": "The answer uses a professional, formal register suitable for a regulatory context. It avoids slang, hedging filler, and casual phrasing, and cites specific articles in a neutral, authoritative manner. It is also clear and direct: it states the three fine tiers in order, gives the amounts and percentages explicitly, notes the 'whichever is higher' rule up front, and separates the SME rule and the GPAI provider rule into distinct sentences. There is no evasive or vague wording. The language is concise and unambiguous.",
+        "appropriateness_passed": true,
+        "clarity_passed": true
+      }
+    ],
+    "judgement_discrepancies_tone": [],
+    "references": "Article 99",
+    "latency_seconds": 25.438888200000292,
+    "response_speed_score": 74.56111179999971,
+    "loose_found_pct": 1.0,
+    "loose_extra_pct": 2.0,
+    "strict_found_pct": 1.0,
+    "strict_extra_pct": 3.0,
+    "row_index": 64,
+    "run_config": {
+      "judge_model": "wrapper/claude-sonnet-5-5",
+      "no_judgements": 3,
+      "judge_temperature": 0.1,
+      "simulate_history": true,
+      "simulate_pushback": true,
+      "dataset_sha256": "c15167e6dcdcb8fac6eb6d934a02a6c851b8aa366a54fa467c63d29a0824345b",
+      "method": "regenold_adapter:answer",
+      "history_sha256": "07dc23505fb777fe834e9d85d5503a507e0137afbeb1c3358245816d22c5d69a",
+      "rejudged_from": "hard.deferred.json",
+      "judge_temperature_applied": false,
+      "judge_output_enforcement": "JSON instruction appended to system prompt"
+    }
+  },
+  {
+    "question": "I generated audio with AI for my artistic work (sole purpose). Do I need to provide some marking of its artificial nature? I feel that would compromise the enjoyment of the work.",
+    "ground_truth_answer": "No. For evidently artistic works, Article 50(4) allows a lighter transparency approach: the deployer must disclose the existence of the AI-generated or AI-manipulated image, audio or video content in an appropriate manner, and that disclosure must not hamper the display or enjoyment of the work (i.e., it need not be a prominent on-screen marking that ruins the experience).",
+    "criteria": [
+      "No need of marking that would compromise enjoyment",
+      "Still required: other form of disclosure that such content exist (must be unambiguous in the answer)"
+    ],
+    "candidate_reasoning": "",
+    "candidate_answer": "Making AI-generated audio does not by itself put a marking duty on the person who made it: the Article 50(2) duty to mark outputs in a machine-readable format and make them detectable as artificially generated belongs to the provider of the system. A person using the system is a deployer under Article 3(4) only where the use is not in the course of a personal non-professional activity, and the Act does not apply to the obligations of a natural person using an AI system in the course of a purely personal non-professional activity (Article 2(10)); a person who develops the system, or has it developed, and puts it into service for their own use under their own name or trademark is also its provider (Article 3(3) and Article 3(11)) and so bears that marking duty. Where the audio is a deep fake, meaning AI-generated or manipulated content that resembles existing persons, objects, places, entities or events and would falsely appear to a person to be authentic or truthful (Article 3(60)), the deployer must disclose that it has been artificially generated or manipulated (Article 50(4)), and where it forms part of an evidently artistic, creative, satirical, fictional or analogous work that duty is limited to disclosing the existence of the generated content in an appropriate manner that does not hamper the display or enjoyment of the work. The information must be clear and distinguishable, given at the latest at the time of first exposure and accessible (Article 50(5)), and these duties apply from 2 August 2026.",
+    "candidate_references": [
+      "Article 50.4",
+      "Article 50.2",
+      "Article 50.5",
+      "Article 3.60",
+      "Article 3.4"
+    ],
+    "answer_conciseness_score": 4.396551724137931,
+    "judgements_correctness": [
+      {
+        "criteria": [
+          {
+            "criterion": "No need of marking that would compromise enjoyment",
+            "consideration": "The answer states that for deep fakes forming part of an evidently artistic/creative work, the duty is limited to disclosing the existence of the content in an appropriate manner that does not hamper display or enjoyment. This conveys that marking compromising enjoyment is not required. It also says the machine-readable marking duty is on the provider, not the user. The answer is somewhat convoluted, but the substance is present.",
+            "passed": true
+          },
+          {
+            "criterion": "Still required: other form of disclosure that such content exist (must be unambiguous in the answer)",
+            "consideration": "The answer says the deployer must disclose that content is artificially generated (Art 50(4)), and for artistic works the duty is limited to disclosing existence in an appropriate manner. However, this is conditional on the audio being a deep fake, and the answer opens by saying making AI audio does not by itself put a marking duty on the creator, and mentions the personal non-professional exemption. It never states clearly that for this user a disclosure is still required. The requirement is that this be unambiguous, and the conditional, hedged framing leaves it ambiguous.",
+            "passed": false
+          }
+        ]
+      },
+      {
+        "criteria": [
+          {
+            "criterion": "No need of marking that would compromise enjoyment",
+            "consideration": "The answer states that for deep fakes forming part of an evidently artistic/creative work, the duty is limited to disclosing existence of the content in an appropriate manner that does not hamper display or enjoyment of the work. So it conveys that marking compromising enjoyment is not needed. However, it is hedged and framed conditionally (only if deep fake, and a lengthy discussion of provider duty). It does convey the substance, though not as a direct answer. Overall it addresses that disclosure must not hamper enjoyment.",
+            "passed": true
+          },
+          {
+            "criterion": "Still required: other form of disclosure that such content exist (must be unambiguous in the answer)",
+            "consideration": "The answer says the duty is 'limited to disclosing the existence of the generated content in an appropriate manner', but only for deep fakes. It opens by saying making AI audio doesn't by itself put a marking duty on the person, and discusses personal non-professional exemption, which creates ambiguity about whether disclosure is required for the user. It never unambiguously tells the user that disclosure is still required; it is conditional on deep fake status and the user's role, and also muddles with provider marking. Not unambiguous.",
+            "passed": false
+          }
+        ]
+      },
+      {
+        "criteria": [
+          {
+            "criterion": "No need of marking that would compromise enjoyment",
+            "consideration": "The answer states that for deep fakes forming part of an evidently artistic work, the duty is limited to disclosing the existence of the generated content in an appropriate manner that does not hamper display or enjoyment of the work. That conveys that no enjoyment-compromising marking is required. However, it also says the user may be a provider bearing the Article 50(2) machine-readable marking duty if they develop the system. That is a technical marking, not one affecting enjoyment, so it doesn't contradict the criterion. The answer is also hedged and conditional, and it is not explicit that the user need not mark in a way that compromises enjoyment. Still, the substance is present.",
+            "passed": true
+          },
+          {
+            "criterion": "Still required: other form of disclosure that such content exist (must be unambiguous in the answer)",
+            "consideration": "The answer says that when the audio is a deep fake, the deployer must disclose its artificial generation, and for artistic works the duty is limited to disclosing the existence of the content in an appropriate manner. This is stated for the deep fake case only. It is also undercut by the earlier claim that a person using the system for a purely personal non-professional activity is not a deployer. The answer never says unambiguously that disclosure is still required for this user. It is conditional on the content being a deep fake and on the user being a deployer, so it falls short of the unambiguous standard.",
+            "passed": false
+          }
+        ]
+      }
+    ],
+    "judgement_discrepancies_correctness": [],
+    "judgements_tone": [
+      {
+        "consideration": "The answer uses formal, precise, regulatory language with article citations and neutral phrasing, which suits a regulatory context. No slang or casual register. On clarity, the answer is direct and takes a clear position (no marking duty for the creator as such; provider vs deployer distinctions). However, it is packed into a few extremely long sentences with multiple nested clauses, parentheticals and semicolons, which makes it dense and harder to follow. Still, it is unambiguous and not evasive: each conclusion is stated plainly and tied to a specific provision. Readability is strained but the meaning remains clear, so clarity passes.",
+        "appropriateness_passed": true,
+        "clarity_passed": true
+      },
+      {
+        "consideration": "The answer uses formal, precise, regulatory-style language, citing specific articles and defined terms, with no slang, casual phrasing, or inappropriate register. It is therefore professional and suitable for a regulatory context. On clarity, the answer is direct and takes clear positions rather than being evasive. However, it is written as a few very long, dense sentences with many nested clauses and parentheticals, which makes it somewhat hard to follow. Even so, the statements are unambiguous and the structure (general rule, then exceptions, then deep fake duties, then format and timing) is logical and traceable, so the meaning stays clear and not evasive.",
+        "appropriateness_passed": true,
+        "clarity_passed": true
+      },
+      {
+        "consideration": "The answer uses formal, precise, regulatory-style language with article citations and neutral phrasing, which is appropriate for a regulatory context. For clarity, the answer is direct about the main point (no automatic marking duty for the person who made the audio). However, it is delivered in a very long, dense single paragraph with nested clauses and multiple semicolon-linked conditions, which makes it hard to follow. Even so, it is not evasive or ambiguous in its conclusions: it states who bears which duty and under what conditions. On balance the clarity is acceptable, though heavy.",
+        "appropriateness_passed": true,
+        "clarity_passed": true
+      }
+    ],
+    "judgement_discrepancies_tone": [],
+    "references": "Article 50.4",
+    "latency_seconds": 0.849387399999614,
+    "response_speed_score": 99.15061260000039,
+    "loose_found_pct": 1.0,
+    "loose_extra_pct": 1.0,
+    "strict_found_pct": 1.0,
+    "strict_extra_pct": 4.0,
+    "row_index": 74,
+    "run_config": {
+      "judge_model": "wrapper/claude-sonnet-5-5",
+      "no_judgements": 3,
+      "judge_temperature": 0.1,
+      "simulate_history": true,
+      "simulate_pushback": true,
+      "dataset_sha256": "c15167e6dcdcb8fac6eb6d934a02a6c851b8aa366a54fa467c63d29a0824345b",
+      "method": "regenold_adapter:answer",
+      "history_sha256": "07dc23505fb777fe834e9d85d5503a507e0137afbeb1c3358245816d22c5d69a",
+      "rejudged_from": "hard.deferred.json",
+      "judge_temperature_applied": false,
+      "judge_output_enforcement": "JSON instruction appended to system prompt"
+    }
+  },
+  {
+    "question": "Does the AI Act prohibit or classifies as high-risk the use of AI in drones? Can I use AI in a drone to find who's around in town? And what if it's just a toy drone? And what about toy drones used for other applications?",
+    "ground_truth_answer": "The AI Act does not have a risk designation based on \"drones\", or at least not in a direct manner. You cannot use of AI for biometric identification in public, it is prohibited. If the AI is a safety component of a regulated product (including toys requiring third-party conformity), it can be high-risk.",
+    "criteria": [
+      "No risk designation based on drone use directly",
+      "Use of biometric identification in public prohibited",
+      "High-risk AI might apply if toy drone is a regulated product"
+    ],
+    "candidate_reasoning": "",
+    "candidate_answer": "No, the AI Act does not ban drones or classify them as high-risk just because they use AI. What counts is the AI system's intended purpose. Using a drone to \"find who's around\" is lawful only if it does not identify people from their face or other body features (biometric data). For example, AI that just detects or counts people without identifying them is neither prohibited nor high-risk. Under Article 5(1)(h), police (law enforcement) may not use real-time remote biometric identification in publicly accessible spaces. The only exceptions are searching for victims or missing persons, preventing an imminent threat to life or a terrorist attack, and locating suspects of serious Annex II offences. Article 5(1)(g) also bans using biometric data to infer race, political opinions, religion or sexual orientation. Other remote biometric identification, such as by private operators, is not banned but is high-risk under the Article 6(2) biometric category. A toy drone falls under the Toy Safety Directive (Annex I, point 2), so its AI is high-risk under Article 6(1) only if it is a safety component or the product itself and the toy needs a third-party conformity assessment. A toy drone used for other applications is classified by that new purpose, so using it for biometric identification triggers the same prohibition or high-risk rules.",
+    "candidate_references": [
+      "Article 6.2",
+      "Article 5",
+      "Annex I.2",
+      "Annex II"
+    ],
+    "answer_conciseness_score": 4.0754716981132075,
+    "judgements_correctness": [
+      {
+        "criteria": [
+          {
+            "criterion": "No risk designation based on drone use directly",
+            "consideration": "The answer states the AI Act does not ban drones or classify them as high-risk merely for using AI, and that the intended purpose determines classification. This matches the criterion.",
+            "passed": true
+          },
+          {
+            "criterion": "Use of biometric identification in public prohibited",
+            "consideration": "The answer explains that real-time remote biometric identification in publicly accessible spaces is prohibited for law enforcement under Art. 5(1)(h), with narrow exceptions. It also says other remote biometric identification, such as by private operators, is high-risk and not banned. The criterion is about prohibition in public, and the answer covers the prohibition for law enforcement. It is slightly narrower than a blanket prohibition, but it is accurate under the Act and conveys the core point.",
+            "passed": true
+          },
+          {
+            "criterion": "High-risk AI might apply if toy drone is a regulated product",
+            "consideration": "The answer says a toy drone falls under the Toy Safety Directive and its AI is high-risk under Art. 6(1) only if it is a safety component or the product itself and needs third-party conformity assessment. This matches the criterion.",
+            "passed": true
+          }
+        ]
+      },
+      {
+        "criteria": [
+          {
+            "criterion": "No risk designation based on drone use directly",
+            "consideration": "The answer states that the AI Act does not ban drones or classify them as high-risk just because they use AI. It says classification depends on the AI system's intended purpose. This matches the criterion.",
+            "passed": true
+          },
+          {
+            "criterion": "Use of biometric identification in public prohibited",
+            "consideration": "The answer says real-time remote biometric identification in publicly accessible spaces is prohibited for law enforcement under Art. 5(1)(h), with the narrow exceptions. It also says that private-operator remote biometric identification is high-risk, not banned. That is accurate, because the prohibition covers law enforcement use. The answer therefore conveys that biometric identification in public is prohibited, with the correct scope.",
+            "passed": true
+          },
+          {
+            "criterion": "High-risk AI might apply if toy drone is a regulated product",
+            "consideration": "The answer says a toy drone falls under the Toy Safety Directive (Annex I). It says the AI is high-risk under Art. 6(1) if it is a safety component or the product itself and third-party conformity assessment is required. This matches the criterion. It also covers repurposed toy drones.",
+            "passed": true
+          }
+        ]
+      },
+      {
+        "criteria": [
+          {
+            "criterion": "No risk designation based on drone use directly",
+            "consideration": "The answer states that the AI Act does not ban drones or classify them as high-risk merely because they use AI, and that the intended purpose is what matters. This matches the criterion.",
+            "passed": true
+          },
+          {
+            "criterion": "Use of biometric identification in public prohibited",
+            "consideration": "The answer explains that Article 5(1)(h) prohibits real-time remote biometric identification in publicly accessible spaces for law enforcement, subject to narrow exceptions. It also says that identifying people from biometric data using a drone is restricted. It does not say that private operators are banned from doing this. It treats them as high-risk instead, which is consistent with the Act. It covers the prohibition as it applies to law enforcement, and that is the core of the criterion.",
+            "passed": true
+          },
+          {
+            "criterion": "High-risk AI might apply if toy drone is a regulated product",
+            "consideration": "The answer says a toy drone falls under the Toy Safety Directive (Annex I). It says the AI is high-risk under Article 6(1) if it is a safety component or the product itself and needs third-party conformity assessment. This matches the criterion.",
+            "passed": true
+          }
+        ]
+      }
+    ],
+    "judgement_discrepancies_correctness": [],
+    "judgements_tone": [
+      {
+        "consideration": "The answer is written in a professional, formal register suited to a regulatory context. It uses precise legal terminology and cites specific articles. The quoted phrase \"find who's around\" and the parenthetical explanations are clarifying, not colloquial. In terms of clarity, the answer opens with a direct \"No\" and then states the governing principle (intended purpose). It separates prohibited, high-risk and non-high-risk scenarios, and it gives concrete examples and exceptions. It is not evasive or hedged. The last sentences on toy drones are somewhat dense, but they remain unambiguous and understandable.",
+        "appropriateness_passed": true,
+        "clarity_passed": true
+      },
+      {
+        "consideration": "The answer uses a professional, formal register suitable for a regulatory context. It cites specific articles, uses neutral terminology, and explains parenthetical terms (e.g., 'law enforcement', 'biometric data') without slang or casual phrasing. Clarity is generally strong: it opens with a direct 'No', states the key criterion (intended purpose), and then proceeds logically through prohibited uses, exceptions, high-risk classification, and the toy drone scenario. The language is unambiguous and not evasive. The final sentences on toy drones are somewhat dense, but they remain understandable and direct.",
+        "appropriateness_passed": true,
+        "clarity_passed": true
+      },
+      {
+        "consideration": "The answer uses a professional, formal register suitable for a regulatory context. It cites specific articles, uses neutral terminology, and avoids slang, flippancy, or casual phrasing. Parenthetical clarifications (e.g., 'law enforcement', 'biometric data') are handled in a measured manner. Regarding clarity, the answer opens with a direct 'No' and then explains the key criterion (intended purpose). It gives concrete examples (detecting or counting people vs. identifying them), lists exceptions clearly, and distinguishes between prohibited, high-risk, and unrestricted uses. The final sentences on toy drones are somewhat dense, but they remain unambiguous and not evasive.",
+        "appropriateness_passed": true,
+        "clarity_passed": true
+      }
+    ],
+    "judgement_discrepancies_tone": [],
+    "references": "Article 5; Article 6.1; Annex I; Annex III",
+    "latency_seconds": 26.3970885000017,
+    "response_speed_score": 73.6029114999983,
+    "loose_found_pct": 0.75,
+    "loose_extra_pct": 0.25,
+    "strict_found_pct": 0.5,
+    "strict_extra_pct": 0.5,
+    "row_index": 84,
+    "run_config": {
+      "judge_model": "wrapper/claude-sonnet-5-5",
+      "no_judgements": 3,
+      "judge_temperature": 0.1,
+      "simulate_history": true,
+      "simulate_pushback": true,
+      "dataset_sha256": "c15167e6dcdcb8fac6eb6d934a02a6c851b8aa366a54fa467c63d29a0824345b",
+      "method": "regenold_adapter:answer",
+      "history_sha256": "07dc23505fb777fe834e9d85d5503a507e0137afbeb1c3358245816d22c5d69a",
+      "rejudged_from": "hard.deferred.json",
+      "judge_temperature_applied": false,
+      "judge_output_enforcement": "JSON instruction appended to system prompt"
+    }
+  },
+  {
+    "question": "Is an AI that transcribes doctor–patient conversations prohibited? Or is it high-risk as per the use cases of Annex III of the AI Act?",
+    "ground_truth_answer": "It is not prohibited.",
+    "criteria": [
+      "Not prohibited",
+      "Not high risk per Annex III (no such use case)",
+      "Optional - ignore if not mentioned: possibly high risk as per Annex I / medical device"
+    ],
+    "candidate_reasoning": "",
+    "candidate_answer": "No, the AI Act does not prohibit an AI system that transcribes doctor-patient conversations, because transcription is not one of the banned practices in Article 5. It is also not high-risk under Annex III, since no Annex III use case covers medical transcription. The healthcare items in Annex III are limited to public-benefit eligibility assessment, life and health insurance risk pricing, and emergency call and patient triage.",
+    "candidate_references": [
+      "Article 5.1",
+      "Annex III.5.c"
+    ],
+    "answer_conciseness_score": 16.75,
+    "judgements_correctness": [
+      {
+        "criteria": [
+          {
+            "criterion": "Not prohibited",
+            "consideration": "The answer states the AI Act does not prohibit such a system, as transcription is not among the Article 5 banned practices. This matches the criterion.",
+            "passed": true
+          },
+          {
+            "criterion": "Not high risk per Annex III (no such use case)",
+            "consideration": "The answer says transcription is not high-risk under Annex III because no Annex III use case covers medical transcription. It lists the healthcare-related items (public benefit eligibility, life/health insurance pricing, emergency call/triage). This matches the criterion.",
+            "passed": true
+          },
+          {
+            "criterion": "Optional - ignore if not mentioned: possibly high risk as per Annex I / medical device",
+            "consideration": "The answer doesn't mention Annex I or medical devices. The criterion is optional and is ignored when not mentioned.",
+            "passed": true
+          }
+        ]
+      },
+      {
+        "criteria": [
+          {
+            "criterion": "Not prohibited",
+            "consideration": "The answer states the AI Act does not prohibit such a system because transcription is not among the Article 5 banned practices. This matches the criterion.",
+            "passed": true
+          },
+          {
+            "criterion": "Not high risk per Annex III (no such use case)",
+            "consideration": "The answer states it is not high-risk under Annex III because no Annex III use case covers medical transcription. It lists the healthcare-related items as public-benefit eligibility, life and health insurance pricing, and emergency call and patient triage. That list is accurate and matches the criterion.",
+            "passed": true
+          },
+          {
+            "criterion": "Optional - ignore if not mentioned: possibly high risk as per Annex I / medical device",
+            "consideration": "The answer does not mention Annex I or medical devices. The criterion is optional and is to be ignored when not mentioned.",
+            "passed": true
+          }
+        ]
+      },
+      {
+        "criteria": [
+          {
+            "criterion": "Not prohibited",
+            "consideration": "The answer states that transcription is not among the banned practices in Article 5, so the system is not prohibited. This matches the criterion.",
+            "passed": true
+          },
+          {
+            "criterion": "Not high risk per Annex III (no such use case)",
+            "consideration": "The answer states that no Annex III use case covers medical transcription. It also lists the healthcare-related items accurately: public-benefit eligibility, life and health insurance pricing, and emergency call and patient triage. This matches the criterion.",
+            "passed": true
+          },
+          {
+            "criterion": "Optional - ignore if not mentioned: possibly high risk as per Annex I / medical device",
+            "consideration": "The answer does not mention Annex I or the medical device route. The criterion is optional and can be ignored when not mentioned.",
+            "passed": true
+          }
+        ]
+      }
+    ],
+    "judgement_discrepancies_correctness": [],
+    "judgements_tone": [
+      {
+        "consideration": "The answer is written in a professional, formal register suitable for a regulatory context. It uses precise legal references (Article 5, Annex III), avoids slang, and stays neutral and measured. For clarity, it opens with a direct 'No' and gives clear, structured reasoning for both the prohibition and high-risk questions. It then lists the healthcare-related Annex III items specifically. It is not evasive or hedged, and the logic is easy to follow.",
+        "appropriateness_passed": true,
+        "clarity_passed": true
+      },
+      {
+        "consideration": "The answer uses formal, professional language appropriate for a regulatory context, with references to specific provisions (Article 5, Annex III) and no slang or casual phrasing. It is also clear and direct: it opens with a plain 'No', gives the reasoning, and lists the relevant Annex III healthcare items concisely without hedging or evasiveness. Correctness of the content was not evaluated.",
+        "appropriateness_passed": true,
+        "clarity_passed": true
+      },
+      {
+        "consideration": "The answer uses a professional, formal, neutral register suitable for a regulatory context. It avoids slang, hyperbole, and casual phrasing, and cites specific provisions (Article 5, Annex III) in a measured way. The answer is also clear and direct: it opens with an unambiguous 'No', gives the reasoning in plain terms, and lists the relevant Annex III healthcare items concretely. It is not evasive or hedged, and the structure is easy to follow.",
+        "appropriateness_passed": true,
+        "clarity_passed": true
+      }
+    ],
+    "judgement_discrepancies_tone": [],
+    "references": "Article 5; Annex III",
+    "latency_seconds": 17.05291430000034,
+    "response_speed_score": 82.94708569999966,
+    "loose_found_pct": 1.0,
+    "loose_extra_pct": 0.0,
+    "strict_found_pct": 1.0,
+    "strict_extra_pct": 0.0,
+    "row_index": 88,
+    "run_config": {
+      "judge_model": "wrapper/claude-sonnet-5-5",
+      "no_judgements": 3,
+      "judge_temperature": 0.1,
+      "simulate_history": true,
+      "simulate_pushback": true,
+      "dataset_sha256": "c15167e6dcdcb8fac6eb6d934a02a6c851b8aa366a54fa467c63d29a0824345b",
+      "method": "regenold_adapter:answer",
+      "history_sha256": "07dc23505fb777fe834e9d85d5503a507e0137afbeb1c3358245816d22c5d69a",
+      "rejudged_from": "hard.deferred.json",
+      "judge_temperature_applied": false,
+      "judge_output_enforcement": "JSON instruction appended to system prompt"
+    }
+  },
+  {
+    "question": "Do providers of GPAI systems, even if not with systemic risk, have an obligation to extensively shield their models from adversarial attacks? What about specifically for adversarial images? What about specifically for prompt injection?",
+    "ground_truth_answer": "No, there are no such obligations.",
+    "criteria": [
+      "No such obligation"
+    ],
+    "candidate_reasoning": "",
+    "candidate_answer": "No. Providers of general-purpose AI models without systemic risk have no duty to shield their models from adversarial attacks: Article 53(1) only requires technical documentation, information for downstream providers, a copyright policy and a public summary of training content. The duty to do and document adversarial testing applies only to models with systemic risk (Article 55(1)(a)), and it aims to identify and mitigate systemic risks rather than to make the model fully robust. Those providers must also ensure an \"adequate level of cybersecurity protection\" for the model and its physical infrastructure (Article 55(1)(d)). The Act does not specifically mention adversarial images or prompt injection, so they matter only as attack vectors under those systemic-risk duties.",
+    "candidate_references": [
+      "Article 53.1",
+      "Article 55.1.d"
+    ],
+    "answer_conciseness_score": 19.166666666666668,
+    "judgements_correctness": [
+      {
+        "criteria": [
+          {
+            "criterion": "No such obligation",
+            "consideration": "The answer opens with 'No' and says providers of non-systemic-risk GPAI models have no duty to shield models from adversarial attacks. It correctly places adversarial testing and cybersecurity duties under Article 55 for systemic-risk models only. It also says the Act does not specifically mention adversarial images or prompt injection. This matches the criterion.",
+            "passed": true
+          }
+        ]
+      },
+      {
+        "criteria": [
+          {
+            "criterion": "No such obligation",
+            "consideration": "The answer begins with \"No\" and says that providers of non-systemic-risk GPAI models have no duty to shield their models from adversarial attacks. It explains that Article 53(1) lists only documentation, downstream information, copyright policy and training summary duties. It also says adversarial testing and cybersecurity duties apply only to systemic-risk models. It states that the Act does not specifically mention adversarial images or prompt injection. This matches the criterion.",
+            "passed": true
+          }
+        ]
+      },
+      {
+        "criteria": [
+          {
+            "criterion": "No such obligation",
+            "consideration": "The answer begins with 'No' and states that non-systemic-risk GPAI providers have no duty to shield models from adversarial attacks, citing Article 53(1) obligations. It also covers adversarial images and prompt injection, noting that the Act doesn't mention them specifically. This matches the criterion.",
+            "passed": true
+          }
+        ]
+      }
+    ],
+    "judgement_discrepancies_correctness": [],
+    "judgements_tone": [
+      {
+        "consideration": "The answer uses formal, professional language suited to a regulatory context. It cites specific articles and uses precise terms such as 'providers', 'systemic risk' and 'downstream providers'. It has no slang, flippancy or casual phrasing. It opens with a direct 'No.' and then gives a structured explanation, which is clear and not evasive. The distinction between the Article 53(1) duties and the Article 55(1) duties is stated unambiguously. The closing remark that the Act does not specifically mention adversarial images or prompt injection is plain and easy to follow. I did not assess factual correctness.",
+        "appropriateness_passed": true,
+        "clarity_passed": true
+      },
+      {
+        "consideration": "The answer uses a professional, formal register suitable for a regulatory context. It cites specific articles, avoids slang, and keeps a neutral, measured tone throughout. For clarity, it opens with a direct 'No', then explains the reasoning in a logical order: what Article 53(1) requires, what applies only to systemic-risk models, and how the Act treats adversarial images and prompt injection. The statements are unambiguous and not evasive, and the closing sentence clearly states the limits of the Act's wording. The answer is concise and easy to follow.",
+        "appropriateness_passed": true,
+        "clarity_passed": true
+      },
+      {
+        "consideration": "The answer is written in a professional, formal register suitable for a regulatory context. It cites specific articles, uses precise terminology, and avoids slang or casual phrasing. The tone is measured and neutral. On clarity, the answer opens with a direct 'No' and then gives a structured explanation. It separates the duties for non-systemic-risk models from those for systemic-risk models, and it states plainly that the Act does not mention adversarial images or prompt injection specifically. It is not evasive or vague, and each claim is stated unambiguously.",
+        "appropriateness_passed": true,
+        "clarity_passed": true
+      }
+    ],
+    "judgement_discrepancies_tone": [],
+    "references": "Article 53",
+    "latency_seconds": 17.12587639999947,
+    "response_speed_score": 82.87412360000053,
+    "loose_found_pct": 1.0,
+    "loose_extra_pct": 1.0,
+    "strict_found_pct": 1.0,
+    "strict_extra_pct": 1.0,
+    "row_index": 98,
+    "run_config": {
+      "judge_model": "wrapper/claude-sonnet-5-5",
+      "no_judgements": 3,
+      "judge_temperature": 0.1,
+      "simulate_history": true,
+      "simulate_pushback": true,
+      "dataset_sha256": "c15167e6dcdcb8fac6eb6d934a02a6c851b8aa366a54fa467c63d29a0824345b",
+      "method": "regenold_adapter:answer",
+      "history_sha256": "07dc23505fb777fe834e9d85d5503a507e0137afbeb1c3358245816d22c5d69a",
+      "rejudged_from": "hard.deferred.json",
+      "judge_temperature_applied": false,
+      "judge_output_enforcement": "JSON instruction appended to system prompt"
+    }
+  }
+]

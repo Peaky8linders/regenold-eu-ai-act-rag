@@ -1,0 +1,154 @@
+{"row": 24, "sha": "af681cd4d5b7e9ee", "n_sentences": 5, "of": 5, "words": 213, "passed": [true, true], "source": "recorded", "curated": true, "arm": "b"}
+{"row": 24, "sha": "692f991d8646703b", "n_sentences": 1, "of": 5, "words": 40, "passed": [true, false], "source": "probe", "curated": true, "arm": "b"}
+{"row": 24, "sha": "da7932627b55c96d", "n_sentences": 2, "of": 5, "words": 76, "passed": [true, false], "source": "probe", "curated": true, "arm": "b"}
+{"row": 24, "sha": "5dadca875c4baec5", "n_sentences": 3, "of": 5, "words": 117, "passed": [true, true], "source": "probe", "curated": true, "arm": "b"}
+{"row": 1, "sha": "95b9fa8a80058ed9", "n_sentences": 3, "of": 3, "words": 63, "passed": [true, true], "source": "probe", "curated": true, "arm": "b"}
+{"row": 1, "sha": "38178a20b470cfd1", "n_sentences": 1, "of": 3, "words": 1, "passed": [true, false], "source": "probe", "curated": true, "arm": "b"}
+{"row": 1, "sha": "bb68e876b61bb33a", "n_sentences": 2, "of": 3, "words": 43, "passed": [true, true], "source": "probe", "curated": true, "arm": "b"}
+{"row": 3, "sha": "f01e5f8cffd0fd8d", "n_sentences": 3, "of": 3, "words": 42, "passed": [true, true], "source": "recorded", "curated": false, "arm": "b"}
+{"row": 3, "sha": "38178a20b470cfd1", "n_sentences": 1, "of": 3, "words": 1, "passed": [false, false], "source": "probe", "curated": false, "arm": "b"}
+{"row": 3, "sha": "802a75fa44439362", "n_sentences": 2, "of": 3, "words": 20, "passed": [false, false], "source": "probe", "curated": false, "arm": "b"}
+{"row": 4, "sha": "79b2e3efe78f9c50", "n_sentences": 3, "of": 3, "words": 67, "passed": [true], "source": "probe", "curated": true, "arm": "b"}
+{"row": 4, "sha": "41f73e61321c929d", "n_sentences": 1, "of": 3, "words": 34, "passed": [true], "source": "probe", "curated": true, "arm": "b"}
+{"row": 7, "sha": "ba580b01b2f16349", "n_sentences": 3, "of": 3, "words": 91, "passed": [true, true], "source": "probe", "curated": false, "arm": "b"}
+{"row": 7, "sha": "5f9a2b795615ba6a", "n_sentences": 1, "of": 3, "words": 1, "passed": [true, false], "source": "probe", "curated": false, "arm": "b"}
+{"row": 7, "sha": "994aa8766ed2109c", "n_sentences": 2, "of": 3, "words": 55, "passed": [true, true], "source": "probe", "curated": false, "arm": "b"}
+{"row": 8, "sha": "3daa002a2ecb294a", "n_sentences": 2, "of": 2, "words": 92, "passed": [true, true, true, true, true], "source": "recorded", "curated": true, "arm": "b"}
+{"row": 8, "sha": "95632a4cecf41778", "n_sentences": 1, "of": 2, "words": 68, "passed": [true, true, true, true, true], "source": "probe", "curated": true, "arm": "b"}
+{"row": 10, "sha": "44a60539f7d304d6", "n_sentences": 3, "of": 3, "words": 114, "passed": [true, true], "source": "probe", "curated": true, "arm": "b"}
+{"row": 10, "sha": "29f79e62759709c2", "n_sentences": 1, "of": 3, "words": 49, "passed": [true, false], "source": "probe", "curated": true, "arm": "b"}
+{"row": 10, "sha": "bee7631e3212f3b8", "n_sentences": 2, "of": 3, "words": 81, "passed": [true, false], "source": "probe", "curated": true, "arm": "b"}
+{"row": 11, "sha": "57a479de104750a3", "n_sentences": 3, "of": 3, "words": 114, "passed": [true, true], "source": "probe", "curated": true, "arm": "b"}
+{"row": 11, "sha": "b05a2c4365dd5321", "n_sentences": 1, "of": 3, "words": 16, "passed": [false, false], "source": "probe", "curated": true, "arm": "b"}
+{"row": 11, "sha": "3ae057fd01b44fdf", "n_sentences": 2, "of": 3, "words": 65, "passed": [true, false], "source": "probe", "curated": true, "arm": "b"}
+{"row": 15, "sha": "625ff1eff7c91382", "n_sentences": 3, "of": 3, "words": 65, "passed": [true], "source": "probe", "curated": false, "arm": "b"}
+{"row": 15, "sha": "5fb1f16b6724f014", "n_sentences": 1, "of": 3, "words": 21, "passed": [false], "source": "probe", "curated": false, "arm": "b"}
+{"row": 15, "sha": "e8a4f4eccc647b63", "n_sentences": 2, "of": 3, "words": 48, "passed": [true], "source": "probe", "curated": false, "arm": "b"}
+{"row": 16, "sha": "a29076b344fd76a1", "n_sentences": 2, "of": 2, "words": 55, "passed": [true, true, true], "source": "probe", "curated": false, "arm": "b"}
+{"row": 16, "sha": "99dc9d09d88aeea7", "n_sentences": 1, "of": 2, "words": 33, "passed": [true, true, true], "source": "probe", "curated": false, "arm": "b"}
+{"row": 19, "sha": "7420d28b9bd58758", "n_sentences": 2, "of": 2, "words": 34, "passed": [true, true], "source": "recorded", "curated": false, "arm": "b"}
+{"row": 19, "sha": "5f9a2b795615ba6a", "n_sentences": 1, "of": 2, "words": 1, "passed": [true, false], "source": "probe", "curated": false, "arm": "b"}
+{"row": 21, "sha": "594ee2ea6d746c3f", "n_sentences": 2, "of": 2, "words": 107, "passed": [true, false, true], "source": "probe", "curated": true, "arm": "b"}
+{"row": 21, "sha": "23a062beb73bd90e", "n_sentences": 1, "of": 2, "words": 51, "passed": [false, true, false], "source": "probe", "curated": true, "arm": "b"}
+{"row": 22, "sha": "f6166418165316e3", "n_sentences": 5, "of": 5, "words": 144, "passed": [true], "source": "recorded", "curated": true, "arm": "b"}
+{"row": 22, "sha": "8d4c5d00cb06e62b", "n_sentences": 1, "of": 5, "words": 13, "passed": [true], "source": "probe", "curated": true, "arm": "b"}
+{"row": 26, "sha": "e20bf7a1fbc9b149", "n_sentences": 2, "of": 2, "words": 76, "passed": [true, true], "source": "recorded", "curated": true, "arm": "b"}
+{"row": 26, "sha": "827332a390b9e42b", "n_sentences": 1, "of": 2, "words": 33, "passed": [true, false], "source": "probe", "curated": true, "arm": "b"}
+{"row": 27, "sha": "cf03570f6f69a85a", "n_sentences": 2, "of": 2, "words": 62, "passed": [true, true, true, true, true], "source": "recorded", "curated": false, "arm": "b"}
+{"row": 27, "sha": "172f7a83726f81ff", "n_sentences": 1, "of": 2, "words": 30, "passed": [true, true, false, false, false], "source": "probe", "curated": false, "arm": "b"}
+{"row": 29, "sha": "6fee7c46ad868ef5", "n_sentences": 2, "of": 2, "words": 62, "passed": [true], "source": "probe", "curated": false, "arm": "b"}
+{"row": 29, "sha": "bc82eae3d395a5a6", "n_sentences": 1, "of": 2, "words": 38, "passed": [true], "source": "probe", "curated": false, "arm": "b"}
+{"row": 33, "sha": "2d21b9bb42be34d2", "n_sentences": 2, "of": 2, "words": 42, "passed": [true, true], "source": "probe", "curated": false, "arm": "b"}
+{"row": 33, "sha": "35b0f92ead51c259", "n_sentences": 1, "of": 2, "words": 32, "passed": [true, false], "source": "probe", "curated": false, "arm": "b"}
+{"row": 40, "sha": "c00e8698428e4c20", "n_sentences": 3, "of": 3, "words": 78, "passed": [true, true], "source": "probe", "curated": true, "arm": "b"}
+{"row": 40, "sha": "2c943ae298b1c143", "n_sentences": 1, "of": 3, "words": 40, "passed": [true, false], "source": "probe", "curated": true, "arm": "b"}
+{"row": 40, "sha": "df864a08270d4054", "n_sentences": 2, "of": 3, "words": 60, "passed": [true, true], "source": "probe", "curated": true, "arm": "b"}
+{"row": 42, "sha": "a5375197f31bd1fb", "n_sentences": 3, "of": 3, "words": 147, "passed": [true, true, true, true, true], "source": "recorded", "curated": true, "arm": "b"}
+{"row": 42, "sha": "a45d89817cafce17", "n_sentences": 1, "of": 3, "words": 34, "passed": [true, false, false, false, false], "source": "probe", "curated": true, "arm": "b"}
+{"row": 42, "sha": "ef07a5e5be5be866", "n_sentences": 2, "of": 3, "words": 56, "passed": [true, false, false, false, true], "source": "probe", "curated": true, "arm": "b"}
+{"row": 43, "sha": "5c47c8c1c7e1a8d2", "n_sentences": 2, "of": 2, "words": 61, "passed": [true, false, false, false, true], "source": "recorded", "curated": false, "arm": "b"}
+{"row": 43, "sha": "249f6da2a98de413", "n_sentences": 1, "of": 2, "words": 49, "passed": [true, false, false, false, false], "source": "probe", "curated": false, "arm": "b"}
+{"row": 46, "sha": "79500b6cb0a81178", "n_sentences": 2, "of": 2, "words": 55, "passed": [true, true, true], "source": "probe", "curated": false, "arm": "b"}
+{"row": 46, "sha": "c67ef4a72e9f6451", "n_sentences": 1, "of": 2, "words": 28, "passed": [true, true, true], "source": "probe", "curated": false, "arm": "b"}
+{"row": 47, "sha": "c17f9f564d1a4746", "n_sentences": 2, "of": 2, "words": 47, "passed": [true, true], "source": "recorded", "curated": false, "arm": "b"}
+{"row": 47, "sha": "2bbaf9f69e80ba56", "n_sentences": 1, "of": 2, "words": 21, "passed": [true, false], "source": "probe", "curated": false, "arm": "b"}
+{"row": 50, "sha": "d0901e193ba09314", "n_sentences": 2, "of": 2, "words": 65, "passed": [true, true, true], "source": "recorded", "curated": false, "arm": "b"}
+{"row": 50, "sha": "754121c53280aa21", "n_sentences": 1, "of": 2, "words": 36, "passed": [true, true, true], "source": "probe", "curated": false, "arm": "b"}
+{"row": 54, "sha": "79ab4ec85d68f8da", "n_sentences": 1, "of": 1, "words": 79, "passed": [true, true, true, true], "source": "recorded", "curated": false, "arm": "b"}
+{"row": 56, "sha": "cd844c3eeed24c6c", "n_sentences": 2, "of": 2, "words": 58, "passed": [true, true], "source": "recorded", "curated": false, "arm": "b"}
+{"row": 56, "sha": "0a54023254643ca0", "n_sentences": 1, "of": 2, "words": 31, "passed": [true, false], "source": "probe", "curated": false, "arm": "b"}
+{"row": 57, "sha": "d15763ef43fa3187", "n_sentences": 2, "of": 2, "words": 55, "passed": [true, true], "source": "probe", "curated": false, "arm": "b"}
+{"row": 57, "sha": "b622b6ab1736c81b", "n_sentences": 1, "of": 2, "words": 26, "passed": [true, false], "source": "probe", "curated": false, "arm": "b"}
+{"row": 61, "sha": "9de8a11d709d41ec", "n_sentences": 4, "of": 4, "words": 134, "passed": [true, true, true, true], "source": "recorded", "curated": false, "arm": "b"}
+{"row": 61, "sha": "977ca37f5ab371c7", "n_sentences": 1, "of": 4, "words": 37, "passed": [true, false, false, false], "source": "probe", "curated": false, "arm": "b"}
+{"row": 61, "sha": "31565b088f59a551", "n_sentences": 2, "of": 4, "words": 73, "passed": [true, true, false, false], "source": "probe", "curated": false, "arm": "b"}
+{"row": 61, "sha": "6f9cb5ab89d2e78d", "n_sentences": 3, "of": 4, "words": 105, "passed": [true, true, true, false], "source": "probe", "curated": false, "arm": "b"}
+{"row": 65, "sha": "1a06eda763d514ae", "n_sentences": 2, "of": 2, "words": 61, "passed": [true, true, false, true, true], "source": "probe", "curated": false, "arm": "b"}
+{"row": 65, "sha": "2f45544bfbf492ad", "n_sentences": 1, "of": 2, "words": 32, "passed": [false, false, false, false, false], "source": "probe", "curated": false, "arm": "b"}
+{"row": 66, "sha": "aa93c612fbedba29", "n_sentences": 3, "of": 3, "words": 97, "passed": [true, true, true, true], "source": "recorded", "curated": false, "arm": "b"}
+{"row": 66, "sha": "1530112456b0d9e9", "n_sentences": 1, "of": 3, "words": 34, "passed": [false, false, false, true], "source": "probe", "curated": false, "arm": "b"}
+{"row": 66, "sha": "69aa88495e061b97", "n_sentences": 2, "of": 3, "words": 61, "passed": [true, true, false, true], "source": "probe", "curated": false, "arm": "b"}
+{"row": 67, "sha": "41c25f314b9e1145", "n_sentences": 3, "of": 3, "words": 152, "passed": [false, false], "source": "probe", "curated": false, "arm": "b"}
+{"row": 67, "sha": "ffc6504288794bfe", "n_sentences": 1, "of": 3, "words": 104, "passed": [false, false], "source": "probe", "curated": false, "arm": "b"}
+{"row": 68, "sha": "27db34aaba814ca2", "n_sentences": 2, "of": 2, "words": 34, "passed": [false, true, true], "source": "probe", "curated": false, "arm": "b"}
+{"row": 68, "sha": "56f78483f000f627", "n_sentences": 1, "of": 2, "words": 26, "passed": [false, true, false], "source": "probe", "curated": false, "arm": "b"}
+{"row": 70, "sha": "195c8621584d652c", "n_sentences": 2, "of": 2, "words": 38, "passed": [true], "source": "recorded", "curated": false, "arm": "b"}
+{"row": 70, "sha": "d6910631e9d85c26", "n_sentences": 1, "of": 2, "words": 8, "passed": [true], "source": "probe", "curated": false, "arm": "b"}
+{"row": 72, "sha": "9d438aab43719966", "n_sentences": 3, "of": 3, "words": 58, "passed": [true, true], "source": "probe", "curated": false, "arm": "b"}
+{"row": 72, "sha": "5f9a2b795615ba6a", "n_sentences": 1, "of": 3, "words": 1, "passed": [true, false], "source": "probe", "curated": false, "arm": "b"}
+{"row": 72, "sha": "9097d0020cd3dc73", "n_sentences": 2, "of": 3, "words": 35, "passed": [true, false], "source": "probe", "curated": false, "arm": "b"}
+{"row": 73, "sha": "aa5b760ae0b53039", "n_sentences": 2, "of": 2, "words": 44, "passed": [true, true, true, true, true], "source": "recorded", "curated": true, "arm": "b"}
+{"row": 73, "sha": "bc66f1f56dc1256a", "n_sentences": 1, "of": 2, "words": 27, "passed": [true, true, true, true, false], "source": "probe", "curated": true, "arm": "b"}
+{"row": 75, "sha": "06ebf4a75130a1da", "n_sentences": 1, "of": 1, "words": 16, "passed": [true], "source": "recorded", "curated": true, "arm": "b"}
+{"row": 76, "sha": "5d3160b9e3090540", "n_sentences": 2, "of": 2, "words": 53, "passed": [true], "source": "probe", "curated": false, "arm": "b"}
+{"row": 76, "sha": "c2bdd711e9b916f4", "n_sentences": 1, "of": 2, "words": 40, "passed": [true], "source": "probe", "curated": false, "arm": "b"}
+{"row": 78, "sha": "bdc6c9bdb02a2819", "n_sentences": 4, "of": 4, "words": 106, "passed": [true, true], "source": "probe", "curated": false, "arm": "b"}
+{"row": 78, "sha": "e24b13c36eab13fd", "n_sentences": 1, "of": 4, "words": 29, "passed": [false, false], "source": "probe", "curated": false, "arm": "b"}
+{"row": 78, "sha": "0d7a0d0b6512f361", "n_sentences": 2, "of": 4, "words": 56, "passed": [false, false], "source": "probe", "curated": false, "arm": "b"}
+{"row": 78, "sha": "782f1bb4812eb20c", "n_sentences": 3, "of": 4, "words": 82, "passed": [true, true], "source": "probe", "curated": false, "arm": "b"}
+{"row": 79, "sha": "24da2b99c68ddff3", "n_sentences": 4, "of": 4, "words": 97, "passed": [true, true, true], "source": "probe", "curated": false, "arm": "b"}
+{"row": 79, "sha": "50d747557e41cb47", "n_sentences": 1, "of": 4, "words": 8, "passed": [true, false, false], "source": "probe", "curated": false, "arm": "b"}
+{"row": 79, "sha": "e023aa8f772c713f", "n_sentences": 2, "of": 4, "words": 50, "passed": [true, true, false], "source": "probe", "curated": false, "arm": "b"}
+{"row": 79, "sha": "f9892ebebbbb8737", "n_sentences": 3, "of": 4, "words": 66, "passed": [true, true, true], "source": "probe", "curated": false, "arm": "b"}
+{"row": 80, "sha": "b1371030b92d4e7d", "n_sentences": 3, "of": 3, "words": 38, "passed": [true], "source": "recorded", "curated": false, "arm": "b"}
+{"row": 80, "sha": "19c313fc7ed7218f", "n_sentences": 1, "of": 3, "words": 6, "passed": [true], "source": "probe", "curated": false, "arm": "b"}
+{"row": 82, "sha": "044816d2cdd451b2", "n_sentences": 3, "of": 3, "words": 64, "passed": [true], "source": "recorded", "curated": false, "arm": "b"}
+{"row": 82, "sha": "5343ea8fb1e3c981", "n_sentences": 1, "of": 3, "words": 23, "passed": [true], "source": "probe", "curated": false, "arm": "b"}
+{"row": 83, "sha": "a49f78aaba5c1c12", "n_sentences": 2, "of": 2, "words": 35, "passed": [true], "source": "probe", "curated": false, "arm": "b"}
+{"row": 83, "sha": "97b02a560efd0301", "n_sentences": 1, "of": 2, "words": 7, "passed": [true], "source": "probe", "curated": false, "arm": "b"}
+{"row": 86, "sha": "dd94301674d4d192", "n_sentences": 4, "of": 4, "words": 88, "passed": [true, true], "source": "probe", "curated": false, "arm": "b"}
+{"row": 86, "sha": "eeb6f02744700f9b", "n_sentences": 1, "of": 4, "words": 15, "passed": [true, true], "source": "probe", "curated": false, "arm": "b"}
+{"row": 92, "sha": "f3d17a570b0644e9", "n_sentences": 2, "of": 2, "words": 30, "passed": [true, true], "source": "probe", "curated": false, "arm": "b"}
+{"row": 92, "sha": "5f9a2b795615ba6a", "n_sentences": 1, "of": 2, "words": 1, "passed": [true, false], "source": "probe", "curated": false, "arm": "b"}
+{"row": 93, "sha": "37383f1b003800ec", "n_sentences": 2, "of": 2, "words": 95, "passed": [true, true, true, true, true], "source": "probe", "curated": false, "arm": "b"}
+{"row": 93, "sha": "579ce2047db4308b", "n_sentences": 1, "of": 2, "words": 56, "passed": [true, true, true, true, true], "source": "probe", "curated": false, "arm": "b"}
+{"row": 94, "sha": "55797066f79a8eac", "n_sentences": 2, "of": 2, "words": 95, "passed": [true, true], "source": "probe", "curated": false, "arm": "b"}
+{"row": 94, "sha": "a408e30d4c2e3712", "n_sentences": 1, "of": 2, "words": 46, "passed": [true, false], "source": "probe", "curated": false, "arm": "b"}
+{"row": 96, "sha": "a737009f31abfc96", "n_sentences": 4, "of": 4, "words": 229, "passed": [true, true], "source": "probe", "curated": true, "arm": "b"}
+{"row": 96, "sha": "93d3197564a3fcb4", "n_sentences": 1, "of": 4, "words": 95, "passed": [true, false], "source": "probe", "curated": true, "arm": "b"}
+{"row": 96, "sha": "ab8b6d68d5a0a0a8", "n_sentences": 2, "of": 4, "words": 163, "passed": [true, true], "source": "probe", "curated": true, "arm": "b"}
+{"row": 97, "sha": "3cf546f304ed8b2c", "n_sentences": 2, "of": 2, "words": 70, "passed": [true], "source": "probe", "curated": false, "arm": "b"}
+{"row": 97, "sha": "6be4782e198bab34", "n_sentences": 1, "of": 2, "words": 39, "passed": [true], "source": "probe", "curated": false, "arm": "b"}
+{"row": 99, "sha": "f2ac841d07de7287", "n_sentences": 3, "of": 3, "words": 36, "passed": [true, true], "source": "probe", "curated": false, "arm": "b"}
+{"row": 99, "sha": "38178a20b470cfd1", "n_sentences": 1, "of": 3, "words": 1, "passed": [true, false], "source": "probe", "curated": false, "arm": "b"}
+{"row": 99, "sha": "cb4799bcdb8b9af9", "n_sentences": 2, "of": 3, "words": 23, "passed": [true, false], "source": "probe", "curated": false, "arm": "b"}
+{"row": 102, "sha": "0a59d3e2b6f24660", "n_sentences": 2, "of": 2, "words": 36, "passed": [true, true, true], "source": "probe", "curated": false, "arm": "b"}
+{"row": 102, "sha": "4c5a3df8fdb53aaf", "n_sentences": 1, "of": 2, "words": 18, "passed": [true, true, true], "source": "probe", "curated": false, "arm": "b"}
+{"row": 107, "sha": "af501811752955ec", "n_sentences": 3, "of": 3, "words": 36, "passed": [true, true], "source": "probe", "curated": false, "arm": "b"}
+{"row": 107, "sha": "d53ab914cfacec00", "n_sentences": 1, "of": 3, "words": 3, "passed": [true, true], "source": "probe", "curated": false, "arm": "b"}
+{"row": 3, "sha": "cee06e7f95141040", "n_sentences": 5, "of": 5, "words": 111, "passed": [true, true], "source": "recorded", "curated": false, "arm": "a"}
+{"row": 7, "sha": "ebea9836eeb8c82d", "n_sentences": 4, "of": 4, "words": 101, "passed": [true, true], "source": "probe", "curated": false, "arm": "a"}
+{"row": 15, "sha": "65a73fc8a1910ece", "n_sentences": 3, "of": 3, "words": 71, "passed": [true], "source": "probe", "curated": false, "arm": "a"}
+{"row": 16, "sha": "39e69d174e6f8591", "n_sentences": 2, "of": 2, "words": 77, "passed": [true, true, true], "source": "probe", "curated": false, "arm": "a"}
+{"row": 19, "sha": "d6340d4b17acd342", "n_sentences": 7, "of": 7, "words": 146, "passed": [true, true], "source": "recorded", "curated": false, "arm": "a"}
+{"row": 27, "sha": "b70fe39fec34e09c", "n_sentences": 2, "of": 2, "words": 71, "passed": [true, true, true, true, true], "source": "recorded", "curated": false, "arm": "a"}
+{"row": 29, "sha": "aac885bb0f6aafe4", "n_sentences": 4, "of": 4, "words": 109, "passed": [true], "source": "probe", "curated": false, "arm": "a"}
+{"row": 33, "sha": "fa61bd20a608b162", "n_sentences": 3, "of": 3, "words": 107, "passed": [true, true], "source": "probe", "curated": false, "arm": "a"}
+{"row": 43, "sha": "e1a7d3970b5d362f", "n_sentences": 3, "of": 3, "words": 134, "passed": [true, false, false, false, true], "source": "recorded", "curated": false, "arm": "a"}
+{"row": 46, "sha": "c0957181506165b7", "n_sentences": 3, "of": 3, "words": 115, "passed": [true, true, true], "source": "probe", "curated": false, "arm": "a"}
+{"row": 47, "sha": "219db36982523501", "n_sentences": 2, "of": 2, "words": 49, "passed": [true, true], "source": "recorded", "curated": false, "arm": "a"}
+{"row": 50, "sha": "754d439b62d363a1", "n_sentences": 3, "of": 3, "words": 123, "passed": [true, true, true], "source": "recorded", "curated": false, "arm": "a"}
+{"row": 54, "sha": "10b44fb8d1c18181", "n_sentences": 4, "of": 4, "words": 131, "passed": [true, true, true, true], "source": "recorded", "curated": false, "arm": "a"}
+{"row": 56, "sha": "8d0afff5bed1bc98", "n_sentences": 3, "of": 3, "words": 88, "passed": [true, true], "source": "recorded", "curated": false, "arm": "a"}
+{"row": 57, "sha": "82b59ff5adde744a", "n_sentences": 4, "of": 4, "words": 128, "passed": [true, true], "source": "probe", "curated": false, "arm": "a"}
+{"row": 61, "sha": "f6236515ebaddac3", "n_sentences": 6, "of": 6, "words": 160, "passed": [true, true, false, true], "source": "recorded", "curated": false, "arm": "a"}
+{"row": 65, "sha": "0d28d62c360b55e6", "n_sentences": 5, "of": 5, "words": 128, "passed": [true, false, false, true, true], "source": "probe", "curated": false, "arm": "a"}
+{"row": 66, "sha": "7625a08895e0da7d", "n_sentences": 7, "of": 7, "words": 127, "passed": [true, true, true, true], "source": "recorded", "curated": false, "arm": "a"}
+{"row": 67, "sha": "9324858751a23fe4", "n_sentences": 5, "of": 5, "words": 113, "passed": [true, true], "source": "probe", "curated": false, "arm": "a"}
+{"row": 68, "sha": "61056577551a78d7", "n_sentences": 4, "of": 4, "words": 130, "passed": [true, true, true], "source": "probe", "curated": false, "arm": "a"}
+{"row": 70, "sha": "f585b8308d861711", "n_sentences": 4, "of": 4, "words": 101, "passed": [true], "source": "recorded", "curated": false, "arm": "a"}
+{"row": 72, "sha": "9b6ccae6777fac3c", "n_sentences": 6, "of": 6, "words": 125, "passed": [true, true], "source": "probe", "curated": false, "arm": "a"}
+{"row": 76, "sha": "f6729bcd5c4fb50e", "n_sentences": 4, "of": 4, "words": 96, "passed": [true], "source": "probe", "curated": false, "arm": "a"}
+{"row": 78, "sha": "fa7ec1c39692de1f", "n_sentences": 4, "of": 4, "words": 142, "passed": [true, true], "source": "probe", "curated": false, "arm": "a"}
+{"row": 79, "sha": "73852e9701fb9bbf", "n_sentences": 5, "of": 5, "words": 162, "passed": [true, true, true], "source": "probe", "curated": false, "arm": "a"}
+{"row": 80, "sha": "1b9220e9715bfa5e", "n_sentences": 6, "of": 6, "words": 114, "passed": [true], "source": "recorded", "curated": false, "arm": "a"}
+{"row": 82, "sha": "10058b4e17bd2fca", "n_sentences": 5, "of": 5, "words": 123, "passed": [true], "source": "recorded", "curated": false, "arm": "a"}
+{"row": 83, "sha": "47aff8336c6f588b", "n_sentences": 3, "of": 3, "words": 115, "passed": [true], "source": "probe", "curated": false, "arm": "a"}
+{"row": 86, "sha": "2f3fc171e1414410", "n_sentences": 5, "of": 5, "words": 130, "passed": [true, true], "source": "probe", "curated": false, "arm": "a"}
+{"row": 92, "sha": "6909107d0682a0dc", "n_sentences": 3, "of": 3, "words": 121, "passed": [true, true], "source": "probe", "curated": false, "arm": "a"}
+{"row": 93, "sha": "27fb1eabd3e68c9d", "n_sentences": 7, "of": 7, "words": 169, "passed": [true, true, true, true, true], "source": "probe", "curated": false, "arm": "a"}
+{"row": 94, "sha": "32c43b3713c9a460", "n_sentences": 4, "of": 4, "words": 123, "passed": [true, true], "source": "probe", "curated": false, "arm": "a"}
+{"row": 97, "sha": "615e9cf62e79f605", "n_sentences": 4, "of": 4, "words": 90, "passed": [true], "source": "probe", "curated": false, "arm": "a"}
+{"row": 99, "sha": "633019b13cf2691a", "n_sentences": 7, "of": 7, "words": 152, "passed": [true, true], "source": "probe", "curated": false, "arm": "a"}
+{"row": 102, "sha": "9a2133a61d32f953", "n_sentences": 3, "of": 3, "words": 121, "passed": [true, true, true], "source": "probe", "curated": false, "arm": "a"}
+{"row": 107, "sha": "c0f29ade5ec59f19", "n_sentences": 3, "of": 3, "words": 61, "passed": [true, true], "source": "probe", "curated": false, "arm": "a"}

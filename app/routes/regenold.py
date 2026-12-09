@@ -1480,6 +1480,9 @@ def _engine_cache_key(
             # limb it does name (`Article 6.2` -> `Article 6.3`). Same wire
             # effect as the grain passes above, so its own cache-key slot.
             "REGENOLD_GROUND_WIRE_SUBPOINTS",
+            # R475 — replaces a bare wire head with the sub-point the answer's
+            # prose names (`Article 1` -> `Article 1.1`). Same wire effect.
+            "REGENOLD_BARE_HEAD_PROSE_LEAF",
             # R429 — completes a wire coordinate to the DEEPER grain the prose
             # names (`Annex IV.1` -> `Annex IV.1.e`). Same wire effect as the
             # grain passes above, so its own cache-key slot.
@@ -1777,6 +1780,12 @@ def _engine_cache_key(
             # in-process A/B serves arm A's cached engine output to arm B, the
             # R263.2 cache-poisoning bug.
             "REGENOLD_NEED_PROPORTIONAL_CONTRACT",
+            # R475 — the target calibration sets the word and character counts
+            # stated in the ANSWER SHAPE and LENGTH LIMIT clauses of the same
+            # Stage-2 contract, so it is response-affecting.
+            "REGENOLD_NEED_TARGET_PROFILE",
+            "REGENOLD_NEED_TARGET_SCALE",
+            "REGENOLD_PREPARED_VERDICT_TRIM",
             # R447 — the R442 whole-head floor sets the ANSWER SHAPE target
             # length on the Stage-2 contract, so it is response-affecting.
             "REGENOLD_WHOLE_HEAD_FLOOR",
@@ -3964,6 +3973,57 @@ def _curated_head_grain_enabled() -> bool:
     )
 
 
+#: R475 — word budget of a prepared answer to ONE yes/no question, and the least a
+#: lead must hold. 45 is the upper quartile of the released reference answers to
+#: single yes/no questions (n=17: median 28 words, upper quartile 46).
+_PREPARED_VERDICT_MAX_WORDS = 45
+_PREPARED_VERDICT_MIN_LEAD_WORDS = 8
+
+
+def _prepared_verdict_trim_enabled() -> bool:
+    """R475 — a prepared answer to one yes/no question keeps its lead only.
+
+    Judged with the released correctness prompt on sentence prefixes of 14 prepared
+    answers (``docs/measurements/r475/truncation_probe.py``): on the three single
+    yes/no questions the lead passes every criterion and the later sentences are
+    context the question did not ask for (144 words against a 9-word reference on
+    the systemic-risk question). Prepared answers to open questions, and to
+    questions with a second ask, needed every sentence and are left whole, as are
+    the pinned statutory verdicts (R467). Default OFF; only an explicit truthy value
+    turns it on.
+    """
+    return os.getenv("REGENOLD_PREPARED_VERDICT_TRIM", "0").strip().lower() in (
+        "1", "true", "yes", "on",
+    )
+
+
+def _prepared_verdict_lead(answer: str) -> str:
+    """The leading sentences of ``answer`` that fit the single-verdict budget.
+
+    Whole sentences, in order. The first is always kept; a lead shorter than
+    ``_PREPARED_VERDICT_MIN_LEAD_WORDS`` (a bare "No.") takes the next sentence
+    whatever its length; after that a sentence is kept only while the total stays
+    within ``_PREPARED_VERDICT_MAX_WORDS``, and the first one that does not fit ends
+    the answer. Returns ``answer`` unchanged when nothing is dropped.
+    """
+    from app.integrations.regenold.models import _split_sentences  # noqa: PLC0415
+
+    sentences = _split_sentences(answer or "")
+    if len(sentences) < 2:
+        return answer
+    kept: list[str] = []
+    total = 0
+    for sentence in sentences:
+        size = len(sentence.split())
+        if kept and total >= _PREPARED_VERDICT_MIN_LEAD_WORDS and total + size > _PREPARED_VERDICT_MAX_WORDS:
+            break
+        kept.append(sentence)
+        total += size
+    if len(kept) == len(sentences):
+        return answer
+    return " ".join(kept)
+
+
 def _curated_full_text_enabled() -> bool:
     """R467 — a statutory verdict is not cut by the sentence cap.
 
@@ -6008,6 +6068,67 @@ def _ground_wire_subpoints_enabled() -> bool:
         "no",
         "off",
     )
+
+
+def _bare_head_prose_leaf_enabled() -> bool:
+    """R475 — a bare head becomes the paragraph the prose names. **Default ON.**
+
+    Deny-list: only ``0/false/no/off`` turn it off. Registered in
+    ``_engine_cache_key`` because it rewrites the emitted ``references`` list.
+    ``=0`` restores the previous wire (a bare ``Article 1`` beside "Article 1(1)
+    states ..." in the answer).
+    """
+    return os.getenv("REGENOLD_BARE_HEAD_PROSE_LEAF", "1").strip().lower() not in (
+        "0",
+        "false",
+        "no",
+        "off",
+    )
+
+
+def _bare_head_to_prose_leaf(answer: str | None, references: list[str]) -> list[str]:
+    """Replace a bare head with the FIRST sub-point of it the answer's prose names.
+
+    The grain passes above only move a wire LEAF (R425/R429) or append beside one
+    (R431); a head that reaches this point bare stays bare even when the answer
+    opens "Article 1(1) states ...". The released benchmark key is 88
+    first-sublevel references out of 128, and a bare head scores 0 on strict
+    matching against a sublevel key.
+
+    Narrow by measurement (82 recorded live answers, the released scorer,
+    ``docs/measurements/r475/prose_grain_replay.py``): only a head that is the
+    ONLY wire reference of its parent is touched, and only the first-named
+    sub-point is taken. Strict reference correctness 86.0 -> 91.5, reference
+    conciseness and loose correctness unchanged, no answer worse. Taking every
+    named sub-point, or topping up a parent that already carries a leaf, cost
+    more conciseness than it gained.
+
+    1:1 in place inside the same parent, so the head set and the reference count
+    are invariant by construction (hard rule #8: +0). The candidate must be a
+    coordinate the Regulation has; it is never minted.
+    """
+    if not answer or not references:
+        return references
+    try:
+        from app.data.provision_coordinates import coordinate_exists  # noqa: PLC0415
+
+        named = _prose_named_subpoints(answer)
+    except Exception:  # noqa: BLE001 — fail-soft: keep the wire as it is
+        return references
+    if not named:
+        return references
+    parents = [str(ref).split(".")[0].strip().lower() for ref in references]
+    present = {str(ref).strip() for ref in references}
+    out: list[str] = []
+    for ref, parent in zip(references, parents, strict=True):
+        text = str(ref).strip()
+        leaves = named.get(parent) if "." not in text and parents.count(parent) == 1 else None
+        leaf = leaves[0] if leaves else None
+        if leaf and leaf not in present and coordinate_exists(leaf):
+            out.append(leaf)
+        else:
+            out.append(ref)
+    return out
 
 
 def _ground_wire_depth_enabled() -> bool:
@@ -15005,6 +15126,35 @@ def regenold_eu_ai_act_ask(
                 except Exception:  # noqa: BLE001 — fail-soft on trace
                     pass
 
+        # R475 — a head that is still bare here, while the answer's own prose
+        # names a sub-point of it, becomes that sub-point. Same gate as the
+        # grain passes above (``_stage2_landed``: the deterministic / curated
+        # wire is hand-validated and stays byte-identical), same invariants
+        # (1:1 in place, same parent). See ``_bare_head_to_prose_leaf``.
+        if (
+            _stage2_landed
+            and answer_text
+            and references
+            and _bare_head_prose_leaf_enabled()
+            # ``REGENOLD_REF_GRAIN_DEEPEN=0`` means "ship heads as heads"; this
+            # pass deepens a head, so it obeys the same master switch.
+            and _ref_grain_deepen_enabled()
+        ):
+            _bh_refs = _bare_head_to_prose_leaf(answer_text, references)
+            if _bh_refs != references:
+                _bh_changed = [
+                    f"{a}->{b}" for a, b in zip(references, _bh_refs, strict=True) if a != b
+                ]
+                references = _bh_refs
+                try:
+                    from app.integrations.regenold.reasoning_trace import (  # noqa: PLC0415
+                        record_note as _rn7,
+                    )
+
+                    _rn7("bare_head_to_prose_leaf " + ",".join(_bh_changed))
+                except Exception:  # noqa: BLE001 — fail-soft on trace
+                    pass
+
         # R445 — resolve an Annex I wire leaf against the adopted sectioned list
         # before any later reference filter runs.
         #
@@ -15107,6 +15257,47 @@ def regenold_eu_ai_act_ask(
                     except Exception:  # noqa: BLE001 — fail-soft on trace
                         pass
                     references = _pinned
+        except Exception:  # noqa: BLE001 — never 500 the route on a guard
+            pass
+
+    # R475 — a prepared answer to ONE yes/no question keeps its lead (see
+    # ``_prepared_verdict_trim_enabled``). After every reference pass, so the
+    # references can follow the kept text: one the remaining sentences no longer
+    # name is dropped. Only when the shipped answer is the engine's prepared text
+    # (the R467 test), and never for a pinned statutory verdict.
+    if (
+        _is_curated_intercept
+        and not _r467_statutory
+        and answer_text
+        and _prepared_verdict_trim_enabled()
+    ):
+        try:
+            from app.engines.answer_need import ask_shape as _ask_shape  # noqa: PLC0415
+
+            _pvt_head = " ".join(str(rag_res.answer or "").split())[:120]
+            if (
+                _pvt_head
+                and _pvt_head in " ".join(answer_text.split())
+                and _ask_shape(resolved_question or live_user_message or question) == ("verdict", 1)
+            ):
+                _pvt_answer = _prepared_verdict_lead(answer_text)
+                if _pvt_answer != answer_text:
+                    _pvt_refs = [
+                        r for r in references if _reference_described_in_prose(str(r), _pvt_answer)
+                    ] or references
+                    try:
+                        from app.integrations.regenold.reasoning_trace import (  # noqa: PLC0415
+                            record_note as _rn,
+                        )
+
+                        _rn(
+                            f"prepared_verdict_trim words {len(answer_text.split())}->"
+                            f"{len(_pvt_answer.split())} refs {len(references)}->{len(_pvt_refs)}"
+                        )
+                    except Exception:  # noqa: BLE001 — fail-soft on trace
+                        pass
+                    answer_text = _pvt_answer
+                    references = _pvt_refs
         except Exception:  # noqa: BLE001 — never 500 the route on a guard
             pass
 

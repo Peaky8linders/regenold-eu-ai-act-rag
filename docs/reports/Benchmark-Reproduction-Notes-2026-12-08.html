@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>EU AI Act Q&amp;A Benchmark: reproduction notes</title>
+<style>
+  :root{
+    --bg:#fbfaf9; --fg:#1c1a18; --muted:#6b645d; --line:#e2ddd7; --card:#ffffff;
+    --ok:#1a7f52; --ok-bg:#eaf6f0; --ok-line:#b6e0cb;
+    --bad:#a8341f; --bad-bg:#fbeeea; --bad-line:#f0cec4;
+    --note:#7a5c12; --note-bg:#fdf6e3; --note-line:#ecd9a3;
+    --accent:#2b5c8a; --accent-bg:#eef4fa; --accent-line:#c2d8ea;
+    --mono:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,monospace;
+  }
+  @media (prefers-color-scheme:dark){
+    :root:not([data-theme="light"]){
+      --bg:#16151a; --fg:#eceaf0; --muted:#a09aa8; --line:#33303a; --card:#1e1d23;
+      --ok:#5fd39b; --ok-bg:#12261d; --ok-line:#2a5a42;
+      --bad:#f0907a; --bad-bg:#2a1714; --bad-line:#5e2f26;
+      --note:#e0bd6a; --note-bg:#282010; --note-line:#5a4a24;
+      --accent:#8ab6de; --accent-bg:#152230; --accent-line:#2e4a63;
+    }
+  }
+  :root[data-theme="dark"]{
+    --bg:#16151a; --fg:#eceaf0; --muted:#a09aa8; --line:#33303a; --card:#1e1d23;
+    --ok:#5fd39b; --ok-bg:#12261d; --ok-line:#2a5a42;
+    --bad:#f0907a; --bad-bg:#2a1714; --bad-line:#5e2f26;
+    --note:#e0bd6a; --note-bg:#282010; --note-line:#5a4a24;
+    --accent:#8ab6de; --accent-bg:#152230; --accent-line:#2e4a63;
+  }
+  *{box-sizing:border-box}
+  body{background:var(--bg);color:var(--fg);margin:0;
+    font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    font-size:15px;line-height:1.6;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:none;margin:0;padding:2.5rem 2rem 5rem}
+  h1{font-size:1.75rem;line-height:1.25;margin:.2rem 0 .5rem;letter-spacing:-.02em}
+  h2{font-size:1.15rem;margin:2.75rem 0 .75rem;letter-spacing:-.01em}
+  h3{font-size:1rem;margin:0}
+  h3.sub{margin:1.2rem 0 .2rem}
+  p{margin:.6rem 0}
+  .lede{color:var(--muted);font-size:1rem;margin:.35rem 0 0}
+  header{border-bottom:1px solid var(--line);padding-bottom:1.25rem;margin-bottom:1.25rem}
+  .scores{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:1.1rem}
+  .score{flex:1 1 9rem;border:1px solid var(--line);border-radius:.7rem;padding:.75rem .9rem;background:var(--card)}
+  .score .lab{font-size:.68rem;text-transform:uppercase;letter-spacing:.07em;color:var(--muted);font-weight:700}
+  .score .val{font-size:1.3rem;font-weight:700;margin-top:.15rem;font-variant-numeric:tabular-nums}
+  .score .sub2{font-size:.78rem;color:var(--muted);margin-top:.1rem}
+  .val.ok{color:var(--ok)}
+  table{width:100%;border-collapse:collapse;font-size:.85rem;margin:.5rem 0 0}
+  th,td{text-align:left;padding:.5rem .6rem;border-bottom:1px solid var(--line);vertical-align:top}
+  th{font-size:.7rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);font-weight:700}
+  td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+  td.num .hand{color:var(--muted)}
+  tr.legend td{font-size:.7rem;color:var(--muted);padding-top:.2rem;padding-bottom:.2rem}
+  td.ok{color:var(--ok);font-weight:700;white-space:nowrap}
+  td.nw{white-space:nowrap}
+  .scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+  ol.steps,ul.steps{margin:.5rem 0 0;padding-left:1.3rem} ol.steps li,ul.steps li{margin:.4rem 0}
+  .part{font-size:1.05rem;margin:1.6rem 0 .9rem;color:var(--accent);text-transform:uppercase;letter-spacing:.05em}
+  .case{border:1px solid var(--line);border-radius:.9rem;background:var(--card);padding:1.4rem;margin:1.1rem 0}
+  .case-head{display:flex;flex-wrap:wrap;gap:.6rem;align-items:baseline;justify-content:space-between;
+    border-bottom:1px solid var(--line);padding-bottom:.8rem;margin-bottom:1rem}
+  .tag{font-family:var(--mono);font-size:.7rem;font-weight:700;padding:.15rem .5rem;border-radius:.35rem;
+    border:1px solid var(--accent-line);background:var(--accent-bg);color:var(--accent)}
+  .pill{font-size:.75rem;font-weight:700;padding:.2rem .6rem;border-radius:999px;white-space:nowrap}
+  .pill.ok{color:var(--ok);background:var(--ok-bg);border:1px solid var(--ok-line)}
+  .pill.bad{color:var(--bad);background:var(--bad-bg);border:1px solid var(--bad-line)}
+  .pill.warn{color:var(--note);background:var(--note-bg);border:1px solid var(--note-line)}
+  .pills{display:flex;flex-wrap:wrap;gap:.4rem;align-items:center}
+  .q{font-weight:600;margin:0 0 .9rem}
+  .cols{display:grid;grid-template-columns:1fr;gap:.9rem}
+  @media(min-width:48rem){.cols{grid-template-columns:1fr 1fr}}
+  .panel{border-radius:.6rem;padding:.85rem 1rem;font-size:.83rem}
+  .panel.before{border:1px solid var(--bad-line);background:var(--bad-bg)}
+  .panel.after{border:1px solid var(--ok-line);background:var(--ok-bg)}
+  .panel .hd{font-weight:700;font-size:.75rem;text-transform:uppercase;letter-spacing:.06em;margin-bottom:.5rem}
+  .panel.before .hd{color:var(--bad)} .panel.after .hd{color:var(--ok)}
+  .answer{border:1px solid var(--line);border-radius:.6rem;background:var(--card);
+    padding:.9rem 1rem;font-size:.82rem;line-height:1.62;margin:.35rem 0 0}
+  .meta{font-family:var(--mono);font-size:.72rem;color:var(--muted);margin-top:.45rem;
+    display:flex;flex-wrap:wrap;gap:.3rem .8rem;align-items:baseline;padding-top:.35rem;border-top:1px dashed var(--line)}
+  .meta strong{font-family:inherit;font-weight:700;color:var(--fg);text-transform:uppercase;font-size:.65rem;letter-spacing:.04em;margin-right:.2rem}
+  .refs{font-family:var(--mono);font-size:.72rem;color:var(--fg)}
+  .req{font-family:var(--mono);font-size:.72rem;color:var(--accent)}
+  .pt{margin:.5rem 0;line-height:1.5}
+  .pt b{font-weight:600}
+  .tg{display:inline-block;font-family:var(--mono);font-size:.58rem;font-weight:700;letter-spacing:.03em;
+    padding:.05rem .32rem;border-radius:.25rem;margin-right:.35rem;vertical-align:.08em}
+  .tg.def{color:var(--bad);border:1px solid var(--bad-line);background:var(--card)}
+  .tg.prc{color:var(--note);border:1px solid var(--note-line);background:var(--card)}
+  .tg.part{color:var(--note);border:1px solid var(--note-line);background:var(--card)}
+  .tg.met{color:var(--ok);border:1px solid var(--ok-line);background:var(--card)}
+  .tg.fix{color:var(--ok);border:1px solid var(--ok-line);background:var(--card)}
+  .tg.rem{color:var(--ok);border:1px dashed var(--ok);background:var(--card)}
+  ul.steps ul{margin:.3rem 0 .2rem;padding-left:1.1rem;list-style:circle} ul.steps ul li{margin:.25rem 0}
+  .remark{color:var(--muted);font-style:italic;font-size:.8rem;display:block;margin-top:.15rem}
+  .remark.quote{font-style:normal;color:var(--fg)}
+  .note{font-size:.8rem;color:var(--muted);margin:.8rem 0 0;padding-top:.6rem;border-top:1px dashed var(--line)}
+  .note strong{color:var(--fg)}
+  .update{border:1px solid var(--accent-line);background:var(--accent-bg);border-radius:.9rem;padding:1.1rem 1.25rem;margin:1.3rem 0}
+  .update h2{margin:0 0 .6rem}
+  .update table{background:var(--card);border-radius:.5rem}
+  .update h3.sub{margin:1.1rem 0 .2rem}
+  @page{size:A4;margin:13mm 12mm 15mm;
+    @bottom-left{content:"Antifragile AI \00B7  EU AI Act Q&A Benchmark \00B7  reproduction notes \00B7  8 December 2026";font:7.5pt "Segoe UI",Arial,sans-serif;color:#6b645d}
+    @bottom-right{content:"Page " counter(page) " of " counter(pages);font:7.5pt "Segoe UI",Arial,sans-serif;color:#6b645d}}
+  @media print{
+    html{font-size:11.5px;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+    body{font-size:11.5px;background:#fff}
+    .wrap{padding:0}
+    header{padding-bottom:.9rem;margin-bottom:.9rem}
+    .cols{grid-template-columns:1fr 1fr;gap:.6rem}
+    thead{display:table-header-group}
+    tr,.panel,.case-head,.score{break-inside:avoid}
+    h2,h3,.case-head,.q,.part{break-after:avoid}
+    .case{break-before:page;break-inside:auto;-webkit-box-decoration-break:clone;box-decoration-break:clone;padding:1rem;margin:0}
+    .part + .case{break-before:auto}
+    .update{break-inside:auto;padding:.8rem 1rem;margin:.9rem 0}
+    h2.sec-method,h2.sec-open{break-before:page;margin-top:0!important}
+    h2.sec-cards + .part{margin-top:.4rem}
+    #part-4b{break-before:page;margin-top:0!important}
+    .panel{padding:.6rem .75rem}
+    .answer{padding:.55rem .7rem;line-height:1.5}
+    .pt{margin:.35rem 0}
+    h2{margin-top:1.6rem}
+    th,td{padding:.32rem .5rem}
+  }
+
+  table.obs th:nth-child(1){width:3%} table.obs th:nth-child(2){width:37%} table.obs th:nth-child(3){width:30%}
+  .panel.src{border:1px solid var(--accent-line);background:var(--accent-bg)} .panel.src .hd{color:var(--accent)}
+  code{font-family:ui-monospace,Consolas,monospace;font-size:.92em}
+  @media print{.case{break-before:auto;break-inside:auto;margin:.5rem 0;padding:.7rem .8rem} .panel,.pt,ul.steps li,tr{break-inside:avoid} h2{margin-top:1rem} ul.steps li{margin:.2rem 0} h2.sec-answers{break-before:page;margin-top:0}}
+</style></head>
+<body><div class="wrap">
+<header>
+  <h1>EU AI Act Q&amp;A Benchmark: reproduction notes</h1>
+  <p>We ran the released harness against our system on a seven-row sample in both modes, with a stand-in judge, and read the paper against the released code and data. The runner works as documented and the released tests pass (46). The twelve observations below are offered for the benchmark's users and for a next edition. Each can be reproduced from the released repository and the paper, except observation 10, which uses our individual report. Observations 1 to 7 bear on the scores; 8 to 12 are editorial or about design.</p>
+</header>
+<h2>Observations</h2>
+<div class="scroll"><table class="obs">
+  <thead><tr><th class="num">#</th><th>Observation</th><th>Effect</th><th>Suggested change</th></tr></thead>
+  <tbody><tr><td class="num">1</td><td>A criterion that contains a paragraph number is split in two</td><td>Row 61 is judged on four criteria where three were written; the corpus total reads 288 for 287.</td><td>Split only on markers at the start of the text or after a space.</td></tr><tr><td class="num">2</td><td>Row 14 expects Article 50.4 where its reference answer follows Article 50(5)</td><td>An answer citing Article 50.1 scores 50 on strict reference correctness for the row, and citing Article 50.5 as well is charged as an extra. Loose is unaffected.</td><td>Replace Article 50.4 with Article 50.5 in the key, or drop Article 50.4.</td></tr><tr><td class="num">3</td><td>The legal version reaches neither the system nor the judge</td><td>An answer on the amended text is marked against criteria written on the earlier one; the released prompts do not say which text applies.</td><td>State the scope date in the prompts and record it with the run.</td></tr><tr><td class="num">4</td><td>The judge&#x27;s reply is not checked against the list of criteria</td><td>A shorter list stops the run; a longer one changes the denominator.</td><td>Require exactly one result per criterion.</td></tr><tr><td class="num">5</td><td>The three example questions given to contestants are scored items</td><td>Rows 0 and 88 were given to contestants word for word, and row 73 in a shorter form.</td><td>Say so in the paper, or report the challenge figures without the three rows.</td></tr><tr><td class="num">6</td><td>Some reference answers are too short to anchor conciseness</td><td>11 reference answers have 12 words or fewer; row 88&#x27;s omits one of its own criteria.</td><td>Review the shortest reference answers against their criteria.</td></tr><tr><td class="num">7</td><td>Criteria on two rows admit one reading where the text of the Act supports a second</td><td>Rows 74 and 78 can mark down an answer that states a condition found in the Act.</td><td>Review the two criteria against Articles 20 and 50(4).</td></tr><tr><td class="num">8</td><td>The judge prompt in the code is not the one printed in Appendix A</td><td>It is unclear which wording produced the published scores.</td><td>Align the two, or say which was used.</td></tr><tr><td class="num">9</td><td>The paper&#x27;s text and its tables disagree in at least three places</td><td>Our easy-mode rank, the denominators around Tables 6 and 7, and the reference separator.</td><td>Correct the text.</td></tr><tr><td class="num">10</td><td>Our reference scores differ between the individual report and Table 3</td><td>Three reference metrics moved; the other five are identical.</td><td>Note the revision, if there was one.</td></tr><tr><td class="num">11</td><td>Strict reference matching accepts any sub-point under an expected head</td><td>40 of the 128 expected references are bare heads; a sub-point with no bearing on the question scores as correct.</td><td>Name the limitation, or key the sub-point where the answer depends on it.</td></tr><tr><td class="num">12</td><td>Three details that affect reproducibility</td><td>A wrong path in the README, model metadata fetched at import, and no code or prompt version in the run record.</td><td>Small fixes to the README and the run record.</td></tr></tbody>
+</table></div>
+<p class="fine">Sources: the released repository at commit <code>033e98f</code>, the paper (arXiv:2611.04546v1) and Regulation (EU) 2024/1689 of 13 June 2024, "interpreted against the state of affairs as of 1 May 2026" as the paper puts it. Quotations are verbatim; rows are numbered from 0 as in the runner. The numbers were recomputed by the script that builds this note, which stops if one of them no longer holds.</p>
+
+<h2 class="sec-answers">Observations that bear on the scores</h2>
+<div class="case"><div class="case-head"><h3>1. A criterion that contains a paragraph number is split in two</h3><span class="pill warn">bears on scores</span></div>
+<p>The runner extracts criteria by splitting on every parenthesised number. A criterion that cites a paragraph in that form is therefore cut at the citation.</p>
+<div class="cols">
+<div class="panel src"><div class="hd">Row 61, as written (3 criteria)</div><div class="answer">(1) Not make system available to market (2) If already on market: corrective action/withdrawal/recall (3) If risk as per Art 79(1): immediately inform provider or importer and competent authorities</div></div>
+<div class="panel before"><div class="hd">Row 61, as sent to the judge (4 criteria)</div><div class="answer">1. Not make system available to market<br>2. If already on market: corrective action/withdrawal/recall<br>3. If risk as per Art 79<br>4. immediately inform provider or importer and competent authorities</div></div>
+</div>
+<p>The third criterion is counted twice and one half of it is a fragment. Across the workbook the runner counts 288 criteria where 287 were written. The mean for Medium questions in Table 4 (2.76) is this count; the written criteria give 2.74. The released tests have no case for it: they run the parser only on the first three rows, none of which has a parenthesised number inside a criterion.</p><p class="note"><strong>Reproduce:</strong> call <code>extract_numbered_correctness_criteria</code> on row 61 of the workbook.</p></div><div class="case"><div class="case-head"><h3>2. Row 14 expects Article 50.4 where its reference answer follows Article 50(5)</h3><span class="pill warn">bears on scores</span></div>
+<p class="q">What obligations, if any, does the EU AI Act set in place for AI systems that interact directly with natural persons? What exceptions, if any, apply?</p>
+<div class="cols">
+<div class="panel src"><div class="hd">Row 14, reference answer (expected: Article 50.1; Article 50.4)</div><div class="answer">Natural persons should be informed that they are interacting with an AI system <mark class="ev">at the latest at the time of first interaction or exposure, in a clear and distinguishable manner (also conforming to accessibility requirements)</mark>, unless this is obvious from the point of view of a natural person who is reasonably well-informed, observant and circumspect taking into account the circumstances and the context of use. This obligation does not apply to AI systems authorized by law to detect, prevent, investigate or prosecute criminal offences,  subject to appropriate safeguards for the rights and freedoms of third parties, unless those systems are available for the public to report a criminal offence.</div></div>
+<div class="panel after"><div class="hd">Article 50(5)</div><div class="answer">The information referred to in paragraphs 1 to 4 shall be provided to the natural persons concerned in a clear and distinguishable manner at the latest at the time of the first interaction or exposure. The information shall conform to the applicable accessibility requirements.</div></div>
+</div>
+<p>The marked passage of the reference answer follows Article 50(5). Article 50(4), the expected reference, opens: "Deployers of an AI system that generates or manipulates image, audio or video content constituting a deep fake, shall disclose that the content has been artificially generated or manipulated." Table 7 lists this row first: at least one expected reference is missed in 16 of 16 system configurations. Under the released scorer an answer citing Article 50.1 alone scores 50 on strict reference correctness for the row, and one that also cites Article 50.5 still scores 50 and drops to 66.7 on reference conciseness. A word-overlap screen of the 88 first-sublevel keys against their reference answers singles out this row. It is a screen, not a review of every key.</p><p class="note"><strong>Reproduce:</strong> compare the reference answer of row 14 with Article 50(4) and 50(5).</p></div><div class="case"><div class="case-head"><h3>3. The legal version reaches neither the system nor the judge</h3><span class="pill warn">bears on scores</span></div>
+<p>The paper fixes the scope: the Regulation is "interpreted against the state of affairs as of 1 May 2026", and the AI Omnibus, "which entered into force on July 27, 2026", is out of scope. The workbook carries a column for the regulation and its version (108 rows read "AI Act (2024/1689, 13 June 2024)"). The runner passes that value to the judge prompt, but the prompt has no placeholder for it, so it has no effect. None of the three prompts (correctness judge, tone judge, baseline) names a date, and the question is sent to the system on its own.</p>
+<p>The README and the paper state the scope; the released prompts do not. A system evaluated with the released code today, the web-search baseline included, is not told which text to answer on. The effect is on the system side: the judge applies the criteria as written.</p><p class="note"><strong>Reproduce:</strong> render <code>JUDGE_SYSTEM_CORRECTNESS.format(regulation_name=...)</code>; the argument does not appear in the result.</p></div><div class="case"><div class="case-head"><h3>4. The judge&#x27;s reply is not checked against the list of criteria</h3><span class="pill warn">bears on scores</span></div>
+<p>The runner reads the judge's verdicts by position. With two criteria sent:</p>
+<ul class="steps">
+<li>a reply with one verdict raises an <code>IndexError</code> and the run stops, because no row has error handling (completed rows stay saved and a rerun resumes);</li>
+<li>a reply with three verdicts (two passed, one failed) is accepted, and loose correctness for the row reads 66.7 where both written criteria passed.</li>
+</ul>
+<p>The summary script counts whatever the judge returned, so the denominator of answer correctness is set by the judge's reply and not by the workbook.</p><p class="note"><strong>Reproduce:</strong> call <code>evaluate_row</code> with a judge stub that returns one, then three, verdicts for two criteria.</p></div><div class="case"><div class="case-head"><h3>5. The three example questions given to contestants are scored items</h3><span class="pill warn">bears on scores</span></div>
+<p>Section 4 states: "No benchmark items were provided and contestants were not informed of one another." The conclusion repeats that the challenge ran "without having access to the questions beforehand". Appendix D lists the three example questions shared with contestants. All three are in the scored workbook, two of them word for word:</p>
+<ul class="steps"><li>Row 0: Does the technical documentation of a high-risk AI system require to provide specifications regarding the required hardware?</li><li>Row 88: Is an AI that transcribes doctor–patient conversations prohibited? Or is it high-risk as per the use cases of Annex III of the AI Act?</li>
+<li>Row 73 is the example "Are AI systems intended for emotion recognition from biometric data always prohibited?" with a lead-in clause and a second sentence added: Under the EU AI Act (Regulation (EU) 2024/1689), are AI systems intended for emotion recognition from biometric data always prohibited? If not, in which contexts are they prohibited, what exception applies, and how are they classified when not prohibited?</li></ul>
+<p>The paper discloses the three examples; it does not say that they are scored items.</p><p class="note"><strong>Reproduce:</strong> search the workbook for the three questions of Appendix D.</p></div><div class="case"><div class="case-head"><h3>6. Some reference answers are too short to anchor conciseness</h3><span class="pill warn">bears on scores</span></div>
+<p>Answer conciseness compares each answer with the length of the reference answer. The reference answers have a median of 52.5 words, and 11 of them have 12 words or fewer. Two examples:</p>
+<div class="cols">
+<div class="panel src"><div class="hd">Row 92, reference answer (2 words)</div><div class="answer">Yes, high-risk.</div></div>
+<div class="panel src"><div class="hd">Row 88, reference answer (4 words)</div><div class="answer">It is not prohibited.</div></div>
+</div>
+<p>Row 88 has three criteria. The second is "Not high risk per Annex III (no such use case)". The reference answer does not address it, so an answer that addresses the second criterion in a sentence of its own is longer than the reference and is marked down for it. We ran the workbook's own reference answers through the runner on seven rows: row 88's reference answer failed its second criterion in three of three judgements (judge: Claude Sonnet 5.5, standing in for GPT-5.4).</p>
+<p>Row 88 also carries the workbook's only optional criterion ("Optional - ignore if not mentioned"), which both correctness metrics count like the others.</p><p class="note"><strong>Reproduce:</strong> count the words of the <code>Answer</code> column; pass the workbook's answers to the runner as the method.</p></div><div class="case"><div class="case-head"><h3>7. Criteria on two rows admit one reading where the text of the Act supports a second</h3><span class="pill warn">bears on scores</span></div>
+<p>The paper notes that the two Annex III questions at the top of Table 6 "may partly reflect the annotator&#x27;s preference". On two further rows an answer that states a condition found in the Act is marked down.</p>
+<p><strong>Row 78.</strong> The criteria are "The provider must do both" and "Both must be done immediately"; the expected reference is Article 20.2 alone. Under Article 20(2), where the system presents a risk within the meaning of Article 79(1) and the provider becomes aware of it, the provider must "immediately investigate the causes" and inform the market surveillance authorities, including of "any relevant corrective action taken". The express duty to "immediately take the necessary corrective actions" is in Article 20(1), for providers "which consider or have reason to consider" that the system "is not in conformity with this Regulation". The two will often coincide, and Article 20(2) itself refers to "the non-compliance"; but Article 82(1) provides for a system that "complies with this Regulation" and "nevertheless presents a risk". An answer that ties immediate corrective action to non-conformity therefore has support in the text, and the criterion does not admit it. Table 6 quotes the best-scoring system failing this row with: "Immediate corrective action is separately triggered only where the system is considered non-compliant." If "both" is intended, Article 20.1 would belong in the key.</p>
+<p><strong>Row 74.</strong> The second criterion is "Still required: other form of disclosure that such content exist (must be unambiguous in the answer)". Article 50(4) places the disclosure duty on "Deployers of an AI system that generates or manipulates image, audio or video content constituting a deep fake"; for an evidently artistic work it is "limited to disclosure of the existence of such generated or manipulated content". The question does not say that the audio is a deep fake, and neither the reference answer nor the criterion mentions the condition. An answer that makes the remaining duty conditional on it can be judged ambiguous: ours was, in six of six judgements by the stand-in judge, on an answer that also raised who counts as a deployer. The provider's machine-readable marking duty in Article 50(2) is separate and is not what the criterion tests.</p><p class="note"><strong>Reproduce:</strong> read rows 74 and 78 against Articles 20(1), 20(2) and 50(4).</p></div>
+<h2>Paper, code and design</h2>
+<div class="case"><div class="case-head"><h3>8. The judge prompt in the code is not the one printed in Appendix A</h3><span class="pill ok">editorial</span></div>
+<p>Appendix A prints the correctness prompt with the word "aspect": "Provide a consideration/reasoning about each correctness aspect and, afterwards, mark each with pass/fail." The released code says "criterion" and "criteria" in the same sentences, and heads the list <code># Correctness criteria:</code> where the paper prints <code># Correctness aspects:</code>. In the code the four instructions are also joined without line breaks ("pass/fail.- Evaluate the substance"). The tone prompt and the baseline prompt match the paper.</p><p class="note"><strong>Reproduce:</strong> compare <code>JUDGE_SYSTEM_CORRECTNESS</code> with Appendix A.</p></div><div class="case"><div class="case-head"><h3>9. The paper&#x27;s text and its tables disagree in at least three places</h3><span class="pill ok">editorial</span></div>
+<ul class="steps">
+<li>Section 5 says "Antifragile AI ranked fourth in easy mode". The geometric mean of our Table 3 row places us fifth of eight systems in easy mode (Pharos Labs 91.7, Ansvar AI 86.6, gpt-5.5 + rag 84.2, gpt-5.5 + web search 82.6, Antifragile AI 75.8), and third of the five contestants.</li>
+<li>The text introducing Table 6 counts "out of 42 judgments (seven systems"; the table counts out of 48, for eight systems. The text introducing Table 7 gives 14 answers per question; the table counts out of 16.</li>
+<li>Section 3.2 describes "a comma-separated list of Articles or Annexes". The workbook, Table 1 and the runner use semicolons.</li>
+</ul><p class="note"><strong>Reproduce:</strong> apply the summary script's overall formula to the rows of Table 3.</p></div><div class="case"><div class="case-head"><h3>10. Our reference scores differ between the individual report and Table 3</h3><span class="pill ok">editorial</span></div>
+<p>Our individual report of 25 August 2026 and Table 3 agree to one decimal on answer correctness (loose and strict), answer conciseness, tone and speed, in both modes. The three reference metrics differ:</p>
+<div class="scroll"><table><thead><tr><th>Metric</th><th class="num">Easy, report</th><th class="num">Easy, Table 3</th><th class="num">Hard, report</th><th class="num">Hard, Table 3</th></tr></thead><tbody>
+<tr><td>Reference correctness, loose</td><td class="num">89.4</td><td class="num">92.4</td><td class="num">89.5</td><td class="num">92.6</td></tr><tr><td>Reference correctness, strict</td><td class="num">68.3</td><td class="num">70.8</td><td class="num">70.7</td><td class="num">72.2</td></tr><tr><td>Reference conciseness</td><td class="num">50.4</td><td class="num">50.9</td><td class="num">49.8</td><td class="num">49.9</td></tr>
+</tbody></table></div>
+<p>The two baselines shown in our report moved in the same way: their other five metrics are identical and loose reference correctness is about three points higher in Table 3. This is consistent with a change to the reference scoring or to the expected references between the report and the paper, which the paper does not mention.</p><p class="note"><strong>Reproduce:</strong> compare the individual report with our row of Table 3.</p></div><div class="case"><div class="case-head"><h3>11. Strict reference matching accepts any sub-point under an expected head</h3><span class="pill ok">design remark</span></div>
+<p>The paper states the rule: "If an expected reference has only a top-level and the expected reference matches it, but includes a sublevel, then strict matching succeeds". 40 of the 128 expected references are bare Articles or Annexes, so for those keys strict and loose matching coincide. Row 88 expects <code>Article 5; Annex III</code>. An answer that cites <code>Annex III.5.d</code> (emergency calls, dispatch and emergency patient triage) and <code>Article 5.1.d</code> (predicting a person's risk of offending solely from profiling), neither of which concerns transcription, receives full strict credit and no penalty for extra references; our own system has cited both, alongside other references.</p>
+<p>The treatment of extras is also asymmetric. Citing <code>Annex III</code> and <code>Annex III.5</code> when <code>Annex III</code> is expected halves reference conciseness for the row. Citing <code>Article 6</code> and <code>Article 6.1</code> when <code>Article 6.1</code> is expected costs nothing.</p><p class="note"><strong>Reproduce:</strong> call <code>compute_ref_scores</code> with the reference lists above.</p></div><div class="case"><div class="case-head"><h3>12. Three details that affect reproducibility</h3><span class="pill ok">design remark</span></div>
+<ul class="steps">
+<li>The README gives the workbook's path as <code>data/2026-05-11-regenold_challenge_v01_01.xlsx</code>; the file is in <code>data/ai_act/</code>.</li>
+<li>The model library is pinned, but at import it downloads its model metadata from the main branch of its repository unless <code>LITELLM_LOCAL_MODEL_COST_MAP</code> is set, so the pin does not fix that input.</li>
+<li>The run record stores the judge model, the judge settings and the data hashes. It does not store the version of the code or of the prompts, and the runner sends no reasoning setting to the judge, so the provider's default applies unrecorded. A resumed file can mix rows produced by different versions.</li>
+</ul><p class="note"><strong>Reproduce:</strong> read the README, <code>litellm.model_cost_map_url</code> and the <code>run_config</code> block of the runner.</p></div>
+<h2>Limits of this note</h2>
+<ul class="steps">
+<li>This is not an audit of all 110 keys and criteria. Observations 2 and 7 come from targeted checks; other rows may deserve the same reading.</li>
+<li>The readings of Articles 20 and 50 in observation 7 are ours.</li>
+<li>Two statements rest on judged runs: the reference answer of row 88 in observation 6 and our answer to row 74 in observation 7. The judge was Claude Sonnet 5.5, not GPT-5.4, on seven rows; its prompt carried an added instruction to reply in JSON and the temperature setting was not applied. Observation 10 uses our individual report. The rest is deterministic.</li>
+</ul>
+<h2>Three questions</h2>
+<ul class="steps">
+<li>Which wording of the correctness prompt produced the published scores: Appendix A's or the released code's?</li>
+<li>Were the reference scoring or the expected references revised between the individual reports and the paper? If so, could contestants receive their per-question reference results under the published version?</li>
+<li>If the authors agree that row 14's key should read Article 50.1; Article 50.5, will the published reference scores be recomputed?</li>
+</ul>
+
+<p class="fine">Antifragile AI, 8 December 2026.</p>
+</div></body></html>
