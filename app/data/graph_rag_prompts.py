@@ -1350,6 +1350,39 @@ _ACT_TERMS_MARKING_CLAUSE = (
 )
 
 
+#: R475 — "logs". Keeping logs is a duty the Act attaches to HIGH-RISK AI systems:
+#: the deployer's under Article 26(6), the provider's under Article 19, and the design
+#: requirement of Article 12. Asked whether logs must be kept for a use that is not
+#: high-risk, Stage-2 either cited Article 26(6) as if it applied anyway (released row
+#: 87) or concluded "no log-keeping duty" without saying the duty exists only for
+#: high-risk systems (row 89): 3 of the 6 criteria of those two rows failed, in both
+#: arms of both held-out runs (``docs/measurements/r475``).
+_ACT_TERMS_LOGS_RE = re.compile(r"\b(?:logs?|log-keeping|logging)\b", re.IGNORECASE)
+_ACT_TERMS_LOGS_CLAUSE = (
+    "\n\nACT TERMS: the question speaks of \"{term}\". Answer in the Act's own terms. "
+    "Keeping automatically generated logs is a duty the Act attaches to HIGH-RISK AI "
+    "systems: the deployer keeps them for at least six months under Article 26(6), the "
+    "provider under Article 19, and Article 12 requires that a high-risk AI system can "
+    "record them. The Act lays down no log-keeping duty for an AI system that is not "
+    "high-risk, and the size or systemic-risk classification of a general-purpose AI "
+    "model does not create one for a deployer. Say in one plain sentence that the duty "
+    "to keep logs applies only to high-risk AI systems, then apply it to the case asked "
+    "about. Where the case is a use of a high-risk AI system outside its intended "
+    "purpose, say that Article 26(1) requires use in accordance with the instructions "
+    "for use, that the new use has to be classified on its own, and that whether logs "
+    "must be kept follows that classification."
+)
+
+
+def act_terms_logs_enabled() -> bool:
+    """R475 — see ``_ACT_TERMS_LOGS_RE``. Default ON, deny-list opt-out."""
+    import os
+
+    return os.getenv("REGENOLD_ACT_TERMS_LOGS", "1").strip().lower() not in (
+        "0", "false", "no", "off",
+    )
+
+
 def act_terms_enabled() -> bool:
     """R454 — see ``_ACT_TERMS_MARKING_RE``. Default ON, deny-list opt-out."""
     import os
@@ -1360,7 +1393,8 @@ def act_terms_enabled() -> bool:
 
 
 def act_terms_clause(question: str) -> str:
-    """R454 — the ACT TERMS clause for a live question that uses a marking term.
+    """R454 — the ACT TERMS clause for a live question that uses a marking term
+    (and, R475, for one that speaks of logs: one clause per term).
 
     Reads only the live turn of a flattened conversation, so a marking word in
     history never fires it. Empty when the flag is off or nothing matches.
@@ -1370,10 +1404,14 @@ def act_terms_clause(question: str) -> str:
     live = question or ""
     if "Latest question:" in live:
         live = live.split("Latest question:", 1)[-1]
+    out = ""
     m = _ACT_TERMS_MARKING_RE.search(live)
-    if not m or re.search(r"\bCE[\s-]+mark", live, re.I):
-        return ""
-    return _ACT_TERMS_MARKING_CLAUSE.replace("{term}", m.group(0).lower())
+    if m and not re.search(r"\bCE[\s-]+mark", live, re.I):
+        out += _ACT_TERMS_MARKING_CLAUSE.replace("{term}", m.group(0).lower())
+    logs = _ACT_TERMS_LOGS_RE.search(live) if act_terms_logs_enabled() else None
+    if logs:
+        out += _ACT_TERMS_LOGS_CLAUSE.replace("{term}", logs.group(0).lower())
+    return out
 
 
 #: R456 — the provisions an answer NAMES become its citations (the prose-consistency

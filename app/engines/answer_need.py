@@ -183,7 +183,14 @@ _PROFILE_RELEASED = "released"
 #:
 #:     one yes/no question            n=18  median 1, 16 of 18 have at most 2  -> 30 words
 #:     yes/no with one follow-up      n=19  median 2, 17 of 19 have at most 3  -> 44
-#:     anything else                  n=73  up to 5                             -> 58
+#:     yes/no with two or more        n=10  median 3, up to 5                   -> 44
+#:     an open question               n=63  up to 5                             -> 58
+#:
+#: The fit put the three-part yes/no questions at 58 to cover their four- and
+#: five-criteria rows. Generated at both lengths (nine released questions,
+#: ``targeted_checks.jsonl`` labels ``v3-58`` / ``v3-44``) they passed the same criteria
+#: (96.3 % of criteria, 8 of 9 questions in full) and conciseness rose 50.4 -> 64.5:
+#: their criteria are short verdicts, one per sub-question.
 #:
 #: A list or conditions ask (``asks_list``) gets 30 words more: within every shape its
 #: references are about twice as long (open, one ask: 93.5 against 41 words) and its
@@ -193,14 +200,24 @@ _PROFILE_RELEASED = "released"
 #: question at 18 or more words per criterion. The number of provisions an ask names
 #: is NOT used: it does not predict reference length or criteria count once the shape
 #: is known (r = +0.08 and +0.11).
+#: A list ask that demands the WHOLE list ("list", "enumerate", "all", "every", "each",
+#: "minimum", "at least") gets 60: the eight released questions worded that way have
+#: references of 100 to 177 words (median 140) and 4.25 criteria on average, against 87
+#: words and 3.2 for the other twenty list asks, so 118 words costs conciseness on two
+#: of them only (references of 100 and 117 words).
 #: ``target_table_fit.py`` reproduces the three figures (leave-one-out ranges 24-36,
-#: 36-46, 36-58). Projected on the 110 released reference lengths: conciseness 76.4
-#: against 75.7 for ``released``, with 3 rows under 12 words per criterion against 22.
+#: 36-46, 36-58). Projected on the 110 released reference lengths: conciseness 77.1
+#: against 75.7 for ``released``, with 6 rows under 12 words per criterion against 22
+#: (three of the six are three-part yes/no questions, which passed at this length).
 _PROFILE_SHAPE = "shape"
 _SHAPE_VERDICT_WORDS = 30
 _SHAPE_VERDICT_FOLLOW_UP_WORDS = 44
 _SHAPE_OPEN_WORDS = 58
 _SHAPE_LIST_EXTRA_WORDS = 30
+_SHAPE_WHOLE_LIST_EXTRA_WORDS = 60
+_SHAPE_WHOLE_LIST_RE = re.compile(
+    r"\b(?:list|enumerate|all|every|each|minimum|at\s+least)\b", re.IGNORECASE
+)
 _NON_SHIPPED_PROFILES = (_PROFILE_RELEASED, _PROFILE_SHAPE)
 _RELEASED_YES_NO_WORDS = 34
 _RELEASED_OPEN_WORDS = 55
@@ -331,14 +348,16 @@ def _released_target_words(items: int, is_yes_no: bool, question_marks: int) -> 
     return min(_RELEASED_MAX_WORDS, base + _RELEASED_PER_ITEM_WORDS * (items - 1))
 
 
-def _shape_target_words(lead: str, asks: int, asks_list: bool) -> int:
+def _shape_target_words(lead: str, asks: int, asks_list: bool, whole_list: bool = False) -> int:
     if lead == "verdict" and asks <= 1:
         base = _SHAPE_VERDICT_WORDS
-    elif lead == "verdict" and asks == 2:
+    elif lead == "verdict":
         base = _SHAPE_VERDICT_FOLLOW_UP_WORDS
     else:
         base = _SHAPE_OPEN_WORDS
-    return base + (_SHAPE_LIST_EXTRA_WORDS if asks_list else 0)
+    if not asks_list:
+        return base
+    return base + (_SHAPE_WHOLE_LIST_EXTRA_WORDS if whole_list else _SHAPE_LIST_EXTRA_WORDS)
 
 
 #: R438.1 — the UNSETTLED-POINT bullet, rendered from the ONE shared rule string.
@@ -684,7 +703,7 @@ def answer_need(question: str, references: str = "") -> AnswerNeed:
         if profile in _NON_SHIPPED_PROFILES:
             # R475 — the released references' own lengths; see _TARGET_PROFILE_ENV.
             target_words = (
-                _shape_target_words(lead, asks, asks_list)
+                _shape_target_words(lead, asks, asks_list, bool(_SHAPE_WHOLE_LIST_RE.search(ask)))
                 if profile == _PROFILE_SHAPE
                 else _released_target_words(items, is_yes_no, ask.count("?"))
             )

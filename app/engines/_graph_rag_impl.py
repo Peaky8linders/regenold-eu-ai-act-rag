@@ -8671,6 +8671,121 @@ def _populate_semantic_statements(context: GraphContext, question: str) -> None:
         logger.debug("Failed to populate semantically_relevant_statements: %s", exc)
 
 
+#: R475 — an article that hands its CONTENT to an annex: "the information specified in
+#: Annex IX" (Article 60(4)(c)), "the elements set out in Annex IV". A pointer INTO an
+#: annex ("referred to in point 2 of Annex III") is not a delegation and does not match.
+_DELEGATED_ANNEX_RE = re.compile(
+    r"\b([A-Za-z]+)\s+(?:as\s+)?"
+    r"(?:specified|set\s+out|laid\s+down|listed|referred\s+to|provided\s+for)\s+in\s+"
+    r"Annex\s+([IVX]{1,5})\b"
+)
+#: Only an annex short enough to state whole is inlined. Annexes II, V, VI, IX, XII and
+#: XIII are under this; Annexes I, III, IV, VII, VIII, X and XI are not.
+_DELEGATED_ANNEX_MAX_CHARS = 1500
+_DELEGATED_ANNEX_MIN_SHARED = 3
+_SUBJECT_STOPWORDS = frozenset({
+    "under", "what", "which", "when", "where", "does", "must", "shall", "should", "with",
+    "that", "this", "these", "those", "there", "their", "have", "from", "into", "such",
+    "provider", "providers", "system", "systems", "high", "risk", "article", "annex",
+    "regulation", "union", "following", "referred", "accordance", "regard", "regarding",
+})
+_SUBJECT_WORD_RE = re.compile(r"[a-z]{4,}")
+
+
+def _delegated_annex_text_enabled() -> bool:
+    """R475 — inline a short annex a retrieved article delegates its content to.
+
+    Released row 43 asks what must be submitted for testing in real-world conditions.
+    Article 60(4)(c) answers "the information specified in Annex IX"; the evidence
+    held Article 60 and not the annex, and every recorded answer pointed at "the
+    Annex IX registration information" instead of listing it (3 of 5 criteria failed
+    at every length from 61 to 134 words). Default ON, deny-list.
+    """
+    return os.getenv("REGENOLD_DELEGATED_ANNEX_TEXT", "1").strip().lower() not in (
+        "0", "false", "no", "off",
+    )
+
+
+def _delegations(text: str) -> list[tuple[str, str]]:
+    """``(annex, noun)`` for each annex ``text`` delegates content to, first mention each.
+
+    The noun is what is delegated: "the information specified in Annex IX" gives
+    ``("Annex IX", "information")``.
+    """
+    out: list[tuple[str, str]] = []
+    for match in _DELEGATED_ANNEX_RE.finditer(text or ""):
+        annex = f"Annex {match.group(2)}"
+        if all(annex != seen for seen, _ in out):
+            out.append((annex, match.group(1).lower()))
+    return out
+
+
+def _delegated_annexes(text: str) -> list[str]:
+    """Annexes ``text`` delegates content to, in order of first mention, once each."""
+    return [annex for annex, _ in _delegations(text)]
+
+
+def _question_asks_for(question: str, noun: str) -> bool:
+    """True when the question uses the delegated noun ("information", "criteria").
+
+    Compared on the first six letters, so "criterion" matches "criteria". This is
+    what separates the question that asks for the annex's content from one that
+    merely reaches the same article: of the 110 released questions, eight reach an
+    article that delegates to a short annex and one asks for what is delegated.
+    """
+    stem = (noun or "")[:6]
+    if len(stem) < 4:
+        return False
+    return any(word.startswith(stem) for word in _SUBJECT_WORD_RE.findall((question or "").lower()))
+
+
+def _question_shares_subject(question: str, annex_text: str) -> bool:
+    """True when the question and the annex share three or more subject words.
+
+    Keeps an annex out of questions that reach its article for another reason
+    (Annex II, the list of criminal offences, on every Article 5 question).
+    """
+    words = set(_SUBJECT_WORD_RE.findall((question or "").lower())) - _SUBJECT_STOPWORDS
+    annex_words = set(_SUBJECT_WORD_RE.findall((annex_text or "").lower()))
+    return len(words & annex_words) >= _DELEGATED_ANNEX_MIN_SHARED
+
+
+def _expand_delegated_annexes(context: GraphContext) -> None:
+    """R475 — see :func:`_delegated_annex_text_enabled`. Never raises."""
+    try:
+        from app.data.provision_text import get_provision_text  # noqa: PLC0415
+
+        question = str(getattr(context, "question", "") or "")
+        if "Latest question:" in question:
+            question = question.split("Latest question:", 1)[-1]
+        primary = {str(o.get("article", "")) for o in context.obligations}
+        have = {str(e.get("ref", "")) for e in context.referenced_annexes_and_recitals}
+        for obl in context.obligations:
+            article = str(obl.get("article", "") or "")
+            if not article.startswith("Art"):
+                continue
+            for annex, noun in _delegations(get_provision_text(article) or ""):
+                if annex in primary or annex in have:
+                    continue
+                if not _question_asks_for(question, noun):
+                    continue
+                body = " ".join(str(get_provision_text(annex) or "").split())
+                if not body or len(body) > _DELEGATED_ANNEX_MAX_CHARS:
+                    continue
+                if not _question_shares_subject(question, body):
+                    continue
+                context.referenced_annexes_and_recitals.insert(0, {
+                    "id": f"delegated-annex-{annex}",
+                    "type": "Annex",
+                    "ref": annex,
+                    "text": body,
+                    "delegated_by": article,
+                })
+                have.add(annex)
+    except Exception:  # noqa: BLE001 — evidence add-on; never break retrieval
+        logger.debug("delegated_annex_expansion_failed", exc_info=True)
+
+
 def _expand_referenced_annexes_and_recitals(context: GraphContext) -> None:
     """Parse primary retrieved context for referenced Annexes and Recitals and append them to context."""
     import re
@@ -8680,6 +8795,9 @@ def _expand_referenced_annexes_and_recitals(context: GraphContext) -> None:
 
     annex_pat = re.compile(r"\bAnnex\s+([IVXLCDM]+)\b", re.IGNORECASE)
     recital_pat = re.compile(r"\bRecital\s+(\d+)\b", re.IGNORECASE)
+
+    if _delegated_annex_text_enabled():
+        _expand_delegated_annexes(context)
 
     extracted_annexes = []
     extracted_recitals = []
@@ -8712,7 +8830,9 @@ def _expand_referenced_annexes_and_recitals(context: GraphContext) -> None:
         if resolved_count_annex >= 2:
             break
         # Check if already retrieved as a primary obligation to avoid duplication
-        already_present = any(o.get("article") == annex for o in context.obligations)
+        already_present = any(o.get("article") == annex for o in context.obligations) or any(
+            e.get("ref") == annex for e in context.referenced_annexes_and_recitals
+        )
         if already_present:
             continue
         mapping = EC_CHECKER_OBLIGATION_MAP.get(annex)
@@ -9462,6 +9582,17 @@ def _render_grounding_text(context: GraphContext) -> list[str]:
         if not isinstance(entry, dict):
             continue
         ref = str(entry.get("ref", "") or "").strip()
+        delegated_by = str(entry.get("delegated_by", "") or "")
+        if delegated_by:
+            # R475 — a delegated annex IS the answer's content, so it is not clipped
+            # to the 400-char wording budget, and it may be cited.
+            body = " ".join(str(entry.get("text", "") or "").split())
+            if ref and body:
+                rows.append(
+                    f"- [{ref}] (the content {delegated_by} refers to this Annex for: "
+                    f"state it, and cite the Annex) {body}"
+                )
+            continue
         body = _clip_grounding(entry.get("text", ""))
         if ref and body:
             rows.append(f"- [{ref}] {body}")

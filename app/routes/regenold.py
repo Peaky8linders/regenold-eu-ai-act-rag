@@ -1470,6 +1470,8 @@ def _engine_cache_key(
             "REGENOLD_PLACE_BASED_POLICING",
             # R454 — the ACT TERMS clause on the Stage-2 user message.
             "REGENOLD_ACT_TERMS_CLAUSE",
+            "REGENOLD_ACT_TERMS_LOGS",
+            "REGENOLD_DELEGATED_ANNEX_TEXT",
             # R456 — the PROVISIONS TO NAME clause on the Stage-2 user channel.
             "REGENOLD_PROVISIONS_TO_NAME",
             # R397 — folds a coordinate the Regulation does not contain back
@@ -1483,6 +1485,8 @@ def _engine_cache_key(
             # R475 — replaces a bare wire head with the sub-point the answer's
             # prose names (`Article 1` -> `Article 1.1`). Same wire effect.
             "REGENOLD_BARE_HEAD_PROSE_LEAF",
+            "REGENOLD_LEAD_PROSE_LEAF",
+            "REGENOLD_DEFINITION_ASK_CITE",
             # R429 — completes a wire coordinate to the DEEPER grain the prose
             # names (`Annex IV.1` -> `Annex IV.1.e`). Same wire effect as the
             # grain passes above, so its own cache-key slot.
@@ -5261,6 +5265,48 @@ def _definition_cite_scope(references: list[str], questions: tuple, protected: t
     return out or references
 
 
+def _definition_ask_cite_enabled() -> bool:
+    """R475 — a definition question cites every definition it asks for and the answer gives.
+
+    The mirror of R456: on an explicit definition ask, an Article 3 point whose term the
+    question uses and whose paragraph the answer names is cited. Released row 47 asks
+    for two definitions; the answer states both and the wire carried one. Replay over
+    144 recorded answers: only that row changes. Default ON, deny-list.
+    """
+    return os.getenv("REGENOLD_DEFINITION_ASK_CITE", "1").strip().lower() not in (
+        "0", "false", "no", "off",
+    )
+
+
+def _definition_ask_leaves(answer: str | None, references: list[str], questions: tuple) -> list[str]:
+    """Append ``Article 3.N`` for each asked definition the answer names. Never raises.
+
+    Only on an explicit definition ask, only when Article 3 is already on the wire, and
+    never ``Article 3.1`` ("AI system"), a term nearly every question uses.
+    """
+    if not answer or not references:
+        return references
+    try:
+        asked = " ".join(q for q in questions[:2] if q)
+        if not _EXPLICIT_DEFINITION_ASK_RE.search(asked):
+            return references
+        if not any(_ARTICLE_3_REF_RE.match(" ".join(str(r).split())) for r in references):
+            return references
+        named = {
+            ".".join(str(leaf).split(".")[:2])
+            for leaf in _prose_named_subpoints(answer).get("article 3", [])
+        }
+        have = {".".join(" ".join(str(r).split()).split(".")[:2]) for r in references}
+        out = list(references)
+        for number, pattern in sorted(_article_3_terms().items()):
+            ref = f"Article 3.{number}"
+            if number != 1 and ref in named and ref not in have and pattern.search(asked):
+                out.append(ref)
+        return out
+    except Exception:  # noqa: BLE001 — a reference add-on must never break the route
+        return references
+
+
 def _curated_prose_scope_enabled() -> bool:
     """R455c — a curated answer ships only the references it declares or states. **Default ON.**
 
@@ -6128,6 +6174,75 @@ def _bare_head_to_prose_leaf(answer: str | None, references: list[str]) -> list[
             out.append(leaf)
         else:
             out.append(ref)
+    return out
+
+
+def _lead_prose_leaf_enabled() -> bool:
+    """R475 — cite the paragraph the answer's opening sentence names.
+
+    Replay over 144 distinct recorded answers with the released reference scorer
+    (``docs/measurements/r475/lead_leaf_replay.py``): where the first sentence names a
+    paragraph whose article the wire cites only through another paragraph, adding it
+    moved strict reference correctness 86.1 -> 89.6 (6 better, 0 worse) for 0.4 of
+    reference conciseness. Reading the whole answer instead gains 0.7 more and costs
+    6.0. The R431 append does not reach these: it also requires the QUESTION to share
+    the paragraph's wording (recall 0.4), and on these answers it reads 0.13 to 0.31.
+    Default ON, deny-list.
+    """
+    return os.getenv("REGENOLD_LEAD_PROSE_LEAF", "1").strip().lower() not in (
+        "0", "false", "no", "off",
+    )
+
+
+def _lead_prose_leaves(answer: str | None, references: list[str]) -> list[str]:
+    """Add the first-sublevel paragraph the answer's FIRST sentence names.
+
+    Only where the wire already cites that article through another sub-point the
+    prose also names (so no head is added, a bare head stays with
+    ``_bare_head_to_prose_leaf`` and an ungrounded limb with R425), only a
+    coordinate the Regulation contains, and at most one per article. The new entry
+    goes right after the article's last entry. Never raises.
+    """
+    if not answer or not references:
+        return references
+    try:
+        from app.data.provision_coordinates import coordinate_exists  # noqa: PLC0415
+        from app.integrations.regenold.models import _split_sentences  # noqa: PLC0415
+
+        sentences = _split_sentences(answer)
+        named = _prose_named_subpoints(sentences[0]) if sentences else {}
+        anywhere = _prose_named_subpoints(answer) if named else {}
+    except Exception:  # noqa: BLE001 — a reference add-on must never break the route
+        return references
+    if not named:
+        return references
+
+    def _first_sublevel(ref: str) -> str:
+        return ".".join(str(ref).strip().split(".")[:2])
+
+    out = list(references)
+    on_wire = {_first_sublevel(ref) for ref in out}
+    for parent, leaves in named.items():
+        positions = [
+            index for index, ref in enumerate(out)
+            if "." in str(ref) and str(ref).split(".")[0].strip().lower() == parent
+        ]
+        if not positions:
+            continue
+        # The wire's own paragraph of this article must be one the prose names too.
+        # Where it is not, the wire limb is ungrounded and R425 substitutes it in
+        # place; adding beside it would keep the ungrounded limb.
+        grounded = {_first_sublevel(leaf) for leaf in anywhere.get(parent, [])}
+        if not any(_first_sublevel(out[index]) in grounded for index in positions):
+            continue
+        for leaf in leaves:
+            candidate = _first_sublevel(leaf)
+            if candidate in on_wire:
+                continue
+            if coordinate_exists(candidate):
+                out.insert(positions[-1] + 1, candidate)
+                on_wire.add(candidate)
+            break
     return out
 
 
@@ -15152,6 +15267,50 @@ def regenold_eu_ai_act_ask(
                     )
 
                     _rn7("bare_head_to_prose_leaf " + ",".join(_bh_changed))
+                except Exception:  # noqa: BLE001 — fail-soft on trace
+                    pass
+
+        # R475 — the paragraph the answer's opening sentence names joins its
+        # article on the wire. Same gate as the pass above; see
+        # ``_lead_prose_leaves``.
+        if (
+            _stage2_landed
+            and answer_text
+            and references
+            and _lead_prose_leaf_enabled()
+            and _ref_grain_deepen_enabled()
+            # A prose->wire grounding rule: it obeys the family's master switch,
+            # which is also the baseline arm of the R425 tests.
+            and _ground_wire_subpoints_enabled()
+        ):
+            _lp_refs = _lead_prose_leaves(answer_text, references)
+            if _lp_refs != references:
+                _lp_added = [r for r in _lp_refs if r not in references]
+                references = _lp_refs
+                try:
+                    from app.integrations.regenold.reasoning_trace import (  # noqa: PLC0415
+                        record_note as _rn8,
+                    )
+
+                    _rn8("lead_prose_leaf +" + ",+".join(_lp_added))
+                except Exception:  # noqa: BLE001 — fail-soft on trace
+                    pass
+
+        # R475 — a definition question cites every definition it asks for and the
+        # answer gives. See ``_definition_ask_leaves``.
+        if _stage2_landed and answer_text and references and _definition_ask_cite_enabled():
+            _da_refs = _definition_ask_leaves(
+                answer_text, references, (resolved_question, live_user_message, question)
+            )
+            if _da_refs != references:
+                _da_added = [r for r in _da_refs if r not in references]
+                references = _da_refs
+                try:
+                    from app.integrations.regenold.reasoning_trace import (  # noqa: PLC0415
+                        record_note as _rn9,
+                    )
+
+                    _rn9("definition_ask_cite +" + ",+".join(_da_added))
                 except Exception:  # noqa: BLE001 — fail-soft on trace
                     pass
 
