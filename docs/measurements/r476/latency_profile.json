@@ -1,0 +1,177 @@
+[
+ {
+  "row": 9,
+  "total_s": 17.63,
+  "llm_s": 15.54,
+  "other_s": 2.09,
+  "answer_words": 70,
+  "calls": [
+   {
+    "model": "openai/gpt-oss-120b",
+    "base": "",
+    "system_chars": 6365,
+    "user_chars": 81,
+    "max_tokens": 600,
+    "seconds": 0.51,
+    "out_chars": 248,
+    "error": null
+   },
+   {
+    "model": "claude-opus-5-5",
+    "base": "",
+    "system_chars": 60646,
+    "user_chars": 16549,
+    "max_tokens": 3072,
+    "seconds": 15.03,
+    "out_chars": 456,
+    "error": null
+   }
+  ]
+ },
+ {
+  "row": 13,
+  "total_s": 17.8,
+  "llm_s": 16.89,
+  "other_s": 0.91,
+  "answer_words": 68,
+  "calls": [
+   {
+    "model": "openai/gpt-oss-120b",
+    "base": "",
+    "system_chars": 6365,
+    "user_chars": 136,
+    "max_tokens": 600,
+    "seconds": 0.54,
+    "out_chars": 561,
+    "error": null
+   },
+   {
+    "model": "claude-opus-5-5",
+    "base": "",
+    "system_chars": 60646,
+    "user_chars": 23146,
+    "max_tokens": 3072,
+    "seconds": 16.35,
+    "out_chars": 481,
+    "error": null
+   }
+  ]
+ },
+ {
+  "row": 34,
+  "total_s": 22.12,
+  "llm_s": 20.82,
+  "other_s": 1.3,
+  "answer_words": 48,
+  "calls": [
+   {
+    "model": "openai/gpt-oss-120b",
+    "base": "",
+    "system_chars": 6365,
+    "user_chars": 426,
+    "max_tokens": 600,
+    "seconds": 0.85,
+    "out_chars": 546,
+    "error": null
+   },
+   {
+    "model": "openai/gpt-oss-120b",
+    "base": "",
+    "system_chars": 1763,
+    "user_chars": 426,
+    "max_tokens": 256,
+    "seconds": 0.63,
+    "out_chars": 413,
+    "error": null
+   },
+   {
+    "model": "claude-opus-5-5",
+    "base": "",
+    "system_chars": 60643,
+    "user_chars": 28967,
+    "max_tokens": 6048,
+    "seconds": 19.34,
+    "out_chars": 314,
+    "error": null
+   }
+  ]
+ },
+ {
+  "row": 51,
+  "total_s": 15.37,
+  "llm_s": 14.39,
+  "other_s": 0.98,
+  "answer_words": 149,
+  "calls": [
+   {
+    "model": "openai/gpt-oss-120b",
+    "base": "",
+    "system_chars": 6365,
+    "user_chars": 171,
+    "max_tokens": 600,
+    "seconds": 0.48,
+    "out_chars": 320,
+    "error": null
+   },
+   {
+    "model": "openai/gpt-oss-120b",
+    "base": "",
+    "system_chars": 1763,
+    "user_chars": 171,
+    "max_tokens": 256,
+    "seconds": 0.46,
+    "out_chars": 158,
+    "error": null
+   },
+   {
+    "model": "claude-opus-5-5",
+    "base": "",
+    "system_chars": 60643,
+    "user_chars": 35622,
+    "max_tokens": 6048,
+    "seconds": 13.45,
+    "out_chars": 1164,
+    "error": null
+   }
+  ]
+ },
+ {
+  "row": 87,
+  "total_s": 18.81,
+  "llm_s": 17.86,
+  "other_s": 0.95,
+  "answer_words": 31,
+  "calls": [
+   {
+    "model": "openai/gpt-oss-120b",
+    "base": "",
+    "system_chars": 6365,
+    "user_chars": 279,
+    "max_tokens": 600,
+    "seconds": 0.86,
+    "out_chars": 425,
+    "error": null
+   },
+   {
+    "model": "openai/gpt-oss-120b",
+    "base": "",
+    "system_chars": 1763,
+    "user_chars": 279,
+    "max_tokens": 256,
+    "seconds": 0.39,
+    "out_chars": 326,
+    "error": null
+   },
+   {
+    "model": "claude-opus-5-5",
+    "base": "",
+    "system_chars": 60643,
+    "user_chars": 38299,
+    "max_tokens": 6048,
+    "seconds": 16.61,
+    "out_chars": 196,
+    "error": null
+   }
+  ]
+ }
+]

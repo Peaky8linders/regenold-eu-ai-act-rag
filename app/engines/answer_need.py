@@ -172,7 +172,7 @@ _TARGET_NO_SIGNAL_CHARS = 650
 #: own ratio (417 chars / 63.6 words). Prompt-side, so it is in ``_engine_cache_key``
 #: and it is NOT reference-neutral (AGENTS.md invariant 5): gate it before flipping.
 _TARGET_PROFILE_ENV = "REGENOLD_NEED_TARGET_PROFILE"
-_PROFILE_SHIPPED = "r423"
+_PROFILE_R423 = "r423"
 _PROFILE_RELEASED = "released"
 #: ``shape``: targets by question shape, the fewest words that still cover the most
 #: criteria a question of that shape carries in the released key. Measured in
@@ -218,7 +218,13 @@ _SHAPE_WHOLE_LIST_EXTRA_WORDS = 60
 _SHAPE_WHOLE_LIST_RE = re.compile(
     r"\b(?:list|enumerate|all|every|each|minimum|at\s+least)\b", re.IGNORECASE
 )
-_NON_SHIPPED_PROFILES = (_PROFILE_RELEASED, _PROFILE_SHAPE)
+_RELEASED_KEY_PROFILES = (_PROFILE_RELEASED, _PROFILE_SHAPE)
+#: R476 — the default, by operator decision of 10 December 2026. Measured with the
+#: released runner: 20 seeded rows, r423 -> ``released``: answer conciseness 61.3 -> 77.1,
+#: criteria 95.8 -> 97.0, overall 84.2 -> 87.2; 24 held-out rows, ``released`` -> ``shape``:
+#: 68.1 -> 71.7, 93.1 -> 95.0, 83.8 -> 85.6 (not significant at n = 24). Hard mode was
+#: not measured before the flip.
+_PROFILE_DEFAULT = _PROFILE_SHAPE
 _RELEASED_YES_NO_WORDS = 34
 _RELEASED_OPEN_WORDS = 55
 _RELEASED_MULTI_PART_WORDS = 95
@@ -230,20 +236,22 @@ _RELEASED_CHARS_PER_WORD = 6.5
 def target_profile() -> str:
     """The active target calibration: ``"r423"``, ``"released"`` or ``"shape"``.
 
-    Read fresh on every call. A value that is neither name keeps the shipped
-    targets and logs a warning: a typo must not silently run an experiment arm on
-    the shipped prompt (the R379 P2-7 shape), nor half-apply a profile.
+    Read fresh on every call. Unset or blank is the default, ``shape`` (R476, set in
+    code because Railway applies no ``[deploy.envs]``); ``r423`` switches back to the
+    earlier targets. A value that is none of the three names keeps the default and
+    logs a warning, so a typo cannot silently run another arm (the R379 P2-7 shape).
     """
     raw = os.environ.get(_TARGET_PROFILE_ENV, "").strip().lower()
-    if raw in ("", _PROFILE_SHIPPED):
-        return _PROFILE_SHIPPED
-    if raw in _NON_SHIPPED_PROFILES:
+    if not raw:
+        return _PROFILE_DEFAULT
+    if raw == _PROFILE_R423 or raw in _RELEASED_KEY_PROFILES:
         return raw
     logger.warning(
-        "%s=%r is not one of (%r, %r, %r); keeping the shipped targets",
-        _TARGET_PROFILE_ENV, raw, _PROFILE_SHIPPED, _PROFILE_RELEASED, _PROFILE_SHAPE,
+        "%s=%r is not one of (%r, %r, %r); keeping the default (%r)",
+        _TARGET_PROFILE_ENV, raw, _PROFILE_R423, _PROFILE_RELEASED, _PROFILE_SHAPE,
+        _PROFILE_DEFAULT,
     )
-    return _PROFILE_SHIPPED
+    return _PROFILE_DEFAULT
 
 
 #: R475 — the SHAPE of a question, for sizing. Measured on the 110 released rows
@@ -700,7 +708,7 @@ def answer_need(question: str, references: str = "") -> AnswerNeed:
         asks_list = is_list_question(question)
         lead, asks = ask_shape(question)
         profile = target_profile()
-        if profile in _NON_SHIPPED_PROFILES:
+        if profile in _RELEASED_KEY_PROFILES:
             # R475 — the released references' own lengths; see _TARGET_PROFILE_ENV.
             target_words = (
                 _shape_target_words(lead, asks, asks_list, bool(_SHAPE_WHOLE_LIST_RE.search(ask)))

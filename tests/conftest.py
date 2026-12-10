@@ -426,7 +426,8 @@ def _partner_key_dependency_override():
     """
     try:
         from app.integrations.regenold.auth import require_regenold_api_key  # noqa: PLC0415
-        from app.main import api_v1, app as _root_app  # noqa: PLC0415
+        from app.main import api_v1  # noqa: PLC0415
+        from app.main import app as _root_app
     except Exception:  # noqa: BLE001 — never block a test on import trouble
         yield
         return
@@ -1166,3 +1167,50 @@ def _reset_denoiser_quota_cooldown():
     yield
     if _regenold is not None:
         _regenold._reset_denoiser_quota_cooldowns()
+
+
+# ── R476 — the regime the prepared-answer tests below were written for ──────
+#
+# ``REGENOLD_PREPARED_COMPACT`` (default ON since R476) keeps, in each prepared
+# answer, the sentences the question asks for and the citations that answer it.
+# The modules listed here assert the answers AS BUILT: the full text and the
+# whole declared citation list, which R467 and earlier rounds pinned sentence by
+# sentence. Their assertions are unchanged; this fixture declares the regime they
+# were written for (the R360 / R400 precedent), and the compacted default is
+# covered by ``tests/test_r476_prepared_compact.py``. A module that sets the
+# variable itself (``monkeypatch.setenv`` inside a test) still wins.
+_FULL_PREPARED_ANSWER_MODULES = frozenset({
+    "test_classification_verdicts",
+    "test_r115_followups",
+    "test_r144_emotion_curated",
+    "test_r260_risk_framework_refs",
+    "test_r273_answer_fixes",
+    "test_r274_curated_ref_protect",
+    "test_r330_emotion_curated_emit",
+    "test_r358_curated_intercepts",
+    "test_r394_intercept_repairs",
+    "test_r455b_review_followups",
+    "test_r465_statutory_precision",
+    "test_r465b_paraphrase_precision",
+    "test_r467_statutory_answer_gaps",
+    "test_r468_normaliser_shaping",
+    "test_r469_statutory_rephrasings",
+    "test_r474_review_fixes",
+    "test_r475_prepared_answer_repairs",
+    "test_r475_prepared_verdict_trim",
+})
+
+
+#: ``REGENOLD_CURATED_SKIP_INTENT_BOOST`` (default ON since R476): the module below
+#: pins R447b's SCOPED skip, "another curated intercept keeps the boost".
+_INTENT_BOOST_ON_PREPARED_MODULES = frozenset({"test_r447_fixed_route_rewrites"})
+
+
+@pytest.fixture(autouse=True)
+def _r476_full_prepared_answers(request, monkeypatch):
+    module = getattr(request, "module", None)
+    name = getattr(module, "__name__", "").rsplit(".", 1)[-1]
+    if name in _FULL_PREPARED_ANSWER_MODULES:
+        monkeypatch.setenv("REGENOLD_PREPARED_COMPACT", "0")
+    if name in _INTENT_BOOST_ON_PREPARED_MODULES:
+        monkeypatch.setenv("REGENOLD_CURATED_SKIP_INTENT_BOOST", "0")

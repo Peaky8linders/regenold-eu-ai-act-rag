@@ -72,6 +72,14 @@ _LOOKUP_REFS = "Annex IV.1.e"
 
 
 @pytest.fixture(autouse=True)
+def _r423_targets(monkeypatch: pytest.MonkeyPatch) -> None:
+    """This module pins the R423 length targets (650 chars / 120 words and their
+    derivations). R476 made ``shape`` the default; ``r423`` is the regime these
+    assertions were written for, and it stays selectable."""
+    monkeypatch.setenv("REGENOLD_NEED_TARGET_PROFILE", "r423")
+
+
+@pytest.fixture(autouse=True)
 def _off_arm_by_default(monkeypatch: pytest.MonkeyPatch) -> None:
     """R423.2 — the lever is now default ON, so the OFF arm is pinned explicitly.
 

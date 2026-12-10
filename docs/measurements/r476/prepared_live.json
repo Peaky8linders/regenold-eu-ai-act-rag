@@ -1,0 +1,807 @@
+[
+ {
+  "row": 0,
+  "expected": [
+   "annex iv.1"
+  ],
+  "reference_words": 23,
+  "old": {
+   "refs": [
+    "Article 11",
+    "Annex IV.1"
+   ],
+   "words": 63,
+   "aconc": 36.507936507936506,
+   "loose": 100.0,
+   "strict": 100.0,
+   "rconc": 50.0
+  },
+  "new": {
+   "refs": [
+    "Annex IV.1"
+   ],
+   "words": 28,
+   "aconc": 82.14285714285714,
+   "loose": 100.0,
+   "strict": 100.0,
+   "rconc": 100.0
+  }
+ },
+ {
+  "row": 1,
+  "expected": [
+   "article 50.4"
+  ],
+  "reference_words": 28,
+  "old": {
+   "refs": [
+    "Article 50.4"
+   ],
+   "words": 63,
+   "aconc": 44.44444444444444,
+   "loose": 100.0,
+   "strict": 100.0,
+   "rconc": 100.0
+  },
+  "new": {
+   "refs": [
+    "Article 50.4"
+   ],
+   "words": 43,
+   "aconc": 65.11627906976744,
+   "loose": 100.0,
+   "strict": 100.0,
+   "rconc": 100.0
+  }
+ },
+ {
+  "row": 4,
+  "expected": [],
+  "reference_words": 18,
+  "old": {
+   "refs": [
+    "Article 13",
+    "Article 14",
+    "Article 15"
+   ],
+   "words": 67,
+   "aconc": 26.865671641791042
+  },
+  "new": {
+   "refs": [
+    "Article 13"
+   ],
+   "words": 34,
+   "aconc": 52.94117647058824
+  }
+ },
+ {
+  "row": 5,
+  "expected": [],
+  "reference_words": 46,
+  "old": {
+   "refs": [
+    "Article 2",
+    "Article 3.1",
+    "Article 51"
+   ],
+   "words": 73,
+   "aconc": 63.013698630136986
+  },
+  "new": {
+   "refs": [
+    "Article 2"
+   ],
+   "words": 33,
+   "aconc": 100.0
+  }
+ },
+ {
+  "row": 8,
+  "expected": [
+   "article 18.1"
+  ],
+  "reference_words": 86,
+  "old": {
+   "refs": [
+    "Article 18.1",
+    "Article 11.1",
+    "Article 17.1",
+    "Article 47.1",
+    "Article 19.1"
+   ],
+   "words": 92,
+   "aconc": 93.47826086956523,
+   "loose": 100.0,
+   "strict": 100.0,
+   "rconc": 20.0
+  },
+  "new": {
+   "refs": [
+    "Article 18.1"
+   ],
+   "words": 68,
+   "aconc": 100.0,
+   "loose": 100.0,
+   "strict": 100.0,
+   "rconc": 100.0
+  }
+ },
+ {
+  "row": 10,
+  "expected": [
+   "article 3.32"
+  ],
+  "reference_words": 80,
+  "old": {
+   "refs": [
+    "Article 3.32",
+    "Article 10.3"
+   ],
+   "words": 114,
+   "aconc": 70.17543859649122,
+   "loose": 100.0,
+   "strict": 100.0,
+   "rconc": 50.0
+  },
+  "new": {
+   "refs": [
+    "Article 3.32"
+   ],
+   "words": 72,
+   "aconc": 100.0,
+   "loose": 100.0,
+   "strict": 100.0,
+   "rconc": 100.0
+  }
+ },
+ {
+  "row": 11,
+  "expected": [
+   "annex iii.8"
+  ],
+  "reference_words": 129,
+  "old": {
+   "refs": [
+    "Annex III.8"
+   ],
+   "words": 114,
+   "aconc": 100.0,
+   "loose": 100.0,
+   "strict": 100.0,
+   "rconc": 100.0
+  },
+  "new": {
+   "refs": [
+    "Annex III.8"
+   ],
+   "words": 114,
+   "aconc": 100.0,
+   "loose": 100.0,
+   "strict": 100.0,
+   "rconc": 100.0
+  }
+ },
+ {
+  "row": 12,
+  "expected": [
+   "article 53.2"
+  ],
+  "reference_words": 135,
+  "old": {
+   "refs": [
+    "Article 53.2",
+    "Article 51.1",
+    "Article 55",
+    "Annex XI"
+   ],
+   "words": 157,
+   "aconc": 85.98726114649682,
+   "loose": 100.0,
+   "strict": 100.0,
+   "rconc": 25.0
+  },
+  "new": {
+   "refs": [
+    "Article 53.2"
+   ],
+   "words": 157,
+   "aconc": 85.98726114649682,
+   "loose": 100.0,
+   "strict": 100.0,
+   "rconc": 100.0
+  }
+ },
+ {
+  "row": 17,
+  "expected": [
+   "article 7.1"
+  ],
+  "reference_words": 90,
+  "old": {
+   "refs": [
+    "Article 7.1",
+    "Article 97.6",
+    "Annex III"
+   ],
+   "words": 229,
+   "aconc": 39.301310043668124,
+   "loose": 100.0,
+   "strict": 100.0,
+   "rconc": 33.333333333333336
+  },
+  "new": {
+   "refs": [
+    "Article 7.1"
+   ],
+   "words": 127,
+   "aconc": 70.86614173228347,
+   "loose": 100.0,
+   "strict": 100.0,
+   "rconc": 100.0
+  }
+ },
+ {
+  "row": 21,
+  "expected": [],
+  "reference_words": 145,
+  "old": {
+   "refs": [
+    "Article 5",
+    "Article 6",
+    "Annex I",
+    "Annex III",
+    "Article 50",
+    "Article 51",
+    "Article 52",
+    "Article 53",
+    "Article 54",
+    "Article 55",
+    "Article 56"
+   ],
+   "words": 107,
+   "aconc": 100.0
+  },
+  "new": {
+   "refs": [
+    "Article 5",
+    "Article 6",
+    "Article 50",
+    "Article 51"
+   ],
+   "words": 107,
+   "aconc": 100.0
+  }
+ },
+ {
+  "row": 22,
+  "expected": [
+   "article 3.65"
+  ],
+  "reference_words": 9,
+  "old": {
+   "refs": [
+    "Article 3.65",
+    "Article 51.1",
+    "Article 55",
+    "Annex XIII"
+   ],
+   "words": 144,
+   "aconc": 6.25,
+   "loose": 100.0,
+   "strict": 100.0,
+   "rconc": 25.0
+  },
+  "new": {
+   "refs": [
+    "Article 3.65"
+   ],
+   "words": 13,
+   "aconc": 69.23076923076923,
+   "loose": 100.0,
+   "strict": 100.0,
+   "rconc": 100.0
+  }
+ },
+ {
+  "row": 23,
+  "expected": [],
+  "reference_words": 59,
+  "old": {
+   "refs": [
+    "Annex III"
+   ],
+   "words": 229,
+   "aconc": 25.764192139737993
+  },
+  "new": {
+   "refs": [
+    "Article 6.2",
+    "Annex III"
+   ],
+   "words": 59,
+   "aconc": 100.0
+  }
+ },
+ {
+  "row": 24,
+  "expected": [
+   "article 25.1"
+  ],
+  "reference_words": 9,
+  "old": {
+   "refs": [
+    "Article 25.1",
+    "Article 16"
+   ],
+   "words": 213,
+   "aconc": 4.225352112676056,
+   "loose": 100.0,
+   "strict": 100.0,
+   "rconc": 50.0
+  },
+  "new": {
+   "refs": [
+    "Article 25.1"
+   ],
+   "words": 105,
+   "aconc": 8.571428571428571,
+   "loose": 100.0,
+   "strict": 100.0,
+   "rconc": 100.0
+  }
+ },
+ {
+  "row": 26,
+  "expected": [
+   "annex iii.8"
+  ],
+  "reference_words": 47,
+  "old": {
+   "refs": [
+    "Annex III.8",
+    "Article 6.3"
+   ],
+   "words": 76,
+   "aconc": 61.8421052631579,
+   "loose": 100.0,
+   "strict": 100.0,
+   "rconc": 50.0
+  },
+  "new": {
+   "refs": [
+    "Annex III.8.b"
+   ],
+   "words": 69,
+   "aconc": 68.1159420289855,
+   "loose": 100.0,
+   "strict": 100.0,
+   "rconc": 100.0
+  }
+ },
+ {
+  "row": 28,
+  "expected": [
+   "annex iii.5"
+  ],
+  "reference_words": 46,
+  "old": {
+   "refs": [
+    "Article 6.2",
+    "Annex III.5.d"
+   ],
+   "words": 111,
+   "aconc": 41.44144144144144,
+   "loose": 100.0,
+   "strict": 100.0,
+   "rconc": 50.0
+  },
+  "new": {
+   "refs": [
+    "Annex III.5.d"
+   ],
+   "words": 55,
+   "aconc": 83.63636363636364,
+   "loose": 100.0,
+   "strict": 100.0,
+   "rconc": 100.0
+  }
+ },
+ {
+  "row": 30,
+  "expected": [
+   "article 6.3"
+  ],
+  "reference_words": 113,
+  "old": {
+   "refs": [
+    "Article 6.3.a",
+    "Article 49.2"
+   ],
+   "words": 126,
+   "aconc": 89.68253968253968,
+   "loose": 100.0,
+   "strict": 100.0,
+   "rconc": 50.0
+  },
+  "new": {
+   "refs": [
+    "Article 6.3.a"
+   ],
+   "words": 95,
+   "aconc": 100.0,
+   "loose": 100.0,
+   "strict": 100.0,
+   "rconc": 100.0
+  }
+ },
+ {
+  "row": 31,
+  "expected": [
+   "article 6.3"
+  ],
+  "reference_words": 113,
+  "old": {
+   "refs": [
+    "Article 6.3",
+    "Annex III"
+   ],
+   "words": 74,
+   "aconc": 100.0,
+   "loose": 100.0,
+   "strict": 100.0,
+   "rconc": 50.0
+  },
+  "new": {
+   "refs": [
+    "Article 6.3",
+    "Annex III"
+   ],
+   "words": 74,
+   "aconc": 100.0,
+   "loose": 100.0,
+   "strict": 100.0,
+   "rconc": 50.0
+  }
+ },
+ {
+  "row": 32,
+  "expected": [
+   "article 65"
+  ],
+  "reference_words": 108,
+  "old": {
+   "refs": [
+    "Article 65"
+   ],
+   "words": 75,
+   "aconc": 100.0,
+   "loose": 100.0,
+   "strict": 100.0,
+   "rconc": 100.0
+  },
+  "new": {
+   "refs": [
+    "Article 65"
+   ],
+   "words": 75,
+   "aconc": 100.0,
+   "loose": 100.0,
+   "strict": 100.0,
+   "rconc": 100.0
+  }
+ },
+ {
+  "row": 38,
+  "expected": [
+   "article 50.4"
+  ],
+  "reference_words": 87,
+  "old": {
+   "refs": [
+    "Article 50.4"
+   ],
+   "words": 95,
+   "aconc": 91.57894736842104,
+   "loose": 100.0,
+   "strict": 100.0,
+   "rconc": 100.0
+  },
+  "new": {
+   "refs": [
+    "Article 50.4"
+   ],
+   "words": 95,
+   "aconc": 91.57894736842104,
+   "loose": 100.0,
+   "strict": 100.0,
+   "rconc": 100.0
+  }
+ },
+ {
+  "row": 39,
+  "expected": [
+   "annex vii.4"
+  ],
+  "reference_words": 66,
+  "old": {
+   "refs": [
+    "Annex VII.4",
+    "Article 44.1"
+   ],
+   "words": 150,
+   "aconc": 43.99999999999999,
+   "loose": 100.0,
+   "strict": 100.0,
+   "rconc": 50.0
+  },
+  "new": {
+   "refs": [
+    "Annex VII.4"
+   ],
+   "words": 83,
+   "aconc": 79.51807228915662,
+   "loose": 100.0,
+   "strict": 100.0,
+   "rconc": 100.0
+  }
+ },
+ {
+  "row": 40,
+  "expected": [
+   "article 11.1"
+  ],
+  "reference_words": 32,
+  "old": {
+   "refs": [
+    "Article 11.1"
+   ],
+   "words": 78,
+   "aconc": 41.02564102564103,
+   "loose": 100.0,
+   "strict": 100.0,
+   "rconc": 100.0
+  },
+  "new": {
+   "refs": [
+    "Article 11.1"
+   ],
+   "words": 60,
+   "aconc": 53.333333333333336,
+   "loose": 100.0,
+   "strict": 100.0,
+   "rconc": 100.0
+  }
+ },
+ {
+  "row": 41,
+  "expected": [
+   "article 26.7"
+  ],
+  "reference_words": 71,
+  "old": {
+   "refs": [
+    "Article 26.7"
+   ],
+   "words": 80,
+   "aconc": 88.75,
+   "loose": 100.0,
+   "strict": 100.0,
+   "rconc": 100.0
+  },
+  "new": {
+   "refs": [
+    "Article 26.7"
+   ],
+   "words": 80,
+   "aconc": 88.75,
+   "loose": 100.0,
+   "strict": 100.0,
+   "rconc": 100.0
+  }
+ },
+ {
+  "row": 42,
+  "expected": [
+   "article 10.5"
+  ],
+  "reference_words": 155,
+  "old": {
+   "refs": [
+    "Article 10.5"
+   ],
+   "words": 147,
+   "aconc": 100.0,
+   "loose": 100.0,
+   "strict": 100.0,
+   "rconc": 100.0
+  },
+  "new": {
+   "refs": [
+    "Article 10.5"
+   ],
+   "words": 147,
+   "aconc": 100.0,
+   "loose": 100.0,
+   "strict": 100.0,
+   "rconc": 100.0
+  }
+ },
+ {
+  "row": 45,
+  "expected": [
+   "article 13.3"
+  ],
+  "reference_words": 147,
+  "old": {
+   "refs": [
+    "Article 13.2",
+    "Article 13.3"
+   ],
+   "words": 378,
+   "aconc": 38.888888888888886,
+   "loose": 100.0,
+   "strict": 100.0,
+   "rconc": 50.0
+  },
+  "new": {
+   "refs": [
+    "Article 13.3"
+   ],
+   "words": 316,
+   "aconc": 46.518987341772146,
+   "loose": 100.0,
+   "strict": 100.0,
+   "rconc": 100.0
+  }
+ },
+ {
+  "row": 73,
+  "expected": [
+   "article 5.1",
+   "annex iii.1"
+  ],
+  "reference_words": 53,
+  "old": {
+   "refs": [
+    "Article 5.1.f",
+    "Annex III.1.c",
+    "Article 50.3"
+   ],
+   "words": 44,
+   "aconc": 100.0,
+   "loose": 100.0,
+   "strict": 100.0,
+   "rconc": 66.66666666666667
+  },
+  "new": {
+   "refs": [
+    "Article 5.1.f",
+    "Annex III.1.c"
+   ],
+   "words": 35,
+   "aconc": 100.0,
+   "loose": 100.0,
+   "strict": 100.0,
+   "rconc": 100.0
+  }
+ },
+ {
+  "row": 74,
+  "expected": [
+   "article 50.4"
+  ],
+  "reference_words": 58,
+  "old": {
+   "refs": [
+    "Article 50.4",
+    "Article 50.2",
+    "Article 50.5",
+    "Article 3.60",
+    "Article 3.4"
+   ],
+   "words": 287,
+   "aconc": 20.209059233449477,
+   "loose": 100.0,
+   "strict": 100.0,
+   "rconc": 20.0
+  },
+  "new": {
+   "refs": [
+    "Article 50.4"
+   ],
+   "words": 153,
+   "aconc": 37.908496732026144,
+   "loose": 100.0,
+   "strict": 100.0,
+   "rconc": 100.0
+  }
+ },
+ {
+  "row": 95,
+  "expected": [
+   "article 6.2",
+   "annex iii"
+  ],
+  "reference_words": 151,
+  "old": {
+   "refs": [
+    "Article 6.2",
+    "Annex III"
+   ],
+   "words": 171,
+   "aconc": 88.30409356725146,
+   "loose": 100.0,
+   "strict": 100.0,
+   "rconc": 100.0
+  },
+  "new": {
+   "refs": [
+    "Article 6.2",
+    "Annex III"
+   ],
+   "words": 171,
+   "aconc": 88.30409356725146,
+   "loose": 100.0,
+   "strict": 100.0,
+   "rconc": 100.0
+  }
+ },
+ {
+  "row": 96,
+  "expected": [
+   "annex iii"
+  ],
+  "reference_words": 92,
+  "old": {
+   "refs": [
+    "Annex III"
+   ],
+   "words": 229,
+   "aconc": 40.174672489082965,
+   "loose": 100.0,
+   "strict": 100.0,
+   "rconc": 100.0
+  },
+  "new": {
+   "refs": [
+    "Annex III"
+   ],
+   "words": 138,
+   "aconc": 66.66666666666667,
+   "loose": 100.0,
+   "strict": 100.0,
+   "rconc": 100.0
+  }
+ },
+ {
+  "row": 104,
+  "expected": [
+   "article 111.1",
+   "annex x"
+  ],
+  "reference_words": 39,
+  "old": {
+   "refs": [
+    "Article 111.1",
+    "Annex X"
+   ],
+   "words": 177,
+   "aconc": 22.033898305084747,
+   "loose": 100.0,
+   "strict": 100.0,
+   "rconc": 100.0
+  },
+  "new": {
+   "refs": [
+    "Article 111.1",
+    "Annex X"
+   ],
+   "words": 83,
+   "aconc": 46.98795180722892,
+   "loose": 100.0,
+   "strict": 100.0,
+   "rconc": 100.0
+  }
+ }
+]
