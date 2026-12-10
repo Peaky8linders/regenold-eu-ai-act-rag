@@ -158,8 +158,56 @@ server restriction (`claude-code-openai-wrapper/src/claude_cli.py`, read only). 
 its launches load the user profile was not verified; the timings match the default
 launch.
 
-Nothing in this repository can remove that floor. The change would be in the wrapper's
-launch options, with a restart of the service production depends on, so it was not made.
+Nothing in this repository can remove that floor. The change is in the wrapper's launch
+options; it was made on 10 December after the operator approved it (section 4.1).
+
+### 4.1 The wrapper's lean launch (`WRAPPER_LEAN_LAUNCH`, wrapper commit `75fcaa4`)
+
+The wrapper's launches did load the user profile. Its first-call `init` message, one call
+per arm (`claude-opus-5-5`, through the wrapper's own `ClaudeCodeCLI.run_completion`):
+
+| Per call | Default launch | Lean launch |
+|---|---|---|
+| Plugins | 12 | 4 |
+| Skills | 127 | 19 |
+| MCP servers | 9 (plugin servers, `context7`, and the account's claude.ai connectors) | 0 |
+| Tools offered to the model | 58 | 14 |
+| Input tokens never served from cache | 6,778 (hook output, different on every call) | 952 |
+
+So every production Stage-2 call carried the operator's plugin hook output and was
+offered the account's claude.ai connectors as tools. `WRAPPER_LEAN_LAUNCH=1` passes
+`--setting-sources=project,local` (the workspace is an empty temp directory, so nothing
+loads from it) and `--strict-mcp-config` with no `--mcp-config`, for completions and for
+the start-up check. The sign-in is a credentials file and is unaffected; the fast-mode
+`--settings` override and the system prompt (inline or `--system-prompt-file`) are kept.
+The wrapper's tests read the argv the SDK builds (`tests/test_lean_launch.py`, 9 tests).
+The flag defaults OFF in the wrapper's code and is ON in its `.env`; rollback is `=0` and a
+restart.
+
+`wrapper_lean_launch.py`, one-word reply, `claude-opus-5-5`, arms alternating per pair:
+
+| Run | Pairs | Default launch, wall | Lean launch, wall | Lean faster |
+|---|---|---|---|---|
+| `wrapper_lean_launch.json` | 6 | median 18.0 s (CLI 11.1 s) | median 10.9 s (CLI 7.0 s) | 6 of 6 |
+| `wrapper_lean_launch.recheck.json`, 52 minutes later | 2 | 30.7, 23.7 s | 19.2, 18.6 s | 2 of 2 |
+
+8 of 8 pairs faster (two-sided sign test p = 0.008). The CLI's own reported API time is
+higher under the lean launch (median 6.6 s against 2.7 s on the first run); not explained.
+It does not change the conclusion, because the total wall time still fell.
+
+The service was restarted with the flag on at 16:21 (the old process had to be stopped
+by the operator from an elevated prompt, see below). The CLI it starts no longer has any
+MCP server or hook process under it; Windows hides the CLI's command line from this
+session, so the flags themselves were read in the tests, not on the live process. Live
+one-word calls through the service then took 13.2 to 30.4 s, while the direct recheck
+above measured the same slow period. What remains is process start-up: between 3 and
+14 s of each lean call's wall time passes before the CLI starts its own clock.
+
+Restarting the wrapper: `Stop-ScheduledTask ClaudeMaxWrapper` stops only the task's script
+and leaves the Python listener running; this session cannot stop that process (access
+denied, sandboxed or not). The operator runs `Stop-Process -Id <pid> -Force` as
+administrator, then `Start-ScheduledTask ClaudeMaxWrapper`; the wrapper answered `/health`
+about 6 s later.
 
 ## 5. Final paired check: the behaviour before R476 against the new code defaults
 
