@@ -21,6 +21,14 @@ from app.engines import answer_need
 
 
 @pytest.fixture(autouse=True)
+def _r423_targets(monkeypatch):
+    """The R448 block restates the R423 word targets (120 words, 180 on scenario asks).
+    R476 made ``shape`` the default; ``r423`` is the regime these assertions were
+    written for, and it stays selectable."""
+    monkeypatch.setenv("REGENOLD_NEED_TARGET_PROFILE", "r423")
+
+
+@pytest.fixture(autouse=True)
 def _r448_arm_only(monkeypatch):
     """Kill the promoted count-only block so this suite tests the R448 arm.
 

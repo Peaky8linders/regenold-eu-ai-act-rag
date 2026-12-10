@@ -956,6 +956,53 @@ def _annex_iii_areas(question: str = "") -> dict:
     }
 
 
+#: R476 — "falls under one of the areas of Annex III, but not within a use case":
+#: the use case is negated. Released row 23 asks exactly this and was taken by the
+#: areas verdict ("one of the areas" reads as its membership ask), which listed the
+#: eight areas, discussed healthcare, which the question never mentions, and gave
+#: no verdict; the released criterion is a clear negative answer.
+_USE_CASE_NEGATED_RE = re.compile(
+    r"\b(?:not|without|outside|no|none\s+of)\b[^.?!]{0,60}?\buse[-\s]?cases?\b"
+    r"|\buse[-\s]?cases?\b[^.?!]{0,40}?\b(?:not|isn't|aren't|is\s+missing)\b[^.?!]{0,20}?\b(?:listed|covered|match)",
+    re.IGNORECASE,
+)
+
+
+def _detect_annex_iii_area_without_use_case(question: str) -> bool:
+    """True when the ask is whether an area alone, with no listed use case, is high-risk."""
+    if not compact_area_verdict_enabled():
+        return False
+    low = _live_turn(question).lower()
+    if not _AREA_WORD_RE.search(low) or not _ANNEX_III_RE.search(low):
+        return False
+    if "high-risk" not in low and "high risk" not in low:
+        return False
+    if _AREA_DEFINITION_RE.search(low) or _DUTY_ATTRIBUTION_RE.search(low) or _healthcare_cue(low):
+        return False
+    return bool(_USE_CASE_NEGATED_RE.search(low))
+
+
+def compact_area_verdict_enabled() -> bool:
+    """R476 — rides ``REGENOLD_PREPARED_COMPACT``: ``=0`` restores the earlier routing."""
+    from app.engines.prepared_compact import compact_enabled  # noqa: PLC0415
+
+    return compact_enabled()
+
+
+def _annex_iii_area_without_use_case() -> dict:
+    """Released row 23 — an area without a listed use case is not high-risk on that route."""
+    return {
+        "name": "annex_iii_area_without_use_case",
+        "answer": (
+            "No: under Article 6(2) an AI system is high-risk only if it is one of the "
+            "AI systems referred to in Annex III, and Annex III refers to the specific use "
+            "cases listed under its eight areas, so a system that falls within one of "
+            "those areas without matching a listed use case is not high-risk on that route."
+        ),
+        "refs": ["Art. 6.2", "Annex III"],
+    }
+
+
 def _annex_iii_area_vs_use_case() -> dict:
     """Q95 — area vs use case, the count, and point 2's heading-only use case."""
     return {
@@ -1378,6 +1425,8 @@ def _statutory_verdict_builder(question: str):
     """
     if _detect_instructions_for_use(question):
         return _instructions_for_use
+    if _detect_annex_iii_area_without_use_case(question):
+        return _annex_iii_area_without_use_case
     if _detect_annex_iii_area_vs_use_case(question):
         return _annex_iii_area_vs_use_case
     if _detect_annex_iii_amendment(question):

@@ -46,8 +46,9 @@ def released(monkeypatch):
     monkeypatch.setenv(PROFILE, "released")
 
 
-def test_unset_profile_keeps_the_shipped_targets(monkeypatch):
-    monkeypatch.delenv(PROFILE, raising=False)
+def test_the_r423_profile_keeps_its_targets(monkeypatch):
+    # R476: ``shape`` is the default now, so the r423 targets are named explicitly.
+    monkeypatch.setenv(PROFILE, "r423")
     assert an.target_profile() == "r423"
     need = an.answer_need(DIRECT, "")
     assert (need.target_chars, need.target_words) == (650, 120)
@@ -96,17 +97,18 @@ def test_released_scenario_ask_loses_the_180_word_ceiling(released):
     assert an.concise_limits(need, SCENARIO_YES_NO) == (34, 2)
 
 
-def test_unknown_profile_keeps_the_shipped_targets_and_warns(monkeypatch, caplog):
+def test_unknown_profile_keeps_the_default_and_warns(monkeypatch, caplog):
+    # R476: the default it falls back to is ``shape`` (58 words for one open ask).
     monkeypatch.setenv(PROFILE, "relased")
     with caplog.at_level(logging.WARNING):
-        assert an.target_profile() == "r423"
+        assert an.target_profile() == "shape"
         need = an.answer_need(DIRECT, "")
-    assert (need.target_chars, need.target_words) == (650, 120)
+    assert need.target_words == 58
     assert any(PROFILE in record.getMessage() for record in caplog.records)
 
 
 def test_shape_clause_states_the_profile_target(monkeypatch):
-    monkeypatch.delenv(PROFILE, raising=False)
+    monkeypatch.setenv(PROFILE, "r423")
     assert "about 120 words (650 characters)" in an.shape_directive(an.answer_need(YES_NO, ""))
     monkeypatch.setenv(PROFILE, "released")
     assert "about 34 words (221 characters)" in an.shape_directive(an.answer_need(YES_NO, ""))
@@ -116,7 +118,7 @@ def test_stage2_user_message_carries_the_profile_target(monkeypatch):
     """The lever must reach the bytes Stage-2 is sent, in both length clauses."""
     from app.data import graph_rag_prompts as prompts
 
-    monkeypatch.delenv(PROFILE, raising=False)
+    monkeypatch.setenv(PROFILE, "r423")
     shipped = prompts.build_evidence_answer_user(SCENARIO_YES_NO, "evidence")
     assert "about 120 words (650 characters)" in shipped
     assert "At most 180 words in at most 6 sentences" in shipped
@@ -131,7 +133,7 @@ def test_stage2_user_message_carries_the_profile_target(monkeypatch):
 def test_profile_changes_the_engine_cache_key(monkeypatch):
     from app.routes.regenold import _engine_cache_key
 
-    monkeypatch.delenv(PROFILE, raising=False)
+    monkeypatch.setenv(PROFILE, "r423")
     shipped = _engine_cache_key(DIRECT, None)
     monkeypatch.setenv(PROFILE, "released")
     assert _engine_cache_key(DIRECT, None) != shipped
@@ -163,8 +165,8 @@ def test_scale_is_clamped(released, monkeypatch):
     assert an.answer_need(YES_NO, "").target_words == 68
 
 
-def test_scale_does_not_touch_the_shipped_profile(monkeypatch):
-    monkeypatch.delenv(PROFILE, raising=False)
+def test_scale_does_not_touch_the_r423_profile(monkeypatch):
+    monkeypatch.setenv(PROFILE, "r423")
     monkeypatch.setenv(SCALE, "0.5")
     need = an.answer_need(DIRECT, "")
     assert (need.target_chars, need.target_words) == (650, 120)

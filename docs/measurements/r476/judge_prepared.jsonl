@@ -1,0 +1,40 @@
+{"row": 0, "arm": "before", "sha": "8b23ceab274c4428", "verdict": "hardware_techdoc", "words": 63, "reference_words": 23, "passed": [[true]], "source": "judge"}
+{"row": 0, "arm": "after", "sha": "05c57ed221a0a002", "verdict": "hardware_techdoc", "words": 28, "reference_words": 23, "passed": [[true]], "source": "judge"}
+{"row": 1, "arm": "before", "sha": "95b9fa8a80058ed9", "verdict": "deepfake_criminal_exception", "words": 63, "reference_words": 28, "passed": [[true, true]], "source": "truncation_probe"}
+{"row": 1, "arm": "after", "sha": "bb68e876b61bb33a", "verdict": "deepfake_criminal_exception", "words": 43, "reference_words": 28, "passed": [[true, true]], "source": "judge"}
+{"row": 4, "arm": "before", "sha": "79b2e3efe78f9c50", "verdict": "explainability_scope", "words": 67, "reference_words": 18, "passed": [[true]], "source": "truncation_probe"}
+{"row": 4, "arm": "after", "sha": "41f73e61321c929d", "verdict": "explainability_scope", "words": 34, "reference_words": 18, "passed": [[true]], "source": "judge"}
+{"row": 5, "arm": "before", "sha": "b3f19b9247b6c062", "verdict": "systems_or_models_scope", "words": 73, "reference_words": 46, "passed": [[true, true]], "source": "judge"}
+{"row": 5, "arm": "after", "sha": "3724de2e2aeff687", "verdict": "systems_or_models_scope", "words": 33, "reference_words": 46, "passed": [[true, true]], "source": "judge"}
+{"row": 8, "arm": "before", "sha": "3daa002a2ecb294a", "verdict": "retention_docs", "words": 92, "reference_words": 86, "passed": [[true, true, true, true, true]], "source": "truncation_probe"}
+{"row": 8, "arm": "after", "sha": "95632a4cecf41778", "verdict": "retention_docs", "words": 68, "reference_words": 86, "passed": [[true, true, true, true, true]], "source": "judge"}
+{"row": 10, "arm": "before", "sha": "44a60539f7d304d6", "verdict": "testing_data_definition", "words": 114, "reference_words": 80, "passed": [[true, true]], "source": "truncation_probe"}
+{"row": 10, "arm": "after", "sha": "5b6403328b3848e3", "verdict": "testing_data_definition", "words": 72, "reference_words": 80, "passed": [[true, true]], "source": "judge"}
+{"row": 17, "arm": "before", "sha": "5f64240d943c5ee7", "verdict": "annex_iii_amendment", "words": 229, "reference_words": 90, "passed": [[true, true, true, true]], "source": "judge"}
+{"row": 17, "arm": "after", "sha": "bc5e91aba9bdc4f3", "verdict": "annex_iii_amendment", "words": 127, "reference_words": 90, "passed": [[true, true, true, true]], "source": "judge"}
+{"row": 22, "arm": "before", "sha": "f6166418165316e3", "verdict": "systemic_risk_scope", "words": 144, "reference_words": 9, "passed": [[true]], "source": "truncation_probe"}
+{"row": 22, "arm": "after", "sha": "8d4c5d00cb06e62b", "verdict": "systemic_risk_scope", "words": 13, "reference_words": 9, "passed": [[true]], "source": "judge"}
+{"row": 23, "arm": "before", "sha": "a737009f31abfc96", "verdict": "annex_iii_areas_healthcare", "words": 229, "reference_words": 59, "passed": [[false]], "source": "judge"}
+{"row": 23, "arm": "after", "sha": "663776ea3b398d9f", "verdict": "annex_iii_area_without_use_case", "words": 59, "reference_words": 59, "passed": [[true]], "source": "judge"}
+{"row": 24, "arm": "before", "sha": "af681cd4d5b7e9ee", "verdict": "reclassification_scope", "words": 213, "reference_words": 9, "passed": [[true, true]], "source": "truncation_probe"}
+{"row": 24, "arm": "after", "sha": "50161ee7dbfa740e", "verdict": "reclassification_scope", "words": 105, "reference_words": 9, "passed": [[true, true]], "source": "judge"}
+{"row": 26, "arm": "before", "sha": "e20bf7a1fbc9b149", "verdict": "annex_iii_8_election", "words": 76, "reference_words": 47, "passed": [[true, true]], "source": "truncation_probe"}
+{"row": 26, "arm": "after", "sha": "f35c4585662898d3", "verdict": "annex_iii_8_election", "words": 69, "reference_words": 47, "passed": [[true, true]], "source": "judge"}
+{"row": 28, "arm": "before", "sha": "b7ec2e41a847b776", "verdict": "emergency_triage_listing", "words": 111, "reference_words": 46, "passed": [[true, true, true]], "source": "judge"}
+{"row": 28, "arm": "after", "sha": "675bc108df328223", "verdict": "emergency_triage_listing", "words": 55, "reference_words": 46, "passed": [[true, true, true]], "source": "judge"}
+{"row": 30, "arm": "before", "sha": "59703718740db1fc", "verdict": "article_6_3_exception", "words": 126, "reference_words": 113, "passed": [[true]], "source": "judge"}
+{"row": 30, "arm": "after", "sha": "410be6a4041c6df5", "verdict": "article_6_3_exception", "words": 95, "reference_words": 113, "passed": [[true]], "source": "judge"}
+{"row": 39, "arm": "before", "sha": "6491e767619ae7f2", "verdict": "tech_doc_certificate", "words": 150, "reference_words": 66, "passed": [[true, true, true, true, true]], "source": "judge"}
+{"row": 39, "arm": "after", "sha": "cc4ff5ca631fe263", "verdict": "tech_doc_certificate", "words": 83, "reference_words": 66, "passed": [[true, true, true, true, true]], "source": "judge"}
+{"row": 40, "arm": "before", "sha": "c00e8698428e4c20", "verdict": "sme_simplified_doc", "words": 78, "reference_words": 32, "passed": [[true, true]], "source": "truncation_probe"}
+{"row": 40, "arm": "after", "sha": "df864a08270d4054", "verdict": "sme_simplified_doc", "words": 60, "reference_words": 32, "passed": [[true, true]], "source": "judge"}
+{"row": 45, "arm": "before", "sha": "1d3d4043ad8976e7", "verdict": "instructions_for_use_categories", "words": 378, "reference_words": 147, "passed": [[true, true, true, true, true]], "source": "judge"}
+{"row": 45, "arm": "after", "sha": "39a86ecf54bb8e5c", "verdict": "instructions_for_use_categories", "words": 316, "reference_words": 147, "passed": [[true, true, true, true, true]], "source": "judge"}
+{"row": 73, "arm": "before", "sha": "aa5b760ae0b53039", "verdict": "emotion_recognition_general", "words": 44, "reference_words": 53, "passed": [[true, true, true, true, true]], "source": "truncation_probe"}
+{"row": 73, "arm": "after", "sha": "47bdb822312899e5", "verdict": "emotion_recognition_general", "words": 35, "reference_words": 53, "passed": [[true, true, true, true, true]], "source": "judge"}
+{"row": 74, "arm": "before", "sha": "8ba4e777b4f8f108", "verdict": "deepfake_artistic_disclosure", "words": 287, "reference_words": 58, "passed": [[true, true]], "source": "judge"}
+{"row": 74, "arm": "after", "sha": "f213d1124544a995", "verdict": "deepfake_artistic_disclosure", "words": 153, "reference_words": 58, "passed": [[true, true]], "source": "judge"}
+{"row": 96, "arm": "before", "sha": "a737009f31abfc96", "verdict": "annex_iii_areas_healthcare", "words": 229, "reference_words": 92, "passed": [[true, true]], "source": "truncation_probe"}
+{"row": 96, "arm": "after", "sha": "3e2dd6aadf9c2690", "verdict": "annex_iii_areas_healthcare", "words": 138, "reference_words": 92, "passed": [[true, true]], "source": "judge"}
+{"row": 104, "arm": "before", "sha": "4163fe2878b35960", "verdict": "annex_x_overview", "words": 177, "reference_words": 39, "passed": [[true, true]], "source": "judge"}
+{"row": 104, "arm": "after", "sha": "25997afd308b81fe", "verdict": "annex_x_overview", "words": 83, "reference_words": 39, "passed": [[true, true]], "source": "judge"}

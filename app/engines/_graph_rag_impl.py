@@ -4569,6 +4569,15 @@ def _seed_classification_obligations(
     each ref (see :func:`_stage2_ref_substance`) so the Stage-2 model has
     describable content rather than a content-free verdict marker.
     """
+    # R476 — the one seam every prepared answer passes through: keep the sentences
+    # this question asks for and the citations that answer it. In place, so the
+    # caller's ``return verdict["answer"]`` ships the compacted text.
+    try:
+        from app.engines.prepared_compact import compact as _compact_prepared  # noqa: PLC0415
+
+        _compact_prepared(topic, question)
+    except Exception:  # noqa: BLE001 — shaping only; the built verdict ships
+        logger.debug("prepared_compact_failed", exc_info=True)
     synthetic = [
         {
             "id": f"classification-{topic['name']}-{ref}",
@@ -12279,9 +12288,36 @@ def _salvage_truncated_polish(enhanced: str, kg_answer: str) -> str | None:
     # deterministic answer it displaces (and never a bare fragment). A single
     # long statutory sentence counts — rg_062's cut polish was exactly that
     # shape (one multi-limb sentence + a cut second one).
-    if len(prefix) <= max(len(kg_answer or ""), 240):
-        return None
-    return prefix
+    if len(prefix) > max(len(kg_answer or ""), 240):
+        return prefix
+    # R476 — the length comparison was written when answers ran to 1,000
+    # characters. An answer sized to its question is one or two sentences, so
+    # its prefix is never longer than the draft and the draft shipped instead
+    # (8 December: a 152-word draft passed 0 of 2 released criteria; R419: drafts
+    # passed 4 of 12 criteria where the answers already given passed 12). A
+    # prefix that is a grounded statement in its own right also qualifies.
+    if _salvage_grounded_enabled() and _is_grounded_statement(prefix):
+        return prefix
+    return None
+
+
+_SALVAGE_GROUNDED_MIN_WORDS = 12
+_SALVAGE_ANCHOR_RE = re.compile(r"\b(?:Article\s+\d|Art\.\s*\d|Annex\s+[IVX])", re.IGNORECASE)
+
+
+def _salvage_grounded_enabled() -> bool:
+    """R476 — see :func:`_salvage_truncated_polish`. Default ON, deny-list."""
+    return os.getenv("REGENOLD_STAGE2_SALVAGE_GROUNDED", "1").strip().lower() not in (
+        "0", "false", "no", "off",
+    )
+
+
+def _is_grounded_statement(prefix: str) -> bool:
+    """At least twelve words and a provision named: an answer, not a fragment."""
+    return (
+        len(prefix.split()) >= _SALVAGE_GROUNDED_MIN_WORDS
+        and bool(_SALVAGE_ANCHOR_RE.search(prefix))
+    )
 
 
 #: R417 — a wrapper "completion" shorter than this, with no more tokens than

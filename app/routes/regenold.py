@@ -1790,6 +1790,8 @@ def _engine_cache_key(
             "REGENOLD_NEED_TARGET_PROFILE",
             "REGENOLD_NEED_TARGET_SCALE",
             "REGENOLD_PREPARED_VERDICT_TRIM",
+            "REGENOLD_PREPARED_COMPACT",
+            "REGENOLD_STAGE2_SALVAGE_GROUNDED",
             # R447 — the R442 whole-head floor sets the ANSWER SHAPE target
             # length on the Stage-2 contract, so it is response-affecting.
             "REGENOLD_WHOLE_HEAD_FLOOR",
@@ -1972,6 +1974,7 @@ def _engine_cache_key(
             # R447b — whether the role-difference verdict takes the Stage-0
             # intent boost, which injected Article 26 onto its wire.
             "REGENOLD_ROLE_DIFFERENCE_SKIP_INTENT_BOOST",
+            "REGENOLD_CURATED_SKIP_INTENT_BOOST",
             "REGENOLD_ROLE_DUTY_SEED",
             # R88 — multi-turn coherence: assistant-turn anchor inheritance
             "REGENOLD_ASSISTANT_ANCHOR_INHERIT",
@@ -9743,6 +9746,27 @@ def _curated_ref_protect_enabled() -> bool:
     )
 
 
+def _curated_skips_intent_boost() -> bool:
+    """R476 — DEFAULT ON. No prepared answer takes the Stage-0 intent boost.
+
+    A prepared answer declares its citations; the boost injects the live
+    classifier's anchor, and where the prose happens to mention that provision
+    the curated prose scope keeps it. Measured on two running services
+    (``docs/measurements/r476/prepared_live.py``): the retention and hardware
+    answers shipped ``Article 11.1`` beside the provision that answers them,
+    which no offline run shows because the classifier does not run offline.
+
+    R447b measured a blanket skip and rejected it for one row, rg_040, against
+    the RECONSTRUCTED key (``Article 44.1``). The released key for that row is
+    ``Annex VII.4``, so that rejection no longer stands.
+    ``REGENOLD_CURATED_SKIP_INTENT_BOOST=0`` restores the boost (the
+    role-difference skip below still applies).
+    """
+    return os.getenv("REGENOLD_CURATED_SKIP_INTENT_BOOST", "1").strip().lower() not in (
+        "0", "false", "no", "off",
+    )
+
+
 def _role_difference_skips_intent_boost(question: str) -> bool:
     """R447b — DEFAULT ON. The provider-vs-deployer verdict takes no intent boost.
 
@@ -12425,7 +12449,10 @@ def regenold_eu_ai_act_ask(
     # ``_role_difference_skips_intent_boost``. MEASURED on production: the
     # boost injected Article 26 there and the wire shipped Article 26.5. The
     # classifier does not run offline, which is why no offline probe showed it.
-    if not _role_difference_skips_intent_boost(resolved_question or question):
+    if not (
+        (_is_curated_intercept and _curated_skips_intent_boost())
+        or _role_difference_skips_intent_boost(resolved_question or question)
+    ):
         try:
             candidates = boost_for_intent(candidates, _boost_intent_res)
         except Exception:  # noqa: BLE001 — defensive
