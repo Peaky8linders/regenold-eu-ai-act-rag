@@ -206,9 +206,18 @@ Full record: `docs/measurements/r476/CHECKPOINT.md`.
   size (21 prompt tokens: 14.7 s; a 60,646-char system prompt: 12.3 s). `claude -p` for a
   one-word reply: 13.9 to 17.9 s wall, 4 to 5 s by its own `duration_ms`, 2 to 3 s of API time.
   With `--strict-mcp-config` on an empty server list and `--setting-sources project,local`:
-  7.7 s. The lever is the wrapper's launch options (`claude-code-openai-wrapper/src/claude_cli.py`
-  builds `ClaudeAgentOptions(max_turns, cwd)` with neither restriction); not changed, because it
-  means restarting the service production depends on.
+  7.7 s.
+* **The wrapper's CLI launches loaded the operator's whole profile; `WRAPPER_LEAN_LAUNCH=1`
+  stops it** (wrapper commit `75fcaa4`, ON in the wrapper's `.env` since 10 December 16:21).
+  Before, every production Stage-2 call ran 12 plugins' hooks (about 6,800 uncached tokens of
+  their output in the prompt), listed 127 skills, started 9 MCP servers including the account's
+  claude.ai connectors, and offered the model 58 tools. Now: `--setting-sources=project,local`
+  and `--strict-mcp-config` with no servers, i.e. 0 MCP servers and 14 tools. One-word Opus 5.5
+  call, paired: 8 of 8 faster, median 18.0 → 10.9 s. What remains is starting `claude.exe`
+  itself (3 to 14 s before the CLI's own clock starts). ⚠ **Restarting the wrapper needs the
+  operator**: `Stop-ScheduledTask` leaves the Python listener running and this session cannot
+  stop it (access denied); the operator stops the PID as administrator, then
+  `Start-ScheduledTask ClaudeMaxWrapper`. `docs/measurements/r476/CHECKPOINT.md` §4.1.
 * **A salvage rule written for long answers silently stops working for short ones.**
   `_salvage_truncated_polish` required the kept prefix to be longer than the draft.
   `REGENOLD_STAGE2_SALVAGE_GROUNDED` adds "twelve words and a provision named".
