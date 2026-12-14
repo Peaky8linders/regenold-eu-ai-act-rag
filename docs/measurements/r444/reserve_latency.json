@@ -1,0 +1,21 @@
+{
+ "what": "RESERVE pushback latency, offline, flag ON, every request a zero-call fire",
+ "questions": 5,
+ "stage2_calls_on_pushbacks": 0,
+ "post_local_ms": {
+  "n": 40,
+  "p50": 7.16,
+  "p90": 8.66,
+  "mean": 7.33,
+  "max": 13.65
+ },
+ "persistent_client_ms": {
+  "n": 40,
+  "p50": 3.43,
+  "p90": 4.83,
+  "mean": 3.73,
+  "max": 5.98
+ },
+ "python": "3.12.9",
+ "platform": "win32"
+}

@@ -31,7 +31,12 @@ writes ``provenance.stage2_served_by`` only when a leg served the wire:
   lever really touched, and a gate must not read a fallback-served draw as the
   intended path;
 * ``deterministic`` - both legs failed and the Stage-1 draft shipped;
-* ``prior_turn`` - the truncation guard kept the previous turn's answer.
+* ``prior_turn`` - the truncation guard kept the previous turn's answer;
+* ``reserve`` - R444: the route re-served, for the evaluator's verbatim
+  pushback, the answer the PRIMARY leg served on turn 1. No leg was dialled on
+  the graded turn, but the text is a primary Stage-2 answer. It is not in the
+  report vocabulary, so rule #8 reads it as any other named leg (a serve,
+  printed as primary), and it is the one named leg R423 does NOT exclude.
 
 A leg NAME this module does not know is still a leg having served the wire:
 rule #8 reads it as a serve (a new label must not silently widen the exemption)
@@ -54,6 +59,7 @@ PRIMARY = "primary"
 FALLBACK = "fallback"
 DETERMINISTIC = "deterministic"
 PRIOR_TURN = "prior_turn"
+RESERVE = "reserve"
 UNPOLISHED = "unpolished"
 UNRECOGNISED = "unrecognised"
 UNKNOWN = "unknown"
@@ -126,9 +132,10 @@ class RowProvenance:
 
         ANY named non-primary leg is degraded, a fallback and a leg name this
         module does not know included: the exclusion asks whether the draw came
-        from the intended path, not whether the lever ran.
+        from the intended path, not whether the lever ran. R444's ``reserve`` is
+        the one exception: its text is the primary's own turn-1 answer.
         """
-        return bool(self.leg) and self.leg != PRIMARY
+        return bool(self.leg) and self.leg not in (PRIMARY, RESERVE)
 
     @property
     def deterministic_draft(self) -> bool:

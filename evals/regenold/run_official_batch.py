@@ -56,9 +56,11 @@ from typing import Any
 from evals.bench import metrics as bench_metrics
 from evals.bench.row_provenance import degraded_row_ids
 from evals.harness.gate_validity import (
+    RESERVE_LEG,
     ArmProbe,
     assess,
     lever_changes_request,
+    lever_changes_serve,
     lever_changes_system,
     lever_changes_wire,
     wire_shape_digest,
@@ -678,7 +680,14 @@ def _install_stage2_transport_guard(
     }
 
     def observe(payload: object | None) -> None:
-        """Record which leg served the row that has just landed."""
+        """Record which leg served the row that has just landed.
+
+        R444 — a RESERVE serve dialled NO leg (it re-served the turn-1 answer the
+        primary had just delivered), so it says nothing about which leg is
+        answering now and must not overwrite the last real observation. The
+        abort rule is therefore unchanged: it reads the primary's failure streak
+        and the last leg a Stage-2 CALL actually used.
+        """
         # ``guarded_poster`` hands over the poster's own result, a
         # ``(body, ms, status, err, attempts, retried)`` tuple, not the body.
         # Reading only a dict left ``last_leg`` unset in every real batch, so the
@@ -688,7 +697,7 @@ def _install_stage2_transport_guard(
         if not isinstance(payload, dict):
             return
         served = str((_provenance(payload) or {}).get("stage2_served_by") or "")
-        if not served:
+        if not served or served == RESERVE_LEG:
             return
         leg_state["last_leg"] = served
         if served == "primary":
@@ -1518,6 +1527,37 @@ def select_rows(
     return rows
 
 
+def select_lever_slot(
+    base_env: dict[str, str], branch_env: dict[str, str]
+) -> tuple[str, dict[str, tuple[bool, str]]]:
+    """Which slot a paired run's void guard must check, from the arm declarations.
+
+    Returns ``(slot, {"system"|"request"|"wire"|"serve": (changes, why)})``.
+    Priority is ``system > wire > serve > request``: if several slots differ, the
+    strongest check wins — relaxing it would be a real weakening.
+
+    * R424 — a lever can live ABOVE the engine: the conversation the harness
+      posts before the question. Then the system slot is SUPPOSED to be
+      byte-identical across the arms, so non-vacuity moves to the request shape.
+    * R425 — the third slot. A route pass that rewrites the emitted references
+      changes no dispatched byte, so it must be declared or the guard has nothing
+      to check non-vacuity against.
+    * R444 — the fourth slot. RESERVE re-serves the stored turn-1 answer on the
+      evaluator's pushback, dispatching nothing, so its only observable is the
+      graded rows' own provenance (the ``reserve`` leg).
+    """
+    slots = {
+        "system": lever_changes_system(base_env, branch_env),
+        "request": lever_changes_request(base_env, branch_env),
+        "wire": lever_changes_wire(base_env, branch_env),
+        "serve": lever_changes_serve(base_env, branch_env),
+    }
+    for slot in ("system", "wire", "serve", "request"):
+        if slots[slot][0]:
+            return slot, slots
+    return "system", slots
+
+
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--label", required=True)
@@ -1718,32 +1758,20 @@ def main() -> None:
             repeats=args.repeats, preflight=arm_preflight,
         )
         payload["branch"] = {m: v["agg"] for m, v in branch.items()}
-        lever = lever_changes_system(base_env, branch_env)
-        # R424 — a lever can live ABOVE the engine: the conversation the harness
-        # posts before the question. Then the system slot is SUPPOSED to be
-        # byte-identical across the arms, and the guard's non-vacuity check has to
-        # move to the request shape (see ``gate_validity.assess``). If both slots
-        # differ, the system check wins — it is the stronger of the two and
-        # relaxing it would be a real weakening.
-        request_lever = lever_changes_request(base_env, branch_env)
-        # R425 — the third slot. A route pass that rewrites the emitted
-        # references changes no dispatched byte, so it must be declared here or
-        # the guard has nothing to check non-vacuity against.
-        wire_lever = lever_changes_wire(base_env, branch_env)
-        if lever[0]:
-            lever_slot = "system"  # strongest: the system slot is under test
-        elif wire_lever[0]:
-            lever_slot = "wire"
-        elif request_lever[0]:
-            lever_slot = "request"
-        else:
-            lever_slot = "system"
+        lever_slot, slots = select_lever_slot(base_env, branch_env)
+        lever = slots["system"]
+        request_lever = slots["request"]
+        wire_lever = slots["wire"]
+        serve_lever = slots["serve"]
         payload["lever_changes_system"] = {"changes": lever[0], "why": lever[1]}
         payload["lever_changes_request"] = {
             "changes": request_lever[0], "why": request_lever[1]
         }
         payload["lever_changes_wire"] = {
             "changes": wire_lever[0], "why": wire_lever[1]
+        }
+        payload["lever_changes_serve"] = {
+            "changes": serve_lever[0], "why": serve_lever[1]
         }
         payload["lever_slot"] = lever_slot
         for m in baseline:

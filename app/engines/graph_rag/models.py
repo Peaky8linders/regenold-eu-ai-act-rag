@@ -43,6 +43,14 @@ class GraphContext:
     # ever named the first of those degradations, so a *successful*
     # Bedrock answer was indistinguishable from a wrapper-served one and the
     # route cached it (the replay measured on rg_010).
+    #
+    # R444 — one further label exists on the WIRE but never here: "reserve",
+    # written by the route (never by the engine) when RESERVE answers the
+    # evaluator's verbatim pushback with the stored, primary-served turn-1
+    # response before the engine runs (``REGENOLD_PUSHBACK_RESERVE``, default
+    # OFF). It is not a degradation — the text IS a primary-served Stage-2
+    # answer — and it is never cached: the serve returns before the engine
+    # cache is consulted.
     stage2_served_by: str = ""
     degraded: bool = False
     xrefs: list[str] = field(default_factory=list)

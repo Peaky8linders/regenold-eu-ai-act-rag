@@ -373,6 +373,12 @@ def _graded_latency_ms(r: dict) -> float:
     The official Resp. Speed is per response: on Aug-25 the same system scored
     hard 85.7 against easy 87.6, where a two-turn sum would read about twice the
     easy latency. Checkpoints written before the per-turn fields keep the sum.
+
+    R444 — a RESERVE row (``stage2_served_by=reserve``) is scored on its OWN
+    pushback latency, i.e. the reserve serve. That is the response the evaluator
+    times; its text was generated on turn 1, and turn 1 is not the graded
+    response, so neither turn 1's latency nor the two-turn sum is charged to it.
+    A near-zero value is read as-is (the per-turn branch never falls back).
     """
     if "pushback_latency_ms" in r or "turn1_latency_ms" in r:
         # A pushback is sent iff turn 1 produced an answer. Score that turn even

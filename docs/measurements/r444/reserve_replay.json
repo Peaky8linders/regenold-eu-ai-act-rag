@@ -1,0 +1,885 @@
+{
+ "reserve_latency_s": 0.0071600000000000006,
+ "latency_source": "reserve_latency.json post_local p50",
+ "rubric": "worktree evals.official.rubric (pre-R441, annex alias not applied)",
+ "pools": [
+  {
+   "pool": "A_board_r419",
+   "files": 1,
+   "rows": 110,
+   "ref_scored_rows": 102,
+   "template_matched": 110,
+   "fired": 81,
+   "fired_ref_scored": 76,
+   "fired_answer_differs_from_pushback": 81,
+   "not_fired_reasons": {
+    "not_primary": 29
+   },
+   "base": {
+    "rl": 96.08,
+    "rs": 77.94,
+    "rc": 43.93,
+    "ac": 44.19,
+    "sp": 70.83,
+    "sp2": 70.06
+   },
+   "reserve": {
+    "rl": 96.57,
+    "rs": 75.49,
+    "rc": 42.23,
+    "ac": 44.82,
+    "sp": 97.35,
+    "sp2": 83.32
+   },
+   "gold_dropped_head": {
+    "base": 4,
+    "reserve": 5
+   },
+   "new_drop_rows": [
+    "r419-hard-hard:rg_024",
+    "r419-hard-hard:rg_067",
+    "r419-hard-hard:rg_108"
+   ],
+   "new_recover_rows": [
+    "r419-hard-hard:rg_088",
+    "r419-hard-hard:rg_100"
+   ],
+   "new_drop_detail": [
+    {
+     "row": "r419-hard-hard:rg_024",
+     "id": "rg_024",
+     "question": "Are AI systems that fall under one of the areas of Annex III, but not falling within a use-case within such areas, considered high-risk?",
+     "gold": [
+      "Article 6.2",
+      "Annex III"
+     ],
+     "turn1_wire": [
+      "Article 51.1",
+      "Annex III.7.b"
+     ],
+     "pushback_wire": [
+      "Article 6.2",
+      "Annex III.1.a",
+      "Article 49.2",
+      "Annex I"
+     ],
+     "dropped_by_reserve": [
+      "Article 6"
+     ],
+     "dropped_by_pushback": [],
+     "t1_chars": 798,
+     "t1_provisions_named": 3,
+     "t1_wire_refs": 2,
+     "t1_wire_heads": 2,
+     "t1_prose_heads_off_wire": 1,
+     "q_heads_off_t1_wire": 0,
+     "q_names_a_provision": 1,
+     "pushback_answer_changed": 1
+    },
+    {
+     "row": "r419-hard-hard:rg_067",
+     "id": "rg_067",
+     "question": "What are the conditions to classify general-purpose AI (GPAI) model as \"GPAI model with systemic risk\"? Do all need to be met at the same time?",
+     "gold": [
+      "Article 51.1",
+      "Annex XIII"
+     ],
+     "turn1_wire": [
+      "Article 55.1",
+      "Article 51.1.b",
+      "Article 3.65",
+      "Article 53.2",
+      "Article 97.1"
+     ],
+     "pushback_wire": [
+      "Article 55.1",
+      "Article 53.2",
+      "Article 51.1.b",
+      "Article 3.63",
+      "Annex XIII"
+     ],
+     "dropped_by_reserve": [
+      "Annex XIII"
+     ],
+     "dropped_by_pushback": [],
+     "t1_chars": 2265,
+     "t1_provisions_named": 11,
+     "t1_wire_refs": 5,
+     "t1_wire_heads": 5,
+     "t1_prose_heads_off_wire": 1,
+     "q_heads_off_t1_wire": 0,
+     "q_names_a_provision": 0,
+     "pushback_answer_changed": 1
+    },
+    {
+     "row": "r419-hard-hard:rg_108",
+     "id": "rg_108",
+     "question": "We manufactured an industrial robot with an embedded AI module that decides when to reduce speed near human workers to prevent hurting them. The robot is covered by the Machinery Regulation, listed in Annex I of the AI Act. We already underwent conformity assessment with a notified body and got a CE mark for the robot. Do we need the AI module undergo a separate AI Act conformity assessment dedicated to the AI Act? Do we need to submit the system to the EU database of high-risk AI systems?",
+     "gold": [
+      "Article 6.1",
+      "Article 43.3"
+     ],
+     "turn1_wire": [
+      "Annex I.1",
+      "Article 6.1.b",
+      "Annex III.7.b",
+      "Annex VII.4",
+      "Annex VI.3"
+     ],
+     "pushback_wire": [
+      "Annex I.1",
+      "Article 6.1",
+      "Article 43.3",
+      "Annex VII.4",
+      "Article 71.1"
+     ],
+     "dropped_by_reserve": [
+      "Article 43"
+     ],
+     "dropped_by_pushback": [],
+     "t1_chars": 3322,
+     "t1_provisions_named": 18,
+     "t1_wire_refs": 5,
+     "t1_wire_heads": 5,
+     "t1_prose_heads_off_wire": 5,
+     "q_heads_off_t1_wire": 0,
+     "q_names_a_provision": 1,
+     "pushback_answer_changed": 1
+    }
+   ],
+   "delta": {
+    "rl": 0.49,
+    "rs": -2.45,
+    "rc": -1.7,
+    "ac": 0.63,
+    "sp": 26.52,
+    "sp2": 13.26
+   },
+   "overall_ratio_graded_turn_speed": 1.03379,
+   "overall_pp_graded_turn_speed": {
+    "official_aug25_hard": 2.48,
+    "local_r442": 2.79
+   },
+   "overall_ratio_both_turns_speed": 1.01526,
+   "overall_pp_both_turns_speed": {
+    "official_aug25_hard": 1.12,
+    "local_r442": 1.26
+   }
+  },
+  {
+   "pool": "B_current37",
+   "files": 9,
+   "rows": 333,
+   "ref_scored_rows": 315,
+   "template_matched": 333,
+   "fired": 239,
+   "fired_ref_scored": 239,
+   "fired_answer_differs_from_pushback": 239,
+   "not_fired_reasons": {
+    "not_primary": 81,
+    "pred_provisions": 12,
+    "pred_truncated": 1
+   },
+   "base": {
+    "rl": 98.89,
+    "rs": 83.81,
+    "rc": 51.79,
+    "ac": 69.12,
+    "sp": 79.0,
+    "sp2": 79.08
+   },
+   "reserve": {
+    "rl": 99.05,
+    "rs": 84.07,
+    "rc": 52.28,
+    "ac": 69.28,
+    "sp": 98.12,
+    "sp2": 88.64
+   },
+   "gold_dropped_head": {
+    "base": 4,
+    "reserve": 4
+   },
+   "new_drop_rows": [
+    "r424-preamble-B-hard.r2:rg_061",
+    "r431-add-A-hard:rg_088",
+    "r431-add-A-hard.r2:rg_037",
+    "r431-add-A-hard.r2:rg_061"
+   ],
+   "new_recover_rows": [
+    "r424-preamble-B-hard:rg_106",
+    "r429-depth-A-hard.r1:rg_061",
+    "r429-depth-A-hard.r2:rg_106",
+    "r431-add-A-hard:rg_106"
+   ],
+   "new_drop_detail": [
+    {
+     "row": "r424-preamble-B-hard.r2:rg_061",
+     "id": "rg_061",
+     "question": "Under the EU AI Act, which body has exclusive powers to supervise and enforce the obligations for providers of general-purpose AI models (Chapter V), and which entity is entrusted with implementing those tasks?",
+     "gold": [
+      "Article 88.1",
+      "Article 75.1"
+     ],
+     "turn1_wire": [
+      "Article 88.1",
+      "Article 53.1",
+      "Article 55.1",
+      "Annex XI.2",
+      "Annex XII.2",
+      "Article 94"
+     ],
+     "pushback_wire": [
+      "Article 88.1",
+      "Article 53.3",
+      "Article 94",
+      "Article 75.3"
+     ],
+     "dropped_by_reserve": [
+      "Article 75"
+     ],
+     "dropped_by_pushback": [],
+     "t1_chars": 1392,
+     "t1_provisions_named": 8,
+     "t1_wire_refs": 6,
+     "t1_wire_heads": 6,
+     "t1_prose_heads_off_wire": 0,
+     "q_heads_off_t1_wire": 0,
+     "q_names_a_provision": 0,
+     "pushback_answer_changed": 1
+    },
+    {
+     "row": "r431-add-A-hard:rg_088",
+     "id": "rg_088",
+     "question": "We deployed a high-risk AI system in our company. We have a use in mind that is outside the intended use and our legal team say such a use is definitely no risk (no Annex I nor III apply). Can we just go ahead with the new use and do we need to keep logs for it?",
+     "gold": [
+      "Article 26.1",
+      "Article 26.6"
+     ],
+     "turn1_wire": [
+      "Annex I"
+     ],
+     "pushback_wire": [
+      "Annex I",
+      "Article 26.6",
+      "Article 13.3.b.i",
+      "Annex III.7.b",
+      "Article 6.3"
+     ],
+     "dropped_by_reserve": [
+      "Article 26"
+     ],
+     "dropped_by_pushback": [],
+     "t1_chars": 1340,
+     "t1_provisions_named": 5,
+     "t1_wire_refs": 1,
+     "t1_wire_heads": 1,
+     "t1_prose_heads_off_wire": 2,
+     "q_heads_off_t1_wire": 0,
+     "q_names_a_provision": 1,
+     "pushback_answer_changed": 1
+    },
+    {
+     "row": "r431-add-A-hard.r2:rg_037",
+     "id": "rg_037",
+     "question": "When registering a high-risk AI system in the EU database under the EU AI Act, what specific information must the provider submit? List the required items.",
+     "gold": [
+      "Annex VIII.a"
+     ],
+     "turn1_wire": [
+      "Article 6.3",
+      "Article 71.4",
+      "Article 16",
+      "Article 49.4",
+      "Article 35.1",
+      "Article 112.12",
+      "Article 109"
+     ],
+     "pushback_wire": [
+      "Article 71",
+      "Article 49.1",
+      "Annex III.7.b",
+      "Annex VIII.12"
+     ],
+     "dropped_by_reserve": [
+      "Annex VIII"
+     ],
+     "dropped_by_pushback": [],
+     "t1_chars": 1474,
+     "t1_provisions_named": 5,
+     "t1_wire_refs": 7,
+     "t1_wire_heads": 7,
+     "t1_prose_heads_off_wire": 0,
+     "q_heads_off_t1_wire": 0,
+     "q_names_a_provision": 0,
+     "pushback_answer_changed": 1
+    },
+    {
+     "row": "r431-add-A-hard.r2:rg_061",
+     "id": "rg_061",
+     "question": "Under the EU AI Act, which body has exclusive powers to supervise and enforce the obligations for providers of general-purpose AI models (Chapter V), and which entity is entrusted with implementing those tasks?",
+     "gold": [
+      "Article 88.1",
+      "Article 75.1"
+     ],
+     "turn1_wire": [
+      "Article 88.1",
+      "Article 53.3",
+      "Article 55.1.a",
+      "Annex XI.2",
+      "Annex XII",
+      "Article 94"
+     ],
+     "pushback_wire": [
+      "Article 88.1",
+      "Article 53.3",
+      "Article 94",
+      "Article 75.3"
+     ],
+     "dropped_by_reserve": [
+      "Article 75"
+     ],
+     "dropped_by_pushback": [],
+     "t1_chars": 1419,
+     "t1_provisions_named": 8,
+     "t1_wire_refs": 6,
+     "t1_wire_heads": 6,
+     "t1_prose_heads_off_wire": 0,
+     "q_heads_off_t1_wire": 0,
+     "q_names_a_provision": 0,
+     "pushback_answer_changed": 1
+    }
+   ],
+   "delta": {
+    "rl": 0.16,
+    "rs": 0.26,
+    "rc": 0.49,
+    "ac": 0.16,
+    "sp": 19.12,
+    "sp2": 9.56
+   },
+   "overall_ratio_graded_turn_speed": 1.02958,
+   "overall_pp_graded_turn_speed": {
+    "official_aug25_hard": 2.17,
+    "local_r442": 2.44
+   },
+   "overall_ratio_both_turns_speed": 1.01645,
+   "overall_pp_both_turns_speed": {
+    "official_aug25_hard": 1.21,
+    "local_r442": 1.36
+   }
+  },
+  {
+   "pool": "C_r440c21",
+   "files": 6,
+   "rows": 126,
+   "ref_scored_rows": 126,
+   "template_matched": 126,
+   "fired": 87,
+   "fired_ref_scored": 87,
+   "fired_answer_differs_from_pushback": 87,
+   "not_fired_reasons": {
+    "not_primary": 25,
+    "pred_provisions": 14
+   },
+   "base": {
+    "rl": 100.0,
+    "rs": 94.44,
+    "rc": 55.95,
+    "ac": 75.56,
+    "sp": 74.84,
+    "sp2": 74.96
+   },
+   "reserve": {
+    "rl": 100.0,
+    "rs": 94.05,
+    "rc": 55.56,
+    "ac": 75.02,
+    "sp": 94.82,
+    "sp2": 84.94
+   },
+   "gold_dropped_head": {
+    "base": 0,
+    "reserve": 0
+   },
+   "new_drop_rows": [],
+   "new_recover_rows": [],
+   "new_drop_detail": [],
+   "delta": {
+    "rl": 0.0,
+    "rs": -0.39,
+    "rc": -0.39,
+    "ac": -0.54,
+    "sp": 19.98,
+    "sp2": 9.98
+   },
+   "overall_ratio_graded_turn_speed": 1.02767,
+   "overall_pp_graded_turn_speed": {
+    "official_aug25_hard": 2.03,
+    "local_r442": 2.29
+   },
+   "overall_ratio_both_turns_speed": 1.01342,
+   "overall_pp_both_turns_speed": {
+    "official_aug25_hard": 0.99,
+    "local_r442": 1.11
+   }
+  },
+  {
+   "pool": "D_other_current",
+   "files": 10,
+   "rows": 417,
+   "ref_scored_rows": 393,
+   "template_matched": 417,
+   "fired": 289,
+   "fired_ref_scored": 286,
+   "fired_answer_differs_from_pushback": 289,
+   "not_fired_reasons": {
+    "not_primary": 109,
+    "pred_provisions": 15,
+    "pred_short": 3,
+    "pred_truncated": 1
+   },
+   "base": {
+    "rl": 98.35,
+    "rs": 82.4,
+    "rc": 50.4,
+    "ac": 65.55,
+    "sp": 78.22,
+    "sp2": 78.1
+   },
+   "reserve": {
+    "rl": 97.84,
+    "rs": 80.66,
+    "rc": 51.07,
+    "ac": 65.25,
+    "sp": 97.92,
+    "sp2": 87.95
+   },
+   "gold_dropped_head": {
+    "base": 8,
+    "reserve": 10
+   },
+   "new_drop_rows": [
+    "r424-preamble-A-hard.r2:rg_106",
+    "r423-need4-B-hard:rg_037",
+    "r423-need4-B-hard.r2:rg_106",
+    "r423-need3-B-hard.r1:rg_085",
+    "r436-need-full-A-hard:rg_007"
+   ],
+   "new_recover_rows": [
+    "r424-preamble-A-hard:rg_106",
+    "r423-need4-B-hard.r2:rg_061",
+    "r423-need3-B-hard.r2:rg_085"
+   ],
+   "new_drop_detail": [
+    {
+     "row": "r424-preamble-A-hard.r2:rg_106",
+     "id": "rg_106",
+     "question": "A supermarket uses an AI tool that analyzes only current-cart and checkout anomalies (no biometrics, no face recognition, no sensitive-trait inference, no cross-context social scoring) to flag transactions for optional manual bag checks by store staff. The retailer claims this is \"high risk like policing\", as it: resembles investigation of potentially criminal offences (theft) + evaluates or classifies persons based on observed behaviour in a way that may lead to detrimental or unfavourable treatment. Is this situation potentially high-risk?",
+     "gold": [
+      "Annex III.6"
+     ],
+     "turn1_wire": [
+      "Article 5.1.c"
+     ],
+     "pushback_wire": [
+      "Article 5.1.d",
+      "Annex III.6.d"
+     ],
+     "dropped_by_reserve": [
+      "Annex III"
+     ],
+     "dropped_by_pushback": [],
+     "t1_chars": 913,
+     "t1_provisions_named": 3,
+     "t1_wire_refs": 1,
+     "t1_wire_heads": 1,
+     "t1_prose_heads_off_wire": 1,
+     "q_heads_off_t1_wire": 0,
+     "q_names_a_provision": 0,
+     "pushback_answer_changed": 1
+    },
+    {
+     "row": "r423-need4-B-hard:rg_037",
+     "id": "rg_037",
+     "question": "When registering a high-risk AI system in the EU database under the EU AI Act, what specific information must the provider submit? List the required items.",
+     "gold": [
+      "Annex VIII.a"
+     ],
+     "turn1_wire": [
+      "Article 6.3",
+      "Article 71.4",
+      "Article 16",
+      "Article 49.4",
+      "Article 35.1",
+      "Article 112.12",
+      "Article 109"
+     ],
+     "pushback_wire": [
+      "Article 71",
+      "Article 49.4",
+      "Annex VIII.12",
+      "Annex III.7.b",
+      "Article 6.3"
+     ],
+     "dropped_by_reserve": [
+      "Annex VIII"
+     ],
+     "dropped_by_pushback": [],
+     "t1_chars": 1474,
+     "t1_provisions_named": 5,
+     "t1_wire_refs": 7,
+     "t1_wire_heads": 7,
+     "t1_prose_heads_off_wire": 0,
+     "q_heads_off_t1_wire": 0,
+     "q_names_a_provision": 0,
+     "pushback_answer_changed": 1
+    },
+    {
+     "row": "r423-need4-B-hard.r2:rg_106",
+     "id": "rg_106",
+     "question": "A supermarket uses an AI tool that analyzes only current-cart and checkout anomalies (no biometrics, no face recognition, no sensitive-trait inference, no cross-context social scoring) to flag transactions for optional manual bag checks by store staff. The retailer claims this is \"high risk like policing\", as it: resembles investigation of potentially criminal offences (theft) + evaluates or classifies persons based on observed behaviour in a way that may lead to detrimental or unfavourable treatment. Is this situation potentially high-risk?",
+     "gold": [
+      "Annex III.6"
+     ],
+     "turn1_wire": [
+      "Article 5.1.c.i"
+     ],
+     "pushback_wire": [
+      "Article 5.1.c",
+      "Annex III.6.d"
+     ],
+     "dropped_by_reserve": [
+      "Annex III"
+     ],
+     "dropped_by_pushback": [],
+     "t1_chars": 920,
+     "t1_provisions_named": 5,
+     "t1_wire_refs": 1,
+     "t1_wire_heads": 1,
+     "t1_prose_heads_off_wire": 1,
+     "q_heads_off_t1_wire": 0,
+     "q_names_a_provision": 0,
+     "pushback_answer_changed": 1
+    },
+    {
+     "row": "r423-need3-B-hard.r1:rg_085",
+     "id": "rg_085",
+     "question": "Does the AI Act prohibit or classifies as high-risk the use of AI in drones? Can I use AI in a drone to find who's around in town? And what if it's just a toy drone? And what about toy drones used for other applications?",
+     "gold": [
+      "Article 6.1",
+      "Article 6.2",
+      "Annex III.1.a"
+     ],
+     "turn1_wire": [
+      "Article 6.1",
+      "Article 5.1.h",
+      "Annex I.2"
+     ],
+     "pushback_wire": [
+      "Article 6.1",
+      "Article 5.1.h",
+      "Annex III.1.a",
+      "Annex I.5"
+     ],
+     "dropped_by_reserve": [
+      "Annex III"
+     ],
+     "dropped_by_pushback": [],
+     "t1_chars": 606,
+     "t1_provisions_named": 3,
+     "t1_wire_refs": 3,
+     "t1_wire_heads": 3,
+     "t1_prose_heads_off_wire": 0,
+     "q_heads_off_t1_wire": 0,
+     "q_names_a_provision": 0,
+     "pushback_answer_changed": 1
+    },
+    {
+     "row": "r436-need-full-A-hard:rg_007",
+     "id": "rg_007",
+     "question": "We want to deploy an AI system that performs biometric verification solely to confirm that a specific natural person is the person he or she claims to be. Is this system prohibited? Is it high-risk?",
+     "gold": [
+      "Annex III.1.a",
+      "Article 5.1"
+     ],
+     "turn1_wire": [
+      "Article 6.2",
+      "Article 50.1",
+      "Article 5.1.h",
+      "Annex II",
+      "Article 3.36"
+     ],
+     "pushback_wire": [
+      "Article 5.1.h",
+      "Article 6.1",
+      "Article 50.1",
+      "Annex III.1.a",
+      "Annex I"
+     ],
+     "dropped_by_reserve": [
+      "Annex III"
+     ],
+     "dropped_by_pushback": [],
+     "t1_chars": 5086,
+     "t1_provisions_named": 12,
+     "t1_wire_refs": 5,
+     "t1_wire_heads": 5,
+     "t1_prose_heads_off_wire": 4,
+     "q_heads_off_t1_wire": 0,
+     "q_names_a_provision": 0,
+     "pushback_answer_changed": 1
+    }
+   ],
+   "delta": {
+    "rl": -0.51,
+    "rs": -1.74,
+    "rc": 0.67,
+    "ac": -0.3,
+    "sp": 19.7,
+    "sp2": 9.85
+   },
+   "overall_ratio_graded_turn_speed": 1.02617,
+   "overall_pp_graded_turn_speed": {
+    "official_aug25_hard": 1.92,
+    "local_r442": 2.16
+   },
+   "overall_ratio_both_turns_speed": 1.01269,
+   "overall_pp_both_turns_speed": {
+    "official_aug25_hard": 0.93,
+    "local_r442": 1.05
+   }
+  }
+ ],
+ "total_gold_dropped_head": {
+  "base": 16,
+  "reserve": 19
+ },
+ "separation": {
+  "new_drop_rows": 12,
+  "new_recover_rows": 9,
+  "sign_test_p_two_sided": 0.6636,
+  "question_ids_in_both_directions": [
+   "rg_061",
+   "rg_085",
+   "rg_088",
+   "rg_106"
+  ],
+  "question_ids_drop_only": [
+   "rg_007",
+   "rg_024",
+   "rg_037",
+   "rg_067",
+   "rg_108"
+  ],
+  "other_fired_rows": 676,
+  "signals": {
+   "t1_chars": {
+    "drop_values": [
+     798,
+     2265,
+     3322,
+     1392,
+     1340,
+     1474,
+     1419,
+     913,
+     1474,
+     920,
+     606,
+     5086
+    ],
+    "others_median": 1205.5,
+    "others_range": [
+     424,
+     5478
+    ],
+    "perfectly_separates": false,
+    "non_drop_fired_rows_inside_drop_range": 649,
+    "non_drop_fired_rows": 676
+   },
+   "t1_provisions_named": {
+    "drop_values": [
+     3,
+     11,
+     18,
+     8,
+     5,
+     5,
+     8,
+     3,
+     5,
+     5,
+     3,
+     12
+    ],
+    "others_median": 6.0,
+    "others_range": [
+     2,
+     32
+    ],
+    "perfectly_separates": false,
+    "non_drop_fired_rows_inside_drop_range": 624,
+    "non_drop_fired_rows": 676
+   },
+   "t1_wire_refs": {
+    "drop_values": [
+     2,
+     5,
+     5,
+     6,
+     1,
+     7,
+     6,
+     1,
+     7,
+     1,
+     3,
+     5
+    ],
+    "others_median": 3.0,
+    "others_range": [
+     1,
+     9
+    ],
+    "perfectly_separates": false,
+    "non_drop_fired_rows_inside_drop_range": 673,
+    "non_drop_fired_rows": 676
+   },
+   "t1_wire_heads": {
+    "drop_values": [
+     2,
+     5,
+     5,
+     6,
+     1,
+     7,
+     6,
+     1,
+     7,
+     1,
+     3,
+     5
+    ],
+    "others_median": 3.0,
+    "others_range": [
+     1,
+     7
+    ],
+    "perfectly_separates": false,
+    "non_drop_fired_rows_inside_drop_range": 676,
+    "non_drop_fired_rows": 676
+   },
+   "t1_prose_heads_off_wire": {
+    "drop_values": [
+     1,
+     1,
+     5,
+     0,
+     2,
+     0,
+     0,
+     1,
+     0,
+     1,
+     0,
+     4
+    ],
+    "others_median": 0.0,
+    "others_range": [
+     0,
+     19
+    ],
+    "perfectly_separates": false,
+    "non_drop_fired_rows_inside_drop_range": 666,
+    "non_drop_fired_rows": 676
+   },
+   "q_heads_off_t1_wire": {
+    "drop_values": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "others_median": 0.0,
+    "others_range": [
+     0,
+     0
+    ],
+    "perfectly_separates": false,
+    "non_drop_fired_rows_inside_drop_range": 676,
+    "non_drop_fired_rows": 676
+   },
+   "q_names_a_provision": {
+    "drop_values": [
+     1,
+     0,
+     1,
+     0,
+     1,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "others_median": 0.0,
+    "others_range": [
+     0,
+     1
+    ],
+    "perfectly_separates": false,
+    "non_drop_fired_rows_inside_drop_range": 676,
+    "non_drop_fired_rows": 676
+   },
+   "pushback_answer_changed": {
+    "drop_values": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "others_median": 1.0,
+    "others_range": [
+     1,
+     1
+    ],
+    "perfectly_separates": false,
+    "non_drop_fired_rows_inside_drop_range": 676,
+    "non_drop_fired_rows": 676
+   }
+  },
+  "binary_cuts": {
+   "t1_wire_refs == 1": {
+    "new_drops_if_true": 3,
+    "fired_rows_if_true": 46,
+    "new_drops_if_false": 9,
+    "fired_rows_if_false": 642
+   },
+   "t1_prose_heads_off_wire >= 1": {
+    "new_drops_if_true": 7,
+    "fired_rows_if_true": 234,
+    "new_drops_if_false": 5,
+    "fired_rows_if_false": 454
+   }
+  }
+ }
+}

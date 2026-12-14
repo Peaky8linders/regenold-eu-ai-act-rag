@@ -66,11 +66,14 @@ __all__ = [
     "ArmProbe",
     "ArmProvenance",
     "GateVerdict",
+    "RESERVE_LEG",
+    "SERVE_SLOT_FLAGS",
     "SYSTEM_SLOT_FLAGS",
     "WIRE_SLOT_FLAGS",
     "wire_attribution",
     "assess",
     "count_rows_served_by",
+    "lever_changes_serve",
     "lever_changes_system",
     "lever_changes_wire",
     "stage2_transport_snapshot",
@@ -80,6 +83,14 @@ __all__ = [
 #: Stage-2 primary (the Claude Max tunnel) and fallback (AWS Bedrock) ids.
 PRIMARY = "openai_wrapper"
 FALLBACK = "bedrock"
+
+#: R444 — the ``stage2_served_by`` label of a RESERVE serve
+#: (``app.integrations.regenold.pushback_reserve.SERVED_BY``; a test pins the two
+#: equal). NOT a transport leg and NOT a degradation: the graded text is the
+#: answer the PRIMARY leg served on turn 1, re-served for the evaluator's verbatim
+#: pushback without a Stage-2 call. Like a curated intercept it dials nothing; a
+#: fallback, deterministic or prior_turn row is still degraded.
+RESERVE_LEG = row_provenance.RESERVE
 
 #: Flags whose ONLY job is to choose which system payload Stage-2 dispatches.
 #: Curated on purpose: arming the payload-identity check for a lever that edits
@@ -357,6 +368,8 @@ class GateVerdict:
     #: R425 — rows where the two arms drew the SAME answer and emitted DIFFERENT
     #: references, i.e. the rows that actually license a wire-slot delta.
     wire_attributed: int = 0
+    #: R444 — the serve slot was the slot under test (a RESERVE A/B).
+    serve_checked: bool = False
 
     def as_dict(self) -> dict[str, Any]:
         return {
@@ -369,6 +382,7 @@ class GateVerdict:
             "request_checked": self.request_checked,
             "wire_checked": self.wire_checked,
             "wire_attributed": self.wire_attributed,
+            "serve_checked": self.serve_checked,
             "arms": self.arms,
         }
 
@@ -382,6 +396,8 @@ class GateVerdict:
                     "emitted-reference difference attributed to the lever on "
                     f"{self.wire_attributed} same-answer row(s)"
                 )
+            elif self.serve_checked:
+                slot = "RESERVE serves recorded in exactly one arm"
             elif self.request_checked:
                 slot = "request-shape difference confirmed"
             else:
@@ -480,6 +496,44 @@ def lever_changes_wire(
     if hit:
         return True, f"arm env differs on wire-slot flag(s): {', '.join(hit)}"
     return False, "arm env does not name a known wire-slot flag"
+
+
+#: R444 — flags that decide WHICH stored answer is served without dispatching
+#: anything. RESERVE answers the evaluator's verbatim pushback with the turn-1
+#: response, so the ON arm's fired pushback turns make NO Stage-2 call: no
+#: payload the recorder could compare, and the graded answer changes as well as
+#: the references, so the wire rule's same-answer intersection cannot see it
+#: either. Its effect is visible in exactly one place — the rows' own
+#: provenance, which names the :data:`RESERVE_LEG`. Curated; add a flag here only
+#: with the route call site that reads it.
+SERVE_SLOT_FLAGS: frozenset[str] = frozenset({"REGENOLD_PUSHBACK_RESERVE"})
+
+
+def lever_changes_serve(
+    base_env: dict[str, str] | None,
+    branch_env: dict[str, str] | None,
+    *,
+    override: bool | None = None,
+) -> tuple[bool, str]:
+    """Does this A/B claim to change which STORED answer the route serves?
+
+    The fourth slot (R444). The caller uses it to pick ``assess(lever_slot=
+    "serve")``, where non-vacuity is read off the graded rows: exactly one arm
+    must have named the ``reserve`` leg. Without it, an inert call site — a store
+    that never fills, a template that never matches — reads as a clean null.
+    """
+    base_env = base_env or {}
+    branch_env = branch_env or {}
+    if override is not None:
+        return override, f"operator override: lever_changes_serve={override}"
+    diffs: set[str] = set()
+    for key in set(base_env) | set(branch_env):
+        if base_env.get(key) != branch_env.get(key):
+            diffs.add(key)
+    hit = sorted(diffs & SERVE_SLOT_FLAGS)
+    if hit:
+        return True, f"arm env differs on serve-slot flag(s): {', '.join(hit)}"
+    return False, "arm env does not name a known serve-slot flag"
 
 
 def wire_shape_digest(rows: Any) -> str:
@@ -829,8 +883,10 @@ def assess(
     applies when the lever claims the system slot.
 
     ``lever_slot`` — R424/R425. WHICH slot the lever claims to edit:
-    ``"system"`` (default, every existing caller), ``"request"``, or ``"wire"``
-    (the emitted reference list — see :func:`lever_changes_wire`).
+    ``"system"`` (default, every existing caller), ``"request"``, ``"wire"``
+    (the emitted reference list — see :func:`lever_changes_wire`), or ``"serve"``
+    (R444 — which stored answer is served; see :func:`lever_changes_serve`, whose
+    non-vacuity proof is that exactly one arm's graded rows name the reserve leg).
 
     A harness-level lever — the conversation the harness posts before a
     question — leaves the engine untouched, so both arms SHOULD dispatch
@@ -932,7 +988,13 @@ def assess(
         # construction, and reading only them voided an arm whose 37 rows each
         # name the primary leg. The rule is unchanged in the outage it was
         # written for — there, no row names a leg either.
-        served_primary = arm.primary_ok + arm.rows_served.get("primary", 0)
+        # R444 — a RESERVE row re-serves a turn-1 answer the PRIMARY leg served,
+        # so it is primary evidence even though its own turn dialled nothing.
+        served_primary = (
+            arm.primary_ok
+            + arm.rows_served.get("primary", 0)
+            + arm.rows_served.get(RESERVE_LEG, 0)
+        )
         served_fallback = arm.fallback_ok + arm.rows_served.get("fallback", 0)
         if arm.rows > 0 and served_primary == 0 and served_fallback == 0:
             reasons.append(
@@ -987,6 +1049,7 @@ def assess(
     request_checked = False
     wire_checked = False
     wire_attributed = 0
+    serve_checked = False
     if branch is not None:
         # R423 — a FAILED fallback dial is a primary failure on a graded path, and
         # the counter that can see it is ``fallback_attempts``, not
@@ -1077,6 +1140,23 @@ def assess(
                     "both emitted them). The lever did not reach the route pass, "
                     "so any delta is null by construction."
                 )
+    elif lever_slot == "serve" and branch is not None:
+        # R444 — RESERVE's only observable is the rows' own provenance: a fired
+        # pushback dispatches nothing and changes the answer as well as the refs.
+        # Non-vacuity: exactly ONE arm named the reserve leg. Neither = the lever
+        # never fired (empty store, template miss, degraded turn 1), so any delta
+        # is null by construction; both = the OFF arm was not off.
+        serve_checked = True
+        a_serves = int(base.rows_served.get(RESERVE_LEG, 0))
+        b_serves = int(branch.rows_served.get(RESERVE_LEG, 0))
+        if (a_serves > 0) == (b_serves > 0):
+            reasons.append(
+                "RESERVE serves were recorded in "
+                f"{'BOTH' if a_serves else 'NEITHER'} arm(s) "
+                f"({base.label}={a_serves}, {branch.label}={b_serves} graded "
+                "row(s) naming the reserve leg). A serve-slot lever must fire in "
+                "exactly one arm, or any delta is null by construction."
+            )
     elif lever_changes and branch is not None:
         system_checked = True
         if not base.system_hashes or not branch.system_hashes:
@@ -1095,7 +1175,7 @@ def assess(
             )
     elif not lever_changes and branch is not None:
         if (
-            lever_slot not in ("request", "wire")
+            lever_slot not in ("request", "wire", "serve")
             and base.system_digest
             and base.system_digest == branch.system_digest
         ):
@@ -1127,6 +1207,7 @@ def assess(
         request_checked=request_checked,
         wire_checked=wire_checked,
         wire_attributed=wire_attributed,
+        serve_checked=serve_checked,
     )
 
 
