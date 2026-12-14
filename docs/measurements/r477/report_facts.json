@@ -1,0 +1,160 @@
+{
+  "same_key_sets": 47,
+  "july_answer_conciseness": 54.4,
+  "july_reference_conciseness": 48.2,
+  "dialogue_shared_messages": 0,
+  "cold_start_easy_s": 0.4,
+  "cold_start_hard_s": 0.0,
+  "summary_before": {
+    "rows": 40,
+    "judge_runs": 1,
+    "metrics": {
+      "Answer correctness (loose)": {
+        "mean": 98.0952380952381,
+        "min": 98.0952380952381,
+        "max": 98.0952380952381
+      },
+      "Answer correctness (strict)": {
+        "mean": 95.0,
+        "min": 95.0,
+        "max": 95.0
+      },
+      "Answer conciseness": {
+        "mean": 68.82970242858387,
+        "min": 68.82970242858387,
+        "max": 68.82970242858387
+      },
+      "Reference correctness (loose)": {
+        "mean": 100.0,
+        "min": 100.0,
+        "max": 100.0
+      },
+      "Reference correctness (strict)": {
+        "mean": 98.38709677419355,
+        "min": 98.38709677419355,
+        "max": 98.38709677419355
+      },
+      "Reference conciseness": {
+        "mean": 83.6021505376344,
+        "min": 83.6021505376344,
+        "max": 83.6021505376344
+      },
+      "Regulatory tone": {
+        "mean": 95.0,
+        "min": 95.0,
+        "max": 95.0
+      },
+      "Response speed": {
+        "mean": 80.62220038749365,
+        "min": 80.62220038749365,
+        "max": 80.62220038749365
+      }
+    },
+    "overall": {
+      "mean": 89.29150823003972,
+      "min": 89.29150823003972,
+      "max": 89.29150823003972
+    }
+  },
+  "summary_after": {
+    "rows": 40,
+    "judge_runs": 1,
+    "metrics": {
+      "Answer correctness (loose)": {
+        "mean": 100.0,
+        "min": 100.0,
+        "max": 100.0
+      },
+      "Answer correctness (strict)": {
+        "mean": 100.0,
+        "min": 100.0,
+        "max": 100.0
+      },
+      "Answer conciseness": {
+        "mean": 73.16581483603146,
+        "min": 73.16581483603146,
+        "max": 73.16581483603146
+      },
+      "Reference correctness (loose)": {
+        "mean": 100.0,
+        "min": 100.0,
+        "max": 100.0
+      },
+      "Reference correctness (strict)": {
+        "mean": 98.38709677419355,
+        "min": 98.38709677419355,
+        "max": 98.38709677419355
+      },
+      "Reference conciseness": {
+        "mean": 90.86021505376344,
+        "min": 90.86021505376344,
+        "max": 90.86021505376344
+      },
+      "Regulatory tone": {
+        "mean": 100.0,
+        "min": 100.0,
+        "max": 100.0
+      },
+      "Response speed": {
+        "mean": 88.42547415000008,
+        "min": 88.42547415000008,
+        "max": 88.42547415000008
+      }
+    },
+    "overall": {
+      "mean": 93.38447672839806,
+      "min": 93.38447672839806,
+      "max": 93.38447672839806
+    }
+  },
+  "failing_rows_before": [
+    21,
+    87,
+    99
+  ],
+  "failing_rows_after": [],
+  "paired": {
+    "criteria": {
+      "n": 40,
+      "before": 98.33333333333334,
+      "after": 100.0,
+      "better": 2,
+      "worse": 0,
+      "p": 0.5
+    },
+    "conciseness": {
+      "n": 40,
+      "before": 68.82970242858387,
+      "after": 73.16581483603146,
+      "better": 20,
+      "worse": 1,
+      "p": 2.09808349609375e-05
+    },
+    "ref_conciseness": {
+      "n": 31,
+      "before": 83.6021505376344,
+      "after": 90.86021505376344,
+      "better": 6,
+      "worse": 2,
+      "p": 0.2890625
+    },
+    "words": {
+      "n": 40,
+      "before": 69.225,
+      "after": 62.125,
+      "better": 25,
+      "worse": 2,
+      "p": 5.647540092468262e-06
+    },
+    "refs": {
+      "n": 40,
+      "before": 1.8,
+      "after": 1.675,
+      "better": 7,
+      "worse": 2,
+      "p": 0.1796875
+    }
+  },
+  "median_latency_before": 21.706102400028612,
+  "median_latency_after": 14.088273149973247
+}

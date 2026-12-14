@@ -224,8 +224,10 @@ Full record: `docs/measurements/r476/CHECKPOINT.md`.
 
 ## R477 — no failed criterion; citations focused, answers shorter; our own misreadings audited
 
-Full record: `docs/measurements/r477/CHECKPOINT.md`. The updated report for regenold follows in its own
-change, after the five-lens verification (`docs/measurements/r477/report_verification.json`) is applied.
+Full record: `docs/measurements/r477/CHECKPOINT.md`. Report for regenold:
+`docs/reports/Benchmark-Reproduction-Notes-2026-12-14.html` (PDF gitignored), built and fact-checked by
+`docs/measurements/r477/build_report.py`; a five-lens verification (`report_verification.json`, about 80
+issues) and an independent re-check were applied before it was committed.
 Final paired check, 40 seeded released rows, easy mode: 3 failing rows -> 0, answer conciseness 68.8 ->
 73.2 (20 better, 1 worse, p < 0.0001), reference conciseness 83.6 -> 90.9, released overall 89.3 -> 93.4.
 
