@@ -1214,3 +1214,30 @@ def _r476_full_prepared_answers(request, monkeypatch):
         monkeypatch.setenv("REGENOLD_PREPARED_COMPACT", "0")
     if name in _INTENT_BOOST_ON_PREPARED_MODULES:
         monkeypatch.setenv("REGENOLD_CURATED_SKIP_INTENT_BOOST", "0")
+
+
+#: ``REGENOLD_SHAPE_TABLE`` (default ``r477`` since R477): these modules pin the R475
+#: word table of the ``shape`` profile (30 / 44 / 58 words, +30 for a list). Their
+#: assertions are unchanged; this declares the regime they were written for, and the
+#: R477 table is covered by ``tests/test_r477_shape_table.py``.
+_R475_SHAPE_TABLE_MODULES = frozenset({
+    "test_r475_released_target_profile",
+    "test_r475_shape_target_profile",
+    "test_r476_shape_default",
+})
+
+
+#: ``REGENOLD_CITATION_FOCUS`` (default ON since R477) drops a sibling of a paragraph
+#: the question names after every pass that adds one. The module below pins R133's
+#: sibling ADD itself (its guard-off arm), so it declares the pass off.
+_CITATION_FOCUS_OFF_MODULES = frozenset({"test_r133_prose_subpoints"})
+
+
+@pytest.fixture(autouse=True)
+def _r477_shape_table(request, monkeypatch):
+    module = getattr(request, "module", None)
+    name = getattr(module, "__name__", "").rsplit(".", 1)[-1]
+    if name in _R475_SHAPE_TABLE_MODULES:
+        monkeypatch.setenv("REGENOLD_SHAPE_TABLE", "r475")
+    if name in _CITATION_FOCUS_OFF_MODULES:
+        monkeypatch.setenv("REGENOLD_CITATION_FOCUS", "0")

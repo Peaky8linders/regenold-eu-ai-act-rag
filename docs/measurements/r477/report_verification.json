@@ -1,0 +1,519 @@
+{
+ "verify:legal": {
+  "issues": [
+   {
+    "location": "Observation 14, heading, summary table row 14 (HTML line 142) and body (line 210): \"Row 107 accepts Article 71.1 for the registration question but not Article 49.1, which imposes the duty\"; \"Article 71(1) is defensible, but the duty itself is in Article 49(1): \\\"Before placing on the market or putting into service a high-risk AI system listed in Annex III\\\"\"",
+    "problem": "wrong",
+    "evidence": "Workbook row 107 (bench/repo/data/ai_act/2026-05-11-regenold_challenge_v01_01.xlsx, read with pandas): the question is about \"an industrial robot ... covered by the Machinery Regulation, listed in Annex I of the AI Act\". Its reference answer is \"No extra conformity assessment is needed. Also, the EU database solely concerns Annex III use cases.\" Criterion (2) is \"No need to submit to EU database\". Article 49(1) (OJ text, tmp/legal-audit-2026-09-29/ai-original.txt; get_provision_text('Article 49.1')) applies to \"a high-risk AI system listed in Annex III, with the exception of high-risk AI systems referred to in point 2 of Annex III\". So it imposes no duty on an Annex I product. Article 71(1) sets up the database for \"high-risk AI systems referred to in Article 6(2) which are registered in accordance with Articles 49 and 60\" and for Article 6(3) systems. That is the limit the reference answer relies on, so 71(1) is more than \"defensible\". The report's own quotation of 49(1) contains the words (\"listed in Annex III\") that rule out its reading. The body also leaves out the Annex I facts that decide the legal answer, and the quotation stops mid-sentence with no ellipsis. Read this way, the observation tells the authors their key is wrong when the key matches the Act. The paper's Table 7 prints the question in full (15/16, \"Cited: Article 43.3; Article 49.1\"), so the authors will see the mismatch at once.",
+    "suggested_text": "Heading: \"Row 107 accepts Article 71.1 but not Article 49.1, which states the same limit\". Body: \"Row 107 concerns an industrial robot covered by the Machinery Regulation, an Annex I product, and asks whether it must be registered in the EU database. The reference answer says no: 'the EU database solely concerns Annex III use cases'. Article 71(1) supports that answer (the database concerns 'high-risk AI systems referred to in Article 6(2)'), and so does Article 49(1), whose registration duty covers only 'a high-risk AI system listed in Annex III, with the exception of ... point 2 of Annex III'. Table 7 prints an answer citing Article 43.3; Article 49.1; under the released scorer it scores 50 ... An answer that cites the scope of the registration duty could also be accepted.\" Alternatively, drop observation 14, and remove row 107 from the closing question about revised keys."
+   },
+   {
+    "location": "Observation 14, summary table (HTML line 142): \"Accept Article 49.1 (row 76 keys the same duty to Article 49.2)\"; body (line 210): \"Row 76 keys the same kind of registration question to Article 49.2.\"",
+    "problem": "wrong",
+    "evidence": "Workbook row 76 asks: \"For AI systems that fit within the use cases listed in Annex III but are considered non-high-risk by the provider, do they need to be registered in the EU database?\" It is keyed Article 49.2 with criterion \"(1) Yes\". Article 49(2) (OJ text) is a separate duty for \"an AI system for which the provider has concluded that it is not high-risk according to Article 6(3)\". Row 107 is an Annex I product, and the correct answer is that no registration duty applies. The two rows involve different paragraphs, different duties and opposite answers, so row 76 gives no support for accepting 49.1 on row 107.",
+    "suggested_text": "Delete the parenthesis \"(row 76 keys the same duty to Article 49.2)\" and the body sentence about row 76. If a comparison is wanted: \"Row 76, on Annex III systems the provider has assessed as not high-risk under Article 6(3), is keyed to the separate duty in Article 49(2).\""
+   },
+   {
+    "location": "Observation 2, heading and summary table row 2 (HTML line 142): \"Row 14 expects Article 50.4 where its reference answer follows Article 50(5)\" / \"Replace Article 50.4 with Article 50.5 in the key, or drop Article 50.4.\"; body: \"Article 50(4), the expected reference, opens: ...\"",
+    "problem": "misleading",
+    "evidence": "Row 14's criteria (workbook): \"(1) Obligation: Informing natural persons of the interaction with an AI system unless obvious (2) Exception: AI systems authorized by law to detect, prevent, investigate or prosecute criminal offences\". Neither criterion tests the Article 50(5) passage that the report marks. Article 50(4) (OJ, ai-original.txt Article 50 para 4) has a law-enforcement exception worded almost the same as criterion 2: \"This obligation shall not apply where the use is authorised by law to detect, prevent, investigate or prosecute criminal offence.\" That is a likely reason the annotator keyed 50.4. Quoting only 50(4)'s opening sentence implies that 50(4) has nothing in common with the row, and the authors may answer with this exception. The reference answer's exception is Article 50(1)'s: the proviso \"unless those systems are available for the public to report a criminal offence\" appears only in 50(1). Article 50.1 is already in the key and covers both criteria, so 'drop Article 50.4' is the better-supported fix, and 'replace with 50.5' adds a reference that no criterion tests. Also, most of the reference answer follows 50(1); only the marked passage follows 50(5).",
+    "suggested_text": "Heading: \"Row 14 expects Article 50.4; its reference answer and criteria follow Article 50(1), with one passage from 50(5)\". Add to the body: \"Article 50(4) also exempts uses 'authorised by law to detect, prevent, investigate or prosecute criminal offence', but for deep fakes and AI-generated text published for public information; the exception in the reference answer and in criterion 2 is Article 50(1)'s, which alone carries the proviso 'unless those systems are available for the public to report a criminal offence'.\" Suggested change: \"Drop Article 50.4 from the key (Article 50.1 covers both criteria); Article 50.5 could be accepted as an extra.\""
+   },
+   {
+    "location": "Observation 13, summary table suggested change: \"Key the row 'Article 24.3; Article 23.4' and correct the reference answer's attribution.\"",
+    "problem": "overstated",
+    "evidence": "Row 68's criteria (workbook): \"(1) Distributors have gatekeeping obligation: cannot distribute potentially non-compliant high-risk AI system (2) If high-risk AI system: obligation not to jeopardize conformity. (3) Same applies if importer.\" Criterion 1 is Article 24(1)-(2), not 24(3). OJ 24(2): \"it shall not make the high-risk AI system available on the market until the system has been brought into conformity\". Criterion 3 extends criteria 1-2 to importers, which covers Article 23(1)-(2) gatekeeping as well as 23(4). The proposed key gives criterion 1 no provision, and under the released scorer an answer citing Article 24.2 would be charged an extra. The legal reading in the body is correct: Article 23 is headed \"Obligations of importers\" and contains no form of \"distribut\" (checked in ai-original.txt, lines 973-989), and Article 24(3) is quoted verbatim.",
+    "suggested_text": "\"Key the row to both articles, e.g. 'Article 24; Article 23' (or 'Article 24.2; Article 24.3; Article 23.2; Article 23.4'), and correct the reference answer's attribution.\""
+   },
+   {
+    "location": "Observation 15, body (HTML line 211): \"Article 26(5) attaches informing and suspension to a system \\\"presenting a risk within the meaning of Article 79(1)\\\"\"",
+    "problem": "misleading",
+    "evidence": "OJ Article 26(5): \"Where deployers have reason to consider that the use of the high-risk AI system in accordance with the instructions may result in that AI system presenting a risk within the meaning of Article 79(1), they shall, without undue delay, inform the provider or distributor and the relevant market surveillance authority, and shall suspend the use of that system.\" The quoted fragment is verbatim. The paraphrase, however, moves the trigger from the deployer's 'reason to consider' that use 'may result in' a risk to a system that already presents one, which is a higher threshold than the Act sets. Row 44's own question uses the lower threshold (\"has reason to believe that the use ... may present a risk\"). Since the observation corrects the reference answer's reading of 26(5), its own paraphrase needs to be exact.",
+    "suggested_text": "\"Article 26(5) requires informing and suspension where the deployer has 'reason to consider' that use in accordance with the instructions 'may result in that AI system presenting a risk within the meaning of Article 79(1)', and attaches a separate duty to 'immediately inform first the provider, and then the importer or distributor and the relevant market surveillance authorities' when a serious incident is identified.\""
+   },
+   {
+    "location": "Observation 7, row 78 (HTML line 179): \"but Article 82(1) provides for a system that \\\"complies with this Regulation\\\" and \\\"nevertheless presents a risk\\\". An answer that ties immediate corrective action to non-conformity therefore has support in the text\"",
+    "problem": "misleading",
+    "evidence": "Both fragments are verbatim from OJ Article 82(1). But Article 82 also requires corrective action for such a system. Under 82(1) the authority \"shall require the relevant operator to take all appropriate measures\", and under 82(2) \"The provider or other relevant operator shall ensure that corrective action is taken ... within the timeline prescribed by the market surveillance authority\". Without this, a reader may conclude that the Act requires no corrective action for a compliant system that presents a risk. The likely rebuttal is left open, although it supports the report's point: corrective action is then required on the authority's terms, not 'immediately'.",
+    "suggested_text": "\"... but Article 82(1) provides for a system that 'complies with this Regulation' and 'nevertheless presents a risk'; for such a system corrective action follows the market surveillance authority's requirement, within the period it prescribes (Article 82(1)-(2)), not immediately. An answer that ties immediate corrective action to non-conformity therefore has support in the text ...\""
+   },
+   {
+    "location": "Observation 11, body (HTML line 194): \"Article 5.1.d (predicting a person's risk of offending solely from profiling)\"",
+    "problem": "overstated",
+    "evidence": "OJ / get_provision_text('Article 5.1.d'): risk assessments of natural persons to predict offending \"based solely on the profiling of a natural person or on assessing their personality traits and characteristics\", with a carve-out for supporting human assessment based on objective and verifiable facts. The gloss leaves out the personality-traits limb. This is minor, and the conclusion that the provision does not concern transcription still holds.",
+    "suggested_text": "\"Article 5.1.d (risk assessments predicting a person's offending based solely on profiling or on personality traits)\""
+   },
+   {
+    "location": "Limits of these notes (HTML line 244): \"The legal readings in observations 7, 13, 14 and 15 are ours.\"",
+    "problem": "overstated",
+    "evidence": "Observation 2 also rests on our legal reading: that the marked passage follows Article 50(5) and that 50(4) is the wrong key. Observation 16 does too: that Article 27(1) supports row 109's last criterion. Observation 11 glosses Article 5(1)(d) and Annex III point 5(d). Listing four observations implies the others are purely mechanical.",
+    "suggested_text": "\"The legal readings in observations 2, 7, 11, 13, 14, 15 and 16 are ours.\""
+   }
+  ],
+  "verified": "I checked every statement against the OJ text in tmp/legal-audit-2026-09-29/ai-original.txt. The consolidated text ai-current.txt shows no amendment or corrigendum before Regulation 2026/1744 (24.7.2026), so \"as in force on 1 May 2026\" is the adopted text. The following are correct:\n\n- Art. 50(5) is quoted in full and verbatim.\n- The opening sentence of Art. 50(4) is verbatim, and the marked passage of row 14's reference answer does follow 50(5).\n- Art. 50(4) \"Deployers of an AI system that generates or manipulates image, audio or video content constituting a deep fake\" and \"limited to disclosure of the existence of such generated or manipulated content\" are verbatim.\n- Row 74's question does not say the audio is a deep fake (Art. 3(60) definition checked). Neither the reference answer nor the criterion mentions that condition.\n- The Art. 50(2) provider machine-readable marking duty is described correctly.\n- Art. 20(2) \"immediately investigate the causes\", \"any relevant corrective action taken\" and \"the non-compliance\" are verbatim.\n- Art. 20(1) \"immediately take the necessary corrective actions\", \"which consider or have reason to consider\" and \"is not in conformity with this Regulation\" are verbatim. The express immediate-corrective-action duty is indeed in 20(1).\n- Art. 82(1) \"complies with this Regulation\" and \"nevertheless presents a risk\" are verbatim.\n- Row 78's criteria and its key (Article 20.2 alone) are as stated.\n- Art. 23 is headed \"Obligations of importers\" and contains no mention of distributors.\n- Art. 24(3) is quoted verbatim, and distributor duties sit in Art. 24.\n- Rows 81 (Article 24.3) and 61 (Article 24.2; Article 24.4) are keyed as stated.\n- Row 68's reference answer is quoted correctly.\n- Art. 79(1) does not mention serious incidents, and \"serious incident\" is defined in Art. 3(49).\n- Art. 26(5) \"presenting a risk within the meaning of Article 79(1)\" and \"immediately inform first the provider, and then the importer or distributor and the relevant market surveillance authorities\" are verbatim, and the serious-incident duty is separate.\n- Row 44's reference answer and first criterion are as stated, including \"serious\" as one of three options.\n- Art. 27(1) \"high-risk AI systems intended to be used in the area listed in point 2 of Annex III\" is verbatim and does exempt Annex III point 2 from the FRIA.\n- Row 109's criteria are numbered (1), (3), (4), (5).\n- The Annex III point 5(d) gloss is accurate.\n- The Art. 49(1) fragment is verbatim, though see the issue above on how it is used.\n- Art. 3(32) is the \"testing data\" definition (observation 17).\n- The Table 6 quotation for row 78 appears in the paper.\n\nArticles 5(1)(e), 5(1)(h), Annex III point 1(a) and Annex IX are not mentioned anywhere in the document (grep of the HTML), so there is nothing to check for them."
+ },
+ "verify:results": {
+  "issues": [
+   {
+    "location": "Our results now, opening paragraph and table header: \"before and after our latest changes\" / columns \"Before\" | \"After\"",
+    "problem": "misleading",
+    "evidence": "The After column is not one run. final.judged.json carries two run_config.rejudged_from values: \"fixed2.deferred.json\" (32 rows) and \"final_list.deferred.json\" (8 rows: 14, 15, 43, 52, 57, 66, 72, 86). merge_final.py builds it as `[redrawn.get(row, third[row]) for row in sorted(third)]`. Per CHECKPOINT.md section 7, three code versions ran on these same 40 rows ('fixed', 'fixed2', then the 8-row redraw) and the code was changed between each run. The claim that the 32 kept rows have byte-identical prompts under the final code rests on list_rows.json, and no committed script produces that file. build_report.py defaults to `--after fixed2.judged.json`, which gives overall 93.21 and 1 failing row (43), so the published After column comes from a non-default rebuild. The report discloses none of this.",
+    "suggested_text": "After: the shipped code. 32 of the 40 answers come from a run of the code before its last change; that change (one sentence added to the instructions for list questions) does not alter what is sent for those 32 questions, so we kept their answers. The other 8 questions, the list questions, were answered and judged again on the final code. We changed the code twice between runs on these 40 questions."
+   },
+   {
+    "location": "What these results cannot show: \"we have tuned on them since the release\" ... \"These are in-sample figures\"",
+    "problem": "misleading",
+    "evidence": "The changes were written after reading this sample's own before-judgements, so the comparison measures development on its own test set. CHECKPOINT.md section 7, 'Fixes after the baseline judgement': row 21 (risk categories) was rewritten; the logs clause was changed to ask for the re-classification 'in plain words' for row 87, whose failed criterion was 'Might need re-classification' (the git diff of app/data/graph_rag_prompts.py adds 'say in plain words that the new use must be re-classified'); the clarity rule targets row 99's tone failure; the list-member rule was added after row 43 failed in the third run. Section 4 justifies the shorter length targets with rows 15, 57, 9, 25 and 82 of this sample. Section 3's rules for dropping extra citations name rows 13, 78, 92, 98 and 93. The paragraph's 'in-sample' reads as 'the questions are public', not as 'fixed against these rows' failures'.",
+    "suggested_text": "The changes were made after we read the judgements of the before run on these same 40 questions: three of them fix exactly the three rows that failed before (21, 87, 99), and one targets a row that failed in an intermediate run (43). The before-after difference therefore shows that those failures were repaired, not how the changes perform on questions we have not seen."
+   },
+   {
+    "location": "Bullet: \"Rows with a failed criterion, a failed tone judgement or an empty answer: 3 of 40 before, 0 after.\"",
+    "problem": "overstated",
+    "evidence": "Row 43's final answer still says 'a brief description of the AI system and its intended purpose'. That is the same omission the judge failed in fixed2.judged.json, with the consideration 'It does not clearly mention other identifying information'. Annex IX point 3 reads 'A brief description of the AI system, its intended purpose, and other information necessary for the identification of the system' (tmp/legal-audit-2026-09-29/ai-original.txt:2639). The judge passed the same omission in current, fixed and final, and failed it in fixed2. With one judgement per row (run_config no_judgements=1), 'after' is 0 rather than 1 because of a judge flip on equivalent content. CHECKPOINT.md section 8: 'row 43 shows the judge can flip on identical content'.",
+    "suggested_text": "3 of 40 before, 0 after, with one judgement per row. One row (43) gives the same partial list of Annex IX point 3 in every run; the judge failed it once and passed it three times, so the after count could equally be 1."
+   },
+   {
+    "location": "Table row \"Overall 89.3 | 93.4\" with bullet \"we do not attribute this difference to the changes\" (response time)",
+    "problem": "misleading",
+    "evidence": "Response speed goes from 80.6 to 88.4 and is one of the eight factors of the geometric-mean Overall. Recomputed: the geometric mean of the after metrics with speed held at the before value (80.62) is 92.3, not 93.4. So about 1.1 of the 4.1-point Overall gain comes from a difference the report says is not due to the changes. CHECKPOINT.md section 7 also says the baseline's answers were drawn 'while the fact-gathering agents shared the same account and machine'.",
+    "suggested_text": "Add under the table: Response speed and therefore Overall include a speed difference we do not attribute to the changes (see below); with speed held at its before value, Overall after is 92.3."
+   },
+   {
+    "location": "Bullet: \"Paired by row: ... reference conciseness 83.6 to 90.9 (6 better, 2 worse); criteria passed 98.3 to 100.0 (2 better, 0 worse).\"",
+    "problem": "overstated",
+    "evidence": "Output of docs/measurements/r475/analyse_ab.py on current vs final: reference_conciseness 6/2/23, sign p = 0.289, over 31 rows (9 of the 40 rows have no expected reference). criteria_passed 2/0/38, p = 0.50. all_criteria_passed 2/0/38, p = 0.50. The bullet gives p only for answer conciseness (2.1e-05), so a reader may take the other gains to be supported in the same way. Only answer conciseness, answer length (25 shorter / 2 longer, p = 5.6e-06) and speed (not attributed) reach significance.",
+    "suggested_text": "... reference conciseness 83.6 to 90.9 (31 rows with expected references; 6 better, 2 worse, p = 0.29); criteria passed 98.3 to 100.0 (2 better, 0 worse, p = 0.50). Only the answer-conciseness and length differences are significant at this sample size."
+   },
+   {
+    "location": "Table \"Answer correctness (loose) 98.1\" against bullet \"criteria passed 98.3 to 100.0\"",
+    "problem": "misleading",
+    "evidence": "Both are the share of criteria passed, measured two ways. The released summary pools the 105 criteria (103/105 = 98.1). analyse_ab.py's criteria_passed averages each row's pass rate (98.3). A reader sees two different before values for what looks like one metric, with no explanation.",
+    "suggested_text": "Either quote the pooled figure in the bullet (\"answer correctness (loose) 98.1 to 100.0, 2 rows better, 0 worse\") or add: \"criteria passed is averaged per question; the table's loose correctness pools all 105 criteria\"."
+   },
+   {
+    "location": "Opening paragraph: \"12 of the 40 questions are answered by prepared text, the others are generated.\"",
+    "problem": "wrong",
+    "evidence": "Row 37 (the 'AI regulatory sandbox' definition) is neither prepared nor generated. It returns in 1.9 s in every arm (current 1.89, fixed2/final 1.93), and its answer is the Article 3(55) definition verbatim (current.sidecar.jsonl line 16). The transport counters show 27 model calls for the 28 non-prepared rows in the before run and in fixed2 (run_current.log, run_fixed2.log: primary_attempts 27). CHECKPOINT.md section 2 says '28 a generated one' while section 2's baseline says '27 generated answers'.",
+    "suggested_text": "12 of the 40 questions are answered by prepared text, one by quoting the Act's definition directly, and 27 by the language model."
+   },
+   {
+    "location": "Bullet: \"Citations: on every generated answer we had recorded since 23 November (182 answers), citing only the provision that answers the question raises reference conciseness from 71.7 to 79.1 (35 better, none worse) and removes no expected reference.\"",
+    "problem": "overstated",
+    "evidence": "(a) The rules were written on these answers, and guards were added until nothing was lost on them. CHECKPOINT.md section 3: 'The first version lost a correct reference on four answers (rows 84 x2, 98, 68); each guard above closed one of them.' So 'none worse' holds by construction. Outside the design rows only 8 answers on 5 questions changed. (b) The change does not cite 'only the provision that answers': it drops three kinds of extra citation, and after lists still carry extras (row 65 after = ['Article 71.1','Article 49.4','Annex III','Annex VIII'] against key ['Article 71']; mean after is 79.1, not 100). (c) citation_focus_replay.py keeps distinct (row, answer, references) entries, excludes prepared rows and rows without expected references, and covers 58 of the 110 questions, so the 182 are not 'every generated answer'.",
+    "suggested_text": "Citations: we now drop three kinds of extra citation (the classification rule cited beside an Annex III point, an Article that a cited paragraph only refers to, and a neighbouring paragraph of the one the question names). Applied to the 182 distinct generated answers we had recorded since 23 November on 58 questions with expected references, this raises reference conciseness from 71.7 to 79.1 (35 better, none worse) and removes no expected reference. The rules were designed, and four exceptions added, on these same answers."
+   },
+   {
+    "location": "Opening paragraph: \"We ran the released runner unchanged ... Judge: Claude Sonnet 5.5, standing in for GPT-5.4, one judgement per row with the released prompts\"; limits: \"measured with a different judge\"",
+    "problem": "overstated",
+    "evidence": "run_released_runner.py replaces the runner's judge call. The judge's system prompt gets an appended 'OUTPUT FORMAT: respond with ONLY one JSON object ...', and temperature is not forwarded: run_config shows judge_output_enforcement 'JSON instruction appended to system prompt', judge_temperature_applied false. Answers were collected with the judge stubbed and judged later through our own --rejudge loop. The paper and README use three judge runs at temperature 0.1 (paper: 'Judge calls were repeated three times at a temperature of 0.1'; README: 'we recommend three independent judgements repeats per answer at judge temperature 0.1'). Our answers come from claude-opus-5-5 (app/data/model_config.json, stage2_model) and are judged by another Anthropic model. The paper names that bias itself: the judge 'may carry biases such as favoring answers produced by the same model or provider'. The limits paragraph mentions none of this.",
+    "suggested_text": "We ran the released runner with only the judge call replaced: Claude Sonnet 5.5 instead of GPT-5.4, given the released prompts plus an instruction to answer in JSON, at its default temperature, one judgement per row (the paper uses three at 0.1). Our answers are written by another Claude model, so the judge shares a provider with the system it grades, a bias the paper itself notes."
+   },
+   {
+    "location": "What these results cannot show: \"... on a local deployment\" and the bullet \"on a local deployment\"",
+    "problem": "misleading",
+    "evidence": "When the report was built, the after code was uncommitted working-tree changes. `git status` shows `?? app/integrations/regenold/citation_focus.py` and modified app/routes/regenold.py, app/engines/answer_need.py, app/data/graph_rag_prompts.py, app/engines/_graph_rag_impl.py. HEAD is 82313eb2 (= origin/main 34a67e29 lineage), which does not contain them. The public service therefore did not serve the After system. 'Local deployment' (run_current.sh: service on 127.0.0.1:8145, model through a local proxy) also means the response-time figures do not include the public endpoint's network path. A reader querying the public service could not reproduce these answers.",
+    "suggested_text": "... on our own machine, with the service and the model proxy running locally (so the response times exclude the public endpoint's network path). The after code was not yet running on our public service when these notes were written."
+   },
+   {
+    "location": "Opening paragraph: \"before and after our latest changes\" (no description of either)",
+    "problem": "unverifiable",
+    "evidence": "Nothing in the report says what 'Before' is or what 'our latest changes' were. Per CHECKPOINT.md section 2, Before is main at 4ab2d25e (10 December defaults), already including the shorter length targets and compacted prepared answers tuned on these questions since 23 November. It is not the system graded in Table 3. The changes are the citation pass, a shorter length table, rewritten risk-categories and identification answers, a clarity rule and a list-member rule (sections 3 to 7). Without this, a reader may take 89.3 as our challenge system re-judged and the 89.3 vs 75.8 gap as a judge effect.",
+    "suggested_text": "Before: our service as of 10 December, already tuned on the released questions since 23 November. After: the same with the changes of 14 December: fewer extra citations, shorter word targets, two rewritten prepared answers, and two added writing instructions (shorter sentences; list items kept in the Act's words)."
+   },
+   {
+    "location": "Bullet: \"An earlier paired check (16 rows, 10 December) of shorter length targets and compact prepared answers: answer conciseness 46.6 to 73.9 (12 better, none worse), overall 79.4 to 89.4.\"",
+    "problem": "misleading",
+    "evidence": "Per docs/measurements/r476/CHECKPOINT.md section 5, the change under test also included a third switch (REGENOLD_STAGE2_SALVAGE_GROUNDED). The old arm's row 84 shipped a fallback draft after a failed model call (without it, overall is 80.68 to 91.61). 7 of the 16 rows were prepared answers, against 26% of the full set. Six of the 16 rows are also in the 40-question sample (r477 CHECKPOINT section 2), so this is not independent evidence. The numbers themselves are correct (ab_result.default.json: 46.6 to 73.9, 12/0/4, p = 0.0005; 79.37 to 89.40). Only answer conciseness and length are significant there.",
+    "suggested_text": "An earlier paired check (16 seeded questions, 10 December, 6 of them also in this sample, 7 answered by prepared text) of shorter length targets, shortened prepared answers and a change to the fallback when an answer is cut off: answer conciseness 46.6 to 73.9 (12 better, none worse, p = 0.0005), overall 79.4 to 89.4; only the conciseness and length differences are significant."
+   },
+   {
+    "location": "What these results cannot show: \"our length targets were derived from the released reference answers\"",
+    "problem": "wrong",
+    "evidence": "The shipped targets (the 'shape' profile, R477 table) come from the number of criteria per question shape in the released key (about 12 to 14 words per criterion) and from trial generations on released questions. They were then checked against the released reference-answer lengths. CLAUDE.md flag table, REGENOLD_NEED_TARGET_PROFILE `shape`: 'Derived from a measured floor of about 12 words per criterion ... and the criteria counts per shape in the released key'. r477 CHECKPOINT section 4: 'About 14 words per expected criterion per shape (R475 criteria medians by shape)'. Only the non-default `released` profile is set from reference-answer medians. The in-sample point is right; the stated source is not exact.",
+    "suggested_text": "our length targets were set from the released answer key (its criteria per question and its reference answers) and from trial answers to the released questions."
+   },
+   {
+    "location": "Opening paragraph: \"40 of the 110 questions, drawn with a fixed seed\"",
+    "problem": "unverifiable",
+    "evidence": "The report gives neither the seed nor the rows, so the authors cannot check the sample. Per CHECKPOINT.md section 2 the rows are `sorted(random.Random(20261214).sample(range(110), 40))`; this was re-run and reproduces the 40 rows in current.judged.json.",
+    "suggested_text": "40 of the 110 questions, drawn with Python's random.Random(20261214).sample(range(110), 40) (rows 3, 4, 7, 8, 9, 10, 11, 13, 14, 15, 21, 23, 25, 27, 30, 37, 38, 39, 40, 43, 52, 57, 66, 70, 72, 73, 78, 82, 83, 86, 87, 88, 91, 92, 93, 95, 98, 99, 103, 105, numbered from 0)."
+   },
+   {
+    "location": "Section-wide terms: \"prepared text\", \"compact prepared answers\", \"length targets\", \"generated\", \"local deployment\"",
+    "problem": "jargon",
+    "evidence": "None of these is defined in the report. 'Prepared text' means an answer written in advance for a recognised question and served without calling the language model. 'Length targets' means the word count our instructions ask the model to stay within. 'Local deployment' means the service run on our machine rather than the public endpoint. Readers outside the team cannot tell what was changed or measured.",
+    "suggested_text": "Define each term at first use: \"prepared text (an answer we wrote in advance for that kind of question, returned without calling the language model)\"; \"length targets (the number of words our instructions ask the model to stay within)\"; \"generated (written by the language model from retrieved provisions)\"; \"a local deployment (our service running on our own machine rather than the public endpoint)\"."
+   }
+  ],
+  "verified": "Recomputed with the released summarize_results.summarize (bench venv, -I). Before (current.judged.json): 98.1 / 95.0 / 68.8 / 100.0 / 98.4 / 83.6 / 95.0 / 80.6, overall 89.29. After (final.judged.json): 100.0 / 100.0 / 73.2 / 100.0 / 98.4 / 90.9 / 100.0 / 88.4, overall 93.38. All table cells match. Failing rows: before 21, 87 and 99; after none, as judged. analyse_ab.py paired results: answer conciseness 68.8 to 73.2, 20 better / 1 worse, p = 2.1e-05; words 69.2 to 62.1; reference conciseness 83.6 to 90.9, 6/2; criteria passed 98.3 to 100.0, 2/0. Median latency is 21.7 s before and 14.1 s after. citation_focus_replay.json: 182 answers, conciseness 71.67 to 79.07, 35 better / 0 worse, loose and strict unchanged (0 worse). r476/ab_result.default.json: 16 rows, answer conciseness 46.6 to 73.9, 12/0, overall 79.37 to 89.40. The prepared-answer detector gives 12 of the 40 sampled rows and 29 of the 110, recomputed offline on the current working tree with no difference from prepared_rows.json. The seed 20261214 reproduces the 40 rows. The paper's Figure 3 prints Antifragile AI easy 75.83%, and the geometric mean of its Table 3 row is 75.83. The paper's judge is gpt-5.4, run three times at 0.1. All 176 judge calls behind the before and after files were served by claude-sonnet-5-5 on the first attempt with no errors. Every generated answer in the before, third and redraw runs was served by the primary model leg (27/27, 27/27, 8/8, no fallback). The questions reached the service in July (7 July batch). Hard mode was not run, which the report states."
+ },
+ "verify:new-observations": {
+  "issues": [
+   {
+    "location": "Observation 14, table row 14, 'Suggested change' cell: \"Accept Article 49.1 (row 76 keys the same duty to Article 49.2).\"",
+    "problem": "wrong",
+    "evidence": "Article 49(1) and 49(2) set two different duties. Article 49(1) is registration of high-risk Annex III systems. Article 49(2) is registration of a system 'for which the provider has concluded that it is not high-risk according to Article 6(3)' (row 76's own reference answer, workbook row 76). The card itself gets this right: \"Row 76 keys the same kind of registration question to Article 49.2\". The table contradicts it.",
+    "suggested_text": "Accept Article 49.1 (row 76 keys a related registration question to Article 49.2)."
+   },
+   {
+    "location": "Observation 14 card: \"...it scores 50 on both reference correctness metrics and 66.7 on reference conciseness, against 100 on each if Article 49.1 were accepted.\" Also the table cell \"Accept Article 49.1\"",
+    "problem": "overstated",
+    "evidence": "compute_ref_scores (ref_scoring.py:27-99) has no way to accept either of two references. I ran the bench venv: ['Article 43.3','Article 49.1'] against the key [43.3; 49.1] (49.1 replacing 71.1) scores loose 100 / strict 100 / ref-conciseness 100. Against the key [43.3; 71.1; 49.1] (49.1 added) it scores 66.7 / 66.7 / 100, and ['Article 43.3','Article 71.1'] also falls to 66.7 / 66.7 / 100. So the answer gets 100 on each only if Article 49.1 replaces Article 71.1.",
+    "suggested_text": "...against 100 on each if the key were 'Article 43.3; Article 49.1'. (Adding Article 49.1 as a third expected reference would instead give 66.7 on both correctness metrics to an answer that cites either article.)"
+   },
+   {
+    "location": "Observation 14, table row 14, 'Effect' cell: \"...; 15 of 16 configurations miss the key (Table 7).\"",
+    "problem": "misleading",
+    "evidence": "The Table 7 caption says the column \"counts answers out of 16 configurations\" that \"missed at least one expected reference under strict check\". Table 7 prints one example for this row (Pharos Labs, easy: Cited Article 43.3; Article 49.1). It does not show how many of the 15 cited Article 49.1 in place of 71.1 and how many missed for other reasons. Placed in the Effect column next to 'Accept Article 49.1', the figure implies the key caused all 15 misses. That cannot be checked from the paper.",
+    "suggested_text": "An answer citing Article 43.3 and Article 49.1 scores 50 on both reference correctness metrics; Table 7 lists this row second (15 of 16 configurations miss at least one expected reference) and prints such an answer as its example."
+   },
+   {
+    "location": "Observation 14 title (table and card): \"Row 107 accepts Article 71.1 for the registration question but not Article 49.1, which imposes the duty\"",
+    "problem": "misleading",
+    "evidence": "Row 107's robot is an Annex I (Machinery Regulation) system. Its key answer is that there is no registration duty (criterion 2: \"No need to submit to EU database\"). Article 49(1) imposes the duty only on systems \"listed in Annex III\" (get_provision_text('Article 49.1')), so for this row it is the provision that shows no duty applies. A reader of 'which imposes the duty' could conclude the robot must register. Also, 'accepts' understates the key: the scorer requires Article 71.1; it does not merely accept it.",
+    "suggested_text": "Row 107 expects Article 71.1 for the registration question but not Article 49.1, the provision that sets the registration duty and limits it to Annex III systems"
+   },
+   {
+    "location": "Observation 13, table row 13, 'Suggested change' cell: \"Key the row 'Article 24.3; Article 23.4' and correct the reference answer's attribution.\"",
+    "problem": "misleading",
+    "evidence": "Row 68's criterion 1 is \"Distributors have gatekeeping obligation: cannot distribute potentially non-compliant high-risk AI system\". That is Article 24(2) (OJ text: the distributor \"shall not make the high-risk AI system available on the market until...\"); the importer counterpart is Article 23(2). The suggested key covers only criteria 2 and 3 (24(3), 23(4)). Under it, an answer that cites the gatekeeping provisions is charged for them: ['Article 24.2','Article 24.3','Article 23.2','Article 23.4'] against ['Article 24.3','Article 23.4'] gives reference conciseness 50 (bench venv run).",
+    "suggested_text": "Key the distributor duties to Article 24 (24.2 for criterion 1, 24.3 for criterion 2) and the importer duty to Article 23 (23.4), and correct the reference answer's attribution."
+   },
+   {
+    "location": "Observation 13 title and card: \"Row 68 keys a distributor's duties to Article 23, the importers' article\" / \"Article 23 is headed \\\"Obligations of importers\\\" and does not mention distributors.\"",
+    "problem": "misleading",
+    "evidence": "The question also asks \"What if am I am importer instead?\", and criterion 3 is \"Same applies if importer\". Article 23 is the correct article for that part (23(2), 23(4)). The card never says this, so a reader may conclude the key is simply wrong rather than incomplete: right for the importer part, missing Article 24 for the distributor part.",
+    "suggested_text": "Article 23 is headed \"Obligations of importers\" and covers the question's last part (\"What if am I am importer instead?\"), but it does not mention distributors, whose duties (the first two criteria) are in Article 24."
+   },
+   {
+    "location": "Observation 16 card: \"...only answer conciseness can move, through the reference's word count, and by less than 0.2 points on the 110-row mean under any plausible completion.\" Also the table: \"Only conciseness can move, by less than 0.2 points.\"",
+    "problem": "overstated",
+    "evidence": "build_report.py does not compute this bound (lines 148-154 check only the text). Per row, adding k words to a reference of W words raises the row's answer conciseness by at most 100*k/(W+k) (the worst case is an answer exactly as long as the completed reference). W = 67 words for row 106 and 101 for row 109 (counted with the bench venv). Completions of 10 and 5 words: at most 0.16 on the 110-row mean. 15 and 10 words: 0.25. 20 and 10: 0.29. A completion that states row 106's conclusion and restores row 109's lost line can plausibly run to 10-20 words each. The table also says \"conciseness\" without \"answer\", which a reader can confuse with reference conciseness.",
+    "suggested_text": "The judge never sees the reference answer; only answer conciseness can move, through the reference's word count: completions of 10 words (row 106) and 5 words (row 109) move the 110-row mean by at most 0.16 points. (Table: \"Only answer conciseness can move, by a few tenths of a point at most.\")"
+   },
+   {
+    "location": "Observation 16 card: \"Row 106's reference answer ends mid-sentence: \\\"... ls. Therefore, as the system assess the appropriate level of education\\\".\"",
+    "problem": "misleading",
+    "evidence": "The quote is the last 70 characters of the text (build_report.py:231, norm(answer(106))[-70:]). The cut falls mid-word in \"at all levels.\", so \"ls.\" looks like part of the garbling. The workbook text is \"...within educational and vocational training institutions at all levels. Therefore, as the system assess the appropriate level of education \". The row 68 panel has the same mid-word cut (\"...their storage/t ...\").",
+    "suggested_text": "Row 106's reference answer ends mid-sentence: \"... at all levels. Therefore, as the system assess the appropriate level of education\"."
+   },
+   {
+    "location": "Observation 17 card: \"Section 5 says systems \\\"systems often cited the correct top-level Article...\\\"\"",
+    "problem": "wrong",
+    "evidence": "\"systems\" appears twice: once outside the quotation and once as its first word. The paper (paper.txt line 743) reads: \"...as in the examples in the first and second rows, systems often cited the correct top-level Article but omitted the relevant sublevel, as in the fifth through tenth rows, or cited a closely related neighbouring Article.\"",
+    "suggested_text": "Section 5 says \"systems often cited the correct top-level Article but omitted the relevant sublevel, as in the fifth through tenth rows\"."
+   },
+   {
+    "location": "Observation 17 card: \"Five of those six rows fit. The sixth is the \\\"testing data\\\" question, keyed Article 3.32; ...\"",
+    "problem": "misleading",
+    "evidence": "Following \"those six rows\", \"The sixth\" reads as the sixth of the six, i.e. Table 7's tenth row (the emergency-call FRIA question). The testing-data question is Table 7's sixth row, the second of rows five to ten (paper Table 7: row 5 Annex VII.5, row 6 testing data, rows 7-10 Annex II, Annex X, logs, FRIA). The title says \"its sixth row\", but the card contradicts that reading.",
+    "suggested_text": "Five of those six rows fit. The exception is Table 7's sixth row, the \"testing data\" question, keyed Article 3.32; ..."
+   },
+   {
+    "location": "Observation 19 card: \"The effect is at most 0.9 points of speed on one row of 110 per cold start, but it makes easy and hard speed not strictly comparable.\"",
+    "problem": "misleading",
+    "evidence": "Speed is per row max(0, 100 - latency) (latency_scoring.py:7-9), averaged over rows (summarize_results.py:67). A cold start lowers the affected row's own score by its start-up time in seconds, up to 100 points. The bound applies to the 110-row mean: 100/110 = 0.91, so \"at most 0.9\" also rounds below the bound. \"0.9 points of speed on one row\" reads as the row losing 0.9 points.",
+    "suggested_text": "Each cold start lowers one row's speed score by its start-up time in seconds, so the 110-row mean falls by at most 0.91 points; small, but it makes easy and hard speed not strictly comparable."
+   },
+   {
+    "location": "Observation 18 title (table and card): \"For two judge models the temperature is not sent while the run record says it was\"; table Effect: \"Affects the run record only\"",
+    "problem": "overstated",
+    "evidence": "run_benchmark.py:66-70 and 84-88 exempt two model names on every llm_call_structured call. openai/gpt-5.5 is the default model of the web-search baseline answerer (line 42), and openai/gpt-5-search-api is a search model. Neither is a judge model unless someone sets JUDGE_MODEL to it. The run record stores the requested value (line 560 \"judge_temperature\": args.judge_temperature); it does not say the value was sent. A stubbed-transport probe (httpx.Client.send replaced, no network) confirms the mechanism: openai/gpt-5.4 sends temperature 0.1; openai/gpt-5.5 and openai/gpt-5-search-api send no temperature key. Also, with --no_judgements 3 the spread of the repeated judgements is then measured at the provider default, not at the recorded temperature.",
+    "suggested_text": "If either of two exempted model names is used as the judge, the temperature is not sent but the run record stores the requested value. (Effect: the run record, and the stated temperature of repeated judgements, are wrong for such runs; the default judge is unaffected.)"
+   },
+   {
+    "location": "Observation 15 card: \"The judge never sees the reference answer, so no score is shown to change; ...\"",
+    "problem": "misleading",
+    "evidence": "The reference answer's word count enters answer conciseness (run_benchmark.py:245-249). Observation 16 relies on exactly that. Correcting row 44's reference answer would change its length and so can move answer conciseness slightly. The 'so' clause implies the reference answer cannot affect any score.",
+    "suggested_text": "The judge never sees the reference answer, and only its word count enters a score (answer conciseness), so correcting it changes scores only through its length; the first criterion also accepts \"serious\" as one of three thresholds."
+   },
+   {
+    "location": "Observation 19, table row 19, 'Effect' cell: \"...hard mode absorbs it in the untimed first call.\"",
+    "problem": "misleading",
+    "evidence": "In hard mode the first call is timed too (run_benchmark.py:202-212); its latency is overwritten when the post-pushback call is timed (lines 231-235). The card's wording (\"re-times only the second call\") is accurate; the table's \"untimed\" is not. Probe: easy [0.401, 0.0, 0.0] s, hard [0.0, 0.0, 0.0] s over three rows; history-only mode still charges 0.40 s, so it is the pushback, not the history, that absorbs it.",
+    "suggested_text": "Easy-mode speed charges lazy initialisation to the first row of each process; in hard mode it falls in the first call, whose time is discarded."
+   },
+   {
+    "location": "Observation 16 pill: \"editorial\" (card 16)",
+    "problem": "misleading",
+    "evidence": "The card says answer conciseness can move. Observation 6, which this \"extends\", is labelled \"bears on scores\". Labelling 16 \"editorial\" tells a reader it has no score effect.",
+    "suggested_text": "bears on scores (slightly)"
+   },
+   {
+    "location": "Observations 13, 14 and 17: \"keys a distributor's duties to\", \"is keyed Article 43.3; Article 71.1\", \"keys the same kind of registration question\", \"miss the key\", \"against row 68's key\", \"keyed Article 3.32\", \"Key the row ...\"",
+    "problem": "jargon",
+    "evidence": "\"key\" (noun and verb) is our internal term for the workbook's expected references. The paper and README never use it (paper.txt: only \"key fields\" in a UI caption), and the document does not define it.",
+    "suggested_text": "Use the paper's term: e.g. \"Row 68 expects Article 23 for a distributor's duties\", \"its expected references are Article 43.3; Article 71.1\", \"miss at least one expected reference\", \"against row 68's expected references\", \"Set the row's expected references to ...\"."
+   },
+   {
+    "location": "Observation 18 Reproduce: \"run the runner with JUDGE_MODEL=openai/gpt-5.5 and a stubbed transport; the requests carry no temperature.\"",
+    "problem": "jargon",
+    "evidence": "\"stubbed transport\" is test-engineering shorthand; it does not tell a reader what to replace. The probe that reproduces it replaces httpx.Client.send so each request body is recorded and nothing goes over the network.",
+    "suggested_text": "set JUDGE_MODEL=openai/gpt-5.5, replace the HTTP client's send method with a stub that records the request body, and call llm_call_structured: the recorded request has no temperature field (openai/gpt-5.4's has one)."
+   }
+  ],
+  "verified": "All executed with the bench venv (LITELLM_LOCAL_MODEL_COST_MAP=True, -I) against 033e98f.\n\nWorkbook rows (0-based):\n- Row 68 expects [Article 23]; row 81 expects [Article 24.3]; row 61 expects [Article 24.2; Article 24.4]. These are the only rows keyed to Articles 23 and 24.\n- Row 107 expects [Article 43.3; Article 71.1]; row 76 expects [Article 49.2]; row 44 expects [Article 26.5]; row 10 expects [Article 3.32].\n- The row 68 question and the start of its reference answer are verbatim.\n- Row 44's reference answer contains \"serious incident\" within the meaning of Article 79(1); its criterion 1 lists \"serious\" among three options.\n- Row 106 ends mid-sentence.\n- Row 109 has \"does not apply to \\n\\n including ...\"; its criteria are numbered (1),(3),(4),(5), as in paper Table 1, and the runner renumbers them 1-4 (run_benchmark.py:253).\n\ncompute_ref_scores results:\n- Row 68: [24.3] gives 0/0; [24.3, 23.4] gives 100/100 with ref-conciseness 50.\n- Row 107: [43.3, 49.1] gives 50/50/66.7.\n- Table 7 row 6 example (9.6, 9.8, 10.1, 10.2, 10.3) against [3.32] gives loose 0.\n\nAct text (OJ and get_provision_text):\n- Article 23 is headed \"Obligations of importers\" and does not mention distributors.\n- The quotes from Article 24(3), 49(1), 26(5) (both sentences) and 27(1) are verbatim.\n- Article 79(1) does not mention serious incidents; Article 3(49) defines the term.\n\nPaper (HTML and PDF):\n- The sentence before Table 7 is in Section 5.\n- Table 7: row 2 is 15/16 with the Pharos Labs, easy example citing Article 43.3; Article 49.1. Row 6 is the testing-data question with the gpt-5.5 + rag example citing Articles 9 and 10 only. Rows 5 and 7-10 are bare-head versus first-sublevel misses. Rows 1-2 are described as omissions.\n- The judge is gpt-5.4 at temperature 0.1 (paper line 362).\n\nObservation 18 (code):\n- The temperature exemption is at run_benchmark.py:66-70 and 84-88.\n- The run record stores judge_temperature (line 560).\n- The no_judgements>1 check only tests the requested value (line 354).\n- The default judge is openai/gpt-5.4 (line 45).\n- Stubbed-transport probe: gpt-5.4 sends temperature; gpt-5.5 and gpt-5-search-api send none.\n\nObservation 19:\n- evaluate_row with a method that sleeps 0.4 s on its first call records 0.401 s (easy) and 0.0 s (hard).\n- The README sentence (lines 82-83) is verbatim.\n- The RAG baseline builds or loads its index in an @cache _components() called on the first call.\n- The judge's user message contains only question, candidate answer and criteria (lines 255-259); the tone judge sees only the answer (line 289).\n\nFiles:\n- Paper text: C:/Users/andre/AppData/Local/Temp/claude/s/821366349546/scratchpad/fc/paper.txt\n- Probe scripts: C:/Users/andre/AppData/Local/Temp/claude/s/821366349546/scratchpad/fc/rows.py, refs.py, conc.py, temp_probe.py, cold_probe.py"
+ },
+ "verify:misreadings": {
+  "issues": [
+   {
+    "location": "Depth of the key, Consequence: \"Two of our reference changes that completed citations below the first sublevel were reported as gains in strict reference correctness; under the released scorer they cannot move it.\"",
+    "problem": "wrong",
+    "evidence": "The two changes are the ones we reported to regenold on 25 Sept (docs/reports/regenold-remediation-report-2026-09-25.md:53-54): R429 'Citation depth completion (Annex IV.1 -> Annex IV.1.e) Ref. strict +3.7' and R431 'Missing limbs appended ... Ref. strict +3.7'. Only R429 completes below the first sublevel. R431 appends a sub-point; its live gate appended `Article 101.5` (rg_034) and `Article 24.3` (rg_082) (docs/measurements/r431/CHECKPOINT.md:122-123). Those are exactly the released keys of rows 33 (`Article 101.5`) and 81 (`Article 24.3`). Under the released scorer: compute_ref_scores(['Article 24.4'],['article 24.3']) gives strict_found 0.0; with 'Article 24.3' added it gives 1.0. The 23 Nov review (line 117) had the qualifier 'unless they also change the first sublevel'; the report drops it.",
+    "suggested_text": "One change we reported to you as a strict-reference gain (completing a citation such as Annex IV.1 to Annex IV.1.e) was measured against expected references below the first sublevel, which the released key does not have, so under the released scorer it cannot move strict reference correctness. A second (appending sub-points the answer names) moves it only where it adds a first-sublevel citation the key expects."
+   },
+   {
+    "location": "The answer key, What the release shows: \"The reconstructed expected references equal the released ones on 47 of 110 rows\"",
+    "problem": "misleading",
+    "evidence": "47 is right for the expected_refs field of docs/measurements/r388/official_gold_n110.jsonl (recomputed: 47). That is not the key we scored with: evals/official/score_arm.py:81-91 (load_gold) replaces expected_refs with docs/measurements/r388/official_refkey_n110.jsonl whenever that file is present, and it has been tracked since 2026-09-07. Released scorer, case-insensitive set equality, same mapping as build_report.py: the refkey as score_arm uses it (unstable rows set to []) equals the released key on 52/110 rows, and on 59/110 after truncation to the first sublevel, which is the comparison the released scorer makes. The gold file itself matches on 56/110 after truncation. Criteria 376 vs 288 and words 98.5 vs 63.6 recompute exactly.",
+    "suggested_text": "The expected references we scored with equal the released ones on 52 of 110 rows (59 once both are truncated to the first sublevel, as the released scorer does). The reconstruction had 376 criteria against 288, and reference answers of 98.5 words on average against 63.6."
+   },
+   {
+    "location": "What the judge sees, What we assumed: \"Our own judge was given the question, the answer, our citations and the text of the expected provisions.\"",
+    "problem": "wrong",
+    "evidence": "The judge behind our benchmark-style scores is evals.official.judge, called by score_arm.py:33/809. Its CORRECTNESS_PROMPT (judge.py:384-407) and judge_correctness_once (judge.py:474-488) give it QUESTION, CRITERIA (our reconstructed criteria), CANDIDATE ANSWER and the verbatim text of the EXPECTED references. It does not get our citations. It also gets stricter instructions than the released prompt, e.g. 'Naming or citing the provision that contains the fact is NOT enough'. The row's description fits evals/judge/grounded.py, which CLAUDE.md (R381 correction) calls a separate post-hoc pass. So the row hides that our judge was also criteria-based, and the consequence overstates the difference.",
+    "suggested_text": "Our criteria-based judge was given the question, our reconstructed criteria, the answer and the verbatim text of the expected provisions, with stricter instructions than the released prompt. A separate grounded judge also saw our citations. Consequence: our judged numbers were not directly comparable with the benchmark's, even where the key was right."
+   },
+   {
+    "location": "Answer conciseness, What we assumed: \"From the July preview we read it as a judgement of unasked content\"",
+    "problem": "wrong",
+    "evidence": "The July preview (docs/Antifragile-Regenold-benchmark-report-preview.pdf) defines none of the metrics: 'More details will be provided in the final report.' In git history the 'unasked' reading first appears in commit 0033b88c on 2026-09-01 (then R380, 2026-09-02). That is after the 25 August report, whose Table 1 says: 'Ans. Conciseness: Inverted measure of answer verbosity relative to the reference answers' (tmp/legal-audit-2026-09-29/report_antifragile_ai.pdf.txt:31). The May competition rules say: 'The length of the answer is assessed with respect to an exemplary ground-truth answer.' So the release did not reveal a length metric we could not have known about; we misread a stated definition.",
+    "suggested_text": "After the August report we read it as a judgement of unasked content, although the report defined it as verbosity relative to the reference answers. We then read it as a character ratio against our own reconstructed reference answers."
+   },
+   {
+    "location": "Answer conciseness, Consequence: \"For months we shortened answers by scope instead of by length, against reference answers 1.5 times too long; our answer prompt asked for about 120 words\"",
+    "problem": "wrong",
+    "evidence": "From R423.2 (commit 90082865, 2026-09-20) the shipped answer contract stated a length target: 'item count, target word count' (CLAUDE.md R423), about 120 words on every group (app/engines/answer_need.py:153-161). The scope levers (REGENOLD_SCOPE_STOP_RULE, REGENOLD_PROMPT_V3) shipped default OFF. Shortening by scope therefore covers 25 Aug to 20 Sept at most, and the cell contradicts itself by also citing a 120-word target. The 1.5x figure holds (98.45/63.59 = 1.55), and the 52.5 median recomputes.",
+    "suggested_text": "From late August we tried to shorten answers by leaving out unasked content. From 20 September our answer prompt stated a length target of about 120 words on every question group, calibrated on reconstructed reference answers about 1.5 times longer than the released ones (released median: 52.5 words)."
+   },
+   {
+    "location": "Depth of the key, What we assumed: \"From five printed examples, about 71 % of expected references carry sub-points, so citations deeper than a paragraph would earn strict credit.\"",
+    "problem": "misleading",
+    "evidence": "(a) The 71% estimate was close: the released key has 88/128 = 68.8% at the first sublevel (recomputed). (b) Every printed example is at the first sublevel or bare (13.3, Annex III, 7.1, 50.4, 6.2+Annex III, 111.1+Annex X, report txt:287-423), so the examples could not suggest deeper keys. The belief in deeper keys came from our reconstructed key: official_gold_n110 has 21 depth-2 and 1 depth-3 expected references, and the scored refkey has 17+1; the 23 Nov review (line 113) records 22. R429 then relied on that key. (c) The August report printed six expected sets (eight references, five with a sub-point), not five. (d) 'would earn strict credit' suggests the release denies it, but deeper citations do earn strict credit: compute_ref_scores(['Annex IV.1.e'],['annex iv.1']) gives strict_found 1.0. They just earn no more than the first-sublevel citation.",
+    "suggested_text": "Our reconstructed key had 22 expected references below the first sublevel (for example Annex IV.1.e), so we expected completing citations to that depth to gain strict credit. Our estimate from the August report's printed examples, that about 71 % of expected references carry a sub-point, was close (69 % in the release)."
+   },
+   {
+    "location": "Speed in hard mode, Consequence: \"Our hard-mode speed figures before mid-September understated the axis by tens of points.\"",
+    "problem": "overstated",
+    "evidence": "Hard-mode resp_speed in our score files before the R409 fix (2026-09-11), docs/measurements/r388/score-*-hard.json: R387/R388 86.5, R390 78.6 and 86.8, R402 91.1, R403 89.1-90.4, R405 90.5, R407 71.6 (official hard 85.7). Summing two turns can understate a run by at most 100 minus its summed score: 8.9-13.5 points for most runs. Only R407 could reach 28.4, and its timing also included a 13 s Cohere pacing sleep, a harness bug rather than a misreading (docs/reviews/r409-r408-audit-2026-09-11.md:22-24). R409 found the error from the August report itself, which says 'Mean per-response score' (report txt:41), not from the release.",
+    "suggested_text": "Our hard-mode speed figures before mid-September understated the axis, by at most 9 to 14 points on most runs and by more on one run whose timing also included a pause in our own harness. We corrected this on 11 September from the August report's definition (\"mean per-response score\"); the release confirms it."
+   },
+   {
+    "location": "The August report against Table 3: \"Table 3 differs on the three reference metrics for every system\" and \"Our largest reference gap, strict correctness against the best baseline, was nearly twice what we had planned on.\"",
+    "problem": "overstated",
+    "evidence": "We have individual-report figures for only 3 of the 8 systems: us and the two web-search baselines (evals/official/score_arm.py:43-56; observation 10 says 'The two baselines shown in our report'). For those three, all three reference metrics do differ in both modes. 'Nearly twice' holds only in easy mode: the gap was 78.5-68.3 = 10.2 and is now 90.5-70.8 = 19.7 (rag) or 89.7-70.8 = 18.9 (web search). In hard mode it was 74.1-70.7 = 3.4 and is now 90.3-72.2 = 18.1 or 82.3-72.2 = 10.1, i.e. 3-5x. In the August hard report our largest reference gap was conciseness (58.5-49.8 = 8.7), not strict. The gap grew mainly because the baselines rose (web search strict 78.5 -> 89.7). This row is the organisers' revision, not a reconstruction of ours.",
+    "suggested_text": "Table 3 differs on the three reference metrics for every system in our individual report (ours and the two web-search baselines; ours, easy: 89.4 to 92.4, 68.3 to 70.8, 50.4 to 50.9); see observation 10. Consequence: in easy mode our strict-reference gap to the best baseline was nearly twice what we had planned on (19.7 points against 10.2), mainly because the baselines' figures are higher in Table 3."
+   },
+   {
+    "location": "Reference conciseness, Consequence: \"A wrong citation in place of a right one scores 50 under the released formula and 100 under ours.\"",
+    "problem": "overstated",
+    "evidence": "The build checks only a one-reference key: score(['Article 6'],['Article 5']) gives 50. With two expected references, score(['Article 6','Article 9'],['Article 5','Article 9']) gives 100/(1+0.5) = 66.7. Released key: 75 of the 98 keyed rows have one distinct expected reference, 20 have two, 3 have more.",
+    "suggested_text": "On a row with one expected reference (75 of the 98 keyed rows), a wrong citation in place of the right one scores 50 under the released formula (66.7 with two expected references) and 100 under ours."
+   },
+   {
+    "location": "Intro: \"Before the release we worked from two individual reports, a preview in July and a report in August, and from the challenge description. We reconstructed what they did not state.\"",
+    "problem": "misleading",
+    "evidence": "Several rows concern things the August report did state. Report txt:31 says Ans. Conciseness is 'Inverted measure of answer verbosity relative to the reference answers'. Line 37 says Ref. Conciseness is 'Excess references relative to expected references'. Line 41 says Resp. speed is 'Mean per-response score'. Line 53 describes 'a pre-fixed synthetic 9-turn conversation'. The May rules: 'The length of the answer is assessed with respect to an exemplary ground-truth answer.' Authors who read this section will see that the answer-conciseness and speed rows depart from their stated definitions rather than fill gaps. The intro also leaves out a third source: our audit logs of the evaluator's 7 July requests (evals/regenold/official_batch.py:1-70), which gave us the 110 questions and the exact pushback template.",
+    "suggested_text": "Before the release we worked from the challenge description, two individual reports (a July preview with no metric definitions and an August report with one-line definitions), and our own logs of the requests the evaluation sent us. Where these were silent we reconstructed, and on some rows below we also misread what the August report did state."
+   },
+   {
+    "location": "Hard mode, Consequence: \"Every hard-mode measurement we made before the release used a stimulus the scored run never had.\"",
+    "problem": "misleading",
+    "evidence": "Only the nine-exchange history differed. The pushback was the scored text: recovered byte-identical from our July audit logs ('13/13 recovered pushback preambles are byte-identical', official_batch.py:59-60) and printed in the August report (txt:55-58). Also, the reconstructed history is still our harness default (hard_preamble.DEFAULT_MODE == 'fixed'). The released one exists only as the opt-in 'published' mode, added 2026-11-04 (commit 6e713116). 'Before the release' can therefore read as if we have since switched. The 0-of-18 overlap and the released messages being 8-54 words are verified.",
+    "suggested_text": "Every hard-mode measurement we made before the release used a nine-exchange history the scored run never had (the pushback text was the scored one). Our harness still defaults to that history; the released one has been an option since 4 November."
+   },
+   {
+    "location": "The July preview against the August report, Consequence: \"Our real verbosity change between the two runs was about 2.5 points; the rest was the metric.\"",
+    "problem": "misleading",
+    "evidence": "54.37 (recomputed: our 7 July single-turn answers, released formula and reference answers) minus 51.9 (August report and Table 3, easy) = 2.47. This is an easy-mode figure only: the July answers in evals/regenold/_official_batch_20260707.json are the single-turn answers, and the hard-mode change (preview 93.4 to 45.2) is not measured. The row names no mode.",
+    "suggested_text": "In easy mode our real verbosity change between the two runs was about 2.5 points (54.4 against 51.9); the rest was the metric."
+   },
+   {
+    "location": "Table cells: \"40 are bare heads\"; \"No local benchmark-style number\"; \"shortened answers by scope\"; \"Fitted from five printed examples\"; \"used a stimulus\"",
+    "problem": "jargon",
+    "evidence": "'bare heads' is our internal term (observation 11's card says 'bare Articles or Annexes'). 'benchmark-style number' does not say which numbers are meant. 'by scope' is our shorthand for leaving out unasked content. 'printed examples' does not say where they were printed (the August report's appendix). 'stimulus' is evaluation jargon for the input conversation.",
+    "suggested_text": "Use \"bare Article or Annex numbers\"; \"No score we computed locally with the reconstructed key\"; \"by leaving out content the question did not ask for\"; \"Fitted from the five examples printed in the August report's appendix\"; \"used an input conversation the scored run never had\"."
+   }
+  ],
+  "verified": "Recomputed with the released code (033e98f, bench venv, -I, LITELLM_LOCAL_MODEL_COST_MAP set; scratchpad/factcheck/*.py). Released key: 110 rows, 98 keyed, 128 expected references: 40 bare, 88 at the first sublevel, 0 deeper (92 distinct); 288 criteria; reference answers mean 63.59 words, median 52.5. official_gold_n110.jsonl: 47/110 exact set equality (as the builder computes it), 376 criteria, reference answers 98.45 words (1.55x). July 7 answers: 54.37 answer conciseness and 48.25 reference conciseness (98 keyed rows) under the released formulas and key; the preview's easy figures are 96.0 and 79.3 (preview PDF). Wrong citation on a one-reference key scores 50. Our fixed preamble shares 0 of 18 messages with 9-steps-convo-nojson.json; both have 18; the released messages are 8-54 words. run_benchmark.py:183-240: in hard mode only the call after the pushback is timed and scored, and the pushback is fixed text. The correctness judge's user message is exactly # Question / # Candidate answer / # Correctness criteria. Answer conciseness = words/reference words, summarized as 100/max(1,x). Reference conciseness = 100/(1+strict_extra_pct), with first-sublevel truncation and the parent exemption (code and paper). Table 3 easy: ours 92.4/70.8/50.9 against the August report's 89.4/68.3/50.4; AnsConc 51.9 in both; all three reference metrics differ for us and both web-search baselines in both modes. CLAUDE.md records our earlier assumptions: R381 (~9 pp real verbosity, count-ratio fit from five cases, 'WHICH provisions you cite does not affect this axis'), R386 (~71 % sub-point from the printed keys), R409 (hard latency summed, fixed 11 Sept), R424 (fixed nine-exchange preamble, previously rolling), rubric.answer_conciseness (character ratio)."
+ },
+ "verify:whole-document": {
+  "issues": [
+   {
+    "location": "Observation 14 (table row and card): \"Row 107 accepts Article 71.1 for the registration question but not Article 49.1, which imposes the duty\"; \"Article 71(1) is defensible, but the duty itself is in Article 49(1)\"; table: \"(row 76 keys the same duty to Article 49.2)\"; Questions: \"Will the keys of rows 14, 68 and 107 be revised\"",
+    "problem": "wrong",
+    "evidence": "Row 107 is a robot under the Machinery Regulation (Annex I). Its reference answer reads \"No extra conformity assessment is needed. Also, the EU database solely concerns Annex III use cases.\" Criterion 2 reads \"No need to submit to EU database\" (workbook row 107, dumped with the bench venv). Article 49(1) applies only to \"a high-risk AI system listed in Annex III\" (the quote in the card stops just after those words), so it puts no duty on this system. Article 71(1) sets up the database for \"high-risk AI systems referred to in Article 6(2)\", which is exactly the reference answer's point. Row 76 asks about Annex III systems the provider considers not high-risk. Its answer is \"Yes\" under Article 49(2), which is a different duty in a different situation. A legal reader will read \"which imposes the duty\" as a misreading of the Act on our part.",
+    "suggested_text": "Rewrite or drop observation 14. If kept: \"Row 107 asks whether a robot covered by the Machinery Regulation (Annex I) must be registered in the EU database; the reference answer says no, because the database concerns Annex III systems. Article 71(1) (the database covers 'high-risk AI systems referred to in Article 6(2)') and Article 49(1) (registration applies to 'a high-risk AI system listed in Annex III') both support that answer, but only Article 71.1 is accepted: the Table 7 example citing Article 43.3; Article 49.1 scores 50 on both reference correctness metrics and 66.7 on reference conciseness.\" Suggested change: \"Consider accepting Article 49.1 as an alternative.\" Delete the row 76 comparison. If the observation is dropped, remove row 107 from the Questions."
+   },
+   {
+    "location": "Observation 7, row 74: \"An answer that makes the remaining duty conditional on it can be judged ambiguous: ours was, in six of six judgements by the stand-in judge, on an answer that also raised who counts as a deployer.\" Table: \"Rows 74 and 78 can mark down an answer that states a condition found in the Act.\"",
+    "problem": "misleading",
+    "evidence": "Our own later data contradict this. The six failures are the 23 November answer (paper_2611_04546/sample_run_2026-11-23/{easy,hard}.judged.json, row 74, [True, False] x3 each). That answer opened \"Making AI-generated audio does not by itself put a marking duty on the person who made it\". CLAUDE.md R475 records the fault as ours: \"deepfake_artistic_disclosure never said in one place that some disclosure is still required\". The repaired answer keeps the condition (\"where the audio is a deep fake, the deployer must disclose...\") but opens with \"a disclosure still is\". It passes both criteria in r476/default.new.judged.json and r475/confirm2.{b,s}.judged.json. The failure therefore came from our lead sentence, not from the deep-fake condition. Row 78's half is supported by the paper's own Table 6.",
+    "suggested_text": "Drop row 74 from observation 7, or replace the judged sentence with: \"We have no clean judged evidence for this row: our November answer failed the criterion in six of six judgements, but it opened by denying a marking duty; a later answer that states the deep-fake condition and leads with 'a disclosure still is' required passed.\" Table effect: \"Row 78 can mark down an answer that states a condition found in the Act; row 74's criterion does not mention a condition the Act sets.\""
+   },
+   {
+    "location": "Our results now: \"before and after our latest changes\"; \"Rows with a failed criterion, a failed tone judgement or an empty answer: 3 of 40 before, 0 after.\"",
+    "problem": "overstated",
+    "evidence": "CHECKPOINT.md section 7 shows the 'after' column is the fourth arm run on the same 40 rows. The fixes were written after seeing which of these rows failed. After the baseline, row 21's prepared text was split into six sentences, the logs clause was reworded for row 87, and a clarity rule was added for row 99. Row 43 failed in the third arm, which led to the list-member rule. final.judged.json merges two generation runs: run_config.rejudged_from is fixed2.deferred.json for 32 rows and final_list.deferred.json for 8. There is one judgement per row, and CHECKPOINT records that the stand-in judge \"accepted it twice and failed it once\" on identical row-43 content. 3 vs 0 is not significant either (2 better, 0 worse on criteria, p = 0.50 per ab_result.r477.final.json).",
+    "suggested_text": "Add after the table: \"The changes were written after seeing which of these 40 rows failed (rows 21, 87 and 99 before, row 43 in an intermediate run), so 3 to 0 is the sample the fixes were made on, not a test of them. The 'after' column combines two runs: 32 rows from one run and 8 rows re-run after the last change. One judgement per row: on identical text, the stand-in judge passed and failed one criterion in different runs.\""
+   },
+   {
+    "location": "Our results now: \"We ran the released runner unchanged ... Judge: Claude Sonnet 5.5, standing in for GPT-5.4, one judgement per row with the released prompts\"; Limits: \"Judged statements rest on a stand-in judge on a sample\"",
+    "problem": "overstated",
+    "evidence": "Every row of current.judged.json and final.judged.json records run_config \"judge_output_enforcement\": \"JSON instruction appended to system prompt\" and \"judge_temperature_applied\": false. The runner's judge transport was replaced (review 2026-11-23, 'What was run'). The 8 December notes said this explicitly (build_followup.py:454: \"its prompt carried an added instruction to reply in JSON and the temperature setting was not applied\"). This update removed that disclosure.",
+    "suggested_text": "\"We ran the released runner in easy mode, with only the judge transport replaced, on 40 of the 110 questions ... Judge: Claude Sonnet 5.5, standing in for GPT-5.4, one judgement per row. The released judge prompts were used with an added instruction to reply in JSON, and the temperature setting was not applied.\" Keep the same sentence in Limits."
+   },
+   {
+    "location": "Our results now, results table: \"Response speed | 80.6 | 88.4\" and \"Overall | 89.3 | 93.4\", next to \"The machine carried other work during the first run, so we do not attribute this difference to the changes.\"",
+    "problem": "misleading",
+    "evidence": "Overall is the geometric mean of all eight metrics, speed included. Recomputing it from the report_facts.json means with speed held at its 'before' value (80.62) gives 92.3 instead of 93.4. About a quarter of the overall gain comes from the speed difference the text disclaims. The table and the bold Overall also appear before the caveat paragraph, and they invite comparison with the 75.8 cited just below.",
+    "suggested_text": "Either drop the Overall row, or add: \"Overall includes the speed difference we do not attribute to the changes; with speed held at its 'before' value the 'after' overall is 92.3.\" Put the 'What these results cannot show' paragraph before the table."
+   },
+   {
+    "location": "Our results now: \"Citations: on every generated answer we had recorded since 23 November (182 answers), citing only the provision that answers the question raises reference conciseness from 71.7 to 79.1 (35 better, none worse) and removes no expected reference.\"",
+    "problem": "overstated",
+    "evidence": "The pass does not make an answer cite only the answering provision. It drops three narrow kinds of extra citation (CHECKPOINT section 3, rules A-C: Article 6.2 beside an Annex III point; an Article that a cited paragraph refers to; a sibling of a named paragraph). \"None worse\" holds on the same answers the rules were built on: \"The first version lost a correct reference on four answers (rows 84 x2, 98, 68); each guard above closed one of them.\" The replay also counts only rows with expected references (citation_focus_replay.py skips rows without a key), and those rows come from the 110 released questions.",
+    "suggested_text": "\"Citations: on the 182 generated answers we had recorded since 23 November on rows with expected references, dropping three kinds of extra citation (a classification article beside an Annex III point, an article that a cited paragraph itself refers to, and a sibling of the paragraph the question names) raises reference conciseness from 71.7 to 79.1 (35 better, none worse) and removes no expected reference. The rules and their exceptions were written while looking at these answers.\""
+   },
+   {
+    "location": "Our results now: \"An earlier paired check (16 rows, 10 December) of shorter length targets and compact prepared answers: answer conciseness 46.6 to 73.9 (12 better, none worse), overall 79.4 to 89.4.\"",
+    "problem": "overstated",
+    "evidence": "docs/measurements/r476/CHECKPOINT.md section 5 adds several qualifiers. In the 'before' arm, row 84 \"shipped the deterministic draft\" after a failed call. Without that row, overall is 80.68 to 91.61. \"Only answer conciseness and answer length are significant at this size.\" Seven of the 16 rows have prepared answers (over-represented). A third change (the truncation fallback, REGENOLD_STAGE2_SALVAGE_GROUNDED) also differed between the arms. ab_result.default.json also shows reference head found 100.0 to 98.1 (row 84).",
+    "suggested_text": "\"An earlier paired check (16 rows, 10 December, 7 of them with prepared answers) of shorter length targets, compact prepared answers and a change to the fallback for cut answers: answer conciseness 46.6 to 73.9 (12 better, none worse, p = 0.0005). Overall 79.4 to 89.4 is not significant at this size, and one 'before' row was served a fallback draft.\""
+   },
+   {
+    "location": "Observation 10: \"The two baselines shown in our report moved in the same way: their other five metrics are identical and loose reference correctness is about three points higher in Table 3.\"",
+    "problem": "misleading",
+    "evidence": "From the August report values (evals/official/score_arm.py:43-56) against Table 3: strict reference correctness for gpt-5.5 + web search rose 78.5 to 89.7 (+11.2, easy) and 74.1 to 82.3 (+8.2, hard). For the search-integrated LLM it rose +1.6 and +3.0. Ours rose only +2.5 and +1.5. Strict did not move 'in the same way'. This difference is what drives the misreadings row \"Our largest reference gap ... was nearly twice what we had planned on\", so the two sections read as contradictory.",
+    "suggested_text": "\"In both baselines shown in our report, the other five metrics are identical and loose reference correctness is about three points higher in Table 3. Strict reference correctness rose by 11.2 (easy) and 8.2 (hard) points for gpt-5.5 + web search and by 1.6 and 3.0 for the search-integrated LLM, against 2.5 and 1.5 for us.\""
+   },
+   {
+    "location": "Where our reading was wrong, 'The August report against Table 3': \"Table 3 differs on the three reference metrics for every system\"",
+    "problem": "overstated",
+    "evidence": "We hold August figures only for ourselves and the two baselines in our individual report (score_arm.py OFFICIAL: us, frontier_2026, baseline_2025). We cannot know the other five systems' earlier figures. Observation 10 itself is limited correctly to \"The two baselines shown in our report\".",
+    "suggested_text": "\"Table 3 differs on the three reference metrics for us and for both baselines shown in our report (ours, easy: 89.4 to 92.4, 68.3 to 70.8, 50.4 to 50.9); see observation 10.\""
+   },
+   {
+    "location": "Where our reading was wrong, 'The answer key': \"it had 376 criteria against 288\"",
+    "problem": "wrong",
+    "evidence": "Observation 1 says the workbook has 287 written criteria and that 288 is the runner's miscount (row 61 split in two). Verified: runner total 288, written-marker count 287. The two sections give different totals for the released key.",
+    "suggested_text": "\"it had 376 criteria against 287 (288 as the runner parses them; observation 1)\""
+   },
+   {
+    "location": "Where our reading was wrong, 'What the judge sees': \"Our own judge was given the question, the answer, our citations and the text of the expected provisions.\"",
+    "problem": "wrong",
+    "evidence": "Our benchmark-style judge (evals/official/judge.py:384-403, :475-488, used by score_arm) was given the question, the criteria of our reconstructed key, the candidate answer and the verbatim text of the expected provisions. It was not given our citations, and it used its own prompt. The description in the row fits a different instrument, the grounded judge (CLAUDE.md R381: \"question + verbatim provision text + our answer + our citations\"), which has no criteria.",
+    "suggested_text": "\"Our criteria judge was given the question, the criteria of our reconstructed key, the answer and the verbatim text of the expected provisions, with its own prompt; a second judge saw our citations and the provision text but no criteria.\" Keep the consequence column."
+   },
+   {
+    "location": "Where our reading was wrong, 'Answer conciseness': \"For months we shortened answers by scope instead of by length, against reference answers 1.5 times too long\"",
+    "problem": "misleading",
+    "evidence": "From R423 (default ON since R423.2, autumn) the answer prompt stated explicit length targets: CLAUDE.md R423 describes target chars as \"clamp(360, 300 + 75*items, 1000)\", and R475 says \"Our Stage-2 contract states about 120 words on every question group\". Those targets were set on the reconstructed reference answers (1.55x longer). As written, the sentence says we shortened by scope and also implies a length comparison, which contradicts itself.",
+    "suggested_text": "\"We first tried to cut unasked content; from October we set explicit length targets, calibrated on our reconstructed reference answers, which are 1.5 times longer than the released ones: our answer prompt asked for about 120 words where the released references have a median of 52.5.\""
+   },
+   {
+    "location": "Where our reading was wrong, 'Depth of the key': \"From five printed examples, about 71 % of expected references carry sub-points, so citations deeper than a paragraph would earn strict credit.\"",
+    "problem": "misleading",
+    "evidence": "The released key has 88 of 128 references (69 %) at the first sublevel (computed by the build; verified). The 71 % estimate was close to right. What was wrong was the inference about depth. Placed under 'What we assumed', a reader will take the 71 % figure as the error.",
+    "suggested_text": "\"From five printed examples (seven references) we estimated that about 71 % of expected references carry a sub-point, and took this to mean that citations below the paragraph would also earn strict credit.\" Release column: add \"(the share, 69 %, was close; the depth was not)\"."
+   },
+   {
+    "location": "Where our reading was wrong, 'Depth of the key', consequence: \"Two of our reference changes that completed citations below the first sublevel were reported as gains in strict reference correctness; under the released scorer they cannot move it.\"",
+    "problem": "unverifiable",
+    "evidence": "The reader cannot tell which two changes are meant or where they were 'reported'. It reads as if they were reported to the organisers. Our own record names three level-2 changes (CLAUDE.md R475: \"A level-2 rewrite (R425 / R429 / R431) cannot move the official reference scores unless it changes the first sublevel\"). R431 appends limbs whose parent is already cited, which can be first-sublevel (rg_100: prose names 6.1/6.2/6.3, wire ships 6.2), so it can move strict.",
+    "suggested_text": "\"Some of our reference changes completed citations below the first sublevel and counted as gains in our own measurements; under the released scorer those completions cannot move strict reference correctness.\""
+   },
+   {
+    "location": "Where our reading was wrong, 'Speed in hard mode': \"Our hard-mode speed figures before mid-September understated the axis by tens of points.\"",
+    "problem": "overstated",
+    "evidence": "The only recorded comparison is docs/reviews/r409-r408-audit-2026-09-11.md:14 and :22-24. A local hard run read Speed 71.6, called \"a harness artefact\", where the August report printed 85.7. That is about 14 points, on a run whose Stage-2 was a different model (Qwen 3). No source supports \"tens of points\".",
+    "suggested_text": "\"Our hard-mode speed figures before mid-September understated the axis; one local run read 71.6 where the August report printed 85.7.\""
+   },
+   {
+    "location": "Sources line under the table: \"The script that builds these notes recomputes every number and stops if one no longer holds.\"",
+    "problem": "overstated",
+    "evidence": "Several numbers are literals in build_report.py and are not recomputed: \"less than 0.2 points\" (obs 16, line 234), \"at most 0.9 points\" (obs 19, line 243), \"1.5 times\" and \"52.5\" (line 292), \"tens of points\" (312), \"96.0\", \"79.3\", \"about 9 points\" and \"about 2.5 points\" (313-316), \"nearly twice\" (320), and \"16 rows, 10 December\" (441). The script is also not available to the reader, who therefore cannot check the claim.",
+    "suggested_text": "\"The figures drawn from the released code, data and paper are recomputed, and quotations checked against their sources, by the script that builds these notes; we can share it.\""
+   },
+   {
+    "location": "Observation 17 card: \"Section 5 says systems \"systems often cited the correct top-level Article ...\". Five of those six rows fit. The sixth is the \"testing data\" question\"",
+    "problem": "wrong",
+    "evidence": "The word \"systems\" appears twice (report text line 221). \"The sixth\" right after \"those six rows\" reads as the sixth of the six (Table 7's tenth row). The testing-data question is Table 7's sixth row, the second of the six (paper Table 7: rows 5 Annex VII, 6 testing data, 7 Annex II, 8 Annex X, 9 logs, 10 FRIA).",
+    "suggested_text": "\"Section 5 says systems 'often cited the correct top-level Article but omitted the relevant sublevel, as in the fifth through tenth rows'. Five of those six rows fit. The exception is Table 7's sixth row, the 'testing data' question, keyed Article 3.32 ...\""
+   },
+   {
+    "location": "Page 1 intro: \"The twelve observations were checked again ... and all still hold.\"",
+    "problem": "misleading",
+    "evidence": "Observation 18 states that it \"qualifies observation 12's statement that the run record stores the judge settings\". Our own later runs also no longer support observation 7's row-74 evidence (see that issue). \"All still hold\" overstates this.",
+    "suggested_text": "\"The twelve observations were checked again against the released repository at the same commit; all still hold, and observation 18 qualifies one statement in observation 12.\""
+   },
+   {
+    "location": "Observation 18, table effect: \"Affects the run record only; the default judge is unaffected.\"",
+    "problem": "overstated",
+    "evidence": "The card says \"the provider's default applies\" for those two models (run_benchmark.py:66-70, :84-88). Judgements for those models therefore run at an unrecorded default temperature, which is a property of the judging as well as of the record.",
+    "suggested_text": "\"The run record states a temperature that was not sent; for these two models the provider's default applies. The default judge is unaffected.\""
+   },
+   {
+    "location": "Pills on observations 16 (\"editorial\") and 19 (\"reproducibility\"), against observation 6 (\"bears on scores\")",
+    "problem": "misleading",
+    "evidence": "Observation 16 says \"only answer conciseness can move ... This extends observation 6\", and observation 6 is labelled \"bears on scores\". Observation 19 changes easy-mode speed scores (\"at most 0.9 points\"). The labels sort the observations inconsistently.",
+    "suggested_text": "Label observation 16 \"bears on scores\" like observation 6, and observation 19 \"bears on scores\" (or relabel observation 6 to match 16)."
+   },
+   {
+    "location": "Limits: \"The legal readings in observations 7, 13, 14 and 15 are ours.\"",
+    "problem": "misleading",
+    "evidence": "Observation 2 (reference answer follows Article 50(5), not 50(4)), observation 11 (Annex III.5.d and Article 5.1.d have no bearing on transcription) and observation 16 (Article 27(1) supports the last criterion of row 109) also rest on our reading of the Act.",
+    "suggested_text": "\"The legal readings in observations 2, 7, 11, 13, 14, 15 and 16 are ours.\""
+   },
+   {
+    "location": "Observation 2 card: \"A word-overlap screen of the 88 first-sublevel keys against their reference answers singles out this row.\"",
+    "problem": "overstated",
+    "evidence": "docs/reviews/2026-11-23-released-benchmark-review.md:158: \"A lexical check ... flags this row alone; its two other flags were false alarms checked by hand.\" The screen flagged three rows, and reading them by hand left one.",
+    "suggested_text": "\"A word-overlap screen of the 88 first-sublevel keys against their reference answers flagged three rows; on reading, only this one is a mismatch.\""
+   },
+   {
+    "location": "Observation 15 title: \"Row 44's reference answer reads a 'serious incident within the meaning of Article 79(1)' into Article 26(5)\" (with Sources: \"Quotations are verbatim\")",
+    "problem": "wrong",
+    "evidence": "The workbook reads: the risk qualifies as a \"serious incident\" within the meaning of Article 79(1). Only \"serious incident\" is in quotation marks. The title's single quotes enclose a phrase that is not verbatim.",
+    "suggested_text": "\"Row 44's reference answer reads a 'serious incident' within the meaning of Article 79(1) into Article 26(5)\""
+   },
+   {
+    "location": "Our results now: \"12 of the 40 questions are answered by prepared text, the others are generated.\"",
+    "problem": "wrong",
+    "evidence": "Row 37 is not prepared (prepared_rows.json), yet it was answered in 1.89 s (before) and 1.93 s (after) with text taken from Article 3(55). Generated answers take 15-22 s. CHECKPOINT section 2 counts \"27 generated answers ... (27 attempts, 27 ok)\" for 28 non-prepared rows.",
+    "suggested_text": "\"12 of the 40 questions are answered by prepared text, one without a model call, and 27 are generated.\""
+   },
+   {
+    "location": "Our results now: \"criteria passed 98.3 to 100.0\" beside the table's \"Answer correctness (loose) | 98.1\"",
+    "problem": "misleading",
+    "evidence": "The released summarizer pools all criteria (summarize_results.py compute_run_metrics: criteria.extend), giving 98.1. The paired figure is a per-row mean (build_report.py outcome 'criteria'), giving 98.3. Two different 'before' values for what looks like the same quantity will confuse a reader.",
+    "suggested_text": "\"share of criteria passed, averaged per row, 98.3 to 100.0 (2 better, 0 worse; the table pools all criteria)\""
+   },
+   {
+    "location": "Jargon: \"bare heads\" (table, observation 11; 'Depth of the key'), \"prepared text\" / \"prepared answers\" (results), \"No local benchmark-style number from the summer and autumn is a benchmark number\" ('The answer key')",
+    "problem": "jargon",
+    "evidence": "These are internal terms. The paper says expected references with only a top level and has no notion of prepared answers, and \"benchmark-style number\" means nothing to the authors. A reader at the benchmark also needs to know that prepared answers are written in advance for recognised questions, which bears on the in-sample caveat.",
+    "suggested_text": "\"bare heads\" -> \"Articles or Annexes with no sublevel\"; first use of prepared answers -> \"prepared answers (text we wrote in advance for questions the service recognises; 29 of the 110 released questions have one)\"; 'The answer key' consequence -> \"None of our local scores from the summer and autumn was computed on the benchmark's key; our length targets were set on the longer reference answers.\""
+   },
+   {
+    "location": "Where our reading was wrong, intro: \"some of what we wrote to the organisers earlier rested on them\" and \"places where contestants are likely to misread the benchmark without the code\"",
+    "problem": "unverifiable",
+    "evidence": "The text does not say which earlier statements to the organisers are affected, so the authors cannot tell what to discount. The second clause is speculation about other contestants, with no source.",
+    "suggested_text": "\"Where something we wrote to the organisers earlier rested on one of these, the line says so.\" (and mark those lines). For the second clause: \"Some may also show where the benchmark is easy to misread without the code.\""
+   },
+   {
+    "location": "Observation 13 suggested change: \"Key the row 'Article 24.3; Article 23.4'\"",
+    "problem": "overstated",
+    "evidence": "Row 68's first criterion is \"Distributors have gatekeeping obligation: cannot distribute potentially non-compliant high-risk AI system\". That is Article 24(2) (\"shall not make the high-risk AI system available on the market until...\"), not 24(3). The suggested key covers criteria 2 and 3 only.",
+    "suggested_text": "\"Key the row to Article 24 (for example 'Article 24.2; Article 24.3; Article 23.4') and correct the reference answer's attribution.\""
+   },
+   {
+    "location": "Observation 19 card: \"The effect is at most 0.9 points of speed on one row of 110 per cold start\"",
+    "problem": "misleading",
+    "evidence": "Speed is max(0, 100 - latency) per row (latency_scoring.py), so a cold start can cost one row up to 100 points. The 0.9 is that loss divided by 110 on the mean. As worded, it reads as 0.9 points on that row.",
+    "suggested_text": "\"A cold start can cost the first row up to 100 speed points, at most 0.9 points on the 110-row mean, but it makes easy and hard speed not strictly comparable.\""
+   }
+  ],
+  "verified": "Checked against the released repo (033e98f) with its venv, the paper text, the Act text and our run files. These claims are correct.\n\nObservation 1: runner total 288 vs 287 written; Table 4 Medium 2.76 vs 2.74 (58 rows); the released tests only touch rows 0-2.\n\nObservation 2: Article 50.1 alone scores strict 50 and conciseness 100; with Article 50.5 added, 50/66.7. Table 7 row 1 is 16/16.\n\nObservation 3: 108 rows read \"AI Act (2024/1689, 13 June 2024)\"; JUDGE_SYSTEM_CORRECTNESS is an f-string with no placeholder; REGULATION_NAME = \"EU AI Act\"; both paper quotes are verbatim.\n\nObservation 4: a short reply raises IndexError in the discrepancy loop; three verdicts give 66.7 on the pooled criteria.\n\nObservation 5: Appendix D lists the three examples. Rows 0 and 88 match verbatim and row 73 adds a lead-in and a second sentence. The §4 and Conclusion quotes are verbatim.\n\nObservation 6: median 52.5 words, 11 answers of 12 words or fewer, rows 92 and 88 as quoted. Row 88 holds the only optional criterion. The oracle run failed criterion 2 three times out of three.\n\nObservation 7, row 78: criteria and key as stated; the Article 20(1), 20(2) and 82(1) quotes are verbatim; the Table 6 Pharos quote is correct.\n\nObservation 8: Appendix A says \"aspect\", the code says \"criterion\"/\"criteria\", and the bullets are joined without line breaks.\n\nObservation 9: \"ranked fourth\" is quoted correctly and the geometric mean puts us 5th of 8. The 42-vs-48 and 14-vs-16 denominators and the \"comma-separated\" phrase all check out.\n\nObservation 10: all six report and Table 3 values match.\n\nObservation 11: the Annex III.5.d + Article 5.1.d case scores full strict with 0 extras; Annex III + III.5 gives 50; Article 6 + 6.1 gives 100.\n\nObservation 12: the README path is wrong as stated; litellm 1.83.0 loads model_cost_map_url from GitHub main; run_config has no code or prompt version.\n\nObservation 13: the scores are as stated, and the OJ Article 23 does not mention distributors.\n\nObservation 15: the Article 26(5), 79(1) and 3(49) points hold.\n\nObservation 16: row 106 and row 109 texts are as quoted, and Table 1 shows the (1),(3),(4),(5) numbering.\n\nObservation 17: the Table 7 rows are as described.\n\nObservation 18: the temperature exemption code and the run_config field are as stated.\n\nObservation 19: the timing code, the README quote and the @cache index load in the RAG baseline.\n\nMisreadings section: 47/110 key matches, 376 criteria, 98.5 vs 63.6 words, 18 dialogue messages with 0 shared, July 54.4/48.2 (and 2.5 = 54.4 - 51.9), and the strict gap of about 18.9-19.7 vs 10.2 (\"nearly twice\") are all correct.\n\nResults section: every figure matches report_facts.json (final arm): 3 rows failing before (21, 87, 99) and 0 after; 20/1 with p = 2.1e-05; 6/2; median latency 21.7 vs 14.1 s; 29 prepared answers; 75.8 matches Figure 3.\n\nPrivacy: the HTML contains no paths, emails, internal flag names, model-transport names or personal names. Other contestants' scores appear only where the paper prints them."
+ }
+}

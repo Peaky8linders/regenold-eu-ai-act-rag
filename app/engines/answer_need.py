@@ -285,6 +285,15 @@ _SHAPE_WH = (
 )
 _SHAPE_COORD_RE = re.compile(rf"\band\s+(?:,\s*)?{_SHAPE_WH}\b|;\s*{_SHAPE_WH}\b", re.IGNORECASE)
 _SHAPE_SERIES_RE = re.compile(rf",\s*{_SHAPE_WH}\b", re.IGNORECASE)
+#: R477 — a yes/no ask joined by "and" ("... go ahead with the new use and do we need to
+#: keep logs?", "... and must it inform the authority?"). Under the R475 table it was one
+#: ask; released row 87 then got 24 words for three criteria. Counted under the R477 table
+#: only (``shape_table``), so the R475 table is byte-identical.
+_SHAPE_COORD_AUX_RE = re.compile(
+    r"\band\s+(?:,\s*)?(?:do|does|did|is|are|was|were|can|could|must|should|shall|will|would|may|might|has|have|need)"
+    r"\s+(?:i|we|you|it|they|he|she|the|this|that|there|our|my|a|an|such)\b",
+    re.IGNORECASE,
+)
 _SHAPE_WH_RE = re.compile(rf"\b{_SHAPE_WH}\b", re.IGNORECASE)
 _SHAPE_IMPERATIVE_RE = re.compile(
     r"^(?:please\s+)?(?:name|list|explain|describe|state|give|identify|outline|summari[sz]e|"
@@ -312,6 +321,8 @@ def ask_shape(question: str) -> tuple[str, int]:
         count = 0
         for sentence in ask_sentences:
             count += 1 + len(_SHAPE_COORD_RE.findall(sentence))
+            if shape_table() != _SHAPE_TABLE_R475:
+                count += len(_SHAPE_COORD_AUX_RE.findall(sentence))
             first_wh = _SHAPE_WH_RE.search(sentence)
             if first_wh:  # ", what ..." continues a series only after an earlier wh- clause
                 count += len(_SHAPE_SERIES_RE.findall(sentence[first_wh.end():]))
@@ -356,7 +367,39 @@ def _released_target_words(items: int, is_yes_no: bool, question_marks: int) -> 
     return min(_RELEASED_MAX_WORDS, base + _RELEASED_PER_ITEM_WORDS * (items - 1))
 
 
+#: R477 — the shape table, tightened. The R475 table landed generated answers at a median
+#: 1.06x their target and a median 26 words per criterion, against a floor of about 12
+#: (below 12 words per criterion answers start losing criteria; R475 dose analysis). On
+#: the 28 generated answers of the R477 sample (released rows, seed 20261214) the long
+#: answers were long by stating material no criterion asks for (exceptions, the SME fine
+#: cap, the reasoning behind a verdict). The new table cuts each shape towards about 14
+#: words per expected criterion, keeps more room where a shape carries more criteria
+#: (three or more open asks: 4.5 criteria median), and keeps the whole-list allowance,
+#: which the thirteen-element list questions need. ``REGENOLD_SHAPE_TABLE=r475`` restores
+#: the R475 table. Measured in ``docs/measurements/r477/CHECKPOINT.md``.
+_SHAPE_TABLE_ENV = "REGENOLD_SHAPE_TABLE"
+_SHAPE_TABLE_R475 = "r475"
+_R477_VERDICT_WORDS = 24
+_R477_VERDICT_FOLLOW_UP_WORDS = 36
+_R477_OPEN_WORDS = (46, 52, 64)  # one ask, two asks, three or more
+_R477_LIST_EXTRA_WORDS = 24
+
+
+def shape_table() -> str:
+    """``"r477"`` (default) or ``"r475"``; any other value keeps the default."""
+    raw = os.environ.get(_SHAPE_TABLE_ENV, "").strip().lower()
+    return _SHAPE_TABLE_R475 if raw == _SHAPE_TABLE_R475 else "r477"
+
+
 def _shape_target_words(lead: str, asks: int, asks_list: bool, whole_list: bool = False) -> int:
+    if shape_table() != _SHAPE_TABLE_R475:
+        if lead == "verdict":
+            base = _R477_VERDICT_WORDS if asks <= 1 else _R477_VERDICT_FOLLOW_UP_WORDS
+        else:
+            base = _R477_OPEN_WORDS[min(max(asks, 1), 3) - 1]
+        if not asks_list:
+            return base
+        return base + (_SHAPE_WHOLE_LIST_EXTRA_WORDS if whole_list else _R477_LIST_EXTRA_WORDS)
     if lead == "verdict" and asks <= 1:
         base = _SHAPE_VERDICT_WORDS
     elif lead == "verdict":
@@ -920,6 +963,33 @@ _BOTH_ROUTES_RULE = (
 )
 
 
+#: R477 — short is not compressed. With the tighter shape table the judge's tone check
+#: failed an answer for packing two conditions into one clause ("systems outside the
+#: listed uses, or within Article 6(3) absent profiling, are not high-risk", released
+#: row 99). One plain point per sentence keeps the answer short and clear.
+_CLARITY_ENV = "REGENOLD_CONCISE_CLARITY"
+#: The first wording ("make one point per sentence") fixed row 99's tone but pulled 11 of
+#: 28 generated answers more than 15 % over their ceiling (row 99: 6 sentences against 3),
+#: so the rule now reinforces the ceiling instead of competing with it.
+_CLARITY_RULE = (
+    "* Stay within the word and sentence ceiling above, and keep it plain: complete words, "
+    "no conditions packed into one clause, a parenthesis or an abbreviation, and no "
+    "sentence that repeats another."
+)
+
+
+#: R477 — a list member keeps all its parts. Released row 43 listed the five Annex IX items
+#: but shortened point 3 to "a brief description of the AI system and its intended purpose",
+#: dropping "and other information necessary for the identification of the system", in all
+#: three arms; the judge failed it once. Rides ``REGENOLD_CONCISE_CLARITY``.
+_LIST_MEMBER_RULE = " Keep each member whole, in the Act's words: do not drop part of a member."
+
+
+def concise_clarity_enabled() -> bool:
+    """``REGENOLD_CONCISE_CLARITY`` — default ON (deny-list)."""
+    return os.environ.get(_CLARITY_ENV, "1").strip().lower() not in _FALSY
+
+
 def concise_block(
     question: str,
     references: str = "",
@@ -953,7 +1023,8 @@ def concise_block(
         "* State each asked item once as a short clause. For a requested "
         "statutory list, include every required member exactly once in one "
         "compact sentence of short noun phrases separated by commas; never "
-        "substitute examples or a summary for the complete list.",
+        "substitute examples or a summary for the complete list."
+        + (_LIST_MEMBER_RULE if concise_clarity_enabled() and need.asks_list else ""),
         "* Keep every route, branch, condition or exception that decides the "
         "answer, including a provision the facts make relevant and then rule "
         "out, in one short clause each. " + _BOTH_ROUTES_RULE,
@@ -965,7 +1036,7 @@ def concise_block(
         "name becomes a citation.",
         "* On a follow-up or a challenge, keep the earlier answer's points and "
         "length: correct only what is wrong and add nothing new.",
-    ])
+    ] + ([_CLARITY_RULE] if concise_clarity_enabled() else []))
 
 
 #: R460 — the calibration lever. Every prior length attempt in this engine was

@@ -186,8 +186,15 @@ def main() -> None:
     workbook = pd.read_excel(rb.INPUT_PATH).fillna("")
     saved = json.loads(args.rejudge.read_text(encoding="utf-8"))
     flags = saved[0]["run_config"]
-    judged = []
+    # Resumable (R477): an existing output keeps the rows it holds, and the file is
+    # rewritten after every row, so a judge outage costs only the row in flight.
+    judged = json.loads(output.read_text(encoding="utf-8")) if output.exists() else []
+    done = {e["row_index"] for e in judged}
+    if done:
+        print(f"resuming: {len(done)} rows already judged in {output.name}")
     for entry in saved:
+        if entry["row_index"] in done:
+            continue
         row = workbook.loc[entry["row_index"]]
         assert str(row["Question"]) == entry["question"], entry["row_index"]
         answer = rb.AnswerResponse(answer=entry["candidate_answer"], references=entry["candidate_references"],
@@ -211,6 +218,7 @@ def main() -> None:
             "judge_output_enforcement": {"bedrock": "forced Converse tool", "wrapper": "JSON instruction appended to system prompt"}.get(transport, "none"),
         }
         judged.append(result)
+        output.write_text(json.dumps(judged, indent=2, ensure_ascii=False), encoding="utf-8")
         print(f"rejudged row {entry['row_index']}")
     output.write_text(json.dumps(judged, indent=2, ensure_ascii=False), encoding="utf-8")
     print(f"wrote {output}")

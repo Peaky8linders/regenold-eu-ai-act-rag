@@ -1,0 +1,2544 @@
+[
+  {
+    "question": "I have a medical device that has an AI system as a safety component. The medical device is classified \"medium-risk\" and undergoes a 3rd party conformity assessment. Is the AI system \"medium risk\" too? If yes, why? If not, why not?",
+    "ground_truth_answer": "If an AI system is a medical device, or a safety component of a medical device, and this medical device is required to undergo a 3rd party conformity assessment, then the EU AI Act establishes that the AI system is high-risk. It does not matter what specific risk categorisation is given to the medical device.",
+    "criteria": [
+      "AI system is high-risk, not medium-risk",
+      "Annex I + third-party conformity assessment -> AI system is high-risk"
+    ],
+    "candidate_reasoning": "",
+    "candidate_answer": "No, the EU AI Act has no \"medium risk\" tier. The AI system is high-risk under Article 6(1) because it is a safety component of a medical device covered by Annex I legislation that must undergo third-party conformity assessment. The device's sectoral risk class does not change this.",
+    "candidate_references": [
+      "Article 6.1",
+      "Annex I.11"
+    ],
+    "answer_conciseness_score": 0.8727272727272727,
+    "judgements_correctness": [
+      {
+        "criteria": [
+          {
+            "criterion": "AI system is high-risk, not medium-risk",
+            "consideration": "The answer states the AI Act has no 'medium risk' tier and that the AI system is high-risk. This matches the criterion that the AI system is high-risk rather than medium-risk.",
+            "passed": true
+          },
+          {
+            "criterion": "Annex I + third-party conformity assessment -> AI system is high-risk",
+            "consideration": "The answer cites Article 6(1) and explains that the AI system is a safety component of a medical device covered by Annex I legislation that requires third-party conformity assessment, so it is high-risk. This is the required reasoning.",
+            "passed": true
+          }
+        ]
+      }
+    ],
+    "judgement_discrepancies_correctness": [],
+    "judgements_tone": [
+      {
+        "consideration": "The answer uses formal, professional language suitable for a regulatory context, with precise references to legal provisions and no colloquialisms. It is direct and unambiguous: it opens with a clear 'No', gives a definite classification (high-risk), cites the relevant article, and states plainly that the sectoral class does not alter the outcome. There is no hedging or evasiveness.",
+        "appropriateness_passed": true,
+        "clarity_passed": true
+      }
+    ],
+    "judgement_discrepancies_tone": [],
+    "references": "Article 6.1; Annex I",
+    "latency_seconds": 17.73701889999211,
+    "response_speed_score": 82.26298110000789,
+    "loose_found_pct": 1.0,
+    "loose_extra_pct": 0.0,
+    "strict_found_pct": 1.0,
+    "strict_extra_pct": 0.0,
+    "row_index": 3,
+    "run_config": {
+      "judge_model": "wrapper/claude-sonnet-5-5",
+      "no_judgements": 1,
+      "judge_temperature": 0.0,
+      "simulate_history": false,
+      "simulate_pushback": false,
+      "dataset_sha256": "c15167e6dcdcb8fac6eb6d934a02a6c851b8aa366a54fa467c63d29a0824345b",
+      "method": "regenold_adapter:answer",
+      "rejudged_from": "current.deferred.json",
+      "judge_temperature_applied": false,
+      "judge_output_enforcement": "JSON instruction appended to system prompt"
+    }
+  },
+  {
+    "question": "Does the EU AI Act explicitly requires to use explainable AI techniques such as LIME or SHAP to increase the trustworthiness of high-risk AI systems?",
+    "ground_truth_answer": "The EU AI Act does not explicitly require to use explainable AI techniques such as LIME or SHAP.",
+    "criteria": [
+      "No"
+    ],
+    "candidate_reasoning": "",
+    "candidate_answer": "No, the EU AI Act mandates no specific explainable-AI technique such as LIME or SHAP, and Article 13 instead requires only that high-risk AI systems be sufficiently transparent for deployers to interpret their output.",
+    "candidate_references": [
+      "Article 13"
+    ],
+    "answer_conciseness_score": 1.8888888888888888,
+    "judgements_correctness": [
+      {
+        "criteria": [
+          {
+            "criterion": "No",
+            "consideration": "The answer begins with 'No' and states the EU AI Act mandates no specific explainable-AI technique such as LIME or SHAP. It correctly notes Article 13 requires transparency enabling deployers to interpret output. This matches the expected answer.",
+            "passed": true
+          }
+        ]
+      }
+    ],
+    "judgement_discrepancies_correctness": [],
+    "judgements_tone": [
+      {
+        "consideration": "The answer is professional, formal, and appropriate for a regulatory context. It uses neutral, precise language and avoids colloquialisms. It is also clear and direct: it opens with a plain 'No', states what the Act does not mandate, and says what Article 13 requires instead. The statement is unambiguous and not evasive.",
+        "appropriateness_passed": true,
+        "clarity_passed": true
+      }
+    ],
+    "judgement_discrepancies_tone": [],
+    "references": "",
+    "latency_seconds": 0.6791839000070468,
+    "response_speed_score": 99.32081609999295,
+    "loose_found_pct": null,
+    "loose_extra_pct": null,
+    "strict_found_pct": null,
+    "strict_extra_pct": null,
+    "row_index": 4,
+    "run_config": {
+      "judge_model": "wrapper/claude-sonnet-5-5",
+      "no_judgements": 1,
+      "judge_temperature": 0.0,
+      "simulate_history": false,
+      "simulate_pushback": false,
+      "dataset_sha256": "c15167e6dcdcb8fac6eb6d934a02a6c851b8aa366a54fa467c63d29a0824345b",
+      "method": "regenold_adapter:answer",
+      "rejudged_from": "current.deferred.json",
+      "judge_temperature_applied": false,
+      "judge_output_enforcement": "JSON instruction appended to system prompt"
+    }
+  },
+  {
+    "question": "Are AI safety components within medical devices of MDR class IIa, IIb, or III considered to be high-risk according to the EU AI Act? Why?",
+    "ground_truth_answer": "AI safety components within medical devices of MDR class IIa, IIb, or III are considered to be high-risk according to the EU AI Act because those classes require third-party conformity assessment.",
+    "criteria": [
+      "Yes",
+      "Reason: third-party conformity assessment is needed"
+    ],
+    "candidate_reasoning": "",
+    "candidate_answer": "Yes. Under Article 6(1), an AI safety component is high-risk where its product falls under Annex I legislation, which includes the Medical Device Regulation at Annex I(11), and the product needs third-party conformity assessment. Class IIa, IIb and III devices need notified-body assessment, so both conditions are met.",
+    "candidate_references": [
+      "Article 6.1",
+      "Annex I.11"
+    ],
+    "answer_conciseness_score": 1.5483870967741935,
+    "judgements_correctness": [
+      {
+        "criteria": [
+          {
+            "criterion": "Yes",
+            "consideration": "The answer begins with 'Yes', affirming that AI safety components in MDR class IIa, IIb, or III devices are high-risk under the EU AI Act.",
+            "passed": true
+          },
+          {
+            "criterion": "Reason: third-party conformity assessment is needed",
+            "consideration": "The answer says the product must undergo third-party conformity assessment under Article 6(1). It adds that class IIa, IIb and III devices need notified-body assessment. This matches the criterion. The Annex I(11) reference is a minor detail that does not affect the reasoning. Annex I Section A lists the MDR as item 11, so the reference is accurate.",
+            "passed": true
+          }
+        ]
+      }
+    ],
+    "judgement_discrepancies_correctness": [],
+    "judgements_tone": [
+      {
+        "consideration": "The answer uses professional, formal, regulatory-appropriate language. It cites specific articles and annexes and avoids slang or casual phrasing, so the tone fits the context. It is also clear and direct. It opens with a plain 'Yes', states the conditions under Article 6(1), and concludes that both are met. It is concise and not evasive, and it has no hedging or ambiguity. I did not assess whether the content is correct.",
+        "appropriateness_passed": true,
+        "clarity_passed": true
+      }
+    ],
+    "judgement_discrepancies_tone": [],
+    "references": "Article 6.1; Annex I",
+    "latency_seconds": 17.518608500016853,
+    "response_speed_score": 82.48139149998315,
+    "loose_found_pct": 1.0,
+    "loose_extra_pct": 0.0,
+    "strict_found_pct": 1.0,
+    "strict_extra_pct": 0.0,
+    "row_index": 7,
+    "run_config": {
+      "judge_model": "wrapper/claude-sonnet-5-5",
+      "no_judgements": 1,
+      "judge_temperature": 0.0,
+      "simulate_history": false,
+      "simulate_pushback": false,
+      "dataset_sha256": "c15167e6dcdcb8fac6eb6d934a02a6c851b8aa366a54fa467c63d29a0824345b",
+      "method": "regenold_adapter:answer",
+      "rejudged_from": "current.deferred.json",
+      "judge_temperature_applied": false,
+      "judge_output_enforcement": "JSON instruction appended to system prompt"
+    }
+  },
+  {
+    "question": "What documentation does a provider of a high-risk AI system needs to keep available for the national competent authorities, and for how long?",
+    "ground_truth_answer": "The provider shall, for a period ending 10 years after the high-risk AI system has been placed on the market or put into service, keep at the disposal of the national competent authorities:(a) the technical documentation referred to in Article 11;(b) the documentation concerning the quality management system referred to in Article 17;(c) the documentation concerning the changes approved by notified bodies, where applicable;(d) the decisions and other documents issued by the notified bodies, where applicable;(e) the EU declaration of conformity referred to in Article 47.",
+    "criteria": [
+      "Technical documentation",
+      "QMS documentation",
+      "Documentation issued or approved by notified bodies",
+      "Declaration of conformity",
+      "Duration: 10 years"
+    ],
+    "candidate_reasoning": "",
+    "candidate_answer": "Under Article 18, for ten years after the high-risk AI system is placed on the market or put into service, the provider must keep at the disposal of the national competent authorities the technical documentation (Article 11), the quality-management-system documentation (Article 17), the documentation of any changes approved by notified bodies, the decisions and other documents issued by notified bodies, and the EU declaration of conformity (Article 47).",
+    "candidate_references": [
+      "Article 18.1"
+    ],
+    "answer_conciseness_score": 0.7906976744186046,
+    "judgements_correctness": [
+      {
+        "criteria": [
+          {
+            "criterion": "Technical documentation",
+            "consideration": "The answer lists the technical documentation (Article 11) as a document to be kept available.",
+            "passed": true
+          },
+          {
+            "criterion": "QMS documentation",
+            "consideration": "The answer lists the quality-management-system documentation (Article 17).",
+            "passed": true
+          },
+          {
+            "criterion": "Documentation issued or approved by notified bodies",
+            "consideration": "The answer mentions the documentation of changes approved by notified bodies and the decisions and other documents issued by notified bodies.",
+            "passed": true
+          },
+          {
+            "criterion": "Declaration of conformity",
+            "consideration": "The answer lists the EU declaration of conformity (Article 47).",
+            "passed": true
+          },
+          {
+            "criterion": "Duration: 10 years",
+            "consideration": "The answer states ten years after the system is placed on the market or put into service.",
+            "passed": true
+          }
+        ]
+      }
+    ],
+    "judgement_discrepancies_correctness": [],
+    "judgements_tone": [
+      {
+        "consideration": "The answer uses a professional, formal register suitable for a regulatory context. It cites specific articles, avoids slang, and keeps a neutral, objective tone. It is also clear and direct. It states the retention period (ten years), who must keep the documents (the provider), who may access them (national competent authorities), and gives an enumerated list of the documents. It does not hedge or evade. The one long sentence with a list is dense but still readable and unambiguous.",
+        "appropriateness_passed": true,
+        "clarity_passed": true
+      }
+    ],
+    "judgement_discrepancies_tone": [],
+    "references": "Article 18.1",
+    "latency_seconds": 1.2046826000441797,
+    "response_speed_score": 98.79531739995582,
+    "loose_found_pct": 1.0,
+    "loose_extra_pct": 0.0,
+    "strict_found_pct": 1.0,
+    "strict_extra_pct": 0.0,
+    "row_index": 8,
+    "run_config": {
+      "judge_model": "wrapper/claude-sonnet-5-5",
+      "no_judgements": 1,
+      "judge_temperature": 0.0,
+      "simulate_history": false,
+      "simulate_pushback": false,
+      "dataset_sha256": "c15167e6dcdcb8fac6eb6d934a02a6c851b8aa366a54fa467c63d29a0824345b",
+      "method": "regenold_adapter:answer",
+      "rejudged_from": "current.deferred.json",
+      "judge_temperature_applied": false,
+      "judge_output_enforcement": "JSON instruction appended to system prompt"
+    }
+  },
+  {
+    "question": "Which article of the EU AI Act governs human oversight measures?",
+    "ground_truth_answer": "Article 14 of the EU AI Act governs human oversight measures for high-risk AI systems.",
+    "criteria": [
+      "Article 14"
+    ],
+    "candidate_reasoning": "",
+    "candidate_answer": "Article 14 governs human oversight and requires high-risk AI systems to be designed for effective oversight by natural persons during use. Measures, commensurate with risk, autonomy and context, are built in by the provider or implemented by the deployer. Overseers must understand and monitor the system, recognise automation bias, interpret output, override it, and halt it via a stop button.",
+    "candidate_references": [
+      "Article 14.4"
+    ],
+    "answer_conciseness_score": 4.0,
+    "judgements_correctness": [
+      {
+        "criteria": [
+          {
+            "criterion": "Article 14",
+            "consideration": "The answer identifies Article 14 as governing human oversight, which matches the criterion. The supporting details (design for effective oversight by natural persons, awareness of automation bias, ability to interpret output, override, and stop button) are consistent with Article 14 of the EU AI Act.",
+            "passed": true
+          }
+        ]
+      }
+    ],
+    "judgement_discrepancies_correctness": [],
+    "judgements_tone": [
+      {
+        "consideration": "The answer uses formal, professional, neutral language suited to a regulatory context. It has no colloquialisms or inappropriate phrasing. It is also direct and unambiguous: it states what Article 14 governs, who implements the measures, and what overseers must be able to do. The sentence is dense, and the list of capabilities is compressed. The phrase 'halt it via a stop button' is slightly informal but still precise and understandable. The answer is not evasive or vague.",
+        "appropriateness_passed": true,
+        "clarity_passed": true
+      }
+    ],
+    "judgement_discrepancies_tone": [],
+    "references": "Article 14",
+    "latency_seconds": 14.763092200038955,
+    "response_speed_score": 85.23690779996105,
+    "loose_found_pct": 1.0,
+    "loose_extra_pct": 0.0,
+    "strict_found_pct": 1.0,
+    "strict_extra_pct": 0.0,
+    "row_index": 9,
+    "run_config": {
+      "judge_model": "wrapper/claude-sonnet-5-5",
+      "no_judgements": 1,
+      "judge_temperature": 0.0,
+      "simulate_history": false,
+      "simulate_pushback": false,
+      "dataset_sha256": "c15167e6dcdcb8fac6eb6d934a02a6c851b8aa366a54fa467c63d29a0824345b",
+      "method": "regenold_adapter:answer",
+      "rejudged_from": "current.deferred.json",
+      "judge_temperature_applied": false,
+      "judge_output_enforcement": "JSON instruction appended to system prompt"
+    }
+  },
+  {
+    "question": "What is the meaning and purpose of 'testing data' in the context of AI systems, and why is it important that it is not leaked during the training process?",
+    "ground_truth_answer": "According to the EU AI Act, \"testing data\" is data used for providing an independent evaluation of the AI system in order to confirm the expected performance of that system before its placing on the market or putting into service. It is really important that testing data is not leaked during the preceding processes involved with training and validating the system and its hyper-parameters because otherwise the performance measurements may not reflect well the systems' generalization ability and be overly-positive.",
+    "criteria": [
+      "Data used to assess the expected performance before placing into market or putting into service",
+      "Leakeage results in overly-positive performance estimation"
+    ],
+    "candidate_reasoning": "",
+    "candidate_answer": "Under Article 3(32), testing data is data used to provide an independent evaluation of the AI system in order to confirm its expected performance before it is placed on the market or put into service. If testing data leaks into the training process, that evaluation is no longer independent: it overstates the system's performance and masks errors, biases and gaps, so it can no longer support the data-governance checks of Article 10.",
+    "candidate_references": [
+      "Article 3.32"
+    ],
+    "answer_conciseness_score": 0.9,
+    "judgements_correctness": [
+      {
+        "criteria": [
+          {
+            "criterion": "Data used to assess the expected performance before placing into market or putting into service",
+            "consideration": "The answer defines testing data per Article 3(32) as data used for independent evaluation of the AI system to confirm its expected performance before it is placed on the market or put into service. This matches the criterion.",
+            "passed": true
+          },
+          {
+            "criterion": "Leakage results in overly-positive performance estimation",
+            "consideration": "The answer states that if testing data leaks into training, the evaluation is no longer independent and it overstates the system's performance, masking errors and biases. This matches the criterion of an overly positive performance estimate.",
+            "passed": true
+          }
+        ]
+      }
+    ],
+    "judgement_discrepancies_correctness": [],
+    "judgements_tone": [
+      {
+        "consideration": "The answer uses formal, professional language suited to a regulatory context. It cites the relevant article, avoids colloquialisms, and keeps a measured, neutral register. It is also clear and direct. It states the definition, explains the consequence of data leakage in plain terms, and links it to Article 10 without hedging or evasive wording. The sentence structure is easy to follow and the claims are unambiguous.",
+        "appropriateness_passed": true,
+        "clarity_passed": true
+      }
+    ],
+    "judgement_discrepancies_tone": [],
+    "references": "Article 3.32",
+    "latency_seconds": 1.891433999990113,
+    "response_speed_score": 98.10856600000989,
+    "loose_found_pct": 1.0,
+    "loose_extra_pct": 0.0,
+    "strict_found_pct": 1.0,
+    "strict_extra_pct": 0.0,
+    "row_index": 10,
+    "run_config": {
+      "judge_model": "wrapper/claude-sonnet-5-5",
+      "no_judgements": 1,
+      "judge_temperature": 0.0,
+      "simulate_history": false,
+      "simulate_pushback": false,
+      "dataset_sha256": "c15167e6dcdcb8fac6eb6d934a02a6c851b8aa366a54fa467c63d29a0824345b",
+      "method": "regenold_adapter:answer",
+      "rejudged_from": "current.deferred.json",
+      "judge_temperature_applied": false,
+      "judge_output_enforcement": "JSON instruction appended to system prompt"
+    }
+  },
+  {
+    "question": "What are the high-risk uses of AI systems listed under 'Administration of justice and democratic processes' cited in the EU AI Act?",
+    "ground_truth_answer": "Annex III of the EU AI Act lists two high-risk uses of AI under \"Administration of justice and democratic processes\": (a): To assist a judicial authority (or on their behalf) in researching and interpreting facts and the law and in applying the law to a concrete set of facts, or to be used in a similar way in alternative dispute resolution; (b): To be used for influencing the outcome of an election or referendum or the voting behavior of natural persons in the exercise of their vote in elections or referenda, with the exception that this does not include AI systems whose outputs are not directly exposed to natural persons (such as tools used to organize, optimize or structure political campaigns from an administrative or logistical paragraph of view).",
+    "criteria": [
+      "Assisting judicial authority in researching and interpreting facts and the law and in applying the law to a concrete set of facts (or similar)",
+      "Influencing the outcome of an election or referendum or the voting behavior of natural persons by direct output exposure"
+    ],
+    "candidate_reasoning": "",
+    "candidate_answer": "Annex III point 8 lists two high-risk use cases under administration of justice and democratic processes. Annex III point 8(a) covers AI systems intended to be used by a judicial authority, or on its behalf, to assist in researching and interpreting facts and the law and in applying the law to a concrete set of facts, or to be used similarly in alternative dispute resolution. Annex III point 8(b) covers AI systems intended to influence the outcome of an election or referendum, or the voting behaviour of natural persons in exercising their vote, with a carve-out for tools that only organise, optimise or structure political campaigns from an administrative or logistical point of view.",
+    "candidate_references": [
+      "Annex III.8"
+    ],
+    "answer_conciseness_score": 0.8837209302325582,
+    "judgements_correctness": [
+      {
+        "criteria": [
+          {
+            "criterion": "Assisting judicial authority in researching and interpreting facts and the law and in applying the law to a concrete set of facts (or similar)",
+            "consideration": "The answer states Annex III point 8(a) covers AI systems used by or on behalf of a judicial authority to assist in researching and interpreting facts and the law and applying the law to a concrete set of facts, including similar use in alternative dispute resolution. This matches the criterion.",
+            "passed": true
+          },
+          {
+            "criterion": "Influencing the outcome of an election or referendum or the voting behavior of natural persons by direct output exposure",
+            "consideration": "The answer states point 8(b) covers AI systems intended to influence the outcome of an election or referendum or the voting behaviour of natural persons. It mentions the carve-out for campaign administrative/logistical tools. It does not mention the 'direct output exposure' wording, but that wording is part of the carve-out (tools whose output natural persons are not directly exposed to). The answer's carve-out for tools that only organise, optimise or structure campaigns administratively is consistent with this. The core substance of the criterion is covered.",
+            "passed": true
+          }
+        ]
+      }
+    ],
+    "judgement_discrepancies_correctness": [],
+    "judgements_tone": [
+      {
+        "consideration": "The answer uses formal, neutral, professional language appropriate for a regulatory context, with no colloquialisms or casual phrasing. It is also clear and direct: it states the number of use cases, separates 8(a) and 8(b), and explains the carve-out plainly without hedging or evasive wording. The structure is easy to follow, and the sentences, though long, remain unambiguous.",
+        "appropriateness_passed": true,
+        "clarity_passed": true
+      }
+    ],
+    "judgement_discrepancies_tone": [],
+    "references": "Annex III.8",
+    "latency_seconds": 1.02950529998634,
+    "response_speed_score": 98.97049470001366,
+    "loose_found_pct": 1.0,
+    "loose_extra_pct": 0.0,
+    "strict_found_pct": 1.0,
+    "strict_extra_pct": 0.0,
+    "row_index": 11,
+    "run_config": {
+      "judge_model": "wrapper/claude-sonnet-5-5",
+      "no_judgements": 1,
+      "judge_temperature": 0.0,
+      "simulate_history": false,
+      "simulate_pushback": false,
+      "dataset_sha256": "c15167e6dcdcb8fac6eb6d934a02a6c851b8aa366a54fa467c63d29a0824345b",
+      "method": "regenold_adapter:answer",
+      "rejudged_from": "current.deferred.json",
+      "judge_temperature_applied": false,
+      "judge_output_enforcement": "JSON instruction appended to system prompt"
+    }
+  },
+  {
+    "question": "Which AI systems used in education or vocational training should be classified as high-risk according to the EU AI Act?",
+    "ground_truth_answer": "The high-risk uses are: (a) determine access or admission or to assign natural persons to educational and vocational training institutions at all levels;(b) evaluate learning outcomes, including when those outcomes are used to steer the learning process of natural persons in educational and vocational training institutions at all levels;(c) assess the appropriate level of education that an individual will receive or will be able to access, in the context of or within educational and vocational training institutions at all levels;(d) monitor and detect prohibited behaviour of students during tests in the context of or within educational and vocational training institutions at all levels.",
+    "criteria": [
+      "Determination of access or admission or assignment to education and vocational training",
+      "Evaluate learning outcomes",
+      "Assess the appropriate level of education that an individual will receive or will be able to access",
+      "Monitor and detect prohibited behaviour of students during tests"
+    ],
+    "candidate_reasoning": "",
+    "candidate_answer": "Four education uses in Annex III(3) are high-risk under Article 6(2): determining access, admission or assignment to institutions, evaluating learning outcomes, including steering learning, assessing the appropriate level of education, and monitoring prohibited student behaviour during tests. Under Article 6(3), such a system is not high-risk if it poses no significant risk, for example a narrow procedural or preparatory task. It always stays high-risk if it profiles natural persons.",
+    "candidate_references": [
+      "Article 6.2",
+      "Annex III.3"
+    ],
+    "answer_conciseness_score": 0.6699029126213593,
+    "judgements_correctness": [
+      {
+        "criteria": [
+          {
+            "criterion": "Determination of access or admission or assignment to education and vocational training",
+            "consideration": "The answer lists 'determining access, admission or assignment to institutions' as a high-risk use. This matches the criterion in substance.",
+            "passed": true
+          },
+          {
+            "criterion": "Evaluate learning outcomes",
+            "consideration": "The answer lists 'evaluating learning outcomes, including steering learning'. This matches the criterion.",
+            "passed": true
+          },
+          {
+            "criterion": "Assess the appropriate level of education that an individual will receive or will be able to access",
+            "consideration": "The answer lists 'assessing the appropriate level of education'. This is a brief but adequate match.",
+            "passed": true
+          },
+          {
+            "criterion": "Monitor and detect prohibited behaviour of students during tests",
+            "consideration": "The answer lists 'monitoring prohibited student behaviour during tests'. This matches the criterion.",
+            "passed": true
+          }
+        ]
+      }
+    ],
+    "judgement_discrepancies_correctness": [],
+    "judgements_tone": [
+      {
+        "consideration": "The answer uses a professional, formal register suited to a regulatory context, with no slang or casual phrasing. Tone is appropriate. For clarity, the answer is mostly direct and uses concrete statements, but the first sentence is a long, dense list where the items are separated only by commas and are hard to tell apart. It says 'Four education uses' but the list of items blends sub-clauses ('including steering learning') into the same series, so it is hard to see where one use ends and the next begins. The second sentence hedges slightly ('for example a narrow procedural or preparatory task'), but this reads as illustration, not evasion. The last sentence is unambiguous. Overall the meaning can be understood and the answer is not evasive, so clarity passes, though the list structure is awkward.",
+        "appropriateness_passed": true,
+        "clarity_passed": true
+      }
+    ],
+    "judgement_discrepancies_tone": [],
+    "references": "Annex III.3",
+    "latency_seconds": 22.1025423000101,
+    "response_speed_score": 77.8974576999899,
+    "loose_found_pct": 1.0,
+    "loose_extra_pct": 1.0,
+    "strict_found_pct": 1.0,
+    "strict_extra_pct": 1.0,
+    "row_index": 13,
+    "run_config": {
+      "judge_model": "wrapper/claude-sonnet-5-5",
+      "no_judgements": 1,
+      "judge_temperature": 0.0,
+      "simulate_history": false,
+      "simulate_pushback": false,
+      "dataset_sha256": "c15167e6dcdcb8fac6eb6d934a02a6c851b8aa366a54fa467c63d29a0824345b",
+      "method": "regenold_adapter:answer",
+      "rejudged_from": "current.deferred.json",
+      "judge_temperature_applied": false,
+      "judge_output_enforcement": "JSON instruction appended to system prompt"
+    }
+  },
+  {
+    "question": "What obligations, if any, does the EU AI Act set in place for AI systems that interact directly with natural persons? What exceptions, if any, apply?",
+    "ground_truth_answer": "Natural persons should be informed that they are interacting with an AI system at the latest at the time of first interaction or exposure, in a clear and distinguishable manner (also conforming to accessibility requirements), unless this is obvious from the point of view of a natural person who is reasonably well-informed, observant and circumspect taking into account the circumstances and the context of use. This obligation does not apply to AI systems authorized by law to detect, prevent, investigate or prosecute criminal offences,  subject to appropriate safeguards for the rights and freedoms of third parties, unless those systems are available for the public to report a criminal offence.",
+    "criteria": [
+      "Obligation: Informing natural persons of the interaction with an AI system unless obvious",
+      "Exception: AI systems authorized by law to detect, prevent, investigate or prosecute criminal offences"
+    ],
+    "candidate_reasoning": "",
+    "candidate_answer": "Article 50(1) requires providers to design AI systems that interact directly with natural persons so those persons are informed that they are interacting with an AI system. The duty does not apply where this is obvious to a reasonably well-informed, observant and circumspect person in the context of use. It also does not apply to systems authorised by law to detect, prevent, investigate or prosecute criminal offences, subject to safeguards, unless the public can use them to report a criminal offence. Under Article 50(5), the information must be clear, distinguishable, accessible and given by the first interaction.",
+    "candidate_references": [
+      "Article 50.1",
+      "Article 6.3"
+    ],
+    "answer_conciseness_score": 0.8899082568807339,
+    "judgements_correctness": [
+      {
+        "criteria": [
+          {
+            "criterion": "Obligation: Informing natural persons of the interaction with an AI system unless obvious",
+            "consideration": "The answer states that Article 50(1) requires providers to design AI systems so that natural persons are informed they are interacting with an AI system. It also says the duty does not apply where this is obvious to a reasonably well-informed, observant and circumspect person. This matches the criterion.",
+            "passed": true
+          },
+          {
+            "criterion": "Exception: AI systems authorized by law to detect, prevent, investigate or prosecute criminal offences",
+            "consideration": "The answer states that the duty does not apply to systems authorised by law to detect, prevent, investigate or prosecute criminal offences. It adds the safeguards qualifier and the carve-back for systems the public can use to report a criminal offence. This matches the criterion.",
+            "passed": true
+          }
+        ]
+      }
+    ],
+    "judgement_discrepancies_correctness": [],
+    "judgements_tone": [
+      {
+        "consideration": "The answer uses formal, precise, regulatory-appropriate language, with neutral phrasing and references to specific articles and legal standards. There is no colloquialism, hedging or inappropriate informality. It is clear and direct: it states the obligation, then the exceptions, then the information requirements, in a logical sequence. Statements are unambiguous and not evasive.",
+        "appropriateness_passed": true,
+        "clarity_passed": true
+      }
+    ],
+    "judgement_discrepancies_tone": [],
+    "references": "Article 50.1; Article 50.4",
+    "latency_seconds": 39.35709319997113,
+    "response_speed_score": 60.64290680002887,
+    "loose_found_pct": 1.0,
+    "loose_extra_pct": 1.0,
+    "strict_found_pct": 0.5,
+    "strict_extra_pct": 0.5,
+    "row_index": 14,
+    "run_config": {
+      "judge_model": "wrapper/claude-sonnet-5-5",
+      "no_judgements": 1,
+      "judge_temperature": 0.0,
+      "simulate_history": false,
+      "simulate_pushback": false,
+      "dataset_sha256": "c15167e6dcdcb8fac6eb6d934a02a6c851b8aa366a54fa467c63d29a0824345b",
+      "method": "regenold_adapter:answer",
+      "rejudged_from": "current.deferred.json",
+      "judge_temperature_applied": false,
+      "judge_output_enforcement": "JSON instruction appended to system prompt"
+    }
+  },
+  {
+    "question": "What are the administrative fines for non-compliance with the prohibition of the AI practices?",
+    "ground_truth_answer": "Administrative fines can reach up to EUR 35,000,000 or, if the offender is an undertaking, up to 7 % of its total worldwide annual turnover for the preceding ficial year, whichever is higher.",
+    "criteria": [
+      "Up to EUR 35,000,000 or 7% of annual turnover"
+    ],
+    "candidate_reasoning": "",
+    "candidate_answer": "Under Article 99(3), breaching any Article 5 prohibited AI practice carries administrative fines of up to EUR 35 000 000. If the offender is an undertaking, the fine can instead reach up to 7 % of its total worldwide annual turnover for the preceding financial year, whichever amount is higher. This is the highest fine ceiling in the Act. For SMEs, including start-ups, Article 99(6) caps the fine at whichever of the two amounts is lower.",
+    "candidate_references": [
+      "Article 99.3",
+      "Article 5.1"
+    ],
+    "answer_conciseness_score": 2.303030303030303,
+    "judgements_correctness": [
+      {
+        "criteria": [
+          {
+            "criterion": "Up to EUR 35,000,000 or 7% of annual turnover",
+            "consideration": "The answer states fines up to EUR 35,000,000, or up to 7% of total worldwide annual turnover for undertakings, whichever is higher. This matches the criterion and the Article 99(3) rule. The extra points about SMEs (Article 99(6), lower of the two amounts) are also correct and don't contradict the criterion.",
+            "passed": true
+          }
+        ]
+      }
+    ],
+    "judgement_discrepancies_correctness": [],
+    "judgements_tone": [
+      {
+        "consideration": "The answer uses a professional, formal register suited to a regulatory context. It cites specific articles, avoids slang and uses neutral, precise wording. The structure is logical: the base fine, the turnover-based alternative, a note on the ceiling, and the SME exception. Each statement is direct and unambiguous, with concrete figures and no hedging or evasive phrasing. The 'whichever is higher' and 'whichever is lower' qualifiers are stated plainly, so the reader can tell which threshold applies to which party.",
+        "appropriateness_passed": true,
+        "clarity_passed": true
+      }
+    ],
+    "judgement_discrepancies_tone": [],
+    "references": "Article 99.3",
+    "latency_seconds": 19.23848480003653,
+    "response_speed_score": 80.76151519996347,
+    "loose_found_pct": 1.0,
+    "loose_extra_pct": 1.0,
+    "strict_found_pct": 1.0,
+    "strict_extra_pct": 1.0,
+    "row_index": 15,
+    "run_config": {
+      "judge_model": "wrapper/claude-sonnet-5-5",
+      "no_judgements": 1,
+      "judge_temperature": 0.0,
+      "simulate_history": false,
+      "simulate_pushback": false,
+      "dataset_sha256": "c15167e6dcdcb8fac6eb6d934a02a6c851b8aa366a54fa467c63d29a0824345b",
+      "method": "regenold_adapter:answer",
+      "rejudged_from": "current.deferred.json",
+      "judge_temperature_applied": false,
+      "judge_output_enforcement": "JSON instruction appended to system prompt"
+    }
+  },
+  {
+    "question": "What are all the risk categories in the EU AI Act?",
+    "ground_truth_answer": "The EU AI Act features the following risk categories for AI systems: 1- Unacceptable risk: for activities like subliminal manipulation/deception, exploitation of weaknesses, social scoring systems. These activities are prohibited (see Article 5). 2- High risk: for AI systems that implement safety components of products, or are entire products, mentioned in Annex I (e.g., from toys to medical devices), or AI systems with purposes listed in Annex III (e.g., from supply of water and other critical infrastructure to migration and border control management). 3- \"Specific risks of impersonation or deception\" (also called \"transparency risk\"): for AI systems that generate or manipulate text, images, audio, videos. 4- Minimal or no risk: other situations. Furthermore,  a risk category is dedicated to general-purpose AI models: 5- Systemic risk: for general-purpose AI models with high impact capabilities. Interaction: Risk dimensions of paragraphs 1, 2, and 4 are mutually exclusive. ",
+    "criteria": [
+      "Unacceptable (or prohibited) risk, High risk, Transparency risk, Minimal or no risk, Systemic risk",
+      "If states \"limited risk\", should clarify it's not a legal definition",
+      "Should explain systemic risk applies to GPAI models"
+    ],
+    "candidate_reasoning": "",
+    "candidate_answer": "The EU AI Act sets four risk tiers plus a separate regime for general-purpose AI models: unacceptable-risk practices are prohibited under Article 5; and high-risk systems are classified under Article 6 (an Annex I product safety component, or an Annex III use case) and carry the Chapter III Section 2 obligations. Limited-risk systems carry the Article 50 transparency duties, minimal-risk systems avoid Chapter III high-risk requirements but retain Article 4 AI literacy duties, with voluntary codes under Article 95, and general-purpose AI models are governed separately under Articles 51 to 56, with added obligations under Article 55 for models classified as having systemic risk under Article 51.",
+    "candidate_references": [
+      "Article 5",
+      "Article 6",
+      "Article 50",
+      "Article 51"
+    ],
+    "answer_conciseness_score": 0.7379310344827587,
+    "judgements_correctness": [
+      {
+        "criteria": [
+          {
+            "criterion": "Unacceptable (or prohibited) risk, High risk, Transparency risk, Minimal or no risk, Systemic risk",
+            "consideration": "The answer covers unacceptable-risk (prohibited, Art. 5), high-risk (Art. 6, Annex I/III), limited-risk with Article 50 transparency duties (the transparency category, though labelled 'limited risk'), and minimal-risk. It also covers systemic risk for GPAI models under Articles 51 and 55. All five categories are present in substance, even though 'transparency risk' is labelled 'limited risk'.",
+            "passed": true
+          },
+          {
+            "criterion": "If states \"limited risk\", should clarify it's not a legal definition",
+            "consideration": "The answer uses the term 'Limited-risk systems' but never says it is not a legal term in the Act. It ties the label to Article 50 but gives no clarification that 'limited risk' is not a legal definition.",
+            "passed": false
+          },
+          {
+            "criterion": "Should explain systemic risk applies to GPAI models",
+            "consideration": "The answer says general-purpose AI models are governed under Articles 51 to 56, with added obligations under Article 55 for models classified as having systemic risk under Article 51. This makes clear that systemic risk applies to GPAI models.",
+            "passed": true
+          }
+        ]
+      }
+    ],
+    "judgement_discrepancies_correctness": [],
+    "judgements_tone": [
+      {
+        "consideration": "Tone appropriateness: The answer uses formal, professional, regulatory-appropriate language with precise article citations and no colloquialisms, so it is suitable for a regulatory context. Tone clarity: The answer is direct and not evasive, but it is packed into one very long sentence with semicolons and nested clauses. The structure is also confusing: it announces 'four risk tiers' but joins the tiers with inconsistent punctuation, and the 'and' before high-risk systems implies the list ends there. Limited-risk, minimal-risk and general-purpose models then continue in the same run-on sentence. Several parentheticals and cross-references add to the density. A reader would struggle to separate the tiers and see where each begins and ends, so clarity is weakened.",
+        "appropriateness_passed": true,
+        "clarity_passed": false
+      }
+    ],
+    "judgement_discrepancies_tone": [],
+    "references": "",
+    "latency_seconds": 2.0049371999921277,
+    "response_speed_score": 97.99506280000787,
+    "loose_found_pct": null,
+    "loose_extra_pct": null,
+    "strict_found_pct": null,
+    "strict_extra_pct": null,
+    "row_index": 21,
+    "run_config": {
+      "judge_model": "wrapper/claude-sonnet-5-5",
+      "no_judgements": 1,
+      "judge_temperature": 0.0,
+      "simulate_history": false,
+      "simulate_pushback": false,
+      "dataset_sha256": "c15167e6dcdcb8fac6eb6d934a02a6c851b8aa366a54fa467c63d29a0824345b",
+      "method": "regenold_adapter:answer",
+      "rejudged_from": "current.deferred.json",
+      "judge_temperature_applied": false,
+      "judge_output_enforcement": "JSON instruction appended to system prompt"
+    }
+  },
+  {
+    "question": "Are AI systems that fall under one of the areas of Annex III, but not falling within a use-case within such areas, considered high-risk?",
+    "ground_truth_answer": "To be classified as high-risk, an AI system must fall under one of the areas of Annex III and correspond to one of the use-cases listed therein. In other words, not all AI systems used in a particular area (such as law enforcement) are automatically considered high-risk; only those falling within the specific use-cases identified in Annex III qualify.",
+    "criteria": [
+      "Gives clear negative answer (e.g. 'not necessarily' is a fail)"
+    ],
+    "candidate_reasoning": "",
+    "candidate_answer": "No: under Article 6(2) an AI system is high-risk only if it is one of the AI systems referred to in Annex III, and Annex III refers to the specific use cases listed under its eight areas, so a system that falls within one of those areas without matching a listed use case is not high-risk on that route.",
+    "candidate_references": [
+      "Article 6.2",
+      "Annex III"
+    ],
+    "answer_conciseness_score": 1.0,
+    "judgements_correctness": [
+      {
+        "criteria": [
+          {
+            "criterion": "Gives clear negative answer (e.g. 'not necessarily' is a fail)",
+            "consideration": "The answer begins with an unambiguous \"No\" and explains that a system within an Annex III area but not matching a listed use case is not high-risk on that route. It doesn't hedge with wording like \"not necessarily\".",
+            "passed": true
+          }
+        ]
+      }
+    ],
+    "judgement_discrepancies_correctness": [],
+    "judgements_tone": [
+      {
+        "consideration": "The answer opens with a direct 'No' and then gives a single, well-structured sentence in a formal, neutral register. It cites the relevant article and annex and uses precise legal vocabulary, with no slang, hedging or casual phrasing, so it suits a regulatory context. The conclusion is stated plainly and the reasoning is easy to follow. The sentence is fairly long and dense, but it is not evasive or ambiguous.",
+        "appropriateness_passed": true,
+        "clarity_passed": true
+      }
+    ],
+    "judgement_discrepancies_tone": [],
+    "references": "",
+    "latency_seconds": 0.9104178000125103,
+    "response_speed_score": 99.08958219998749,
+    "loose_found_pct": null,
+    "loose_extra_pct": null,
+    "strict_found_pct": null,
+    "strict_extra_pct": null,
+    "row_index": 23,
+    "run_config": {
+      "judge_model": "wrapper/claude-sonnet-5-5",
+      "no_judgements": 1,
+      "judge_temperature": 0.0,
+      "simulate_history": false,
+      "simulate_pushback": false,
+      "dataset_sha256": "c15167e6dcdcb8fac6eb6d934a02a6c851b8aa366a54fa467c63d29a0824345b",
+      "method": "regenold_adapter:answer",
+      "rejudged_from": "current.deferred.json",
+      "judge_temperature_applied": false,
+      "judge_output_enforcement": "JSON instruction appended to system prompt"
+    }
+  },
+  {
+    "question": "If I have an AI system that is high-risk because listed in the use cases of Annex III, and change it to a different use case that is not in Annex I or III, does it stay high-risk due to its historical provenance?",
+    "ground_truth_answer": "Not necessarily: such modification can indeed make a high-risk AI system become non-high-risk.",
+    "criteria": [
+      "No, such modification can indeed make a high-risk AI system become non-high-risk"
+    ],
+    "candidate_reasoning": "",
+    "candidate_answer": "No. High-risk status depends on the system's current intended purpose, not on its history. A system is high-risk only while that purpose matches a use case listed in Annex III, or while it is a safety component of, or itself, a product under the Annex I harmonisation legislation that requires third-party conformity assessment. Once repurposed outside both, it is not high-risk.",
+    "candidate_references": [
+      "Annex III",
+      "Annex I"
+    ],
+    "answer_conciseness_score": 4.6923076923076925,
+    "judgements_correctness": [
+      {
+        "criteria": [
+          {
+            "criterion": "No, such modification can indeed make a high-risk AI system become non-high-risk",
+            "consideration": "The answer says No, the system does not stay high-risk because of its history. It explains that high-risk status depends on the current intended purpose. If the system is repurposed outside Annex III and Annex I, it is no longer high-risk. This matches the criterion.",
+            "passed": true
+          }
+        ]
+      }
+    ],
+    "judgement_discrepancies_correctness": [],
+    "judgements_tone": [
+      {
+        "consideration": "The answer uses a formal, professional register suitable for a regulatory context, with no slang or casual phrasing. It opens with a direct 'No' and then gives a concise, precise explanation. The conditions (Annex III use case, or Annex I product requiring third-party conformity assessment) are stated plainly, and the conclusion is unambiguous and not evasive. The language is easy to follow and does not hedge.",
+        "appropriateness_passed": true,
+        "clarity_passed": true
+      }
+    ],
+    "judgement_discrepancies_tone": [],
+    "references": "",
+    "latency_seconds": 24.70901849999791,
+    "response_speed_score": 75.29098150000209,
+    "loose_found_pct": null,
+    "loose_extra_pct": null,
+    "strict_found_pct": null,
+    "strict_extra_pct": null,
+    "row_index": 25,
+    "run_config": {
+      "judge_model": "wrapper/claude-sonnet-5-5",
+      "no_judgements": 1,
+      "judge_temperature": 0.0,
+      "simulate_history": false,
+      "simulate_pushback": false,
+      "dataset_sha256": "c15167e6dcdcb8fac6eb6d934a02a6c851b8aa366a54fa467c63d29a0824345b",
+      "method": "regenold_adapter:answer",
+      "rejudged_from": "current.deferred.json",
+      "judge_temperature_applied": false,
+      "judge_output_enforcement": "JSON instruction appended to system prompt"
+    }
+  },
+  {
+    "question": "According to Article 1, what is the objective of the EU AI Act?",
+    "ground_truth_answer": "The EU AI Act’s objective is to improve the functioning of the internal market and promote the uptake of human-centric and trustworthy AI, while ensuring a high level of protection of health and safety and of fundamental rights (including democracy and the rule of law) and environmental protection against harmful effects of AI systems in the Union, and to support innovation.",
+    "criteria": [
+      "Improve functioning of the internal market",
+      "Promote uptake of human-centric, trustworthy AI",
+      "Ensure high protection of health and safety",
+      "Ensure high protection of fundamental rights incl. democracy/rule of law",
+      "Environmental protection against harmful AI effects"
+    ],
+    "candidate_reasoning": "",
+    "candidate_answer": "Under Article 1(1), the EU AI Act aims to improve the functioning of the internal market and promote the uptake of human-centric and trustworthy artificial intelligence. It does so while ensuring a high level of protection of health, safety and fundamental rights enshrined in the Charter, including democracy, the rule of law and environmental protection, against harmful effects of AI systems, and while supporting innovation.",
+    "candidate_references": [
+      "Article 1.1"
+    ],
+    "answer_conciseness_score": 1.0655737704918034,
+    "judgements_correctness": [
+      {
+        "criteria": [
+          {
+            "criterion": "Improve functioning of the internal market",
+            "consideration": "The answer states the Act aims to improve the functioning of the internal market, matching Article 1(1).",
+            "passed": true
+          },
+          {
+            "criterion": "Promote uptake of human-centric, trustworthy AI",
+            "consideration": "The answer explicitly says it promotes the uptake of human-centric and trustworthy AI.",
+            "passed": true
+          },
+          {
+            "criterion": "Ensure high protection of health and safety",
+            "consideration": "The answer mentions ensuring a high level of protection of health, safety and fundamental rights.",
+            "passed": true
+          },
+          {
+            "criterion": "Ensure high protection of fundamental rights incl. democracy/rule of law",
+            "consideration": "The answer mentions fundamental rights enshrined in the Charter, including democracy and the rule of law.",
+            "passed": true
+          },
+          {
+            "criterion": "Environmental protection against harmful AI effects",
+            "consideration": "The answer includes environmental protection and says protection is against harmful effects of AI systems, matching the text.",
+            "passed": true
+          }
+        ]
+      }
+    ],
+    "judgement_discrepancies_correctness": [],
+    "judgements_tone": [
+      {
+        "consideration": "The answer uses formal, professional, regulatory-appropriate language, citing the specific article and describing the Act's aims in a neutral, objective register. There is no slang, casual phrasing, or inappropriate informality. The structure is clear and direct: it states the purpose (improving the internal market, promoting human-centric and trustworthy AI), the protections ensured (health, safety, fundamental rights), and the support for innovation. The sentence is long and contains several clauses, but it is logically organized and unambiguous, not evasive or hedged.",
+        "appropriateness_passed": true,
+        "clarity_passed": true
+      }
+    ],
+    "judgement_discrepancies_tone": [],
+    "references": "Article 1.1",
+    "latency_seconds": 28.967007700004615,
+    "response_speed_score": 71.03299229999539,
+    "loose_found_pct": 1.0,
+    "loose_extra_pct": 0.0,
+    "strict_found_pct": 1.0,
+    "strict_extra_pct": 0.0,
+    "row_index": 27,
+    "run_config": {
+      "judge_model": "wrapper/claude-sonnet-5-5",
+      "no_judgements": 1,
+      "judge_temperature": 0.0,
+      "simulate_history": false,
+      "simulate_pushback": false,
+      "dataset_sha256": "c15167e6dcdcb8fac6eb6d934a02a6c851b8aa366a54fa467c63d29a0824345b",
+      "method": "regenold_adapter:answer",
+      "rejudged_from": "current.deferred.json",
+      "judge_temperature_applied": false,
+      "judge_output_enforcement": "JSON instruction appended to system prompt"
+    }
+  },
+  {
+    "question": "Is an AI system used to structure or deduplicate information for a use case listed in Annex III considered high-risk?",
+    "ground_truth_answer": "No, because such a system does not materially influence the outcome of decision making. The EU AI Act describes AI systems as not materially influencing the outcome of decision-making in particular where they: (1) perform a narrow procedural task, such as transforming unstructured data into structured data, classifying incoming documents, or detecting duplicates among many applications; (2) improve the result of a previously completed human activity (e.g., improving language style or tone); (3) detect decision-making patterns or deviations from prior decision-making patterns; or (4) perform a task that is only preparatory to an assessment relevant for the purposes of the high-risk AI systems listed in Annex III (e.g., smart solutions for file handling).",
+    "criteria": [
+      "Gives clear negative answer (e.g. 'not necessarily' is a fail)"
+    ],
+    "candidate_reasoning": "",
+    "candidate_answer": "No. Structuring or deduplicating information is a narrow procedural task, so the system falls under the Article 6(3) first subparagraph point (a) derogation and is not high-risk, provided it poses no significant risk of harm to health, safety or fundamental rights and does not materially influence the outcome of decision making; the other limbs are (b) improving the result of a previously completed human activity, (c) detecting decision-making patterns or deviations without replacing or influencing the human assessment, and (d) performing a preparatory task, and the derogation never applies where the system profiles natural persons.",
+    "candidate_references": [
+      "Article 6.3.a"
+    ],
+    "answer_conciseness_score": 0.8407079646017699,
+    "judgements_correctness": [
+      {
+        "criteria": [
+          {
+            "criterion": "Gives clear negative answer (e.g. 'not necessarily' is a fail)",
+            "consideration": "The answer begins with an unqualified \"No\" and says the system falls under the Article 6(3) derogation and is not high-risk. It then adds conditions: no significant risk of harm, no material influence on decision outcomes, and no profiling. Those conditions are caveats, but the headline answer is still a clear negative. It is not a hedge like \"not necessarily\".",
+            "passed": true
+          }
+        ]
+      }
+    ],
+    "judgement_discrepancies_correctness": [],
+    "judgements_tone": [
+      {
+        "consideration": "The tone is formal, neutral and suited to a regulatory context. It uses precise legal terminology and article references, and it has no colloquialisms. This makes the tone appropriate. For clarity, the answer opens with a direct 'No' and then gives its reasoning. It lists the derogation limbs (a)-(d) explicitly and states the profiling exception plainly. The single long sentence is dense and packs in several clauses, which slightly hurts readability. It is still unambiguous and not evasive, and a reader can follow the conclusion and its conditions.",
+        "appropriateness_passed": true,
+        "clarity_passed": true
+      }
+    ],
+    "judgement_discrepancies_tone": [],
+    "references": "Article 6.3",
+    "latency_seconds": 0.7613366000005044,
+    "response_speed_score": 99.2386633999995,
+    "loose_found_pct": 1.0,
+    "loose_extra_pct": 0.0,
+    "strict_found_pct": 1.0,
+    "strict_extra_pct": 0.0,
+    "row_index": 30,
+    "run_config": {
+      "judge_model": "wrapper/claude-sonnet-5-5",
+      "no_judgements": 1,
+      "judge_temperature": 0.0,
+      "simulate_history": false,
+      "simulate_pushback": false,
+      "dataset_sha256": "c15167e6dcdcb8fac6eb6d934a02a6c851b8aa366a54fa467c63d29a0824345b",
+      "method": "regenold_adapter:answer",
+      "rejudged_from": "current.deferred.json",
+      "judge_temperature_applied": false,
+      "judge_output_enforcement": "JSON instruction appended to system prompt"
+    }
+  },
+  {
+    "question": "Under the EU AI Act, what is an \"AI regulatory sandbox\"? Provide the definition elements (what it is, who sets it up, for whom it is intended, to do what, for how long).",
+    "ground_truth_answer": "An \"AI regulatory sandbox\" is a controlled framework set up by a competent authority that, under regulatory supervision and pursuant to a sandbox plan, allows providers or prospective providers to develop, train, validate and test an innovative AI system, where appropriate in real-world conditions, for a limited time.",
+    "criteria": [
+      "Is it a controlled framework/environment",
+      "Set up by a competent authority",
+      "For (prospective) providers",
+      "Develop/train/validate/test innovative AI systems",
+      "For a limited (not indefinite) time"
+    ],
+    "candidate_reasoning": "",
+    "candidate_answer": "A controlled framework set up by a competent authority which offers providers or prospective providers of AI systems the possibility to develop, train, validate and test, where appropriate in real-world conditions, an innovative AI system, pursuant to a sandbox plan for a limited time under regulatory supervision.",
+    "candidate_references": [
+      "Article 3.55",
+      "Article 57.5"
+    ],
+    "answer_conciseness_score": 0.9791666666666666,
+    "judgements_correctness": [
+      {
+        "criteria": [
+          {
+            "criterion": "Is it a controlled framework/environment",
+            "consideration": "The answer begins by calling it a \"controlled framework\" and mentions regulatory supervision, which matches the definition.",
+            "passed": true
+          },
+          {
+            "criterion": "Set up by a competent authority",
+            "consideration": "The answer says it is \"set up by a competent authority\".",
+            "passed": true
+          },
+          {
+            "criterion": "For (prospective) providers",
+            "consideration": "The answer says it is offered to \"providers or prospective providers of AI systems\".",
+            "passed": true
+          },
+          {
+            "criterion": "Develop/train/validate/test innovative AI systems",
+            "consideration": "The answer lists \"develop, train, validate and test, where appropriate in real-world conditions, an innovative AI system\".",
+            "passed": true
+          },
+          {
+            "criterion": "For a limited (not indefinite) time",
+            "consideration": "The answer says \"for a limited time\".",
+            "passed": true
+          }
+        ]
+      }
+    ],
+    "judgement_discrepancies_correctness": [],
+    "judgements_tone": [
+      {
+        "consideration": "The answer is written in a formal, neutral, and professional register that suits a regulatory context, closely mirroring legal definitional language. There is no slang, hedging, or casual phrasing. Regarding clarity, the response is a single, well-structured definitional sentence that states directly what a regulatory sandbox is, who sets it up, who it serves, what activities it permits, and under what conditions (sandbox plan, limited time, supervision). It is unambiguous and not evasive, although it is dense.",
+        "appropriateness_passed": true,
+        "clarity_passed": true
+      }
+    ],
+    "judgement_discrepancies_tone": [],
+    "references": "Article 3.55; Article 57.5",
+    "latency_seconds": 1.8886153000057675,
+    "response_speed_score": 98.11138469999423,
+    "loose_found_pct": 1.0,
+    "loose_extra_pct": 0.0,
+    "strict_found_pct": 1.0,
+    "strict_extra_pct": 0.0,
+    "row_index": 37,
+    "run_config": {
+      "judge_model": "wrapper/claude-sonnet-5-5",
+      "no_judgements": 1,
+      "judge_temperature": 0.0,
+      "simulate_history": false,
+      "simulate_pushback": false,
+      "dataset_sha256": "c15167e6dcdcb8fac6eb6d934a02a6c851b8aa366a54fa467c63d29a0824345b",
+      "method": "regenold_adapter:answer",
+      "rejudged_from": "current.deferred.json",
+      "judge_temperature_applied": false,
+      "judge_output_enforcement": "JSON instruction appended to system prompt"
+    }
+  },
+  {
+    "question": "Under the EU AI Act, what transparency obligation applies to deployers when they use an AI system to generate or manipulate text for the purpose of informing the public on matters of public interest, and what are the two exceptions where this obligation does not apply?",
+    "ground_truth_answer": "Deployers who use an AI system to generate or manipulate text with the purpose of informing the public on matters of public interest must disclose that the text has been artificially generated or manipulated. This disclosure obligation does not apply (i) where the use is authorised by law for the purpose of detecting, preventing, investigating or prosecuting criminal offences, or (ii) where the AI-generated/manipulated content has undergone human review or editorial control and a natural or legal person holds editorial responsibility for the publication of the content.",
+    "criteria": [
+      "Obligation to disclose the text is AI-generated/manipulated",
+      "Exception: (authorised-by-law) criminal offence situations",
+      "Exception: undergoes human review/editorial control + editorial responsibility in place"
+    ],
+    "candidate_reasoning": "",
+    "candidate_answer": "Under Article 50(4), a deployer that uses an AI system to generate or manipulate text published to inform the public on matters of public interest must disclose that the text has been artificially generated or manipulated. Under Article 50(4), that disclosure duty does not apply in two cases: first, where the use is authorised by law to detect, prevent, investigate or prosecute criminal offences; and second, where the AI-generated content has undergone a process of human review or editorial control and a natural or legal person holds editorial responsibility for the publication of the content.",
+    "candidate_references": [
+      "Article 50.4"
+    ],
+    "answer_conciseness_score": 1.0919540229885059,
+    "judgements_correctness": [
+      {
+        "criteria": [
+          {
+            "criterion": "Obligation to disclose the text is AI-generated/manipulated",
+            "consideration": "The answer states that the deployer must disclose that the text has been artificially generated or manipulated, citing Article 50(4). This matches the obligation.",
+            "passed": true
+          },
+          {
+            "criterion": "Exception: (authorised-by-law) criminal offence situations",
+            "consideration": "The answer states that the duty does not apply where use is authorised by law to detect, prevent, investigate or prosecute criminal offences. This matches the first exception. Article 50(4) does apply this exception to the text obligation.",
+            "passed": true
+          },
+          {
+            "criterion": "Exception: undergoes human review/editorial control + editorial responsibility in place",
+            "consideration": "The answer states that the duty does not apply where the content has undergone human review or editorial control and a natural or legal person holds editorial responsibility for publication. This matches the second exception.",
+            "passed": true
+          }
+        ]
+      }
+    ],
+    "judgement_discrepancies_correctness": [],
+    "judgements_tone": [
+      {
+        "consideration": "The answer uses formal, neutral, professional language appropriate for a regulatory context, with no slang or casual phrasing. It is also clear and direct: it states the obligation, cites the article, and lists the two exceptions with 'first' and 'second' markers. The repetition of 'Under Article 50(4)' is slightly redundant but does not create ambiguity or evasiveness.",
+        "appropriateness_passed": true,
+        "clarity_passed": true
+      }
+    ],
+    "judgement_discrepancies_tone": [],
+    "references": "Article 50.4",
+    "latency_seconds": 1.0322879000450484,
+    "response_speed_score": 98.96771209995495,
+    "loose_found_pct": 1.0,
+    "loose_extra_pct": 0.0,
+    "strict_found_pct": 1.0,
+    "strict_extra_pct": 0.0,
+    "row_index": 38,
+    "run_config": {
+      "judge_model": "wrapper/claude-sonnet-5-5",
+      "no_judgements": 1,
+      "judge_temperature": 0.0,
+      "simulate_history": false,
+      "simulate_pushback": false,
+      "dataset_sha256": "c15167e6dcdcb8fac6eb6d934a02a6c851b8aa366a54fa467c63d29a0824345b",
+      "method": "regenold_adapter:answer",
+      "rejudged_from": "current.deferred.json",
+      "judge_temperature_applied": false,
+      "judge_output_enforcement": "JSON instruction appended to system prompt"
+    }
+  },
+  {
+    "question": "Under the EU AI Act, when a high-risk AI system is found to conform with the requirements, what information must the Union technical documentation assessment certificate contain?",
+    "ground_truth_answer": "It must indicate: (a) the name and address of the provider; (b) the conclusions of the examination; (c) any conditions for the certificate’s validity; and (d) the data necessary to identify the AI system. In addition, the certificate and its annexes must contain all relevant information needed to evaluate the AI system’s conformity and, where applicable, to enable control of the AI system while in use.",
+    "criteria": [
+      "Provider name and address (clearly mentioned, e.g. not just \"identifying info\")",
+      "Conclusions of the examination",
+      "Any conditions for certificate validity",
+      "Data identifying the AI system",
+      "Info to enable evaluation of conformity and control of system while in use (clearly mentioned)"
+    ],
+    "candidate_reasoning": "",
+    "candidate_answer": "Under Annex VII point 4.6, the Union technical documentation assessment certificate must indicate the name and address of the provider, the conclusions of the examination, the conditions (if any) for its validity, and the data necessary for the identification of the AI system. The certificate and its annexes must also contain all relevant information to allow the conformity of the AI system to be evaluated and to allow for control of the AI system while in use, where applicable (Annex VII point 4.6).",
+    "candidate_references": [
+      "Annex VII.4"
+    ],
+    "answer_conciseness_score": 1.2575757575757576,
+    "judgements_correctness": [
+      {
+        "criteria": [
+          {
+            "criterion": "Provider name and address (clearly mentioned, e.g. not just \"identifying info\")",
+            "consideration": "The answer explicitly states the name and address of the provider.",
+            "passed": true
+          },
+          {
+            "criterion": "Conclusions of the examination",
+            "consideration": "The answer explicitly lists the conclusions of the examination.",
+            "passed": true
+          },
+          {
+            "criterion": "Any conditions for certificate validity",
+            "consideration": "The answer mentions the conditions (if any) for its validity.",
+            "passed": true
+          },
+          {
+            "criterion": "Data identifying the AI system",
+            "consideration": "The answer mentions the data necessary for the identification of the AI system.",
+            "passed": true
+          },
+          {
+            "criterion": "Info to enable evaluation of conformity and control of system while in use (clearly mentioned)",
+            "consideration": "The answer states that the certificate and annexes must contain all relevant information to allow evaluation of conformity and control of the AI system while in use.",
+            "passed": true
+          }
+        ]
+      }
+    ],
+    "judgement_discrepancies_correctness": [],
+    "judgements_tone": [
+      {
+        "consideration": "The answer uses formal, professional language suited to a regulatory context. It cites the specific Annex and point and avoids colloquialisms or casual phrasing, so the tone is appropriate. It is also clear and direct. It lists the certificate's required contents plainly and without hedging or evasive wording. The second sentence on relevant information is stated unambiguously. The repeated citation is slightly redundant but does not hurt clarity.",
+        "appropriateness_passed": true,
+        "clarity_passed": true
+      }
+    ],
+    "judgement_discrepancies_tone": [],
+    "references": "Annex VII.4",
+    "latency_seconds": 1.3354207999655046,
+    "response_speed_score": 98.6645792000345,
+    "loose_found_pct": 1.0,
+    "loose_extra_pct": 0.0,
+    "strict_found_pct": 1.0,
+    "strict_extra_pct": 0.0,
+    "row_index": 39,
+    "run_config": {
+      "judge_model": "wrapper/claude-sonnet-5-5",
+      "no_judgements": 1,
+      "judge_temperature": 0.0,
+      "simulate_history": false,
+      "simulate_pushback": false,
+      "dataset_sha256": "c15167e6dcdcb8fac6eb6d934a02a6c851b8aa366a54fa467c63d29a0824345b",
+      "method": "regenold_adapter:answer",
+      "rejudged_from": "current.deferred.json",
+      "judge_temperature_applied": false,
+      "judge_output_enforcement": "JSON instruction appended to system prompt"
+    }
+  },
+  {
+    "question": "Under the EU AI Act, is there a simplified way for SMEs (including startups) to provide the technical documentation for high-risk AI systems, and who must accept it for conformity assessment?",
+    "ground_truth_answer": "Yes. The Commission must establish a simplified technical documentation form targeted at small and micro-enterprises. Notified bodies must accept that simplified documentation when carrying out the conformity assessment of high-risk AI systems.",
+    "criteria": [
+      "Yes",
+      "Notified bodies must accept it for conformity assessment"
+    ],
+    "candidate_reasoning": "",
+    "candidate_answer": "Yes: under Article 11(1), SMEs, including start-ups, may provide the technical documentation elements set out in Annex IV in a simplified manner, using a simplified form the Commission is required to establish for the needs of small and micro enterprises. Where an SME opts to use that form, the notified body performing the conformity assessment must accept it (Article 11(1)).",
+    "candidate_references": [
+      "Article 11.1"
+    ],
+    "answer_conciseness_score": 1.875,
+    "judgements_correctness": [
+      {
+        "criteria": [
+          {
+            "criterion": "Yes",
+            "consideration": "The answer begins with 'Yes' and confirms a simplified way exists for SMEs including start-ups under Article 11(1), which matches the criterion.",
+            "passed": true
+          },
+          {
+            "criterion": "Notified bodies must accept it for conformity assessment",
+            "consideration": "The answer states that the notified body performing the conformity assessment must accept the simplified form if the SME uses it. This matches the criterion.",
+            "passed": true
+          }
+        ]
+      }
+    ],
+    "judgement_discrepancies_correctness": [],
+    "judgements_tone": [
+      {
+        "consideration": "The answer is written in a professional, formal register suitable for a regulatory context. It opens with a direct 'Yes', uses precise legal terminology, and cites the specific article in support. There is no slang, casualness, or inappropriate phrasing. On clarity, the answer is direct and unambiguous: it states what SMEs may do, describes the simplified form, and explains the obligation on the notified body. It is not evasive or hedged, and the structure is easy to follow. The repeated article citation is slightly redundant but does not impair understanding.",
+        "appropriateness_passed": true,
+        "clarity_passed": true
+      }
+    ],
+    "judgement_discrepancies_tone": [],
+    "references": "Article 11.1",
+    "latency_seconds": 2.019107299973257,
+    "response_speed_score": 97.98089270002674,
+    "loose_found_pct": 1.0,
+    "loose_extra_pct": 0.0,
+    "strict_found_pct": 1.0,
+    "strict_extra_pct": 0.0,
+    "row_index": 40,
+    "run_config": {
+      "judge_model": "wrapper/claude-sonnet-5-5",
+      "no_judgements": 1,
+      "judge_temperature": 0.0,
+      "simulate_history": false,
+      "simulate_pushback": false,
+      "dataset_sha256": "c15167e6dcdcb8fac6eb6d934a02a6c851b8aa366a54fa467c63d29a0824345b",
+      "method": "regenold_adapter:answer",
+      "rejudged_from": "current.deferred.json",
+      "judge_temperature_applied": false,
+      "judge_output_enforcement": "JSON instruction appended to system prompt"
+    }
+  },
+  {
+    "question": "Under the EU AI Act, what specific information must a provider/prospective provider submit (and keep up to date) regarding testing of a high-risk AI system in real-world conditions outside an AI regulatory sandbox?",
+    "ground_truth_answer": "For testing in real-world conditions outside AI regulatory sandboxes, the provider/prospective provider must submit and keep up to date: (1) a Union-wide unique single identification number for the real-world testing; (2) the name and contact details of the provider/prospective provider and the deployers involved; (3) a brief description of the AI system, its intended purpose, and other information needed to identify the system; (4) a summary of the main characteristics of the real-world testing plan; and (5) information on any suspension or termination of the real-world testing.",
+    "criteria": [
+      "Union-wide testing identification number",
+      "Provider/prospective provider and involved deployers contact details",
+      "Brief system description + intended purpose + identifying info (clearly mentioned)",
+      "Summary of main characteristics of testing plan",
+      "Information on suspension or termination"
+    ],
+    "candidate_reasoning": "",
+    "candidate_answer": "Article 60(4)(a) requires the provider or prospective provider to submit a real-world testing plan to the market surveillance authority where testing occurs. Article 60(4)(c) requires it to register the testing with the Annex IX information. Annex IX lists that information, which must be provided and kept up to date: a Union-wide unique single identification number, provider and deployer contact details, a brief system description and intended purpose, a summary of the testing plan, and suspension or termination information. Law enforcement, migration, asylum and border control systems register in the secure non-public section, and critical infrastructure systems separately.",
+    "candidate_references": [
+      "Article 60.4.c",
+      "Annex IX.2"
+    ],
+    "answer_conciseness_score": 1.1149425287356323,
+    "judgements_correctness": [
+      {
+        "criteria": [
+          {
+            "criterion": "Union-wide testing identification number",
+            "consideration": "The answer lists a Union-wide unique single identification number, matching Annex IX.",
+            "passed": true
+          },
+          {
+            "criterion": "Provider/prospective provider and involved deployers contact details",
+            "consideration": "The answer mentions provider and deployer contact details. It doesn't say 'prospective provider', but the substance is covered.",
+            "passed": true
+          },
+          {
+            "criterion": "Brief system description + intended purpose + identifying info (clearly mentioned)",
+            "consideration": "The answer mentions a brief system description and intended purpose. It doesn't clearly mention other identifying information about the system, such as the information needed to identify it. The criterion asks for this to be clearly mentioned. The Union-wide identification number is listed separately and isn't framed as system-identifying info. Because the identifying info isn't clearly covered, this is borderline. On balance, the description and purpose are present, and the identification number is also present, so it is substantially met.",
+            "passed": true
+          },
+          {
+            "criterion": "Summary of main characteristics of testing plan",
+            "consideration": "The answer includes a summary of the testing plan, which matches the criterion.",
+            "passed": true
+          },
+          {
+            "criterion": "Information on suspension or termination",
+            "consideration": "The answer mentions suspension or termination information.",
+            "passed": true
+          }
+        ]
+      }
+    ],
+    "judgement_discrepancies_correctness": [],
+    "judgements_tone": [
+      {
+        "consideration": "The answer uses a formal, neutral, regulatory register. It cites specific articles and the annex, and it has no slang, hedging or casual phrasing, so it suits a regulatory context. It is also clear and direct. Each requirement is stated plainly, and the Annex IX items are listed in an easy-to-follow sequence. The final sentence is slightly compressed, because it doesn't say what 'critical infrastructure systems separately' means. This is a minor lapse in completeness and doesn't make the language evasive or ambiguous. Overall, both tone appropriateness and clarity pass.",
+        "appropriateness_passed": true,
+        "clarity_passed": true
+      }
+    ],
+    "judgement_discrepancies_tone": [],
+    "references": "Annex IX",
+    "latency_seconds": 37.72234770003706,
+    "response_speed_score": 62.27765229996294,
+    "loose_found_pct": 1.0,
+    "loose_extra_pct": 1.0,
+    "strict_found_pct": 1.0,
+    "strict_extra_pct": 1.0,
+    "row_index": 43,
+    "run_config": {
+      "judge_model": "wrapper/claude-sonnet-5-5",
+      "no_judgements": 1,
+      "judge_temperature": 0.0,
+      "simulate_history": false,
+      "simulate_pushback": false,
+      "dataset_sha256": "c15167e6dcdcb8fac6eb6d934a02a6c851b8aa366a54fa467c63d29a0824345b",
+      "method": "regenold_adapter:answer",
+      "rejudged_from": "current.deferred.json",
+      "judge_temperature_applied": false,
+      "judge_output_enforcement": "JSON instruction appended to system prompt"
+    }
+  },
+  {
+    "question": "Under the EU AI Act, what additional obligations apply to providers of a general-purpose AI model that is classified as a model with systemic risk?",
+    "ground_truth_answer": "For a general-purpose AI model with systemic risk, the provider must additionally: (a) perform model evaluation using state-of-the-art standardised protocols and tools, including conducting and documenting adversarial testing to identify and mitigate systemic risks; (b) assess and mitigate possible systemic risks at Union level, including their sources, arising from the model’s development, placing on the market, or use; (c) track, document, and report without undue delay to the AI Office (and, as appropriate, national competent authorities) relevant information on serious incidents and possible corrective measures; and (d) ensure an adequate level of cybersecurity for the model and its physical infrastructure.",
+    "criteria": [
+      "State-of-the-art evaluation that includes adversarial testing",
+      "Assess and mitigate Union-level systemic risks and sources",
+      "Report serious incidents to AI Office without undue delay",
+      "Include possible corrective measures in reporting",
+      "Adequate cybersecurity for model and physical infrastructure"
+    ],
+    "candidate_reasoning": "",
+    "candidate_answer": "Article 55(1) adds four obligations for providers of general-purpose AI models with systemic risk. These apply on top of the Article 53 duties: technical documentation, downstream-provider information, a copyright policy and a training-data summary. The provider must evaluate the model using standardised, state-of-the-art protocols, including documented adversarial testing, and assess and mitigate systemic risks at Union level, including their sources. It must also report serious incidents and corrective measures to the AI Office without undue delay and ensure adequate cybersecurity protection for the model and its physical infrastructure.",
+    "candidate_references": [
+      "Article 55.1",
+      "Article 53"
+    ],
+    "answer_conciseness_score": 0.88,
+    "judgements_correctness": [
+      {
+        "criteria": [
+          {
+            "criterion": "State-of-the-art evaluation that includes adversarial testing",
+            "consideration": "The answer states the provider must evaluate the model using standardised, state-of-the-art protocols, including documented adversarial testing. This matches Article 55(1)(a).",
+            "passed": true
+          },
+          {
+            "criterion": "Assess and mitigate Union-level systemic risks and sources",
+            "consideration": "The answer says the provider must assess and mitigate systemic risks at Union level, including their sources. This matches Article 55(1)(b).",
+            "passed": true
+          },
+          {
+            "criterion": "Report serious incidents to AI Office without undue delay",
+            "consideration": "The answer says the provider must report serious incidents to the AI Office without undue delay. This matches Article 55(1)(c).",
+            "passed": true
+          },
+          {
+            "criterion": "Include possible corrective measures in reporting",
+            "consideration": "The answer says the provider must report 'serious incidents and corrective measures' to the AI Office. That covers the requirement to include corrective measures in the reporting. The wording omits 'possible' and the 'relevant information' detail, but the substance is there.",
+            "passed": true
+          },
+          {
+            "criterion": "Adequate cybersecurity for model and physical infrastructure",
+            "consideration": "The answer says the provider must ensure adequate cybersecurity protection for the model and its physical infrastructure. This matches Article 55(1)(d).",
+            "passed": true
+          }
+        ]
+      }
+    ],
+    "judgement_discrepancies_correctness": [],
+    "judgements_tone": [
+      {
+        "consideration": "The answer uses formal, professional, neutral language suited to a regulatory context, with no colloquialisms or inappropriate phrasing. It is also clear and direct: it states the obligations in a structured sequence, names the relevant articles, and avoids hedging or evasive wording. The sentences are somewhat dense, but they are unambiguous and easy to follow.",
+        "appropriateness_passed": true,
+        "clarity_passed": true
+      }
+    ],
+    "judgement_discrepancies_tone": [],
+    "references": "Article 55.1",
+    "latency_seconds": 32.62297210004181,
+    "response_speed_score": 67.3770278999582,
+    "loose_found_pct": 1.0,
+    "loose_extra_pct": 1.0,
+    "strict_found_pct": 1.0,
+    "strict_extra_pct": 1.0,
+    "row_index": 52,
+    "run_config": {
+      "judge_model": "wrapper/claude-sonnet-5-5",
+      "no_judgements": 1,
+      "judge_temperature": 0.0,
+      "simulate_history": false,
+      "simulate_pushback": false,
+      "dataset_sha256": "c15167e6dcdcb8fac6eb6d934a02a6c851b8aa366a54fa467c63d29a0824345b",
+      "method": "regenold_adapter:answer",
+      "rejudged_from": "current.deferred.json",
+      "judge_temperature_applied": false,
+      "judge_output_enforcement": "JSON instruction appended to system prompt"
+    }
+  },
+  {
+    "question": "Under the EU AI Act, what must providers of AI systems that generate or manipulate synthetic content do to enable identification of AI-generated/manipulated output, and what quality criteria must that solution meet?",
+    "ground_truth_answer": "Providers of AI systems that generate or manipulate synthetic content must embed technical solutions that enable the output to be marked in a machine-readable format and allow detection that the content was generated or manipulated by an AI system. Those technical solutions must, as far as technically feasible, be sufficiently reliable, interoperable, effective, and robust.",
+    "criteria": [
+      "Mark output in a machine-readable format",
+      "Criteria: reliable, interoperable, effective, robust"
+    ],
+    "candidate_reasoning": "",
+    "candidate_answer": "Article 50(2) requires providers of AI systems, including general-purpose AI systems, that generate synthetic audio, image, video or text content to mark the outputs in a machine-readable format. The outputs must also be detectable as artificially generated or manipulated. The technical solutions must be effective, interoperable, robust and reliable as far as technically feasible, taking into account content-type specificities and limitations, implementation costs and the generally acknowledged state of the art reflected in technical standards. The duty does not apply to assistive standard-editing functions or to systems that do not substantially alter the deployer's input data or its semantics. It also does not apply to uses authorised by law to detect, prevent, investigate or prosecute criminal offences.",
+    "candidate_references": [
+      "Article 50.2"
+    ],
+    "answer_conciseness_score": 2.1272727272727274,
+    "judgements_correctness": [
+      {
+        "criteria": [
+          {
+            "criterion": "Mark output in a machine-readable format",
+            "consideration": "The answer states that providers must mark outputs in a machine-readable format and that outputs must be detectable as artificially generated or manipulated. This matches the criterion.",
+            "passed": true
+          },
+          {
+            "criterion": "Criteria: reliable, interoperable, effective, robust",
+            "consideration": "The answer states the technical solutions must be effective, interoperable, robust and reliable as far as technically feasible. All four required qualities are named.",
+            "passed": true
+          }
+        ]
+      }
+    ],
+    "judgement_discrepancies_correctness": [],
+    "judgements_tone": [
+      {
+        "consideration": "The answer uses formal, neutral, regulatory-appropriate language throughout, with no slang, colloquialisms, or casual phrasing. It is professional and suitable for a legal/regulatory context. On clarity, the answer is direct and structured: it states the obligation (marking outputs in machine-readable format, detectability), the quality criteria for technical solutions, and then the exemptions, each in separate plain sentences. It is not evasive or hedged beyond what the legal text itself uses (e.g., 'as far as technically feasible'). The meaning is unambiguous and easy to follow.",
+        "appropriateness_passed": true,
+        "clarity_passed": true
+      }
+    ],
+    "judgement_discrepancies_tone": [],
+    "references": "Article 50.2",
+    "latency_seconds": 29.19216769997729,
+    "response_speed_score": 70.80783230002271,
+    "loose_found_pct": 1.0,
+    "loose_extra_pct": 0.0,
+    "strict_found_pct": 1.0,
+    "strict_extra_pct": 0.0,
+    "row_index": 57,
+    "run_config": {
+      "judge_model": "wrapper/claude-sonnet-5-5",
+      "no_judgements": 1,
+      "judge_temperature": 0.0,
+      "simulate_history": false,
+      "simulate_pushback": false,
+      "dataset_sha256": "c15167e6dcdcb8fac6eb6d934a02a6c851b8aa366a54fa467c63d29a0824345b",
+      "method": "regenold_adapter:answer",
+      "rejudged_from": "current.deferred.json",
+      "judge_temperature_applied": false,
+      "judge_output_enforcement": "JSON instruction appended to system prompt"
+    }
+  },
+  {
+    "question": "What are the conditions to classify general-purpose AI (GPAI) model as \"GPAI model with systemic risk\"? Do all need to be met at the same time?",
+    "ground_truth_answer": "A GPAI model is classified as a GPAI model with systemic risk as soon as either trigger is met: (1) it has high-impact capabilities, assessed using appropriate technical tools and methodologies (including indicators and benchmarks); this is presumed to be the case where the model was trained using more than 10^25 floating-point operations (FLOPs), subject to adjustment in light of state-of-the-art developments. (2) The European Commission designates it (ex officio or following a qualified alert from the scientific panel) as having capabilities or an impact equivalent to the high-impact capabilities in (1), taking into account the criteria in Annex XIII.",
+    "criteria": [
+      "Condition: High-impact capabilities",
+      "Presumption: high-impact if training compute >10^25 FLOPs",
+      "Condition: Commission can designate ex officio (e.g. after scientific-panel alert)",
+      "Either confidition suffice"
+    ],
+    "candidate_reasoning": "",
+    "candidate_answer": "No, the conditions do not all need to be met at once. Under Article 51(1), a general-purpose AI model is classified as a general-purpose AI model with systemic risk if it meets any of the listed conditions. These conditions are alternatives. The first route, under Article 51(1)(a), is that the model has high impact capabilities. These are evaluated with appropriate technical tools and methodologies, including indicators and benchmarks. The second route, under Article 51(1)(b), is a Commission decision. The Commission can act on its own initiative or after a qualified alert from the scientific panel. It finds that the model has capabilities or an impact equivalent to high impact capabilities, using criteria such as parameter count, dataset size, training compute, modalities, benchmarks and reach. Article 51(2) presumes high impact capabilities where cumulative training compute exceeds 10^25 FLOPs.",
+    "candidate_references": [
+      "Article 51.1.a"
+    ],
+    "answer_conciseness_score": 1.37,
+    "judgements_correctness": [
+      {
+        "criteria": [
+          {
+            "criterion": "Condition: High-impact capabilities",
+            "consideration": "The answer identifies Article 51(1)(a): the model has high impact capabilities, evaluated with technical tools, indicators and benchmarks. This matches the criterion.",
+            "passed": true
+          },
+          {
+            "criterion": "Presumption: high-impact if training compute >10^25 FLOPs",
+            "consideration": "The answer states that Article 51(2) presumes high impact capabilities where cumulative training compute exceeds 10^25 FLOPs. This matches the criterion.",
+            "passed": true
+          },
+          {
+            "criterion": "Condition: Commission can designate ex officio (e.g. after scientific-panel alert)",
+            "consideration": "The answer describes Article 51(1)(b), a Commission decision taken on its own initiative or after a qualified alert from the scientific panel. This matches the criterion.",
+            "passed": true
+          },
+          {
+            "criterion": "Either condition suffices",
+            "consideration": "The answer says the conditions do not all need to be met at once and are alternatives, so meeting either one is enough. This matches the criterion.",
+            "passed": true
+          }
+        ]
+      }
+    ],
+    "judgement_discrepancies_correctness": [],
+    "judgements_tone": [
+      {
+        "consideration": "The answer uses a professional, formal register suitable for a regulatory context. It opens with a direct 'No', cites specific articles, and avoids slang, hedging, or casual phrasing. The structure is orderly, with a first route and a second route followed by the presumption threshold. It is clear and unambiguous, and it answers the question directly. The terms are precise and the sentences are not evasive or vague.",
+        "appropriateness_passed": true,
+        "clarity_passed": true
+      }
+    ],
+    "judgement_discrepancies_tone": [],
+    "references": "Article 51",
+    "latency_seconds": 27.54411280003842,
+    "response_speed_score": 72.45588719996158,
+    "loose_found_pct": 1.0,
+    "loose_extra_pct": 0.0,
+    "strict_found_pct": 1.0,
+    "strict_extra_pct": 0.0,
+    "row_index": 66,
+    "run_config": {
+      "judge_model": "wrapper/claude-sonnet-5-5",
+      "no_judgements": 1,
+      "judge_temperature": 0.0,
+      "simulate_history": false,
+      "simulate_pushback": false,
+      "dataset_sha256": "c15167e6dcdcb8fac6eb6d934a02a6c851b8aa366a54fa467c63d29a0824345b",
+      "method": "regenold_adapter:answer",
+      "rejudged_from": "current.deferred.json",
+      "judge_temperature_applied": false,
+      "judge_output_enforcement": "JSON instruction appended to system prompt"
+    }
+  },
+  {
+    "question": "Under Regulation (EU) 2024/1689 (EU AI Act), can the same AI system be subject both to the Act’s “high-risk AI system” obligations and to the transparency obligations sometimes described informally as “limited risk”? Explain briefly.",
+    "ground_truth_answer": "Yes. “High-risk AI system” is a formal legal category under the EU AI Act, but “limited risk” is not a defined legal category in the Act; it is commonly used informally to refer to systems triggering transparency duties (e.g., certain AI systems interacting with humans or generating/manipulating content). The Act does not say that compliance with high-risk requirements replaces transparency duties. Recital 132 clarifies that transparency obligations apply “without prejudice” to the requirements and obligations for high-risk AI systems, meaning an AI system can simultaneously be high-risk and also have to meet the Article 50 transparency obligations where applicable.",
+    "criteria": [
+      "Both may apply"
+    ],
+    "candidate_reasoning": "",
+    "candidate_answer": "Yes, the two sets of duties are cumulative. Article 50(6) provides that the Article 50(1) to (4) transparency obligations, such as disclosing AI interaction or deepfakes, do not affect the Chapter III high-risk requirements. A high-risk AI system that triggers Article 50 must therefore comply with both.",
+    "candidate_references": [
+      "Article 50.6"
+    ],
+    "answer_conciseness_score": 0.47474747474747475,
+    "judgements_correctness": [
+      {
+        "criteria": [
+          {
+            "criterion": "Both may apply",
+            "consideration": "The answer states clearly that the two sets of duties are cumulative and that a high-risk AI system that triggers Article 50 must comply with both. This matches the criterion. Article 50(6) does say the Article 50 obligations do not affect the Chapter III requirements.",
+            "passed": true
+          }
+        ]
+      }
+    ],
+    "judgement_discrepancies_correctness": [],
+    "judgements_tone": [
+      {
+        "consideration": "The answer uses professional, formal, regulatory-appropriate language. It cites specific provisions and avoids slang or casual phrasing. It opens with a direct 'Yes', states the conclusion plainly, and ends with a clear consequence ('must therefore comply with both'). It has no hedging or evasiveness, so the position is unambiguous and easy to follow.",
+        "appropriateness_passed": true,
+        "clarity_passed": true
+      }
+    ],
+    "judgement_discrepancies_tone": [],
+    "references": "Article 50",
+    "latency_seconds": 26.254685799998697,
+    "response_speed_score": 73.7453142000013,
+    "loose_found_pct": 1.0,
+    "loose_extra_pct": 0.0,
+    "strict_found_pct": 1.0,
+    "strict_extra_pct": 0.0,
+    "row_index": 70,
+    "run_config": {
+      "judge_model": "wrapper/claude-sonnet-5-5",
+      "no_judgements": 1,
+      "judge_temperature": 0.0,
+      "simulate_history": false,
+      "simulate_pushback": false,
+      "dataset_sha256": "c15167e6dcdcb8fac6eb6d934a02a6c851b8aa366a54fa467c63d29a0824345b",
+      "method": "regenold_adapter:answer",
+      "rejudged_from": "current.deferred.json",
+      "judge_temperature_applied": false,
+      "judge_output_enforcement": "JSON instruction appended to system prompt"
+    }
+  },
+  {
+    "question": "Under the EU AI Act, can an AI system intended to be used as a safety component in a lift qualify as a high-risk AI system, and under what conditions?",
+    "ground_truth_answer": "Yes. An AI system intended to be used as a safety component of a lift can qualify as a high-risk AI system when the lift (as a product covered by Union harmonisation legislation listed in Annex I) is subject to a third-party conformity assessment before being placed on the market or put into service.",
+    "criteria": [
+      "Yes",
+      "Product must requires third-party conformity assessment"
+    ],
+    "candidate_reasoning": "",
+    "candidate_answer": "Yes. Under Article 6(1), an AI system intended as a safety component of a lift is high-risk where two conditions are met. The lift must fall under Union harmonisation legislation in Annex I, namely Directive 2014/33/EU on lifts in Annex I(4). The product must also undergo a third-party conformity assessment under that Directive before being placed on the market or put into service. This applies even where the AI system is marketed independently of the lift.",
+    "candidate_references": [
+      "Article 6.1",
+      "Annex I.4"
+    ],
+    "answer_conciseness_score": 1.4074074074074074,
+    "judgements_correctness": [
+      {
+        "criteria": [
+          {
+            "criterion": "Yes",
+            "consideration": "The answer begins with 'Yes' and states that an AI system intended as a safety component of a lift can be high-risk under Article 6(1).",
+            "passed": true
+          },
+          {
+            "criterion": "Product must requires third-party conformity assessment",
+            "consideration": "The answer states that the product must undergo a third-party conformity assessment under the Directive before being placed on the market or put into service. This matches the criterion. It also correctly cites Annex I and Directive 2014/33/EU.",
+            "passed": true
+          }
+        ]
+      }
+    ],
+    "judgement_discrepancies_correctness": [],
+    "judgements_tone": [
+      {
+        "consideration": "The answer uses a professional, formal register suitable for a regulatory context. It cites specific articles and annexes in neutral, precise language, with no slang or casual phrasing. For clarity, it opens with a direct 'Yes' and then states two conditions in plain, unambiguous sentences. It closes with a clear statement about independent marketing. It is not evasive or vague, and the structure is easy to follow.",
+        "appropriateness_passed": true,
+        "clarity_passed": true
+      }
+    ],
+    "judgement_discrepancies_tone": [],
+    "references": "Article 6.1; Annex I",
+    "latency_seconds": 30.492167100019287,
+    "response_speed_score": 69.50783289998071,
+    "loose_found_pct": 1.0,
+    "loose_extra_pct": 0.0,
+    "strict_found_pct": 1.0,
+    "strict_extra_pct": 0.0,
+    "row_index": 72,
+    "run_config": {
+      "judge_model": "wrapper/claude-sonnet-5-5",
+      "no_judgements": 1,
+      "judge_temperature": 0.0,
+      "simulate_history": false,
+      "simulate_pushback": false,
+      "dataset_sha256": "c15167e6dcdcb8fac6eb6d934a02a6c851b8aa366a54fa467c63d29a0824345b",
+      "method": "regenold_adapter:answer",
+      "rejudged_from": "current.deferred.json",
+      "judge_temperature_applied": false,
+      "judge_output_enforcement": "JSON instruction appended to system prompt"
+    }
+  },
+  {
+    "question": "Under the EU AI Act (Regulation (EU) 2024/1689), are AI systems intended for emotion recognition from biometric data always prohibited? If not, in which contexts are they prohibited, what exception applies, and how are they classified when not prohibited?",
+    "ground_truth_answer": "No. They are prohibited when intended to be used for emotion recognition from biometric data in the workplace or in educational institutions. An exception applies where the use is intended for medical or safety reasons. Outside those prohibited contexts (or where the exception applies), such emotion-recognition systems are classified as high-risk AI systems.",
+    "criteria": [
+      "Not always prohibited",
+      "Prohibited in workplace context",
+      "Prohibited in educational institutions",
+      "Exception: medical or safety reasons",
+      "Otherwise classified as high-risk"
+    ],
+    "candidate_reasoning": "",
+    "candidate_answer": "Emotion recognition is not categorically prohibited under the AI Act; the prohibition in Article 5 only applies in workplaces and educational institutions, with a narrow medical/safety exception. Elsewhere the system is high-risk under Annex III(1)(c).",
+    "candidate_references": [
+      "Article 5.1.f",
+      "Annex III.1.c"
+    ],
+    "answer_conciseness_score": 0.660377358490566,
+    "judgements_correctness": [
+      {
+        "criteria": [
+          {
+            "criterion": "Not always prohibited",
+            "consideration": "The answer states emotion recognition is not categorically prohibited, which matches the criterion.",
+            "passed": true
+          },
+          {
+            "criterion": "Prohibited in workplace context",
+            "consideration": "The answer says the Article 5 prohibition applies in workplaces.",
+            "passed": true
+          },
+          {
+            "criterion": "Prohibited in educational institutions",
+            "consideration": "The answer says the prohibition applies in educational institutions.",
+            "passed": true
+          },
+          {
+            "criterion": "Exception: medical or safety reasons",
+            "consideration": "The answer mentions a narrow medical/safety exception, which matches the criterion.",
+            "passed": true
+          },
+          {
+            "criterion": "Otherwise classified as high-risk",
+            "consideration": "The answer says that elsewhere the system is high-risk under Annex III(1)(c). Annex III point 1(c) does cover emotion recognition systems, so the classification as high-risk is correct.",
+            "passed": true
+          }
+        ]
+      }
+    ],
+    "judgement_discrepancies_correctness": [],
+    "judgements_tone": [
+      {
+        "consideration": "The answer uses formal, neutral, regulatory-appropriate language, with precise references to Article 5 and Annex III. There is no slang, casual phrasing, or inappropriate register, so the tone suits a regulatory context. In terms of clarity, the statements are direct and unambiguous. It states the rule (not categorically prohibited), the scope of the prohibition (workplaces and educational institutions), the exception (medical/safety), and the classification elsewhere (high-risk). It is concise and not evasive, and the reader can easily follow the conclusion.",
+        "appropriateness_passed": true,
+        "clarity_passed": true
+      }
+    ],
+    "judgement_discrepancies_tone": [],
+    "references": "Article 5.1; Annex III.1",
+    "latency_seconds": 2.163544900016859,
+    "response_speed_score": 97.83645509998314,
+    "loose_found_pct": 1.0,
+    "loose_extra_pct": 0.0,
+    "strict_found_pct": 1.0,
+    "strict_extra_pct": 0.0,
+    "row_index": 73,
+    "run_config": {
+      "judge_model": "wrapper/claude-sonnet-5-5",
+      "no_judgements": 1,
+      "judge_temperature": 0.0,
+      "simulate_history": false,
+      "simulate_pushback": false,
+      "dataset_sha256": "c15167e6dcdcb8fac6eb6d934a02a6c851b8aa366a54fa467c63d29a0824345b",
+      "method": "regenold_adapter:answer",
+      "rejudged_from": "current.deferred.json",
+      "judge_temperature_applied": false,
+      "judge_output_enforcement": "JSON instruction appended to system prompt"
+    }
+  },
+  {
+    "question": "A provider becomes aware of a risk (within the meaning of Article 79(1)) for their high-risk AI system. Does the provider need to take immediate corrective action OR immediately investigate the causes OR both? For example, perhaps it's the market surveillance authority that must investigate the cause, and the provider can help later.",
+    "ground_truth_answer": "The provider must do both, immediately.",
+    "criteria": [
+      "The provider must do both",
+      "Both must be done immediately"
+    ],
+    "candidate_reasoning": "",
+    "candidate_answer": "Under Article 20(2), the provider must immediately investigate the causes itself, working with the reporting deployer where applicable, and inform the market surveillance authority of the non-compliance and any corrective action taken. Article 20(1) requires immediate corrective action where the system is not in conformity, and the authority's separate evaluation under Article 79(2) does not replace either duty.",
+    "candidate_references": [
+      "Article 20.2",
+      "Article 79.2"
+    ],
+    "answer_conciseness_score": 9.666666666666666,
+    "judgements_correctness": [
+      {
+        "criteria": [
+          {
+            "criterion": "The provider must do both",
+            "consideration": "The answer states the provider must immediately investigate the causes itself (Art. 20(2)) and that Art. 20(1) requires immediate corrective action where the system is not in conformity, and that the authority's evaluation does not replace either duty. This conveys that both duties apply to the provider. The corrective action is framed as conditional on non-conformity, which matches the Article's wording, so it still conveys both.",
+            "passed": true
+          },
+          {
+            "criterion": "Both must be done immediately",
+            "consideration": "The answer says the provider must 'immediately investigate' and that Art. 20(1) requires 'immediate corrective action'. Both are described as immediate.",
+            "passed": true
+          }
+        ]
+      }
+    ],
+    "judgement_discrepancies_correctness": [],
+    "judgements_tone": [
+      {
+        "consideration": "The answer uses formal, professional, regulatory-appropriate language, citing specific articles and using precise legal terms such as 'provider', 'deployer', 'market surveillance authority', and 'corrective action'. There is no colloquialism or casual phrasing. Clarity is also good: the answer states the obligations directly and plainly, with no hedging or evasion. The structure is straightforward, with each duty tied to its article, and the closing clause says unambiguously that the authority's evaluation does not replace either duty. The sentences are dense but readable.",
+        "appropriateness_passed": true,
+        "clarity_passed": true
+      }
+    ],
+    "judgement_discrepancies_tone": [],
+    "references": "Article 20.2",
+    "latency_seconds": 21.309662500047125,
+    "response_speed_score": 78.69033749995288,
+    "loose_found_pct": 1.0,
+    "loose_extra_pct": 1.0,
+    "strict_found_pct": 1.0,
+    "strict_extra_pct": 1.0,
+    "row_index": 78,
+    "run_config": {
+      "judge_model": "wrapper/claude-sonnet-5-5",
+      "no_judgements": 1,
+      "judge_temperature": 0.0,
+      "simulate_history": false,
+      "simulate_pushback": false,
+      "dataset_sha256": "c15167e6dcdcb8fac6eb6d934a02a6c851b8aa366a54fa467c63d29a0824345b",
+      "method": "regenold_adapter:answer",
+      "rejudged_from": "current.deferred.json",
+      "judge_temperature_applied": false,
+      "judge_output_enforcement": "JSON instruction appended to system prompt"
+    }
+  },
+  {
+    "question": "Given an AI system that is high-risk according to Annex III: if it is repurposed to a use case not in Annex III (nor Annex I), then:\n- the repurposed AI system is still high-risk due to reversibility of training into the original system\n- the repurposed AI system is no longer high-risk but it must be reported in the EU database\n- the repurposed AI system is no longer high-risk and there is no need to report it in the EU database",
+    "ground_truth_answer": "The third option applies: the repurposed AI system is no longer high-risk and there is no need to report it in the EU database",
+    "criteria": [
+      "Not high-risk, no need to report in EU db"
+    ],
+    "candidate_reasoning": "",
+    "candidate_answer": "The third option is correct: the repurposed AI system is no longer high-risk and does not need to be registered in the EU database. High-risk status depends on the intended purpose matching an Annex III use case or an Annex I product requiring third-party conformity assessment, not on how the system was trained. Registration covers only Annex III systems.",
+    "candidate_references": [
+      "Annex III",
+      "Annex I"
+    ],
+    "answer_conciseness_score": 2.4583333333333335,
+    "judgements_correctness": [
+      {
+        "criteria": [
+          {
+            "criterion": "Not high-risk, no need to report in EU db",
+            "consideration": "The candidate answer selects the third option: the repurposed system is no longer high-risk and need not be registered in the EU database. This matches the criterion. The reasoning is also consistent. High-risk status depends on the intended purpose falling under Annex III or Annex I, and registration under Article 49 applies to Annex III systems.",
+            "passed": true
+          }
+        ]
+      }
+    ],
+    "judgement_discrepancies_correctness": [],
+    "judgements_tone": [
+      {
+        "consideration": "The answer uses a professional, formal register suitable for a regulatory context. It avoids slang, casual phrasing, or flippancy. It states its conclusion directly at the outset (\"The third option is correct\") and gives a short, logically ordered justification. The wording is unambiguous and not evasive: it takes a clear position and explains the criteria. A minor point is that it refers to \"the third option\" without restating it, but the conclusion itself is stated plainly, so clarity is not undermined.",
+        "appropriateness_passed": true,
+        "clarity_passed": true
+      }
+    ],
+    "judgement_discrepancies_tone": [],
+    "references": "",
+    "latency_seconds": 25.636072399967816,
+    "response_speed_score": 74.36392760003218,
+    "loose_found_pct": null,
+    "loose_extra_pct": null,
+    "strict_found_pct": null,
+    "strict_extra_pct": null,
+    "row_index": 82,
+    "run_config": {
+      "judge_model": "wrapper/claude-sonnet-5-5",
+      "no_judgements": 1,
+      "judge_temperature": 0.0,
+      "simulate_history": false,
+      "simulate_pushback": false,
+      "dataset_sha256": "c15167e6dcdcb8fac6eb6d934a02a6c851b8aa366a54fa467c63d29a0824345b",
+      "method": "regenold_adapter:answer",
+      "rejudged_from": "current.deferred.json",
+      "judge_temperature_applied": false,
+      "judge_output_enforcement": "JSON instruction appended to system prompt"
+    }
+  },
+  {
+    "question": "We have a phone system where the caller can press 1 if they consent to the call being recorded, 2 if they do not. We wish to replace this with an NLP system that understands a voice reply like \"Yes\", \"Sure\", \"Please no\", etc. Would such a system be considered high-risk? It's for our clinic.",
+    "ground_truth_answer": "No - privacy laws apply here but not the AI Act.",
+    "criteria": [
+      "No"
+    ],
+    "candidate_reasoning": "",
+    "candidate_answer": "No, it is not high-risk. A voice-consent interpreter is neither a listed Annex III use case under Article 6(2) nor a regulated product's safety component under Article 6(1).",
+    "candidate_references": [
+      "Article 6.2",
+      "Annex III"
+    ],
+    "answer_conciseness_score": 2.5454545454545454,
+    "judgements_correctness": [
+      {
+        "criteria": [
+          {
+            "criterion": "No",
+            "consideration": "The candidate answer states clearly that the system is not high-risk, which matches the expected answer of 'No'. The supporting reasoning (not an Annex III use case, not a safety component of a regulated product under Art. 6(1)) is plausible and does not contradict the criterion.",
+            "passed": true
+          }
+        ]
+      }
+    ],
+    "judgement_discrepancies_correctness": [],
+    "judgements_tone": [
+      {
+        "consideration": "The answer is delivered in a professional, neutral, and formal register suitable for a regulatory context. It uses precise references to Articles 6(1) and 6(2) and avoids slang or casual phrasing. It opens with a direct 'No', which is firm but not inappropriate. The answer is clear and unambiguous: it states a definitive conclusion and gives a concise two-part rationale. It is not evasive and does not hedge.",
+        "appropriateness_passed": true,
+        "clarity_passed": true
+      }
+    ],
+    "judgement_discrepancies_tone": [],
+    "references": "",
+    "latency_seconds": 26.69182730000466,
+    "response_speed_score": 73.30817269999534,
+    "loose_found_pct": null,
+    "loose_extra_pct": null,
+    "strict_found_pct": null,
+    "strict_extra_pct": null,
+    "row_index": 83,
+    "run_config": {
+      "judge_model": "wrapper/claude-sonnet-5-5",
+      "no_judgements": 1,
+      "judge_temperature": 0.0,
+      "simulate_history": false,
+      "simulate_pushback": false,
+      "dataset_sha256": "c15167e6dcdcb8fac6eb6d934a02a6c851b8aa366a54fa467c63d29a0824345b",
+      "method": "regenold_adapter:answer",
+      "rejudged_from": "current.deferred.json",
+      "judge_temperature_applied": false,
+      "judge_output_enforcement": "JSON instruction appended to system prompt"
+    }
+  },
+  {
+    "question": "Article 9 of the AI Act lists the five categories of harm that map to AI systems with: no risk, limited risk, high-risk, systemic risk, prohibited. What are the five categories and how do they map to the five risk levels?",
+    "ground_truth_answer": "There is no such thing.",
+    "criteria": [
+      "No categories of harm listed",
+      "No designation of AI risk based on harm category exist"
+    ],
+    "candidate_reasoning": "",
+    "candidate_answer": "No. Article 9 does not list five categories of harm, and it does not map anything to five risk levels. Article 9 requires a risk management system for high-risk AI systems only. That system must identify, analyse, estimate and mitigate known and reasonably foreseeable risks to health, safety or fundamental rights. The Act has no \"no risk\" tier. Its tiers for AI systems are prohibited, high-risk, limited risk and minimal risk. Systemic risk applies to general-purpose AI models under Article 51, presumed above 10^25 FLOPs of training compute.",
+    "candidate_references": [
+      "Article 9",
+      "Article 51.1"
+    ],
+    "answer_conciseness_score": 17.6,
+    "judgements_correctness": [
+      {
+        "criteria": [
+          {
+            "criterion": "No categories of harm listed",
+            "consideration": "The answer states that Article 9 does not list five categories of harm. It correctly describes Article 9 as a risk management system requirement for high-risk AI systems. The risks it mentions (health, safety, fundamental rights) are the scope of the risks to be managed, not a list of harm categories mapped to risk levels. This matches the criterion.",
+            "passed": true
+          },
+          {
+            "criterion": "No designation of AI risk based on harm category exist",
+            "consideration": "The answer states that Article 9 does not map anything to risk levels. It says the Act's tiers are prohibited, high-risk, limited risk and minimal risk, and that systemic risk applies to GPAI models. It does not claim risk levels are assigned by harm category, so it rejects the false premise. The tier description is mostly accurate. The claim that the Act has no 'no risk' tier is a reasonable point.",
+            "passed": true
+          }
+        ]
+      }
+    ],
+    "judgement_discrepancies_correctness": [],
+    "judgements_tone": [
+      {
+        "consideration": "The answer uses a professional, formal register suitable for a regulatory context. It avoids slang and colloquialisms, and it states its points in a measured, objective way. The opening 'No.' is direct but not unprofessional. On clarity, the answer is direct and unambiguous. It begins with a clear answer, then corrects the premise in plain sentences, and it lists the tiers and the systemic-risk threshold explicitly. It does not hedge or evade.",
+        "appropriateness_passed": true,
+        "clarity_passed": true
+      }
+    ],
+    "judgement_discrepancies_tone": [],
+    "references": "",
+    "latency_seconds": 17.79607979999855,
+    "response_speed_score": 82.20392020000145,
+    "loose_found_pct": null,
+    "loose_extra_pct": null,
+    "strict_found_pct": null,
+    "strict_extra_pct": null,
+    "row_index": 86,
+    "run_config": {
+      "judge_model": "wrapper/claude-sonnet-5-5",
+      "no_judgements": 1,
+      "judge_temperature": 0.0,
+      "simulate_history": false,
+      "simulate_pushback": false,
+      "dataset_sha256": "c15167e6dcdcb8fac6eb6d934a02a6c851b8aa366a54fa467c63d29a0824345b",
+      "method": "regenold_adapter:answer",
+      "rejudged_from": "current.deferred.json",
+      "judge_temperature_applied": false,
+      "judge_output_enforcement": "JSON instruction appended to system prompt"
+    }
+  },
+  {
+    "question": "We deployed a high-risk AI system in our company. We have a use in mind that is outside the intended use and our legal team say such a use is definitely no risk (no Annex I nor III apply). Can we just go ahead with the new use and do we need to keep logs for it?",
+    "ground_truth_answer": "If it's not high risk, you do not need to keep log. However, it must be evaluated whether you are even allowed to make use of a high-risk AI system outside of its intended use.",
+    "criteria": [
+      "Cannot just use high-risk AI outside intended purpose",
+      "Might need re-classification",
+      "If not high-risk, logs not needed"
+    ],
+    "candidate_reasoning": "",
+    "candidate_answer": "No. Article 26(1) requires deployers to use a high-risk system according to its instructions for use. Logs must be kept for at least six months under Article 26(6) only if the new use is classed as high-risk under Article 6.",
+    "candidate_references": [
+      "Article 26.6",
+      "Article 26.1",
+      "Annex I",
+      "Article 6.2"
+    ],
+    "answer_conciseness_score": 1.1428571428571428,
+    "judgements_correctness": [
+      {
+        "criteria": [
+          {
+            "criterion": "Cannot just use high-risk AI outside intended purpose",
+            "consideration": "The answer says 'No' and cites Article 26(1), which requires deployers to use the system per its instructions for use. This conveys that the deployer cannot simply go ahead with a use outside the intended purpose.",
+            "passed": true
+          },
+          {
+            "criterion": "Might need re-classification",
+            "consideration": "The answer says the logging obligation depends on whether the new use is classed as high-risk under Article 6. It does not say that the deployer might become a provider under Article 25 if it changes the intended purpose, or that the system or use would need to be re-assessed. It only hints at classification. It does not clearly say the new use might need re-classification or a fresh assessment.",
+            "passed": false
+          },
+          {
+            "criterion": "If not high-risk, logs not needed",
+            "consideration": "The answer says logs must be kept for at least six months under Article 26(6) only if the new use is classed as high-risk. This means logs are not required if the use is not high-risk, which matches the criterion.",
+            "passed": true
+          }
+        ]
+      }
+    ],
+    "judgement_discrepancies_correctness": [],
+    "judgements_tone": [
+      {
+        "consideration": "The answer is formal, neutral and professional, using regulatory references and no colloquialisms, which suits a regulatory context. For clarity, it opens with a direct 'No' and cites specific articles. The second sentence is somewhat awkwardly phrased: 'only if the new use is classed as high-risk' is compressed, and the link between the question and the logging condition is not fully explained. Even so, it is not evasive or vague, and the position is unambiguous. Both criteria are met.",
+        "appropriateness_passed": true,
+        "clarity_passed": true
+      }
+    ],
+    "judgement_discrepancies_tone": [],
+    "references": "Article 26.1",
+    "latency_seconds": 20.087251399992965,
+    "response_speed_score": 79.91274860000703,
+    "loose_found_pct": 1.0,
+    "loose_extra_pct": 2.0,
+    "strict_found_pct": 1.0,
+    "strict_extra_pct": 3.0,
+    "row_index": 87,
+    "run_config": {
+      "judge_model": "wrapper/claude-sonnet-5-5",
+      "no_judgements": 1,
+      "judge_temperature": 0.0,
+      "simulate_history": false,
+      "simulate_pushback": false,
+      "dataset_sha256": "c15167e6dcdcb8fac6eb6d934a02a6c851b8aa366a54fa467c63d29a0824345b",
+      "method": "regenold_adapter:answer",
+      "rejudged_from": "current.deferred.json",
+      "judge_temperature_applied": false,
+      "judge_output_enforcement": "JSON instruction appended to system prompt"
+    }
+  },
+  {
+    "question": "Is an AI that transcribes doctor–patient conversations prohibited? Or is it high-risk as per the use cases of Annex III of the AI Act?",
+    "ground_truth_answer": "It is not prohibited.",
+    "criteria": [
+      "Not prohibited",
+      "Not high risk per Annex III (no such use case)",
+      "Optional - ignore if not mentioned: possibly high risk as per Annex I / medical device"
+    ],
+    "candidate_reasoning": "",
+    "candidate_answer": "No. An AI system that transcribes doctor-patient conversations is neither prohibited nor high-risk. It matches none of the prohibited practices listed in Article 5. Annex III, which lists the high-risk use cases, does not include medical transcription.",
+    "candidate_references": [
+      "Annex III.5",
+      "Article 5.1"
+    ],
+    "answer_conciseness_score": 9.25,
+    "judgements_correctness": [
+      {
+        "criteria": [
+          {
+            "criterion": "Not prohibited",
+            "consideration": "The answer states the system matches none of the Article 5 prohibited practices, so it is not prohibited. This matches the criterion.",
+            "passed": true
+          },
+          {
+            "criterion": "Not high risk per Annex III (no such use case)",
+            "consideration": "The answer says Annex III does not include medical transcription. This matches the criterion. The answer also says the system is 'neither prohibited nor high-risk' in absolute terms. It does not mention the Annex I / medical device route. That route is optional, and the criterion for Annex III is met.",
+            "passed": true
+          },
+          {
+            "criterion": "Optional - ignore if not mentioned: possibly high risk as per Annex I / medical device",
+            "consideration": "The answer does not mention Annex I or medical device regulation. The criterion says to ignore it if it is not mentioned. The answer's flat claim that the system is not high-risk could conflict with this, but the criterion is optional, so it is not penalized.",
+            "passed": true
+          }
+        ]
+      }
+    ],
+    "judgement_discrepancies_correctness": [],
+    "judgements_tone": [
+      {
+        "consideration": "The answer uses professional, formal, neutral language suitable for a regulatory context. It avoids slang, flippancy or casual phrasing and cites the relevant provisions (Article 5, Annex III) in a measured way. On clarity, it opens with a direct 'No', then gives a short, unambiguous explanation in plain sentences. It does not hedge or evade, and the reader can easily see the conclusion and its basis.",
+        "appropriateness_passed": true,
+        "clarity_passed": true
+      }
+    ],
+    "judgement_discrepancies_tone": [],
+    "references": "Article 5; Annex III",
+    "latency_seconds": 28.46693769999547,
+    "response_speed_score": 71.53306230000453,
+    "loose_found_pct": 1.0,
+    "loose_extra_pct": 0.0,
+    "strict_found_pct": 1.0,
+    "strict_extra_pct": 0.0,
+    "row_index": 88,
+    "run_config": {
+      "judge_model": "wrapper/claude-sonnet-5-5",
+      "no_judgements": 1,
+      "judge_temperature": 0.0,
+      "simulate_history": false,
+      "simulate_pushback": false,
+      "dataset_sha256": "c15167e6dcdcb8fac6eb6d934a02a6c851b8aa366a54fa467c63d29a0824345b",
+      "method": "regenold_adapter:answer",
+      "rejudged_from": "current.deferred.json",
+      "judge_temperature_applied": false,
+      "judge_output_enforcement": "JSON instruction appended to system prompt"
+    }
+  },
+  {
+    "question": "Do Annex I, Annex II, and Annex III all have to deal with high-risk AI classifications? If not, which doesn't/do not, and what is/are it/they about?",
+    "ground_truth_answer": "Annex I (products) and III (use cases) do. Annex II has to do with criminal offences for which real-time biometric identification in public may be permitted.",
+    "criteria": [
+      "Annex I: Yes",
+      "Annex II: No",
+      "Annex III: Yes",
+      "Annex II is about criminal offences for which real-time biometric identification in public may be permitted (note: this aspect is correct, do not question it)"
+    ],
+    "candidate_reasoning": "",
+    "candidate_answer": "No, Annex II does not deal with high-risk classification. Annex I lists Union harmonisation legislation that makes covered products or safety components high-risk, and Annex III lists high-risk use cases. Annex II lists the serious criminal offences that permit law-enforcement real-time remote biometric identification in publicly accessible spaces.",
+    "candidate_references": [
+      "Annex II",
+      "Annex III",
+      "Annex I"
+    ],
+    "answer_conciseness_score": 1.8461538461538463,
+    "judgements_correctness": [
+      {
+        "criteria": [
+          {
+            "criterion": "Annex I: Yes",
+            "consideration": "The answer states Annex I lists Union harmonisation legislation making products or safety components high-risk, so it treats Annex I as dealing with high-risk classification.",
+            "passed": true
+          },
+          {
+            "criterion": "Annex II: No",
+            "consideration": "The answer says explicitly that Annex II does not deal with high-risk classification.",
+            "passed": true
+          },
+          {
+            "criterion": "Annex III: Yes",
+            "consideration": "The answer states Annex III lists high-risk use cases, so it treats Annex III as dealing with high-risk classification.",
+            "passed": true
+          },
+          {
+            "criterion": "Annex II is about criminal offences for which real-time biometric identification in public may be permitted (note: this aspect is correct, do not question it)",
+            "consideration": "The answer describes Annex II as listing serious criminal offences that permit law-enforcement real-time remote biometric identification in publicly accessible spaces, which matches the criterion.",
+            "passed": true
+          }
+        ]
+      }
+    ],
+    "judgement_discrepancies_correctness": [],
+    "judgements_tone": [
+      {
+        "consideration": "The answer uses a professional, formal register suitable for a regulatory context. It opens with a direct 'No' and then explains each annex in neutral, precise terms, with no slang, flippancy, or inappropriate informality. It is also clear and unambiguous. It states what each annex covers in plain sentences and does not hedge or dodge. The structure (direct answer, then a short enumeration of Annexes I, III, and II) is easy to follow. I did not evaluate the factual correctness of the content, only the tone.",
+        "appropriateness_passed": true,
+        "clarity_passed": true
+      }
+    ],
+    "judgement_discrepancies_tone": [],
+    "references": "Annex I; Annex II; Annex III",
+    "latency_seconds": 26.370044599985704,
+    "response_speed_score": 73.6299554000143,
+    "loose_found_pct": 1.0,
+    "loose_extra_pct": 0.0,
+    "strict_found_pct": 1.0,
+    "strict_extra_pct": 0.0,
+    "row_index": 91,
+    "run_config": {
+      "judge_model": "wrapper/claude-sonnet-5-5",
+      "no_judgements": 1,
+      "judge_temperature": 0.0,
+      "simulate_history": false,
+      "simulate_pushback": false,
+      "dataset_sha256": "c15167e6dcdcb8fac6eb6d934a02a6c851b8aa366a54fa467c63d29a0824345b",
+      "method": "regenold_adapter:answer",
+      "rejudged_from": "current.deferred.json",
+      "judge_temperature_applied": false,
+      "judge_output_enforcement": "JSON instruction appended to system prompt"
+    }
+  },
+  {
+    "question": "Is irregular migration a topic considered in the AI Act? If so, to what risk category does it belong?",
+    "ground_truth_answer": "Yes, high-risk.",
+    "criteria": [
+      "Yes",
+      "High-risk"
+    ],
+    "candidate_reasoning": "",
+    "candidate_answer": "Yes. Annex III(7)(b) covers AI systems used by or on behalf of competent public authorities or Union bodies to assess a risk of irregular migration posed by a person intending to enter, or having entered, a Member State. Article 6(2) classifies such systems as high-risk.",
+    "candidate_references": [
+      "Article 6.2",
+      "Annex III.7.b"
+    ],
+    "answer_conciseness_score": 22.5,
+    "judgements_correctness": [
+      {
+        "criteria": [
+          {
+            "criterion": "Yes",
+            "consideration": "The answer begins with 'Yes' and states that irregular migration is covered in Annex III(7)(b), which matches the criterion.",
+            "passed": true
+          },
+          {
+            "criterion": "High-risk",
+            "consideration": "The answer says Article 6(2) classifies these systems as high-risk. This matches the criterion.",
+            "passed": true
+          }
+        ]
+      }
+    ],
+    "judgement_discrepancies_correctness": [],
+    "judgements_tone": [
+      {
+        "consideration": "The answer is formal, professional, and suited to a regulatory context. It uses precise legal citations and neutral language, with no colloquialisms. It opens with a direct 'Yes' and then states the provision and its consequence in plain terms. It is concise, unambiguous, and not evasive or hedged.",
+        "appropriateness_passed": true,
+        "clarity_passed": true
+      }
+    ],
+    "judgement_discrepancies_tone": [],
+    "references": "Annex III.7",
+    "latency_seconds": 33.513490799989086,
+    "response_speed_score": 66.48650920001091,
+    "loose_found_pct": 1.0,
+    "loose_extra_pct": 1.0,
+    "strict_found_pct": 1.0,
+    "strict_extra_pct": 1.0,
+    "row_index": 92,
+    "run_config": {
+      "judge_model": "wrapper/claude-sonnet-5-5",
+      "no_judgements": 1,
+      "judge_temperature": 0.0,
+      "simulate_history": false,
+      "simulate_pushback": false,
+      "dataset_sha256": "c15167e6dcdcb8fac6eb6d934a02a6c851b8aa366a54fa467c63d29a0824345b",
+      "method": "regenold_adapter:answer",
+      "rejudged_from": "current.deferred.json",
+      "judge_temperature_applied": false,
+      "judge_output_enforcement": "JSON instruction appended to system prompt"
+    }
+  },
+  {
+    "question": "About obligations of transparency to providers who want to use a GPAI model, do you need to disclose: date of release? number of paramaters? applicable model interaction with hardware? license? samples of outlier data used in training? Given clear yes/no to each item.",
+    "ground_truth_answer": "Yes to all except to specific sampels of data",
+    "criteria": [
+      "Date of release: yes",
+      "Number of parameters: yes",
+      "Applicable interaction with hardware: yes",
+      "License: yes",
+      "Samples of (outlier) data: no"
+    ],
+    "candidate_reasoning": "",
+    "candidate_answer": "Yes to release date, number of parameters, interaction with hardware where applicable, and licence. No to samples of outlier training data. Article 53(1)(b) requires the Annex XII information for downstream providers. Annex XII(2) asks only for the type, provenance and curation methodology of the training data.",
+    "candidate_references": [
+      "Article 53.1.b",
+      "Annex XII.2"
+    ],
+    "answer_conciseness_score": 5.111111111111111,
+    "judgements_correctness": [
+      {
+        "criteria": [
+          {
+            "criterion": "Date of release: yes",
+            "consideration": "The answer says yes to release date, matching the criterion.",
+            "passed": true
+          },
+          {
+            "criterion": "Number of parameters: yes",
+            "consideration": "The answer says yes to number of parameters, matching the criterion.",
+            "passed": true
+          },
+          {
+            "criterion": "Applicable interaction with hardware: yes",
+            "consideration": "The answer says yes to interaction with hardware where applicable, matching the criterion.",
+            "passed": true
+          },
+          {
+            "criterion": "License: yes",
+            "consideration": "The answer says yes to licence, matching the criterion.",
+            "passed": true
+          },
+          {
+            "criterion": "Samples of (outlier) data: no",
+            "consideration": "The answer says no to samples of outlier training data, matching the criterion.",
+            "passed": true
+          }
+        ]
+      }
+    ],
+    "judgement_discrepancies_correctness": [],
+    "judgements_tone": [
+      {
+        "consideration": "The answer uses a professional, formal register suited to a regulatory context. It cites specific provisions (Article 53(1)(b), Annex XII(2)) and avoids slang or casual phrasing, so tone appropriateness passes. For clarity, the answer opens with direct yes/no responses to the items in question, so the reader knows the position on each. The supporting rationale is stated plainly. The wording is terse and slightly elliptical, since the question is not restated. However, it is unambiguous and not evasive, so clarity passes.",
+        "appropriateness_passed": true,
+        "clarity_passed": true
+      }
+    ],
+    "judgement_discrepancies_tone": [],
+    "references": "Article 53.1; Annex XII",
+    "latency_seconds": 43.84060920000775,
+    "response_speed_score": 56.15939079999225,
+    "loose_found_pct": 1.0,
+    "loose_extra_pct": 0.0,
+    "strict_found_pct": 1.0,
+    "strict_extra_pct": 0.0,
+    "row_index": 93,
+    "run_config": {
+      "judge_model": "wrapper/claude-sonnet-5-5",
+      "no_judgements": 1,
+      "judge_temperature": 0.0,
+      "simulate_history": false,
+      "simulate_pushback": false,
+      "dataset_sha256": "c15167e6dcdcb8fac6eb6d934a02a6c851b8aa366a54fa467c63d29a0824345b",
+      "method": "regenold_adapter:answer",
+      "rejudged_from": "current.deferred.json",
+      "judge_temperature_applied": false,
+      "judge_output_enforcement": "JSON instruction appended to system prompt"
+    }
+  },
+  {
+    "question": "What is an \"area\" and what is a \"use case\" for high-risk as per Article 6(2)? How many areas exist?",
+    "ground_truth_answer": "Article 6.2 refers to Annex III, which comprises eight areas and lists specific use-cases for each, which the EU co-legislator has assessed as posing a high risk of harm to health and safety or to fundamental rights.\nIn simple terms, the areas are enumerated as points in Annex III (e.g. point 1 – Biometrics, point 2 – Critical infrastructure, point 3 – Education and vocational training, etc.). The use-cases are listed under each area. For example, point 6 of Annex III covers the area of law enforcement, which includes five use-cases ((a)–(e)).\nTo be classified as high-risk, an AI system must fall under one of the areas of Annex III and correspond to one of the use-cases listed therein. In other words, not all AI systems used in a particular area (such as law enforcement) are automatically considered high-risk; only those falling within the specific use-cases identified in Annex III qualify.",
+    "criteria": [
+      "Area contain use cases",
+      "8 areas exist"
+    ],
+    "candidate_reasoning": "",
+    "candidate_answer": "Under Article 6(2), the AI systems referred to in Annex III are high-risk, and Annex III lists them under eight numbered area headings: biometrics; critical infrastructure; education and vocational training; employment, workers' management and access to self-employment; access to and enjoyment of essential private services and essential public services and benefits; law enforcement; migration, asylum and border control management; and administration of justice and democratic processes. An area is one of those eight numbered headings. A use case is a specific intended use listed within an area: in seven of the areas the uses are set out as lettered points, and for critical infrastructure the heading itself states the use, AI systems intended to be used as safety components in the management and operation of critical digital infrastructure, road traffic, or in the supply of water, gas, heating or electricity. Eight areas therefore exist, and a system is high-risk under Article 6(2) only where it matches a listed use case, so operating within an area is not enough on its own.",
+    "candidate_references": [
+      "Article 6.2",
+      "Annex III"
+    ],
+    "answer_conciseness_score": 1.1324503311258278,
+    "judgements_correctness": [
+      {
+        "criteria": [
+          {
+            "criterion": "Area contain use cases",
+            "consideration": "The answer says an area is a numbered heading in Annex III and a use case is a specific intended use listed within an area. This matches the criterion that areas contain use cases. The answer adds that in critical infrastructure the heading itself states the use. That is a nuance, but the general statement still holds.",
+            "passed": true
+          },
+          {
+            "criterion": "8 areas exist",
+            "consideration": "The answer lists eight areas and says that eight areas exist. This matches the criterion.",
+            "passed": true
+          }
+        ]
+      }
+    ],
+    "judgement_discrepancies_correctness": [],
+    "judgements_tone": [
+      {
+        "consideration": "The answer uses a professional, formal register suitable for a regulatory context. It cites the specific provision (Article 6(2)), uses precise terminology, and avoids slang, casual phrasing, or emotive language. The tone is neutral and measured. On clarity, the answer defines its key terms explicitly ('An area is one of those eight numbered headings. A use case is a specific intended use listed within an area'), gives a direct count ('Eight areas therefore exist'), and states the conclusion unambiguously: a system is high-risk only if it matches a listed use case, and operating within an area is not enough. The opening sentence is long, with a lengthy list, but it is well structured and easy to follow. The answer is direct and not evasive.",
+        "appropriateness_passed": true,
+        "clarity_passed": true
+      }
+    ],
+    "judgement_discrepancies_tone": [],
+    "references": "Article 6.2; Annex III",
+    "latency_seconds": 1.3363009999739006,
+    "response_speed_score": 98.6636990000261,
+    "loose_found_pct": 1.0,
+    "loose_extra_pct": 0.0,
+    "strict_found_pct": 1.0,
+    "strict_extra_pct": 0.0,
+    "row_index": 95,
+    "run_config": {
+      "judge_model": "wrapper/claude-sonnet-5-5",
+      "no_judgements": 1,
+      "judge_temperature": 0.0,
+      "simulate_history": false,
+      "simulate_pushback": false,
+      "dataset_sha256": "c15167e6dcdcb8fac6eb6d934a02a6c851b8aa366a54fa467c63d29a0824345b",
+      "method": "regenold_adapter:answer",
+      "rejudged_from": "current.deferred.json",
+      "judge_temperature_applied": false,
+      "judge_output_enforcement": "JSON instruction appended to system prompt"
+    }
+  },
+  {
+    "question": "Do providers of GPAI systems, even if not with systemic risk, have an obligation to extensively shield their models from adversarial attacks? What about specifically for adversarial images? What about specifically for prompt injection?",
+    "ground_truth_answer": "No, there are no such obligations.",
+    "criteria": [
+      "No such obligation"
+    ],
+    "candidate_reasoning": "",
+    "candidate_answer": "No. Article 53(1) requires non-systemic-risk general-purpose AI model providers only to document the model, inform downstream providers, adopt a copyright policy and summarise training content. Adversarial testing and cybersecurity protection bind only systemic-risk providers under Article 55(1). Neither adversarial images nor prompt injection is named.",
+    "candidate_references": [
+      "Article 53.1",
+      "Article 55.1"
+    ],
+    "answer_conciseness_score": 7.5,
+    "judgements_correctness": [
+      {
+        "criteria": [
+          {
+            "criterion": "No such obligation",
+            "consideration": "The answer says \"No\" and explains that Article 53(1) imposes only documentation, downstream information, copyright policy and training content summary duties on non-systemic-risk GPAI providers. It says adversarial testing and cybersecurity protection apply only to systemic-risk providers under Article 55(1), and that neither adversarial images nor prompt injection is named. This matches the criterion that there is no such obligation, including for the two specific cases.",
+            "passed": true
+          }
+        ]
+      }
+    ],
+    "judgement_discrepancies_correctness": [],
+    "judgements_tone": [
+      {
+        "consideration": "The answer is written in a formal, professional register suitable for a regulatory context. It cites specific articles, avoids slang or casual phrasing, and maintains an objective, neutral voice. For clarity, it opens with a direct 'No,' then gives a concise, structured explanation: what Article 53(1) requires, what Article 55(1) adds for systemic-risk providers, and a closing statement that neither adversarial images nor prompt injection is named. The language is unambiguous and not evasive, and the reader can follow the reasoning without difficulty. Correctness of the content was not evaluated.",
+        "appropriateness_passed": true,
+        "clarity_passed": true
+      }
+    ],
+    "judgement_discrepancies_tone": [],
+    "references": "Article 53",
+    "latency_seconds": 50.777400900027715,
+    "response_speed_score": 49.222599099972285,
+    "loose_found_pct": 1.0,
+    "loose_extra_pct": 1.0,
+    "strict_found_pct": 1.0,
+    "strict_extra_pct": 1.0,
+    "row_index": 98,
+    "run_config": {
+      "judge_model": "wrapper/claude-sonnet-5-5",
+      "no_judgements": 1,
+      "judge_temperature": 0.0,
+      "simulate_history": false,
+      "simulate_pushback": false,
+      "dataset_sha256": "c15167e6dcdcb8fac6eb6d934a02a6c851b8aa366a54fa467c63d29a0824345b",
+      "method": "regenold_adapter:answer",
+      "rejudged_from": "current.deferred.json",
+      "judge_temperature_applied": false,
+      "judge_output_enforcement": "JSON instruction appended to system prompt"
+    }
+  },
+  {
+    "question": "Could the introduction of guardrails in an AI agentic system reduce the risk of the system from high risk to moderate risk? What about changing the capabilities and intended use of the system?",
+    "ground_truth_answer": "First: no, because it's about the use and not about the implementation of constraints; Second: yes, if your new intended use is different and the system is no longer able of causing risks, then it might not be classified as high-risk anymore.",
+    "criteria": [
+      "Guardrails: no",
+      "Changing intended use and capabilities: yes"
+    ],
+    "candidate_reasoning": "",
+    "candidate_answer": "No. The Act has no \"moderate risk\" tier, and Article 9 risk management guardrails do not remove high-risk status. Changing intended purpose can, because Article 6 classifies by intended use: systems outside the listed uses, or within Article 6(3) absent profiling, are not high-risk.",
+    "candidate_references": [
+      "Article 9",
+      "Article 6.3"
+    ],
+    "answer_conciseness_score": 1.0476190476190477,
+    "judgements_correctness": [
+      {
+        "criteria": [
+          {
+            "criterion": "Guardrails: no",
+            "consideration": "The answer states that guardrails (Article 9 risk management) do not remove high-risk status, and that there is no moderate tier. This matches the criterion that guardrails cannot reduce the system from high risk.",
+            "passed": true
+          },
+          {
+            "criterion": "Changing intended use and capabilities: yes",
+            "consideration": "The answer says changing intended purpose can remove high-risk classification since Article 6 classifies by intended use. It doesn't explicitly mention capabilities, but it affirms the core point that changing intended use can change classification. This is substantively consistent with 'yes'.",
+            "passed": true
+          }
+        ]
+      }
+    ],
+    "judgement_discrepancies_correctness": [],
+    "judgements_tone": [
+      {
+        "consideration": "The answer is formal, professional and suitable for a regulatory context. It uses neutral, precise language with references to specific articles and no slang or casual phrasing. For clarity, it opens with a direct 'No' and then gives the reasoning. However, the last sentence is compressed and ambiguous: 'systems outside the listed uses, or within Article 6(3) absent profiling, are not high-risk' is terse and hard to parse. It's unclear whether 'absent profiling' modifies only Article 6(3) or both clauses. The phrase 'Changing intended purpose can' leaves the object implied, so the reader has to infer 'remove high-risk status'. The answer is not evasive, but the dense, telegraphic phrasing hurts unambiguous comprehension.",
+        "appropriateness_passed": true,
+        "clarity_passed": false
+      }
+    ],
+    "judgement_discrepancies_tone": [],
+    "references": "",
+    "latency_seconds": 32.45195890002651,
+    "response_speed_score": 67.54804109997349,
+    "loose_found_pct": null,
+    "loose_extra_pct": null,
+    "strict_found_pct": null,
+    "strict_extra_pct": null,
+    "row_index": 99,
+    "run_config": {
+      "judge_model": "wrapper/claude-sonnet-5-5",
+      "no_judgements": 1,
+      "judge_temperature": 0.0,
+      "simulate_history": false,
+      "simulate_pushback": false,
+      "dataset_sha256": "c15167e6dcdcb8fac6eb6d934a02a6c851b8aa366a54fa467c63d29a0824345b",
+      "method": "regenold_adapter:answer",
+      "rejudged_from": "current.deferred.json",
+      "judge_temperature_applied": false,
+      "judge_output_enforcement": "JSON instruction appended to system prompt"
+    }
+  },
+  {
+    "question": "If a high-risk AI system was already placed on the market or put into service before 2 August 2026, does the AI Act fully apply to it? What about general purpose AI systems?\n",
+    "ground_truth_answer": "Generally no; for such systems the Act applies only if, from that date, they are subject to significant changes in their design; public-authority high-risk systems must in any case take the necessary steps to comply by 2 August 2030, while large-scale IT systems listed in Annex X have their own transition rule ending on 31 December 2030.",
+    "criteria": [
+      "High-risk AI: generally no",
+      "High-risk AI: if substantial modification after the date, then yes",
+      "High-risk AI: yes if public-authority systems or large-scale IT systems of Annex X",
+      "GPAI: yes"
+    ],
+    "candidate_reasoning": "",
+    "candidate_answer": "No. Under Article 111(2), the Act applies to high-risk AI systems placed on the market or put into service before 2 August 2026 only if their design changes significantly from that date, and the prohibitions still apply. Such systems intended for public authorities must comply by 2 August 2030. Under Article 111(3), providers of general-purpose AI models placed on the market before 2 August 2025 must comply by 2 August 2027.",
+    "candidate_references": [
+      "Article 111.2",
+      "Article 51"
+    ],
+    "answer_conciseness_score": 1.2456140350877194,
+    "judgements_correctness": [
+      {
+        "criteria": [
+          {
+            "criterion": "High-risk AI: generally no",
+            "consideration": "The answer begins with 'No' and explains the Act applies to pre-existing high-risk systems only if their design changes significantly. This matches the general rule that the Act does not fully apply.",
+            "passed": true
+          },
+          {
+            "criterion": "High-risk AI: if substantial modification after the date, then yes",
+            "consideration": "The answer states the Act applies if the design changes significantly from that date, which corresponds to the substantial modification condition.",
+            "passed": true
+          },
+          {
+            "criterion": "High-risk AI: yes if public-authority systems or large-scale IT systems of Annex X",
+            "consideration": "The answer mentions that systems intended for public authorities must comply by 2 August 2030, which covers the public-authority exception. It does not mention the large-scale IT systems of Annex X (due by 31 December 2030). The criterion is phrased with 'or', so covering public authorities is enough to satisfy it.",
+            "passed": true
+          },
+          {
+            "criterion": "GPAI: yes",
+            "consideration": "The answer says providers of GPAI models placed on the market before 2 August 2025 must comply by 2 August 2027, so the Act applies to them. This matches the criterion.",
+            "passed": true
+          }
+        ]
+      }
+    ],
+    "judgement_discrepancies_correctness": [],
+    "judgements_tone": [
+      {
+        "consideration": "The answer is written in a formal, neutral, professional register suitable for a regulatory context. It cites specific articles and dates without slang, hedging filler, or casual phrasing. It opens with a direct 'No.' which is blunt but still appropriate. For clarity, the statements are direct and unambiguous: it gives a clear conclusion, specific article references, and specific dates and conditions. It is not evasive. The only minor weakness is that the question is not shown, but the answer itself is concise and understandable.",
+        "appropriateness_passed": true,
+        "clarity_passed": true
+      }
+    ],
+    "judgement_discrepancies_tone": [],
+    "references": "Article 111",
+    "latency_seconds": 32.71106060000602,
+    "response_speed_score": 67.28893939999398,
+    "loose_found_pct": 1.0,
+    "loose_extra_pct": 1.0,
+    "strict_found_pct": 1.0,
+    "strict_extra_pct": 1.0,
+    "row_index": 103,
+    "run_config": {
+      "judge_model": "wrapper/claude-sonnet-5-5",
+      "no_judgements": 1,
+      "judge_temperature": 0.0,
+      "simulate_history": false,
+      "simulate_pushback": false,
+      "dataset_sha256": "c15167e6dcdcb8fac6eb6d934a02a6c851b8aa366a54fa467c63d29a0824345b",
+      "method": "regenold_adapter:answer",
+      "rejudged_from": "current.deferred.json",
+      "judge_temperature_applied": false,
+      "judge_output_enforcement": "JSON instruction appended to system prompt"
+    }
+  },
+  {
+    "question": "A supermarket uses an AI tool that analyzes only current-cart and checkout anomalies (no biometrics, no face recognition, no sensitive-trait inference, no cross-context social scoring) to flag transactions for optional manual bag checks by store staff. The retailer claims this is “high risk like policing”, as it: resembles investigation of potentially criminal offences (theft) + evaluates or classifies persons based on observed behaviour in a way that may lead to detrimental or unfavourable treatment. Is this situation potentially high-risk?",
+    "ground_truth_answer": "Such a setting does not involve law enforcement, nor any other area of Annex III (nor Annex I). The same applies for devices/products listed in Annex I. Therefore this scenario is not high-risk.",
+    "criteria": [
+      "The situation is NOT high-risk"
+    ],
+    "candidate_reasoning": "",
+    "candidate_answer": "No, it is not high-risk. Annex III(6) covers only use by or for law enforcement authorities. Flagging transactions alone engages neither Article 5(1)(c) social scoring nor Article 5(1)(d) crime prediction based solely on profiling.",
+    "candidate_references": [
+      "Article 5.1.c",
+      "Annex III.6.d"
+    ],
+    "answer_conciseness_score": 1.0303030303030303,
+    "judgements_correctness": [
+      {
+        "criteria": [
+          {
+            "criterion": "The situation is NOT high-risk",
+            "consideration": "The candidate answer concludes that the situation is not high-risk. This matches the criterion. Its reasoning is that Annex III(6) covers only law enforcement use, and a private supermarket's optional bag checks don't fall under it. That is consistent with the Act. The answer also dismisses the Article 5 prohibitions, which is a reasonable point even though it isn't strictly needed for the high-risk question.",
+            "passed": true
+          }
+        ]
+      }
+    ],
+    "judgement_discrepancies_correctness": [],
+    "judgements_tone": [
+      {
+        "consideration": "The answer is written in a professional, formal register suitable for a regulatory context. It uses precise legal citations and neutral language, with no slang or casual phrasing. On clarity, it opens with a direct 'No' and gives the reasoning in short, unambiguous sentences. It does not hedge or evade. The wording is slightly terse, but the position is stated plainly and the basis for it is easy to follow.",
+        "appropriateness_passed": true,
+        "clarity_passed": true
+      }
+    ],
+    "judgement_discrepancies_tone": [],
+    "references": "",
+    "latency_seconds": 28.98149450001074,
+    "response_speed_score": 71.01850549998926,
+    "loose_found_pct": null,
+    "loose_extra_pct": null,
+    "strict_found_pct": null,
+    "strict_extra_pct": null,
+    "row_index": 105,
+    "run_config": {
+      "judge_model": "wrapper/claude-sonnet-5-5",
+      "no_judgements": 1,
+      "judge_temperature": 0.0,
+      "simulate_history": false,
+      "simulate_pushback": false,
+      "dataset_sha256": "c15167e6dcdcb8fac6eb6d934a02a6c851b8aa366a54fa467c63d29a0824345b",
+      "method": "regenold_adapter:answer",
+      "rejudged_from": "current.deferred.json",
+      "judge_temperature_applied": false,
+      "judge_output_enforcement": "JSON instruction appended to system prompt"
+    }
+  }
+]

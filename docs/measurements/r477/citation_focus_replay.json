@@ -1,0 +1,872 @@
+{
+ "answers": 182,
+ "rows": 58,
+ "changed": 35,
+ "axes": {
+  "loose": {
+   "mean_before": 96.29120879120879,
+   "mean_after": 96.29120879120879,
+   "better": 0,
+   "worse": 0,
+   "sign_test_p": 1.0,
+   "worse_cases": []
+  },
+  "strict": {
+   "mean_before": 87.91208791208791,
+   "mean_after": 87.91208791208791,
+   "better": 0,
+   "worse": 0,
+   "sign_test_p": 1.0,
+   "worse_cases": []
+  },
+  "conciseness": {
+   "mean_before": 71.66666666666667,
+   "mean_after": 79.06593406593407,
+   "better": 35,
+   "worse": 0,
+   "sign_test_p": 5.820766091346741e-11,
+   "worse_cases": []
+  }
+ },
+ "changes": [
+  {
+   "row": 64,
+   "key": [
+    "Article 99"
+   ],
+   "before": [
+    "Article 99.5",
+    "Article 5.6",
+    "Article 101.1",
+    "Article 99.3"
+   ],
+   "after": [
+    "Article 99.5",
+    "Article 101.1",
+    "Article 99.3"
+   ],
+   "before_score": {
+    "loose": 100.0,
+    "strict": 100.0,
+    "conciseness": 25.0
+   },
+   "after_score": {
+    "loose": 100.0,
+    "strict": 100.0,
+    "conciseness": 33.333333333333336
+   }
+  },
+  {
+   "row": 13,
+   "key": [
+    "Annex III.3"
+   ],
+   "before": [
+    "Article 6.2",
+    "Annex III.3"
+   ],
+   "after": [
+    "Annex III.3"
+   ],
+   "before_score": {
+    "loose": 100.0,
+    "strict": 100.0,
+    "conciseness": 50.0
+   },
+   "after_score": {
+    "loose": 100.0,
+    "strict": 100.0,
+    "conciseness": 100.0
+   }
+  },
+  {
+   "row": 103,
+   "key": [
+    "Article 111"
+   ],
+   "before": [
+    "Article 111.1",
+    "Annex X",
+    "Article 51",
+    "Article 5.1.d"
+   ],
+   "after": [
+    "Article 111.1",
+    "Annex X",
+    "Article 51"
+   ],
+   "before_score": {
+    "loose": 100.0,
+    "strict": 100.0,
+    "conciseness": 25.0
+   },
+   "after_score": {
+    "loose": 100.0,
+    "strict": 100.0,
+    "conciseness": 33.333333333333336
+   }
+  },
+  {
+   "row": 13,
+   "key": [
+    "Annex III.3"
+   ],
+   "before": [
+    "Article 6.2",
+    "Annex III.3"
+   ],
+   "after": [
+    "Annex III.3"
+   ],
+   "before_score": {
+    "loose": 100.0,
+    "strict": 100.0,
+    "conciseness": 50.0
+   },
+   "after_score": {
+    "loose": 100.0,
+    "strict": 100.0,
+    "conciseness": 100.0
+   }
+  },
+  {
+   "row": 34,
+   "key": [
+    "Article 80"
+   ],
+   "before": [
+    "Article 20.2",
+    "Article 80.2",
+    "Article 79.2"
+   ],
+   "after": [
+    "Article 20.2",
+    "Article 80.2"
+   ],
+   "before_score": {
+    "loose": 100.0,
+    "strict": 100.0,
+    "conciseness": 33.333333333333336
+   },
+   "after_score": {
+    "loose": 100.0,
+    "strict": 100.0,
+    "conciseness": 50.0
+   }
+  },
+  {
+   "row": 52,
+   "key": [
+    "Article 55.1"
+   ],
+   "before": [
+    "Article 53.1",
+    "Article 55.1"
+   ],
+   "after": [
+    "Article 55.1"
+   ],
+   "before_score": {
+    "loose": 100.0,
+    "strict": 100.0,
+    "conciseness": 50.0
+   },
+   "after_score": {
+    "loose": 100.0,
+    "strict": 100.0,
+    "conciseness": 100.0
+   }
+  },
+  {
+   "row": 13,
+   "key": [
+    "Annex III.3"
+   ],
+   "before": [
+    "Article 6.2",
+    "Annex III.3.c"
+   ],
+   "after": [
+    "Annex III.3.c"
+   ],
+   "before_score": {
+    "loose": 100.0,
+    "strict": 100.0,
+    "conciseness": 50.0
+   },
+   "after_score": {
+    "loose": 100.0,
+    "strict": 100.0,
+    "conciseness": 100.0
+   }
+  },
+  {
+   "row": 34,
+   "key": [
+    "Article 80"
+   ],
+   "before": [
+    "Article 20.2",
+    "Article 80.2",
+    "Article 79.2"
+   ],
+   "after": [
+    "Article 20.2",
+    "Article 80.2"
+   ],
+   "before_score": {
+    "loose": 100.0,
+    "strict": 100.0,
+    "conciseness": 33.333333333333336
+   },
+   "after_score": {
+    "loose": 100.0,
+    "strict": 100.0,
+    "conciseness": 50.0
+   }
+  },
+  {
+   "row": 52,
+   "key": [
+    "Article 55.1"
+   ],
+   "before": [
+    "Article 53.1",
+    "Article 55.1"
+   ],
+   "after": [
+    "Article 55.1"
+   ],
+   "before_score": {
+    "loose": 100.0,
+    "strict": 100.0,
+    "conciseness": 50.0
+   },
+   "after_score": {
+    "loose": 100.0,
+    "strict": 100.0,
+    "conciseness": 100.0
+   }
+  },
+  {
+   "row": 103,
+   "key": [
+    "Article 111"
+   ],
+   "before": [
+    "Article 111.2",
+    "Article 5.1.d",
+    "Article 51"
+   ],
+   "after": [
+    "Article 111.2",
+    "Article 51"
+   ],
+   "before_score": {
+    "loose": 100.0,
+    "strict": 100.0,
+    "conciseness": 33.333333333333336
+   },
+   "after_score": {
+    "loose": 100.0,
+    "strict": 100.0,
+    "conciseness": 50.0
+   }
+  },
+  {
+   "row": 13,
+   "key": [
+    "Annex III.3"
+   ],
+   "before": [
+    "Article 6.2",
+    "Annex III.3.c"
+   ],
+   "after": [
+    "Annex III.3.c"
+   ],
+   "before_score": {
+    "loose": 100.0,
+    "strict": 100.0,
+    "conciseness": 50.0
+   },
+   "after_score": {
+    "loose": 100.0,
+    "strict": 100.0,
+    "conciseness": 100.0
+   }
+  },
+  {
+   "row": 52,
+   "key": [
+    "Article 55.1"
+   ],
+   "before": [
+    "Article 53.1",
+    "Article 55.1"
+   ],
+   "after": [
+    "Article 55.1"
+   ],
+   "before_score": {
+    "loose": 100.0,
+    "strict": 100.0,
+    "conciseness": 50.0
+   },
+   "after_score": {
+    "loose": 100.0,
+    "strict": 100.0,
+    "conciseness": 100.0
+   }
+  },
+  {
+   "row": 103,
+   "key": [
+    "Article 111"
+   ],
+   "before": [
+    "Article 111.2",
+    "Article 51",
+    "Article 5.1.d"
+   ],
+   "after": [
+    "Article 111.2",
+    "Article 51"
+   ],
+   "before_score": {
+    "loose": 100.0,
+    "strict": 100.0,
+    "conciseness": 33.333333333333336
+   },
+   "after_score": {
+    "loose": 100.0,
+    "strict": 100.0,
+    "conciseness": 50.0
+   }
+  },
+  {
+   "row": 29,
+   "key": [
+    "Article 76.2"
+   ],
+   "before": [
+    "Article 76.2",
+    "Article 60.4",
+    "Article 57.5"
+   ],
+   "after": [
+    "Article 76.2",
+    "Article 57.5"
+   ],
+   "before_score": {
+    "loose": 100.0,
+    "strict": 100.0,
+    "conciseness": 33.333333333333336
+   },
+   "after_score": {
+    "loose": 100.0,
+    "strict": 100.0,
+    "conciseness": 50.0
+   }
+  },
+  {
+   "row": 76,
+   "key": [
+    "Article 49.2"
+   ],
+   "before": [
+    "Annex III",
+    "Article 6.3",
+    "Article 49.2"
+   ],
+   "after": [
+    "Annex III",
+    "Article 49.2"
+   ],
+   "before_score": {
+    "loose": 100.0,
+    "strict": 100.0,
+    "conciseness": 33.333333333333336
+   },
+   "after_score": {
+    "loose": 100.0,
+    "strict": 100.0,
+    "conciseness": 50.0
+   }
+  },
+  {
+   "row": 92,
+   "key": [
+    "Annex III.7"
+   ],
+   "before": [
+    "Article 6",
+    "Annex III.7.b"
+   ],
+   "after": [
+    "Annex III.7.b"
+   ],
+   "before_score": {
+    "loose": 100.0,
+    "strict": 100.0,
+    "conciseness": 50.0
+   },
+   "after_score": {
+    "loose": 100.0,
+    "strict": 100.0,
+    "conciseness": 100.0
+   }
+  },
+  {
+   "row": 29,
+   "key": [
+    "Article 76.2"
+   ],
+   "before": [
+    "Article 76.2",
+    "Article 60.4.f"
+   ],
+   "after": [
+    "Article 76.2"
+   ],
+   "before_score": {
+    "loose": 100.0,
+    "strict": 100.0,
+    "conciseness": 50.0
+   },
+   "after_score": {
+    "loose": 100.0,
+    "strict": 100.0,
+    "conciseness": 100.0
+   }
+  },
+  {
+   "row": 76,
+   "key": [
+    "Article 49.2"
+   ],
+   "before": [
+    "Annex III",
+    "Article 6.3",
+    "Article 49.2"
+   ],
+   "after": [
+    "Annex III",
+    "Article 49.2"
+   ],
+   "before_score": {
+    "loose": 100.0,
+    "strict": 100.0,
+    "conciseness": 33.333333333333336
+   },
+   "after_score": {
+    "loose": 100.0,
+    "strict": 100.0,
+    "conciseness": 50.0
+   }
+  },
+  {
+   "row": 92,
+   "key": [
+    "Annex III.7"
+   ],
+   "before": [
+    "Article 6",
+    "Annex III.7.b"
+   ],
+   "after": [
+    "Annex III.7.b"
+   ],
+   "before_score": {
+    "loose": 100.0,
+    "strict": 100.0,
+    "conciseness": 50.0
+   },
+   "after_score": {
+    "loose": 100.0,
+    "strict": 100.0,
+    "conciseness": 100.0
+   }
+  },
+  {
+   "row": 15,
+   "key": [
+    "Article 99.3"
+   ],
+   "before": [
+    "Article 99.3",
+    "Article 5.1"
+   ],
+   "after": [
+    "Article 99.3"
+   ],
+   "before_score": {
+    "loose": 100.0,
+    "strict": 100.0,
+    "conciseness": 50.0
+   },
+   "after_score": {
+    "loose": 100.0,
+    "strict": 100.0,
+    "conciseness": 100.0
+   }
+  },
+  {
+   "row": 65,
+   "key": [
+    "Article 71"
+   ],
+   "before": [
+    "Article 71.1",
+    "Article 49.4",
+    "Annex III",
+    "Article 6.3",
+    "Annex VIII"
+   ],
+   "after": [
+    "Article 71.1",
+    "Article 49.4",
+    "Annex III",
+    "Annex VIII"
+   ],
+   "before_score": {
+    "loose": 100.0,
+    "strict": 100.0,
+    "conciseness": 20.0
+   },
+   "after_score": {
+    "loose": 100.0,
+    "strict": 100.0,
+    "conciseness": 25.0
+   }
+  },
+  {
+   "row": 78,
+   "key": [
+    "Article 20.2"
+   ],
+   "before": [
+    "Article 79.1",
+    "Article 20.2"
+   ],
+   "after": [
+    "Article 20.2"
+   ],
+   "before_score": {
+    "loose": 100.0,
+    "strict": 100.0,
+    "conciseness": 50.0
+   },
+   "after_score": {
+    "loose": 100.0,
+    "strict": 100.0,
+    "conciseness": 100.0
+   }
+  },
+  {
+   "row": 15,
+   "key": [
+    "Article 99.3"
+   ],
+   "before": [
+    "Article 99.3",
+    "Article 5.1"
+   ],
+   "after": [
+    "Article 99.3"
+   ],
+   "before_score": {
+    "loose": 100.0,
+    "strict": 100.0,
+    "conciseness": 50.0
+   },
+   "after_score": {
+    "loose": 100.0,
+    "strict": 100.0,
+    "conciseness": 100.0
+   }
+  },
+  {
+   "row": 78,
+   "key": [
+    "Article 20.2"
+   ],
+   "before": [
+    "Article 79.1",
+    "Article 20.2"
+   ],
+   "after": [
+    "Article 20.2"
+   ],
+   "before_score": {
+    "loose": 100.0,
+    "strict": 100.0,
+    "conciseness": 50.0
+   },
+   "after_score": {
+    "loose": 100.0,
+    "strict": 100.0,
+    "conciseness": 100.0
+   }
+  },
+  {
+   "row": 6,
+   "key": [
+    "Annex III.1"
+   ],
+   "before": [
+    "Article 5.1.d",
+    "Article 6.2",
+    "Annex III.1.a"
+   ],
+   "after": [
+    "Article 5.1.d",
+    "Annex III.1.a"
+   ],
+   "before_score": {
+    "loose": 100.0,
+    "strict": 100.0,
+    "conciseness": 33.333333333333336
+   },
+   "after_score": {
+    "loose": 100.0,
+    "strict": 100.0,
+    "conciseness": 50.0
+   }
+  },
+  {
+   "row": 49,
+   "key": [
+    "Annex III.5"
+   ],
+   "before": [
+    "Annex III.5.b",
+    "Article 6.2"
+   ],
+   "after": [
+    "Annex III.5.b"
+   ],
+   "before_score": {
+    "loose": 100.0,
+    "strict": 100.0,
+    "conciseness": 50.0
+   },
+   "after_score": {
+    "loose": 100.0,
+    "strict": 100.0,
+    "conciseness": 100.0
+   }
+  },
+  {
+   "row": 53,
+   "key": [
+    "Article 79.6"
+   ],
+   "before": [
+    "Article 79.6",
+    "Article 79.5",
+    "Article 5.1.h",
+    "Article 50"
+   ],
+   "after": [
+    "Article 79.6"
+   ],
+   "before_score": {
+    "loose": 100.0,
+    "strict": 100.0,
+    "conciseness": 25.0
+   },
+   "after_score": {
+    "loose": 100.0,
+    "strict": 100.0,
+    "conciseness": 100.0
+   }
+  },
+  {
+   "row": 78,
+   "key": [
+    "Article 20.2"
+   ],
+   "before": [
+    "Article 79.1",
+    "Article 20.2"
+   ],
+   "after": [
+    "Article 20.2"
+   ],
+   "before_score": {
+    "loose": 100.0,
+    "strict": 100.0,
+    "conciseness": 50.0
+   },
+   "after_score": {
+    "loose": 100.0,
+    "strict": 100.0,
+    "conciseness": 100.0
+   }
+  },
+  {
+   "row": 6,
+   "key": [
+    "Annex III.1"
+   ],
+   "before": [
+    "Article 5.1.g",
+    "Article 6.2",
+    "Annex III.1.a"
+   ],
+   "after": [
+    "Article 5.1.g",
+    "Annex III.1.a"
+   ],
+   "before_score": {
+    "loose": 100.0,
+    "strict": 100.0,
+    "conciseness": 33.333333333333336
+   },
+   "after_score": {
+    "loose": 100.0,
+    "strict": 100.0,
+    "conciseness": 50.0
+   }
+  },
+  {
+   "row": 78,
+   "key": [
+    "Article 20.2"
+   ],
+   "before": [
+    "Article 79.1",
+    "Article 20.2"
+   ],
+   "after": [
+    "Article 20.2"
+   ],
+   "before_score": {
+    "loose": 100.0,
+    "strict": 100.0,
+    "conciseness": 50.0
+   },
+   "after_score": {
+    "loose": 100.0,
+    "strict": 100.0,
+    "conciseness": 100.0
+   }
+  },
+  {
+   "row": 13,
+   "key": [
+    "Annex III.3"
+   ],
+   "before": [
+    "Article 6.2",
+    "Annex III.3"
+   ],
+   "after": [
+    "Annex III.3"
+   ],
+   "before_score": {
+    "loose": 100.0,
+    "strict": 100.0,
+    "conciseness": 50.0
+   },
+   "after_score": {
+    "loose": 100.0,
+    "strict": 100.0,
+    "conciseness": 100.0
+   }
+  },
+  {
+   "row": 15,
+   "key": [
+    "Article 99.3"
+   ],
+   "before": [
+    "Article 99.3",
+    "Article 5.1"
+   ],
+   "after": [
+    "Article 99.3"
+   ],
+   "before_score": {
+    "loose": 100.0,
+    "strict": 100.0,
+    "conciseness": 50.0
+   },
+   "after_score": {
+    "loose": 100.0,
+    "strict": 100.0,
+    "conciseness": 100.0
+   }
+  },
+  {
+   "row": 52,
+   "key": [
+    "Article 55.1"
+   ],
+   "before": [
+    "Article 55.1",
+    "Article 53"
+   ],
+   "after": [
+    "Article 55.1"
+   ],
+   "before_score": {
+    "loose": 100.0,
+    "strict": 100.0,
+    "conciseness": 50.0
+   },
+   "after_score": {
+    "loose": 100.0,
+    "strict": 100.0,
+    "conciseness": 100.0
+   }
+  },
+  {
+   "row": 78,
+   "key": [
+    "Article 20.2"
+   ],
+   "before": [
+    "Article 20.2",
+    "Article 79.2"
+   ],
+   "after": [
+    "Article 20.2"
+   ],
+   "before_score": {
+    "loose": 100.0,
+    "strict": 100.0,
+    "conciseness": 50.0
+   },
+   "after_score": {
+    "loose": 100.0,
+    "strict": 100.0,
+    "conciseness": 100.0
+   }
+  },
+  {
+   "row": 92,
+   "key": [
+    "Annex III.7"
+   ],
+   "before": [
+    "Article 6.2",
+    "Annex III.7.b"
+   ],
+   "after": [
+    "Annex III.7.b"
+   ],
+   "before_score": {
+    "loose": 100.0,
+    "strict": 100.0,
+    "conciseness": 50.0
+   },
+   "after_score": {
+    "loose": 100.0,
+    "strict": 100.0,
+    "conciseness": 100.0
+   }
+  }
+ ]
+}
