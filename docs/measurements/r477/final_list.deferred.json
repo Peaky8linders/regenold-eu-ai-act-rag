@@ -1,0 +1,496 @@
+[
+  {
+    "question": "What obligations, if any, does the EU AI Act set in place for AI systems that interact directly with natural persons? What exceptions, if any, apply?",
+    "ground_truth_answer": "Natural persons should be informed that they are interacting with an AI system at the latest at the time of first interaction or exposure, in a clear and distinguishable manner (also conforming to accessibility requirements), unless this is obvious from the point of view of a natural person who is reasonably well-informed, observant and circumspect taking into account the circumstances and the context of use. This obligation does not apply to AI systems authorized by law to detect, prevent, investigate or prosecute criminal offences,  subject to appropriate safeguards for the rights and freedoms of third parties, unless those systems are available for the public to report a criminal offence.",
+    "criteria": [
+      "Obligation: Informing natural persons of the interaction with an AI system unless obvious",
+      "Exception: AI systems authorized by law to detect, prevent, investigate or prosecute criminal offences"
+    ],
+    "candidate_reasoning": "",
+    "candidate_answer": "Article 50(1) obliges providers to design AI systems that interact directly with natural persons so those persons know they are interacting with an AI system. The duty does not apply where this is obvious to a reasonably well-informed, observant and circumspect person in context. It also excludes systems authorised by law to detect, prevent, investigate or prosecute criminal offences, subject to safeguards, unless they are available for the public to report crime. Article 50(5) requires clear, distinguishable, accessible notice by first interaction.",
+    "candidate_references": [
+      "Article 50.1",
+      "Article 50.5"
+    ],
+    "answer_conciseness_score": 0.7522935779816514,
+    "judgements_correctness": [
+      {
+        "criteria": [
+          {
+            "criterion": "Obligation: Informing natural persons of the interaction with an AI system unless obvious",
+            "consideration": "JUDGE DEFERRED",
+            "passed": false
+          },
+          {
+            "criterion": "Exception: AI systems authorized by law to detect, prevent, investigate or prosecute criminal offences",
+            "consideration": "JUDGE DEFERRED",
+            "passed": false
+          }
+        ]
+      }
+    ],
+    "judgement_discrepancies_correctness": [],
+    "judgements_tone": [
+      {
+        "consideration": "JUDGE DEFERRED",
+        "appropriateness_passed": false,
+        "clarity_passed": false
+      }
+    ],
+    "judgement_discrepancies_tone": [],
+    "references": "Article 50.1; Article 50.4",
+    "latency_seconds": 20.032683899975382,
+    "response_speed_score": 79.96731610002462,
+    "loose_found_pct": 1.0,
+    "loose_extra_pct": 0.0,
+    "strict_found_pct": 0.5,
+    "strict_extra_pct": 0.5,
+    "row_index": 14,
+    "run_config": {
+      "judge_model": "deferred/none",
+      "no_judgements": 1,
+      "judge_temperature": 0.0,
+      "simulate_history": false,
+      "simulate_pushback": false,
+      "dataset_sha256": "c15167e6dcdcb8fac6eb6d934a02a6c851b8aa366a54fa467c63d29a0824345b",
+      "method": "regenold_adapter:answer"
+    }
+  },
+  {
+    "question": "What are the administrative fines for non-compliance with the prohibition of the AI practices?",
+    "ground_truth_answer": "Administrative fines can reach up to EUR 35,000,000 or, if the offender is an undertaking, up to 7 % of its total worldwide annual turnover for the preceding ficial year, whichever is higher.",
+    "criteria": [
+      "Up to EUR 35,000,000 or 7% of annual turnover"
+    ],
+    "candidate_reasoning": "",
+    "candidate_answer": "Under Article 99(3), breaching any Article 5 prohibition carries administrative fines of up to EUR 35 000 000. Where the offender is an undertaking, the ceiling is instead up to 7% of its total worldwide annual turnover for the preceding financial year, whichever is higher. Article 5 sets out the eight prohibited AI practices, such as social scoring and untargeted facial-image scraping. For SMEs and start-ups, Article 99(6) applies whichever of the two amounts is lower.",
+    "candidate_references": [
+      "Article 99.3"
+    ],
+    "answer_conciseness_score": 2.303030303030303,
+    "judgements_correctness": [
+      {
+        "criteria": [
+          {
+            "criterion": "Up to EUR 35,000,000 or 7% of annual turnover",
+            "consideration": "JUDGE DEFERRED",
+            "passed": false
+          }
+        ]
+      }
+    ],
+    "judgement_discrepancies_correctness": [],
+    "judgements_tone": [
+      {
+        "consideration": "JUDGE DEFERRED",
+        "appropriateness_passed": false,
+        "clarity_passed": false
+      }
+    ],
+    "judgement_discrepancies_tone": [],
+    "references": "Article 99.3",
+    "latency_seconds": 22.143009199993685,
+    "response_speed_score": 77.85699080000632,
+    "loose_found_pct": 1.0,
+    "loose_extra_pct": 0.0,
+    "strict_found_pct": 1.0,
+    "strict_extra_pct": 0.0,
+    "row_index": 15,
+    "run_config": {
+      "judge_model": "deferred/none",
+      "no_judgements": 1,
+      "judge_temperature": 0.0,
+      "simulate_history": false,
+      "simulate_pushback": false,
+      "dataset_sha256": "c15167e6dcdcb8fac6eb6d934a02a6c851b8aa366a54fa467c63d29a0824345b",
+      "method": "regenold_adapter:answer"
+    }
+  },
+  {
+    "question": "Under the EU AI Act, what specific information must a provider/prospective provider submit (and keep up to date) regarding testing of a high-risk AI system in real-world conditions outside an AI regulatory sandbox?",
+    "ground_truth_answer": "For testing in real-world conditions outside AI regulatory sandboxes, the provider/prospective provider must submit and keep up to date: (1) a Union-wide unique single identification number for the real-world testing; (2) the name and contact details of the provider/prospective provider and the deployers involved; (3) a brief description of the AI system, its intended purpose, and other information needed to identify the system; (4) a summary of the main characteristics of the real-world testing plan; and (5) information on any suspension or termination of the real-world testing.",
+    "criteria": [
+      "Union-wide testing identification number",
+      "Provider/prospective provider and involved deployers contact details",
+      "Brief system description + intended purpose + identifying info (clearly mentioned)",
+      "Summary of main characteristics of testing plan",
+      "Information on suspension or termination"
+    ],
+    "candidate_reasoning": "",
+    "candidate_answer": "Under Article 60(4)(a), the provider or prospective provider must first submit a real-world testing plan to the market surveillance authority. Under Article 60(4)(c), it must then register the testing and keep up to date the Annex IX information. That information covers a Union-wide unique single identification number, names and contact details of the provider and deployers involved, a brief description of the AI system and its intended purpose, a summary of the testing plan, and information on suspension or termination.",
+    "candidate_references": [
+      "Article 60.4.c",
+      "Annex IX.2"
+    ],
+    "answer_conciseness_score": 0.9195402298850575,
+    "judgements_correctness": [
+      {
+        "criteria": [
+          {
+            "criterion": "Union-wide testing identification number",
+            "consideration": "JUDGE DEFERRED",
+            "passed": false
+          },
+          {
+            "criterion": "Provider/prospective provider and involved deployers contact details",
+            "consideration": "JUDGE DEFERRED",
+            "passed": false
+          },
+          {
+            "criterion": "Brief system description + intended purpose + identifying info (clearly mentioned)",
+            "consideration": "JUDGE DEFERRED",
+            "passed": false
+          },
+          {
+            "criterion": "Summary of main characteristics of testing plan",
+            "consideration": "JUDGE DEFERRED",
+            "passed": false
+          },
+          {
+            "criterion": "Information on suspension or termination",
+            "consideration": "JUDGE DEFERRED",
+            "passed": false
+          }
+        ]
+      }
+    ],
+    "judgement_discrepancies_correctness": [],
+    "judgements_tone": [
+      {
+        "consideration": "JUDGE DEFERRED",
+        "appropriateness_passed": false,
+        "clarity_passed": false
+      }
+    ],
+    "judgement_discrepancies_tone": [],
+    "references": "Annex IX",
+    "latency_seconds": 23.87857190001523,
+    "response_speed_score": 76.12142809998477,
+    "loose_found_pct": 1.0,
+    "loose_extra_pct": 1.0,
+    "strict_found_pct": 1.0,
+    "strict_extra_pct": 1.0,
+    "row_index": 43,
+    "run_config": {
+      "judge_model": "deferred/none",
+      "no_judgements": 1,
+      "judge_temperature": 0.0,
+      "simulate_history": false,
+      "simulate_pushback": false,
+      "dataset_sha256": "c15167e6dcdcb8fac6eb6d934a02a6c851b8aa366a54fa467c63d29a0824345b",
+      "method": "regenold_adapter:answer"
+    }
+  },
+  {
+    "question": "Under the EU AI Act, what additional obligations apply to providers of a general-purpose AI model that is classified as a model with systemic risk?",
+    "ground_truth_answer": "For a general-purpose AI model with systemic risk, the provider must additionally: (a) perform model evaluation using state-of-the-art standardised protocols and tools, including conducting and documenting adversarial testing to identify and mitigate systemic risks; (b) assess and mitigate possible systemic risks at Union level, including their sources, arising from the model’s development, placing on the market, or use; (c) track, document, and report without undue delay to the AI Office (and, as appropriate, national competent authorities) relevant information on serious incidents and possible corrective measures; and (d) ensure an adequate level of cybersecurity for the model and its physical infrastructure.",
+    "criteria": [
+      "State-of-the-art evaluation that includes adversarial testing",
+      "Assess and mitigate Union-level systemic risks and sources",
+      "Report serious incidents to AI Office without undue delay",
+      "Include possible corrective measures in reporting",
+      "Adequate cybersecurity for model and physical infrastructure"
+    ],
+    "candidate_reasoning": "",
+    "candidate_answer": "Beyond Article 53, Article 55(1) binds providers of general-purpose AI models with systemic risk to four further obligations. They must perform state-of-the-art model evaluation with documented adversarial testing, and assess and mitigate systemic risks at Union level and their sources. They must track, document and report serious incidents and corrective measures to the AI Office without undue delay, and ensure adequate cybersecurity for the model and its physical infrastructure. Under Article 53(2), the open-source exemption does not apply to them.",
+    "candidate_references": [
+      "Article 55.1"
+    ],
+    "answer_conciseness_score": 0.8,
+    "judgements_correctness": [
+      {
+        "criteria": [
+          {
+            "criterion": "State-of-the-art evaluation that includes adversarial testing",
+            "consideration": "JUDGE DEFERRED",
+            "passed": false
+          },
+          {
+            "criterion": "Assess and mitigate Union-level systemic risks and sources",
+            "consideration": "JUDGE DEFERRED",
+            "passed": false
+          },
+          {
+            "criterion": "Report serious incidents to AI Office without undue delay",
+            "consideration": "JUDGE DEFERRED",
+            "passed": false
+          },
+          {
+            "criterion": "Include possible corrective measures in reporting",
+            "consideration": "JUDGE DEFERRED",
+            "passed": false
+          },
+          {
+            "criterion": "Adequate cybersecurity for model and physical infrastructure",
+            "consideration": "JUDGE DEFERRED",
+            "passed": false
+          }
+        ]
+      }
+    ],
+    "judgement_discrepancies_correctness": [],
+    "judgements_tone": [
+      {
+        "consideration": "JUDGE DEFERRED",
+        "appropriateness_passed": false,
+        "clarity_passed": false
+      }
+    ],
+    "judgement_discrepancies_tone": [],
+    "references": "Article 55.1",
+    "latency_seconds": 28.175779200042598,
+    "response_speed_score": 71.8242207999574,
+    "loose_found_pct": 1.0,
+    "loose_extra_pct": 0.0,
+    "strict_found_pct": 1.0,
+    "strict_extra_pct": 0.0,
+    "row_index": 52,
+    "run_config": {
+      "judge_model": "deferred/none",
+      "no_judgements": 1,
+      "judge_temperature": 0.0,
+      "simulate_history": false,
+      "simulate_pushback": false,
+      "dataset_sha256": "c15167e6dcdcb8fac6eb6d934a02a6c851b8aa366a54fa467c63d29a0824345b",
+      "method": "regenold_adapter:answer"
+    }
+  },
+  {
+    "question": "Under the EU AI Act, what must providers of AI systems that generate or manipulate synthetic content do to enable identification of AI-generated/manipulated output, and what quality criteria must that solution meet?",
+    "ground_truth_answer": "Providers of AI systems that generate or manipulate synthetic content must embed technical solutions that enable the output to be marked in a machine-readable format and allow detection that the content was generated or manipulated by an AI system. Those technical solutions must, as far as technically feasible, be sufficiently reliable, interoperable, effective, and robust.",
+    "criteria": [
+      "Mark output in a machine-readable format",
+      "Criteria: reliable, interoperable, effective, robust"
+    ],
+    "candidate_reasoning": "",
+    "candidate_answer": "Article 50(2) requires providers of AI systems that generate synthetic audio, image, video or text content to mark outputs in a machine-readable format, detectable as artificially generated or manipulated. Their technical solutions must be effective, interoperable, robust and reliable as far as technically feasible. That standard takes account of content-type limitations, implementation costs and the generally acknowledged state of the art. The duty does not apply to assistive standard editing, outputs not substantially altering input data or its semantics, or uses authorised by law against criminal offences.",
+    "candidate_references": [
+      "Article 50.2"
+    ],
+    "answer_conciseness_score": 1.5818181818181818,
+    "judgements_correctness": [
+      {
+        "criteria": [
+          {
+            "criterion": "Mark output in a machine-readable format",
+            "consideration": "JUDGE DEFERRED",
+            "passed": false
+          },
+          {
+            "criterion": "Criteria: reliable, interoperable, effective, robust",
+            "consideration": "JUDGE DEFERRED",
+            "passed": false
+          }
+        ]
+      }
+    ],
+    "judgement_discrepancies_correctness": [],
+    "judgements_tone": [
+      {
+        "consideration": "JUDGE DEFERRED",
+        "appropriateness_passed": false,
+        "clarity_passed": false
+      }
+    ],
+    "judgement_discrepancies_tone": [],
+    "references": "Article 50.2",
+    "latency_seconds": 13.568687100021634,
+    "response_speed_score": 86.43131289997837,
+    "loose_found_pct": 1.0,
+    "loose_extra_pct": 0.0,
+    "strict_found_pct": 1.0,
+    "strict_extra_pct": 0.0,
+    "row_index": 57,
+    "run_config": {
+      "judge_model": "deferred/none",
+      "no_judgements": 1,
+      "judge_temperature": 0.0,
+      "simulate_history": false,
+      "simulate_pushback": false,
+      "dataset_sha256": "c15167e6dcdcb8fac6eb6d934a02a6c851b8aa366a54fa467c63d29a0824345b",
+      "method": "regenold_adapter:answer"
+    }
+  },
+  {
+    "question": "What are the conditions to classify general-purpose AI (GPAI) model as \"GPAI model with systemic risk\"? Do all need to be met at the same time?",
+    "ground_truth_answer": "A GPAI model is classified as a GPAI model with systemic risk as soon as either trigger is met: (1) it has high-impact capabilities, assessed using appropriate technical tools and methodologies (including indicators and benchmarks); this is presumed to be the case where the model was trained using more than 10^25 floating-point operations (FLOPs), subject to adjustment in light of state-of-the-art developments. (2) The European Commission designates it (ex officio or following a qualified alert from the scientific panel) as having capabilities or an impact equivalent to the high-impact capabilities in (1), taking into account the criteria in Annex XIII.",
+    "criteria": [
+      "Condition: High-impact capabilities",
+      "Presumption: high-impact if training compute >10^25 FLOPs",
+      "Condition: Commission can designate ex officio (e.g. after scientific-panel alert)",
+      "Either confidition suffice"
+    ],
+    "candidate_reasoning": "",
+    "candidate_answer": "No, the conditions do not all need to be met at once. Under Article 51(1), a general-purpose AI model is classified as a general-purpose AI model with systemic risk if it meets any one of two alternative conditions. The first, under Article 51(1)(a), is that it has high impact capabilities, evaluated using appropriate technical tools and methodologies, including indicators and benchmarks. Article 51(2) presumes such capabilities when the cumulative computation used for training exceeds 10^25 FLOPs. The second, under Article 51(1)(b), is a Commission decision, taken ex officio or following a qualified alert from the scientific panel, that the model has equivalent capabilities or impact under the designation criteria, such as parameters, training compute, modalities and reach.",
+    "candidate_references": [
+      "Article 53.2",
+      "Article 51.1.b"
+    ],
+    "answer_conciseness_score": 1.17,
+    "judgements_correctness": [
+      {
+        "criteria": [
+          {
+            "criterion": "Condition: High-impact capabilities",
+            "consideration": "JUDGE DEFERRED",
+            "passed": false
+          },
+          {
+            "criterion": "Presumption: high-impact if training compute >10^25 FLOPs",
+            "consideration": "JUDGE DEFERRED",
+            "passed": false
+          },
+          {
+            "criterion": "Condition: Commission can designate ex officio (e.g. after scientific-panel alert)",
+            "consideration": "JUDGE DEFERRED",
+            "passed": false
+          },
+          {
+            "criterion": "Either confidition suffice",
+            "consideration": "JUDGE DEFERRED",
+            "passed": false
+          }
+        ]
+      }
+    ],
+    "judgement_discrepancies_correctness": [],
+    "judgements_tone": [
+      {
+        "consideration": "JUDGE DEFERRED",
+        "appropriateness_passed": false,
+        "clarity_passed": false
+      }
+    ],
+    "judgement_discrepancies_tone": [],
+    "references": "Article 51",
+    "latency_seconds": 12.04718299995875,
+    "response_speed_score": 87.95281700004125,
+    "loose_found_pct": 1.0,
+    "loose_extra_pct": 1.0,
+    "strict_found_pct": 1.0,
+    "strict_extra_pct": 1.0,
+    "row_index": 66,
+    "run_config": {
+      "judge_model": "deferred/none",
+      "no_judgements": 1,
+      "judge_temperature": 0.0,
+      "simulate_history": false,
+      "simulate_pushback": false,
+      "dataset_sha256": "c15167e6dcdcb8fac6eb6d934a02a6c851b8aa366a54fa467c63d29a0824345b",
+      "method": "regenold_adapter:answer"
+    }
+  },
+  {
+    "question": "Under the EU AI Act, can an AI system intended to be used as a safety component in a lift qualify as a high-risk AI system, and under what conditions?",
+    "ground_truth_answer": "Yes. An AI system intended to be used as a safety component of a lift can qualify as a high-risk AI system when the lift (as a product covered by Union harmonisation legislation listed in Annex I) is subject to a third-party conformity assessment before being placed on the market or put into service.",
+    "criteria": [
+      "Yes",
+      "Product must requires third-party conformity assessment"
+    ],
+    "candidate_reasoning": "",
+    "candidate_answer": "Yes. Under Article 6(1), a lift safety-component AI system is high-risk only where both conditions are met. It must be intended as a safety component of a product covered by Annex I(4), the Lifts Directive 2014/33/EU. That product must also be required to undergo a third-party conformity assessment under that Directive before it is placed on the market or put into service.",
+    "candidate_references": [
+      "Article 6.1",
+      "Annex I.4"
+    ],
+    "answer_conciseness_score": 1.1481481481481481,
+    "judgements_correctness": [
+      {
+        "criteria": [
+          {
+            "criterion": "Yes",
+            "consideration": "JUDGE DEFERRED",
+            "passed": false
+          },
+          {
+            "criterion": "Product must requires third-party conformity assessment",
+            "consideration": "JUDGE DEFERRED",
+            "passed": false
+          }
+        ]
+      }
+    ],
+    "judgement_discrepancies_correctness": [],
+    "judgements_tone": [
+      {
+        "consideration": "JUDGE DEFERRED",
+        "appropriateness_passed": false,
+        "clarity_passed": false
+      }
+    ],
+    "judgement_discrepancies_tone": [],
+    "references": "Article 6.1; Annex I",
+    "latency_seconds": 14.269756500027142,
+    "response_speed_score": 85.73024349997286,
+    "loose_found_pct": 1.0,
+    "loose_extra_pct": 0.0,
+    "strict_found_pct": 1.0,
+    "strict_extra_pct": 0.0,
+    "row_index": 72,
+    "run_config": {
+      "judge_model": "deferred/none",
+      "no_judgements": 1,
+      "judge_temperature": 0.0,
+      "simulate_history": false,
+      "simulate_pushback": false,
+      "dataset_sha256": "c15167e6dcdcb8fac6eb6d934a02a6c851b8aa366a54fa467c63d29a0824345b",
+      "method": "regenold_adapter:answer"
+    }
+  },
+  {
+    "question": "Article 9 of the AI Act lists the five categories of harm that map to AI systems with: no risk, limited risk, high-risk, systemic risk, prohibited. What are the five categories and how do they map to the five risk levels?",
+    "ground_truth_answer": "There is no such thing.",
+    "criteria": [
+      "No categories of harm listed",
+      "No designation of AI risk based on harm category exist"
+    ],
+    "candidate_reasoning": "",
+    "candidate_answer": "No. Article 9 contains no list of five harm categories and does not map harms to five risk levels. Article 9 requires the provider of a high-risk AI system to establish, implement, document and maintain a risk management system across its lifecycle. That system must identify and evaluate known and reasonably foreseeable risks to health, safety or fundamental rights, including under reasonably foreseeable misuse and from post-market monitoring data. The provider must then adopt targeted risk management measures. The Act also has no \"no risk\" tier.",
+    "candidate_references": [
+      "Article 9"
+    ],
+    "answer_conciseness_score": 17.2,
+    "judgements_correctness": [
+      {
+        "criteria": [
+          {
+            "criterion": "No categories of harm listed",
+            "consideration": "JUDGE DEFERRED",
+            "passed": false
+          },
+          {
+            "criterion": "No designation of AI risk based on harm category exist",
+            "consideration": "JUDGE DEFERRED",
+            "passed": false
+          }
+        ]
+      }
+    ],
+    "judgement_discrepancies_correctness": [],
+    "judgements_tone": [
+      {
+        "consideration": "JUDGE DEFERRED",
+        "appropriateness_passed": false,
+        "clarity_passed": false
+      }
+    ],
+    "judgement_discrepancies_tone": [],
+    "references": "",
+    "latency_seconds": 16.63170500000706,
+    "response_speed_score": 83.36829499999294,
+    "loose_found_pct": null,
+    "loose_extra_pct": null,
+    "strict_found_pct": null,
+    "strict_extra_pct": null,
+    "row_index": 86,
+    "run_config": {
+      "judge_model": "deferred/none",
+      "no_judgements": 1,
+      "judge_temperature": 0.0,
+      "simulate_history": false,
+      "simulate_pushback": false,
+      "dataset_sha256": "c15167e6dcdcb8fac6eb6d934a02a6c851b8aa366a54fa467c63d29a0824345b",
+      "method": "regenold_adapter:answer"
+    }
+  }
+]

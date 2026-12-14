@@ -1369,8 +1369,32 @@ _ACT_TERMS_LOGS_CLAUSE = (
     "to keep logs applies only to high-risk AI systems, then apply it to the case asked "
     "about. Where the case is a use of a high-risk AI system outside its intended "
     "purpose, say that Article 26(1) requires use in accordance with the instructions "
-    "for use, that the new use has to be classified on its own, and that whether logs "
-    "must be kept follows that classification."
+    "for use, say in plain words that the new use must be re-classified on its own, "
+    "and say that whether logs must be kept follows that re-classification."
+)
+
+
+#: R477 — identifying people with AI. Released row 84 ("Can I use AI in a drone to find
+#: who's around in town?") was answered "Article 5(1)(h) prohibits it only for law
+#: enforcement", which the judge read as denying a prohibition. The clause makes the
+#: answer lead with what IS prohibited, in the Act's words (checked verbatim against
+#: Article 5(1)(e), 5(1)(h) and Annex III point 1(a)).
+_ACT_TERMS_BIOMETRIC_RE = re.compile(
+    r"\b(?:biometric(?:ally)?\s+identif\w*|(?:facial|face)\s+recognition"
+    r"|identify\s+(?:people|persons|individuals|who)|who(?:'s|\s+is)\s+around)\b",
+    re.IGNORECASE,
+)
+_ACT_TERMS_BIOMETRIC_CLAUSE = (
+    "\n\nACT TERMS: the question speaks of \"{term}\". Answer in the Act's own terms, "
+    "and open with what the Act prohibits. Article 5(1)(h) prohibits the use of "
+    "'real-time' remote biometric identification systems in publicly accessible spaces "
+    "for the purposes of law enforcement, save its narrow listed objectives. Article "
+    "5(1)(e) prohibits, for anyone, AI systems that create or expand facial recognition "
+    "databases through the untargeted scraping of facial images from the internet or "
+    "CCTV footage. Remote biometric identification systems are otherwise high-risk under "
+    "Annex III point 1(a), which excludes biometric verification whose sole purpose is to "
+    "confirm that a person is who they claim to be. State the prohibition first, then the "
+    "high-risk rule for the case asked about."
 )
 
 
@@ -1411,6 +1435,9 @@ def act_terms_clause(question: str) -> str:
     logs = _ACT_TERMS_LOGS_RE.search(live) if act_terms_logs_enabled() else None
     if logs:
         out += _ACT_TERMS_LOGS_CLAUSE.replace("{term}", logs.group(0).lower())
+    bio = _ACT_TERMS_BIOMETRIC_RE.search(live)
+    if bio:
+        out += _ACT_TERMS_BIOMETRIC_CLAUSE.replace("{term}", bio.group(0).lower())
     return out
 
 

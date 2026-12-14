@@ -1975,6 +1975,13 @@ def _engine_cache_key(
             # intent boost, which injected Article 26 onto its wire.
             "REGENOLD_ROLE_DIFFERENCE_SKIP_INTENT_BOOST",
             "REGENOLD_CURATED_SKIP_INTENT_BOOST",
+            # R477 — drops route and cross-referenced provisions from a
+            # generated answer's wire.
+            "REGENOLD_CITATION_FOCUS",
+            # R477 — the tightened word table of the `shape` profile.
+            "REGENOLD_SHAPE_TABLE",
+            # R477 — one plain point per sentence in the LENGTH LIMIT block.
+            "REGENOLD_CONCISE_CLARITY",
             "REGENOLD_ROLE_DUTY_SEED",
             # R88 — multi-turn coherence: assistant-turn anchor inheritance
             "REGENOLD_ASSISTANT_ANCHOR_INHERIT",
@@ -4084,6 +4091,8 @@ _FULL_TEXT_ENGINE_VERDICTS = frozenset(
         "hospital_deployer_obligations",
         "gpai_transparency_exception",
         "systemic_risk_scope",
+        # R477 — six short sentences, one per category (released row 21).
+        "risk_framework_overview",
     }
 )
 
@@ -15359,6 +15368,29 @@ def regenold_eu_ai_act_ask(
                 references = _repair_annex_i_wire_points(
                     references, _annex_i_question, answer_text
                 )
+
+        # R477 — cite the provision that answers the question, not the route to it
+        # or the provisions its own text refers to. Generated answers only: a
+        # prepared answer declares its references. See ``citation_focus``.
+        if _stage2_landed and answer_text and references:
+            from app.integrations.regenold.citation_focus import (  # noqa: PLC0415
+                focus_citations as _focus_citations,
+            )
+
+            _cf_refs = _focus_citations(
+                references, live_user_message or resolved_question or question, answer_text
+            )
+            if _cf_refs != references:
+                _cf_dropped = [r for r in references if r not in _cf_refs]
+                references = _cf_refs
+                try:
+                    from app.integrations.regenold.reasoning_trace import (  # noqa: PLC0415
+                        record_note as _rn10,
+                    )
+
+                    _rn10("citation_focus dropped=" + ",".join(_cf_dropped))
+                except Exception:  # noqa: BLE001 — fail-soft on trace
+                    pass
 
         # R385 — question-relevance prune, immediately before the terminal cap so
         # it sees the fully assembled list (including everything the three
