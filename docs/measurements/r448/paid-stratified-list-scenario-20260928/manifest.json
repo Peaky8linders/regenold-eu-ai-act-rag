@@ -1,0 +1,117 @@
+{
+  "label": "r448-paid-paired-stratified-list-scenario-20260928",
+  "status": "complete",
+  "started_at": "2026-09-28T05:06:27.641805+00:00",
+  "protocol": "R448 concise contract OFF/ON; 6 list and 6 scenario questions; 3 generations per arm/question; 3 grouped Bedrock criterion/tone votes per answer.",
+  "source": {
+    "gold_path": "docs/measurements/r388/official_gold_n110.jsonl",
+    "gold_sha256": "c37d0e38cdde4f33d5838bef4a74aa434430bf90a19f09b7aca0069d02fab5b4",
+    "notice": "Tracked reconstructed gold, not original evaluator annotations."
+  },
+  "cohort": {
+    "list": [
+      {
+        "id": "rg_014",
+        "rationale": "Enumerates the high-risk education and vocational-training uses."
+      },
+      {
+        "id": "rg_046",
+        "rationale": "Requests all required instructions-for-use information categories."
+      },
+      {
+        "id": "rg_052",
+        "rationale": "Requests minimum quality-management-system elements."
+      },
+      {
+        "id": "rg_055",
+        "rationale": "Requests the permitted objectives/exceptions to a prohibition."
+      },
+      {
+        "id": "rg_063",
+        "rationale": "Requests the categories of actors within the Act's scope."
+      },
+      {
+        "id": "rg_097",
+        "rationale": "Requests the full set of Annex III areas and a classification distinction."
+      }
+    ],
+    "scenario": [
+      {
+        "id": "rg_088",
+        "rationale": "Applies intended-use and logging rules to a deployer fact pattern."
+      },
+      {
+        "id": "rg_102",
+        "rationale": "Applies the FRIA trigger to a private public-service contractor scenario."
+      },
+      {
+        "id": "rg_103",
+        "rationale": "Applies synthetic-content transparency rules to a classroom scenario."
+      },
+      {
+        "id": "rg_106",
+        "rationale": "Tests a concrete supermarket system against the law-enforcement risk category."
+      },
+      {
+        "id": "rg_107",
+        "rationale": "Applies education, derogation, and profiling rules to a personalised recommendation."
+      },
+      {
+        "id": "rg_108",
+        "rationale": "Applies product conformity-assessment and database rules to an industrial robot."
+      }
+    ]
+  },
+  "expected_generation_count": 72,
+  "generation_attempt_cap": 144,
+  "judgements_per_answer": 3,
+  "artifacts": {
+    "generations": "generations.jsonl",
+    "judgements": "judgements.jsonl",
+    "preflights": "preflights.json",
+    "results": "results.json"
+  },
+  "settings": {
+    "generation_provider": "openai_wrapper",
+    "stage2_model": "claude-opus-5-5",
+    "tracked_stage2_model": "claude-opus-5-5",
+    "tracked_complex_model": "claude-opus-5-5",
+    "dotenv_loaded": true
+  },
+  "preflights": {
+    "stage2_primary": {
+      "ok": true,
+      "transport": "openai_wrapper_primary",
+      "configured_model": "claude-opus-5-5",
+      "wire_model": "claude-opus-5-5",
+      "elapsed_ms": 6645.3,
+      "reported_elapsed_ms": 6645,
+      "prompt_tokens": 10,
+      "completion_tokens": 1,
+      "error_category": null
+    },
+    "judge": {
+      "ok": true,
+      "transport": "bedrock_judge",
+      "model": "qwen.qwen3-235b-a22b-2507-v1:0",
+      "elapsed_ms": 866.2,
+      "reported_elapsed_ms": 860,
+      "input_tokens": 16,
+      "output_tokens": 3,
+      "error_category": null
+    }
+  },
+  "interruption_reason": "Runner process exited before planned draws completed; retained all captured attempts and no judging occurred.",
+  "interrupted_at": "2026-09-28T05:07:32.094343+00:00",
+  "valid_generation_count": 72,
+  "generation_attempt_count": 128,
+  "missing_or_invalid_keys": [
+    "rg_106#OFF#s2: hard generation-attempt cap (96) reached",
+    "rg_107#OFF#s2: 0 attempt(s); last result: no attempt recorded",
+    "rg_107#ON#s2: 0 attempt(s); last result: no attempt recorded",
+    "rg_108#OFF#s2: 0 attempt(s); last result: no attempt recorded",
+    "rg_108#ON#s2: 0 attempt(s); last result: no attempt recorded"
+  ],
+  "finished_at": "2026-09-28T05:44:32.270270+00:00",
+  "judged_answer_count": 72
+}
