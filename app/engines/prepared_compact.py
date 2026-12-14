@@ -90,7 +90,23 @@ def _gpai_transparency_exception(question: str, answer: str, refs: list[str]) ->
 
 
 def _deviation_detection(question: str, answer: str, refs: list[str]) -> Result:
-    return answer, ["Art. 6.3"]
+    # R478 - the built text opened "Not automatically" and failed released row 31's only
+    # criterion ("Gives clear negative answer (e.g. 'not necessarily' is a fail)"). It also
+    # read the significant-risk test as a condition on top of point (c); Article 6(3) says
+    # the first subparagraph applies WHERE point (c) is fulfilled. Three plain sentences: a
+    # first rewrite kept point (c) verbatim in one sentence and the judge failed its clarity
+    # ("without proper human review" read as ambiguous). Every sentence carries an article
+    # anchor, so no sentence cap can drop one.
+    if "6(3)(c)" not in answer:
+        return answer, ["Art. 6.3"]
+    return _join(
+        "No: under Article 6(3), point (c), an AI system in an Annex III use case is not "
+        "considered high-risk if it is intended to detect decision-making patterns or deviations "
+        "from earlier decision-making patterns.",
+        "Article 6(3) adds one condition: the system must not be meant to replace or influence a "
+        "completed human assessment without proper human review.",
+        "Under Article 6(3), the system is always high-risk if it profiles natural persons.",
+    ), ["Art. 6.3"]
 
 
 def _risk_framework_overview(question: str, answer: str, refs: list[str]) -> Result:

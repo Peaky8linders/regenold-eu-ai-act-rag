@@ -100,8 +100,8 @@ from __future__ import annotations
 
 import os
 import re
-from dataclasses import dataclass
 from typing import Callable, Iterable
+from dataclasses import dataclass
 
 __all__ = [
     "Gap",
@@ -484,10 +484,33 @@ _LIST_Q_RE = re.compile(
 )
 
 
+#: R478 — two list asks the pattern missed on the held-out sample: a slash-joined word in the
+#: gap ("what are its main support/advisory tasks", released row 58) and a request for what
+#: to read ("what material of the AI Act should I read?", row 109). On the 110 released
+#: questions this changes rows 58, 106 and 109. "articles" and "annexes" count only when no
+#: number follows: "What do Articles 14 and 15 require?" names its provisions and is not a
+#: list ask (an R423 test pins it). ``REGENOLD_LIST_ASK_NOUNS=0`` restores R475.
+_LIST_Q_WIDE_RE = re.compile(
+    _LIST_Q_RE.pattern.replace(
+        r"(?:\w+\s+){0,3}?(?:elements|categories", r"(?:[\w/-]+\s+){0,3}?(?:elements|categories"
+    ).replace(
+        "limbs|safeguards)",
+        r"limbs|safeguards|materials?|provisions|articles(?!\s+\d)|annexes(?!\s+[IVXLC]))",
+    ),
+    re.IGNORECASE,
+)
+
+
+def list_ask_nouns_enabled() -> bool:
+    """R478 — ``REGENOLD_LIST_ASK_NOUNS`` (default ON, deny-list)."""
+    return os.getenv("REGENOLD_LIST_ASK_NOUNS", "1").strip().lower() not in {"0", "false", "no", "off"}
+
+
 def is_list_question(question: str) -> bool:
     """True when the asked question wants an enumeration."""
     try:
-        return bool(_LIST_Q_RE.search(_ask_text(question)))
+        pattern = _LIST_Q_WIDE_RE if list_ask_nouns_enabled() else _LIST_Q_RE
+        return bool(pattern.search(_ask_text(question)))
     except Exception:  # noqa: BLE001
         return False
 

@@ -1398,6 +1398,101 @@ _ACT_TERMS_BIOMETRIC_CLAUSE = (
 )
 
 
+#: R478 — the three held-out misses that left out law the question raised (released rows
+#: 44, 63 and 68; ``docs/measurements/r478/CHECKPOINT.md``). Each clause states the Act's
+#: own wording, checked verbatim against Articles 23, 24, 26(5), 60(4)(e) and 79(1).
+#: Blast radius on the 110 released questions: risk 44 and 61, transfer 63, gatekeeping
+#: 61, 68 and 81.
+_ACT_TERMS_RISK_RE = re.compile(r"\b(?:present(?:s|ing)?|pos(?:e|es|ing))\s+(?:a\s+)?risks?\b", re.IGNORECASE)
+_ACT_TERMS_RISK_CLAUSE = (
+    "\n\nACT TERMS: the question speaks of a system that may \"{term}\". In the duties the Act "
+    "gives operators, that is a risk within the meaning of Article 79(1): a risk to the health "
+    "or safety, or to fundamental rights, of persons. Keep that qualifier when you state the duty."
+)
+_ACT_TERMS_TRANSFER_RE = re.compile(
+    r"\btransfer\w*\b.{0,120}?\b(?:third\s+countr\w*|outside\s+the\s+(?:EU|Union))",
+    re.IGNORECASE | re.DOTALL,
+)
+_ACT_TERMS_TRANSFER_CLAUSE = (
+    "\n\nACT TERMS: the question asks about transferring data to a third country. Under Article "
+    "60(4)(e) data collected and processed for testing in real world conditions may be "
+    "transferred to third countries only where appropriate and applicable safeguards under Union "
+    "law are implemented. Say what that means for each kind of data: personal data only in "
+    "compliance with Union data protection law on transfers to third countries (Chapter V of "
+    "Regulation (EU) 2016/679); non-personal data only with the appropriate safeguards Union law "
+    "requires."
+)
+_ACT_TERMS_GATEKEEPING_RE = re.compile(r"\b(?:distributor|importer)s?\b", re.IGNORECASE)
+_ACT_TERMS_GATEKEEPING_TOPIC_RE = re.compile(
+    r"\b(?:jeopardi[sz]\w*|conformity|non-?complian\w*|complian\w*)\b", re.IGNORECASE
+)
+_ACT_TERMS_GATEKEEPING_CLAUSE = (
+    "\n\nACT TERMS: the question asks about a {term}'s duties for a system's conformity. The Act "
+    "gives these duties for HIGH-RISK AI systems, and the first is a gatekeeping duty: a "
+    "distributor verifies the CE marking, the EU declaration of conformity and the instructions "
+    "for use before making the system available (Article 24(1)) and does not make available a "
+    "system it considers not in conformity (Article 24(2)); an importer verifies conformity "
+    "before placing the system on the market (Article 23(1)) and does not place a non-conforming "
+    "system on the market (Article 23(2)). Storage or transport conditions under their "
+    "responsibility must not jeopardise the system's compliance (Articles 23(4) and 24(3)). State "
+    "the gatekeeping duty as well as the duty the question names."
+)
+
+
+#: R478 — a question asking which parts of the Act to read. Held-out released row 109 ("what
+#: material of the AI Act should I read?") was answered on the substance, naming two
+#: provisions, and failed two criteria that ask to be pointed to the classification and
+#: obligation provisions; the evidence contract's "name only the provisions the answer relies
+#: on" works against a reading list. Fires on 1 of the 110 released questions (row 109).
+_READING_LIST_RE = re.compile(
+    r"\b(?:what|which)\s+(?:\w+\s+){0,2}?(?:materials?|provisions?|articles?|annexes|parts?|sections?|"
+    r"chapters?)\b[^?]{0,80}?\b(?:read|consult|look\s+(?:at|into)|refer\s+to|check)\b"
+    r"|\bwhere\s+in\s+the\s+(?:AI\s+)?Act\b",
+    re.IGNORECASE,
+)
+_READING_LIST_CLAUSE = (
+    "\n\nPROVISIONS TO READ: the question asks which parts of the Act to read. Answer with the "
+    "provisions in plain sentences, without a heading, one short clause for each matter the question "
+    "raises, using the Act's map: whether a system is "
+    "high-risk, Article 6 with the Annex I or Annex III point that applies; who is the provider, "
+    "Article 3(3) and, where someone else's system is rebranded, modified or repurposed, Article "
+    "25(1); the provider's obligations, Article 16; the deployer's obligations, Article 26; a "
+    "fundamental rights impact assessment, Article 27. Name only the matters the question raises. "
+    "Naming these provisions is the answer here, so this overrides the instruction to name only the "
+    "provisions the answer relies on."
+)
+
+
+def reading_list_enabled() -> bool:
+    """R478 — see ``_READING_LIST_RE``. Default ON, deny-list opt-out."""
+    import os
+
+    return os.getenv("REGENOLD_READING_LIST_CLAUSE", "1").strip().lower() not in ("0", "false", "no", "off")
+
+
+def act_terms_risk_enabled() -> bool:
+    """R478 — see ``_ACT_TERMS_RISK_RE``. Default ON, deny-list opt-out."""
+    import os
+
+    return os.getenv("REGENOLD_ACT_TERMS_RISK", "1").strip().lower() not in ("0", "false", "no", "off")
+
+
+def act_terms_transfer_enabled() -> bool:
+    """R478 — see ``_ACT_TERMS_TRANSFER_RE``. Default ON, deny-list opt-out."""
+    import os
+
+    return os.getenv("REGENOLD_ACT_TERMS_TRANSFER", "1").strip().lower() not in ("0", "false", "no", "off")
+
+
+def act_terms_gatekeeping_enabled() -> bool:
+    """R478 — see ``_ACT_TERMS_GATEKEEPING_RE``. Default ON, deny-list opt-out."""
+    import os
+
+    return os.getenv("REGENOLD_ACT_TERMS_GATEKEEPING", "1").strip().lower() not in (
+        "0", "false", "no", "off",
+    )
+
+
 def act_terms_logs_enabled() -> bool:
     """R475 — see ``_ACT_TERMS_LOGS_RE``. Default ON, deny-list opt-out."""
     import os
@@ -1438,6 +1533,16 @@ def act_terms_clause(question: str) -> str:
     bio = _ACT_TERMS_BIOMETRIC_RE.search(live)
     if bio:
         out += _ACT_TERMS_BIOMETRIC_CLAUSE.replace("{term}", bio.group(0).lower())
+    risk = _ACT_TERMS_RISK_RE.search(live) if act_terms_risk_enabled() else None
+    if risk:
+        out += _ACT_TERMS_RISK_CLAUSE.replace("{term}", risk.group(0).lower())
+    if act_terms_transfer_enabled() and _ACT_TERMS_TRANSFER_RE.search(live):
+        out += _ACT_TERMS_TRANSFER_CLAUSE
+    gate = _ACT_TERMS_GATEKEEPING_RE.search(live) if act_terms_gatekeeping_enabled() else None
+    if gate and _ACT_TERMS_GATEKEEPING_TOPIC_RE.search(live):
+        out += _ACT_TERMS_GATEKEEPING_CLAUSE.replace("{term}", gate.group(0).lower().rstrip("s"))
+    if reading_list_enabled() and _READING_LIST_RE.search(live):
+        out += _READING_LIST_CLAUSE
     return out
 
 

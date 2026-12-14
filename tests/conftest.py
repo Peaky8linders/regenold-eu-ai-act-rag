@@ -1232,6 +1232,17 @@ _R475_SHAPE_TABLE_MODULES = frozenset({
 #: sibling ADD itself (its guard-off arm), so it declares the pass off.
 _CITATION_FOCUS_OFF_MODULES = frozenset({"test_r133_prose_subpoints"})
 
+#: R478 rules D and E (default ON) run after every earlier reference pass. The R477 module
+#: pins rules A, B and C, and its guard cases pass one-sentence stub answers that name only
+#: the provision under test, so rule D (drop a reference the answer never names) reads them
+#: as unnamed. The R425 module proves its pass's result reaches the wire by appending a
+#: stub reference (``Annex IX``) the scripted prose never names, which rule D drops.
+#: R478 ``REGENOLD_LIST_ASK_NOUNS`` (default ON) reads "Which provisions cover it?" as a
+#: list ask; the R475 module pins that question's target under the R475 list pattern.
+_LIST_ASK_R475_MODULES = frozenset({"test_r475_shape_target_profile"})
+
+_CITATION_FOCUS_R477_RULES_MODULES = frozenset({"test_r477_citation_focus", "test_r425_wire_grain_grounding"})
+
 
 @pytest.fixture(autouse=True)
 def _r477_shape_table(request, monkeypatch):
@@ -1241,3 +1252,11 @@ def _r477_shape_table(request, monkeypatch):
         monkeypatch.setenv("REGENOLD_SHAPE_TABLE", "r475")
     if name in _CITATION_FOCUS_OFF_MODULES:
         monkeypatch.setenv("REGENOLD_CITATION_FOCUS", "0")
+    if name in _LIST_ASK_R475_MODULES:
+        monkeypatch.setenv("REGENOLD_LIST_ASK_NOUNS", "0")
+    if name in _CITATION_FOCUS_R477_RULES_MODULES:
+        for flag in (
+            "REGENOLD_CITATION_FOCUS_UNNAMED",
+            "REGENOLD_CITATION_FOCUS_QUESTION_LIST",
+        ):
+            monkeypatch.setenv(flag, "0")

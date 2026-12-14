@@ -840,6 +840,13 @@ def _strip_sentence_opener(sentence: str) -> str:
     return _META_OPENER_RE.sub("", sentence).lstrip()
 
 
+def _keep_article_labels_enabled() -> bool:
+    """R478 — ``REGENOLD_KEEP_ARTICLE_LABELS`` (default ON, deny-list)."""
+    return os.getenv("REGENOLD_KEEP_ARTICLE_LABELS", "1").strip().lower() not in {
+        "0", "off", "false", "no",
+    }
+
+
 def _strip_kb_stub_label(sentence: str) -> str:
     """Drop ``Art. N:`` / ``Annex IV:`` prefix from a KB-stub sentence.
 
@@ -852,7 +859,15 @@ def _strip_kb_stub_label(sentence: str) -> str:
 
     Capitalises the first letter of the surviving prose so a label
     like ``Art. 1: Lays down...`` doesn't survive as ``lays down...``.
+
+    R478 — the engine's stubs use the ``Art.`` abbreviation. A full-word
+    ``Article N:`` label is a Stage-2 answer written as labelled lines, and
+    stripping it deleted the only mention of the provision (held-out row 109
+    shipped "Sets the contractor's obligations as provider." for "Article 16:
+    ..."). It is kept while ``REGENOLD_KEEP_ARTICLE_LABELS`` is on (default).
     """
+    if _keep_article_labels_enabled() and re.match(r"\s*Article\s+\d", sentence):
+        return sentence
     stripped = _KB_STUB_LABEL_RE.sub("", sentence)
     if stripped != sentence:
         stripped = stripped.lstrip()

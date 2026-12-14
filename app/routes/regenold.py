@@ -1986,6 +1986,20 @@ def _engine_cache_key(
             # R477 — drops route and cross-referenced provisions from a
             # generated answer's wire.
             "REGENOLD_CITATION_FOCUS",
+            # R478 — citation focus rules D (a reference the answer never names) and
+            # E (the provisions a question lists).
+            "REGENOLD_CITATION_FOCUS_UNNAMED",
+            "REGENOLD_CITATION_FOCUS_QUESTION_LIST",
+            # R478 — a prepared answer takes no anchor for a provision it does not cite.
+            "REGENOLD_PREPARED_SKIP_ANCHORS",
+            # R478 — three ACT TERMS clauses and the wider list-ask pattern.
+            "REGENOLD_ACT_TERMS_RISK",
+            "REGENOLD_ACT_TERMS_TRANSFER",
+            "REGENOLD_ACT_TERMS_GATEKEEPING",
+            "REGENOLD_LIST_ASK_NOUNS",
+            "REGENOLD_READING_LIST_CLAUSE",
+            # R478 — a Stage-2 "Article N:" line label keeps the provision's name.
+            "REGENOLD_KEEP_ARTICLE_LABELS",
             # R477 — the tightened word table of the `shape` profile.
             "REGENOLD_SHAPE_TABLE",
             # R477 — one plain point per sentence in the LENGTH LIMIT block.
@@ -9784,6 +9798,28 @@ def _curated_skips_intent_boost() -> bool:
     )
 
 
+def _prepared_skips_anchor_surfacing() -> bool:
+    """R478 — DEFAULT ON. A prepared answer takes no anchor for a provision it does not cite.
+
+    ``_surface_anchor_citations`` adds a provision the live question names (or a
+    keyword "domain anchor") when the engine missed it; the deterministic fallback
+    emits none. A prepared answer is not that case: R476's compaction declares the
+    provisions that answer the question. An added anchor whose article or annex
+    the answer does not cite is taken back; one under a cited provision is kept
+    (dropping those too changed the hardware answer's ``Annex IV.1`` to
+    ``Annex IV.1.e``). Offline audit of the 29 released rows with a prepared answer
+    (``docs/measurements/r476/prepared_audit.py``): see the R478 checkpoint.
+    Applies only while ``REGENOLD_PREPARED_COMPACT`` is on, so a module pinning
+    the answers as built keeps the anchors. ``REGENOLD_PREPARED_SKIP_ANCHORS=0``
+    restores them.
+    """
+    from app.engines.prepared_compact import compact_enabled  # noqa: PLC0415
+
+    return compact_enabled() and os.getenv("REGENOLD_PREPARED_SKIP_ANCHORS", "1").strip().lower() not in (
+        "0", "false", "no", "off",
+    )
+
+
 def _role_difference_skips_intent_boost(question: str) -> bool:
     """R447b — DEFAULT ON. The provider-vs-deployer verdict takes no intent boost.
 
@@ -12832,9 +12868,22 @@ def regenold_eu_ai_act_ask(
     # would ship with an empty references list. Anchors are validated
     # through ``reference_from_article_ref`` (same existence + shape
     # gate as engine-sourced refs).
+    _pre_anchor_candidates = list(candidates)
     candidates = _surface_anchor_citations(
         candidates, seen_refs, scope.anchor_articles, live_user_message
     )
+    # R478 — a prepared answer declares its citations (R476 compaction), so an
+    # anchor the pass adds for a provision the answer does not cite at all is
+    # taken back: released row 31 shipped ``Annex III`` (named in the question as
+    # the premise) beside the declared ``Article 6.3``. An anchor under a
+    # provision the answer already cites is kept, so the existing parent and
+    # grain passes see what they always saw. See ``_prepared_skips_anchor_surfacing``.
+    if _is_curated_intercept and _prepared_skips_anchor_surfacing():
+        _declared_heads = {_canonical_reference_base(r) for r in _pre_anchor_candidates}
+        candidates = [
+            r for r in candidates
+            if r in _pre_anchor_candidates or _canonical_reference_base(r) in _declared_heads
+        ]
 
     # R39 eng-review: stable sort with engine position as the implicit
     # tiebreak. ``_reference_rank`` returns (type, -specificity, formatted)
@@ -15589,8 +15638,18 @@ def regenold_eu_ai_act_ask(
                 focus_citations as _focus_citations,
             )
 
+            _cf_question = live_user_message or resolved_question or question
+            # R478 — rule D keeps what the reconcile pass protects (an Article 3
+            # definition on a definitional ask) and reads the prose as reconcile does.
             _cf_refs = _focus_citations(
-                references, live_user_message or resolved_question or question, answer_text
+                references,
+                _cf_question,
+                answer_text,
+                protected=_reconcile_protected_set(
+                    _cf_question, answer_text, references, stage2_landed=True
+                ),
+                described=_reference_described_in_prose,
+                scenario=bool(_looks_like_scenario_shape(question)),
             )
             if _cf_refs != references:
                 _cf_dropped = [r for r in references if r not in _cf_refs]

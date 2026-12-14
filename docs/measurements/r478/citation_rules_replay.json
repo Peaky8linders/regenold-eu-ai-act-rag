@@ -1,0 +1,612 @@
+{
+ "n_answers": 275,
+ "n_rows": 69,
+ "annex_key_stats": {
+  "Annex II -> Article 5": {
+   "with_article": 1,
+   "annex_only": 1
+  },
+  "Annex III -> Article 6": {
+   "with_article": 3,
+   "annex_only": 12
+  },
+  "Annex IV -> Article 11": {
+   "with_article": 0,
+   "annex_only": 1
+  },
+  "Annex VIII -> Article 49": {
+   "with_article": 0,
+   "annex_only": 1
+  },
+  "Annex IX -> Article 60": {
+   "with_article": 0,
+   "annex_only": 1
+  },
+  "Annex XII -> Article 53": {
+   "with_article": 1,
+   "annex_only": 0
+  }
+ },
+ "variants": {
+  "D_unnamed": {
+   "answers_changed": 18,
+   "rows_changed": [
+    14,
+    29,
+    34,
+    65,
+    66,
+    103
+   ],
+   "axes": {
+    "loose_found": {
+     "before": 97.06,
+     "after": 97.06,
+     "better": 0,
+     "worse": 0,
+     "p": 1.0
+    },
+    "strict_found": {
+     "before": 90.91,
+     "after": 90.91,
+     "better": 0,
+     "worse": 0,
+     "p": 1.0
+    },
+    "ref_conciseness": {
+     "before": 80.06,
+     "after": 82.58,
+     "better": 18,
+     "worse": 0,
+     "p": 7.62939453125e-06
+    }
+   },
+   "losses": []
+  },
+  "B2_annex_referrer": {
+   "answers_changed": 36,
+   "rows_changed": [
+    2,
+    16,
+    36,
+    43,
+    49,
+    54,
+    65,
+    84,
+    88,
+    90,
+    91,
+    93
+   ],
+   "axes": {
+    "loose_found": {
+     "before": 97.06,
+     "after": 93.15,
+     "better": 0,
+     "worse": 19,
+     "p": 3.814697265625e-06
+    },
+    "strict_found": {
+     "before": 90.91,
+     "after": 87.55,
+     "better": 0,
+     "worse": 15,
+     "p": 6.103515625e-05
+    },
+    "ref_conciseness": {
+     "before": 80.06,
+     "after": 82.48,
+     "better": 19,
+     "worse": 0,
+     "p": 3.814697265625e-06
+    }
+   },
+   "losses": [
+    {
+     "row": 84,
+     "base": [
+      "Article 6.2",
+      "Article 5",
+      "Annex III.1.a"
+     ],
+     "new": [
+      "Article 5",
+      "Annex III.1.a"
+     ],
+     "key": [
+      "Article 5",
+      "Article 6.1",
+      "Annex I",
+      "Annex III"
+     ]
+    },
+    {
+     "row": 84,
+     "base": [
+      "Article 6.2",
+      "Article 5",
+      "Annex I.2",
+      "Annex II"
+     ],
+     "new": [
+      "Article 6.2",
+      "Annex I.2",
+      "Annex II"
+     ],
+     "key": [
+      "Article 5",
+      "Article 6.1",
+      "Annex I",
+      "Annex III"
+     ]
+    },
+    {
+     "row": 84,
+     "base": [
+      "Article 5",
+      "Article 6.1",
+      "Annex I",
+      "Annex III"
+     ],
+     "new": [
+      "Article 5",
+      "Annex I",
+      "Annex III"
+     ],
+     "key": [
+      "Article 5",
+      "Article 6.1",
+      "Annex I",
+      "Annex III"
+     ]
+    },
+    {
+     "row": 16,
+     "base": [
+      "Annex II",
+      "Article 5"
+     ],
+     "new": [
+      "Annex II"
+     ],
+     "key": [
+      "Article 5.1",
+      "Annex II"
+     ]
+    },
+    {
+     "row": 54,
+     "base": [
+      "Article 5.1.h",
+      "Annex II"
+     ],
+     "new": [
+      "Annex II"
+     ],
+     "key": [
+      "Article 5.1"
+     ]
+    },
+    {
+     "row": 93,
+     "base": [
+      "Article 53.1.b",
+      "Annex XII.1.d",
+      "Annex XII.1.c"
+     ],
+     "new": [
+      "Annex XII.1.d",
+      "Annex XII.1.c"
+     ],
+     "key": [
+      "Article 53.1",
+      "Annex XII"
+     ]
+    },
+    {
+     "row": 16,
+     "base": [
+      "Annex II",
+      "Article 5"
+     ],
+     "new": [
+      "Annex II"
+     ],
+     "key": [
+      "Article 5.1",
+      "Annex II"
+     ]
+    },
+    {
+     "row": 54,
+     "base": [
+      "Article 5.1.h",
+      "Annex II"
+     ],
+     "new": [
+      "Annex II"
+     ],
+     "key": [
+      "Article 5.1"
+     ]
+    },
+    {
+     "row": 93,
+     "base": [
+      "Article 53.1.b",
+      "Annex XII.1.d",
+      "Annex XII.1.h"
+     ],
+     "new": [
+      "Annex XII.1.d",
+      "Annex XII.1.h"
+     ],
+     "key": [
+      "Article 53.1",
+      "Annex XII"
+     ]
+    },
+    {
+     "row": 84,
+     "base": [
+      "Article 6.1",
+      "Article 5.1.h",
+      "Annex III.1.a"
+     ],
+     "new": [
+      "Article 5.1.h",
+      "Annex III.1.a"
+     ],
+     "key": [
+      "Article 5",
+      "Article 6.1",
+      "Annex I",
+      "Annex III"
+     ]
+    },
+    {
+     "row": 84,
+     "base": [
+      "Article 6.2",
+      "Article 5",
+      "Article 50",
+      "Annex III.7",
+      "Annex I.2"
+     ],
+     "new": [
+      "Article 5",
+      "Article 50",
+      "Annex III.7",
+      "Annex I.2"
+     ],
+     "key": [
+      "Article 5",
+      "Article 6.1",
+      "Annex I",
+      "Annex III"
+     ]
+    },
+    {
+     "row": 90,
+     "base": [
+      "Article 6.1",
+      "Annex III.5.d",
+      "Annex I.12"
+     ],
+     "new": [
+      "Annex III.5.d",
+      "Annex I.12"
+     ],
+     "key": [
+      "Article 6",
+      "Annex I"
+     ]
+    },
+    {
+     "row": 93,
+     "base": [
+      "Article 53.1.b",
+      "Annex XII.2"
+     ],
+     "new": [
+      "Annex XII.2"
+     ],
+     "key": [
+      "Article 53.1",
+      "Annex XII"
+     ]
+    },
+    {
+     "row": 93,
+     "base": [
+      "Article 53.1.b",
+      "Annex XII.1"
+     ],
+     "new": [
+      "Annex XII.1"
+     ],
+     "key": [
+      "Article 53.1",
+      "Annex XII"
+     ]
+    },
+    {
+     "row": 93,
+     "base": [
+      "Article 53.1.b",
+      "Annex XII.1"
+     ],
+     "new": [
+      "Annex XII.1"
+     ],
+     "key": [
+      "Article 53.1",
+      "Annex XII"
+     ]
+    },
+    {
+     "row": 54,
+     "base": [
+      "Article 5.1.h",
+      "Annex II"
+     ],
+     "new": [
+      "Annex II"
+     ],
+     "key": [
+      "Article 5.1"
+     ]
+    },
+    {
+     "row": 2,
+     "base": [
+      "Annex III",
+      "Article 6.3"
+     ],
+     "new": [
+      "Annex III"
+     ],
+     "key": [
+      "Article 6.3"
+     ]
+    },
+    {
+     "row": 16,
+     "base": [
+      "Annex II",
+      "Article 5.1.h.iii"
+     ],
+     "new": [
+      "Annex II"
+     ],
+     "key": [
+      "Article 5.1",
+      "Annex II"
+     ]
+    },
+    {
+     "row": 54,
+     "base": [
+      "Article 5.1.h",
+      "Annex II"
+     ],
+     "new": [
+      "Annex II"
+     ],
+     "key": [
+      "Article 5.1"
+     ]
+    }
+   ]
+  },
+  "E_question_list": {
+   "answers_changed": 3,
+   "rows_changed": [
+    91
+   ],
+   "axes": {
+    "loose_found": {
+     "before": 97.06,
+     "after": 97.06,
+     "better": 0,
+     "worse": 0,
+     "p": 1.0
+    },
+    "strict_found": {
+     "before": 90.91,
+     "after": 90.91,
+     "better": 0,
+     "worse": 0,
+     "p": 1.0
+    },
+    "ref_conciseness": {
+     "before": 80.06,
+     "after": 80.39,
+     "better": 3,
+     "worse": 0,
+     "p": 0.25
+    }
+   },
+   "losses": []
+  },
+  "F_derogation_premise": {
+   "answers_changed": 4,
+   "rows_changed": [
+    2,
+    49,
+    88
+   ],
+   "axes": {
+    "loose_found": {
+     "before": 97.06,
+     "after": 96.15,
+     "better": 0,
+     "worse": 3,
+     "p": 0.25
+    },
+    "strict_found": {
+     "before": 90.91,
+     "after": 90.0,
+     "better": 0,
+     "worse": 3,
+     "p": 0.25
+    },
+    "ref_conciseness": {
+     "before": 80.06,
+     "after": 80.25,
+     "better": 1,
+     "worse": 0,
+     "p": 1.0
+    }
+   },
+   "losses": [
+    {
+     "row": 88,
+     "base": [
+      "Annex III.5.d",
+      "Article 6.3.a",
+      "Article 5.1.d"
+     ],
+     "new": [
+      "Article 6.3.a",
+      "Article 5.1.d"
+     ],
+     "key": [
+      "Article 5",
+      "Annex III"
+     ]
+    },
+    {
+     "row": 49,
+     "base": [
+      "Annex III.5.b",
+      "Article 6.3.d"
+     ],
+     "new": [
+      "Article 6.3.d"
+     ],
+     "key": [
+      "Annex III.5"
+     ]
+    },
+    {
+     "row": 49,
+     "base": [
+      "Annex III.5.b",
+      "Article 6.3.d"
+     ],
+     "new": [
+      "Article 6.3.d"
+     ],
+     "key": [
+      "Annex III.5"
+     ]
+    }
+   ]
+  },
+  "D+E": {
+   "answers_changed": 21,
+   "rows_changed": [
+    14,
+    29,
+    34,
+    65,
+    66,
+    91,
+    103
+   ],
+   "axes": {
+    "loose_found": {
+     "before": 97.06,
+     "after": 97.06,
+     "better": 0,
+     "worse": 0,
+     "p": 1.0
+    },
+    "strict_found": {
+     "before": 90.91,
+     "after": 90.91,
+     "better": 0,
+     "worse": 0,
+     "p": 1.0
+    },
+    "ref_conciseness": {
+     "before": 80.06,
+     "after": 82.91,
+     "better": 21,
+     "worse": 0,
+     "p": 9.5367431640625e-07
+    }
+   },
+   "losses": []
+  },
+  "guard_fix": {
+   "answers_changed": 5,
+   "rows_changed": [
+    61
+   ],
+   "axes": {
+    "loose_found": {
+     "before": 97.06,
+     "after": 97.06,
+     "better": 0,
+     "worse": 0,
+     "p": 1.0
+    },
+    "strict_found": {
+     "before": 90.91,
+     "after": 90.91,
+     "better": 0,
+     "worse": 0,
+     "p": 1.0
+    },
+    "ref_conciseness": {
+     "before": 80.06,
+     "after": 80.67,
+     "better": 5,
+     "worse": 0,
+     "p": 0.0625
+    }
+   },
+   "losses": []
+  },
+  "shipped_R478": {
+   "answers_changed": 26,
+   "rows_changed": [
+    14,
+    29,
+    34,
+    61,
+    65,
+    66,
+    91,
+    103
+   ],
+   "axes": {
+    "loose_found": {
+     "before": 97.06,
+     "after": 97.06,
+     "better": 0,
+     "worse": 0,
+     "p": 1.0
+    },
+    "strict_found": {
+     "before": 90.91,
+     "after": 90.91,
+     "better": 0,
+     "worse": 0,
+     "p": 1.0
+    },
+    "ref_conciseness": {
+     "before": 80.06,
+     "after": 83.51,
+     "better": 26,
+     "worse": 0,
+     "p": 2.9802322387695312e-08
+    }
+   },
+   "losses": []
+  }
+ }
+}

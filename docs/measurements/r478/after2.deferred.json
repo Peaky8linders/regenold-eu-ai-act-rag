@@ -1,0 +1,122 @@
+[
+  {
+    "question": "Is an AI system used to detect decision-making patterns or deviations for a use case listed in Annex III considered high-risk?",
+    "ground_truth_answer": "No, because such a system does not materially influence the outcome of decision making. The EU AI Act describes AI systems as not materially influencing the outcome of decision-making in particular where they: (1) perform a narrow procedural task, such as transforming unstructured data into structured data, classifying incoming documents, or detecting duplicates among many applications; (2) improve the result of a previously completed human activity (e.g., improving language style or tone); (3) detect decision-making patterns or deviations from prior decision-making patterns; or (4) perform a task that is only preparatory to an assessment relevant for the purposes of the high-risk AI systems listed in Annex III (e.g., smart solutions for file handling).",
+    "criteria": [
+      "Gives clear negative answer (e.g. 'not necessarily' is a fail)"
+    ],
+    "candidate_reasoning": "",
+    "candidate_answer": "No: under Article 6(3), point (c), an AI system in an Annex III use case is not considered high-risk if it is intended to detect decision-making patterns or deviations from earlier decision-making patterns. Article 6(3) adds one condition: the system must not be meant to replace or influence a completed human assessment without proper human review. Under Article 6(3), the system is always high-risk if it profiles natural persons.",
+    "candidate_references": [
+      "Article 6.3"
+    ],
+    "answer_conciseness_score": 0.6106194690265486,
+    "judgements_correctness": [
+      {
+        "criteria": [
+          {
+            "criterion": "Gives clear negative answer (e.g. 'not necessarily' is a fail)",
+            "consideration": "JUDGE DEFERRED",
+            "passed": false
+          }
+        ]
+      }
+    ],
+    "judgement_discrepancies_correctness": [],
+    "judgements_tone": [
+      {
+        "consideration": "JUDGE DEFERRED",
+        "appropriateness_passed": false,
+        "clarity_passed": false
+      }
+    ],
+    "judgement_discrepancies_tone": [],
+    "references": "Article 6.3",
+    "latency_seconds": 3.6302614999585785,
+    "response_speed_score": 96.36973850004142,
+    "loose_found_pct": 1.0,
+    "loose_extra_pct": 0.0,
+    "strict_found_pct": 1.0,
+    "strict_extra_pct": 0.0,
+    "row_index": 31,
+    "run_config": {
+      "judge_model": "deferred/none",
+      "no_judgements": 1,
+      "judge_temperature": 0.0,
+      "simulate_history": false,
+      "simulate_pushback": false,
+      "dataset_sha256": "c15167e6dcdcb8fac6eb6d934a02a6c851b8aa366a54fa467c63d29a0824345b",
+      "method": "regenold_adapter:answer"
+    }
+  },
+  {
+    "question": "A private contractor runs a region's gas supply service on behalf of the local government. It licenses an AI system from a vendor, fine-tunes it on local data, and then puts it into service under its own brand. To learn about correct applicable classifications of the system and the contractor, what material of the AI Act should I read? Does fundamental rights impact assessment (FRIA) applies?",
+    "ground_truth_answer": "Start with Article 6(2) as the entry point for Annex III high-risk classification; then read Annex III point 2 (covers critical infrastructure). This determines if system is high-risk.\n\nNext, move to Article 25 to determine whether fine-tuning, rebranding, or putting the system into service under the contractor’s own name shifts provider status.\nWhile Article 27 to determine whether a fundamental rights impact assessment would generally apply, it does not apply to \n\n including the rule for private entities providing public services and the specific Annex III categories covered.\n- Article 16 for the provider obligations\n- Article 26 for the deployer obligations",
+    "criteria": [
+      "Article 6 and Annex III p.2 to understand if AI system is high-risk",
+      "Article 25.1 to understand if contractor is provider",
+      "Articles 16 and 26: obligations of providers and deployers",
+      "FRIA does not apply to Annex III p.2 uses"
+    ],
+    "candidate_reasoning": "",
+    "candidate_answer": "No, a fundamental rights impact assessment (FRIA) does not apply. Annex III(2), read with Article 6(2), makes the system high-risk where it is a safety component in the management and operation of gas supply. Under Article 25(1)(a), the contractor becomes the provider because it puts the system into service under its own name or trademark. It then takes on all provider obligations. Article 27(1) excludes Annex III point 2 systems from the fundamental rights impact assessment, even for private entities providing public services.",
+    "candidate_references": [
+      "Article 27.1",
+      "Article 25.1.a",
+      "Annex III.2"
+    ],
+    "answer_conciseness_score": 0.8217821782178217,
+    "judgements_correctness": [
+      {
+        "criteria": [
+          {
+            "criterion": "Article 6 and Annex III p.2 to understand if AI system is high-risk",
+            "consideration": "JUDGE DEFERRED",
+            "passed": false
+          },
+          {
+            "criterion": "Article 25.1 to understand if contractor is provider",
+            "consideration": "JUDGE DEFERRED",
+            "passed": false
+          },
+          {
+            "criterion": "Articles 16 and 26: obligations of providers and deployers",
+            "consideration": "JUDGE DEFERRED",
+            "passed": false
+          },
+          {
+            "criterion": "FRIA does not apply to Annex III p.2 uses",
+            "consideration": "JUDGE DEFERRED",
+            "passed": false
+          }
+        ]
+      }
+    ],
+    "judgement_discrepancies_correctness": [],
+    "judgements_tone": [
+      {
+        "consideration": "JUDGE DEFERRED",
+        "appropriateness_passed": false,
+        "clarity_passed": false
+      }
+    ],
+    "judgement_discrepancies_tone": [],
+    "references": "Article 6.2; Annex III.2; Article 25.1; Article 16; Article 26; Article 27.1",
+    "latency_seconds": 16.5730876000016,
+    "response_speed_score": 83.4269123999984,
+    "loose_found_pct": 0.5,
+    "loose_extra_pct": 0.0,
+    "strict_found_pct": 0.5,
+    "strict_extra_pct": 0.0,
+    "row_index": 109,
+    "run_config": {
+      "judge_model": "deferred/none",
+      "no_judgements": 1,
+      "judge_temperature": 0.0,
+      "simulate_history": false,
+      "simulate_pushback": false,
+      "dataset_sha256": "c15167e6dcdcb8fac6eb6d934a02a6c851b8aa366a54fa467c63d29a0824345b",
+      "method": "regenold_adapter:answer"
+    }
+  }
+]
