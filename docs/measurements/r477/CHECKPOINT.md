@@ -200,3 +200,21 @@ refers to an annex the question names (rule B covers Article -> Article only). O
 - One judgement per row with a substitute judge (Claude Sonnet 5.5 for GPT-5.4); row 43 shows the
   judge can flip on identical content.
 - `score_arm` still reads the reconstructed key; the released runner is the instrument.
+
+## 9. The report for regenold
+
+`docs/reports/Benchmark-Reproduction-Notes-2026-12-14.html`, built by `build_report.py` (bench venv:
+`build_report.py --benchmark <clone> --paper-html <arxiv html> --after final.judged.json`). It reruns the
+8 December builder, which re-asserts observations 1 to 12, patches four of them (2, 7, 10, 11) with
+asserted replacements and lists the corrections, adds observations 13 to 19 (from the fact-gathering
+workflow, each refutation-tested by a skeptic agent), a table of our own misreadings, and the results
+above with their limits. Every figure from the release, the paper and our runs is recomputed and every
+quotation is checked against its source; the build stops otherwise and refuses internal names.
+
+Verification: five independent agents (new observations, misreadings, results, legal statements, the
+whole document) found about 80 issues (`report_verification.json`), including a wrong suggested key for
+row 107, a doubled word in a quotation, an unsupported "12 prepared" split (row 37 quotes the Act's
+definition directly), misdescribed judge settings and an in-sample caveat that understated the tuning.
+All were applied; an independent re-check then found a depth count printed as 0 (the released pattern
+only captures the first sublevel; the true counts are 22, 18 scored), a wrong correction about a third
+expected reference, an Article 82 quotation missing "without undue delay", and wording, all applied.
