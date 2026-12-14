@@ -34,8 +34,9 @@ writes ``provenance.stage2_served_by`` only when a leg served the wire:
 * ``prior_turn`` - the truncation guard kept the previous turn's answer;
 * ``reserve`` - R444: the route re-served, for the evaluator's verbatim
   pushback, the answer the PRIMARY leg served on turn 1. No leg was dialled on
-  the graded turn, but the text is a primary Stage-2 answer: it is evidence the
-  lever ran (on turn 1) and it is NOT a degraded transport.
+  the graded turn, but the text is a primary Stage-2 answer. It is not in the
+  report vocabulary, so rule #8 reads it as any other named leg (a serve,
+  printed as primary), and it is the one named leg R423 does NOT exclude.
 
 A leg NAME this module does not know is still a leg having served the wire:
 rule #8 reads it as a serve (a new label must not silently widen the exemption)
@@ -71,7 +72,7 @@ FIELD_LEG = "stage2_served_by"
 FIELD_POLISH = "stage2_polish"
 
 #: Legs whose served answer carried the lever's payload (rule #8 evidence).
-SERVING_LEGS = (PRIMARY, FALLBACK, RESERVE)
+SERVING_LEGS = (PRIMARY, FALLBACK)
 
 #: Named legs that mean the Stage-2 output was DISCARDED, so the row cannot
 #: testify about the lever.
@@ -93,7 +94,6 @@ SCOPE_REASONS = {
     "fallback": "served by the fallback leg — same request payload",
     "deterministic": "degraded: the Stage-1 draft shipped, Stage-2 output discarded",
     "prior_turn": "degraded: the truncation guard kept the previous turn's answer",
-    "reserve": "re-served the turn-1 answer the primary leg served (R444)",
     "unpolished": "no Stage-2 call on this row (curated/intercepted answer)",
     "unknown": "provenance names no leg and no polish flag: NOT evidence the lever ran",
     "no_provenance": "no per-row provenance for this row: it cannot testify (reported UNDECIDED)",
