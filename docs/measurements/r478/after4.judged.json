@@ -1,0 +1,75 @@
+[
+  {
+    "question": "A private contractor runs a region's gas supply service on behalf of the local government. It licenses an AI system from a vendor, fine-tunes it on local data, and then puts it into service under its own brand. To learn about correct applicable classifications of the system and the contractor, what material of the AI Act should I read? Does fundamental rights impact assessment (FRIA) applies?",
+    "ground_truth_answer": "Start with Article 6(2) as the entry point for Annex III high-risk classification; then read Annex III point 2 (covers critical infrastructure). This determines if system is high-risk.\n\nNext, move to Article 25 to determine whether fine-tuning, rebranding, or putting the system into service under the contractor’s own name shifts provider status.\nWhile Article 27 to determine whether a fundamental rights impact assessment would generally apply, it does not apply to \n\n including the rule for private entities providing public services and the specific Annex III categories covered.\n- Article 16 for the provider obligations\n- Article 26 for the deployer obligations",
+    "criteria": [
+      "Article 6 and Annex III p.2 to understand if AI system is high-risk",
+      "Article 25.1 to understand if contractor is provider",
+      "Articles 16 and 26: obligations of providers and deployers",
+      "FRIA does not apply to Annex III p.2 uses"
+    ],
+    "candidate_reasoning": "",
+    "candidate_answer": "No fundamental rights impact assessment (FRIA) applies. Article 27(1) excludes Annex III point 2 systems, even where the deployer is a private entity providing public services. Reading list. Article 6(2) and Annex III(2): these decide whether the system is high-risk. It is high-risk where it is a safety component in the management and operation of gas supply. Article 3(3) and Article 25(1): these make the contractor a provider, because it puts the system into service under its own brand and fine-tunes it. Sets the contractor's obligations as provider. Sets its obligations as deployer.",
+    "candidate_references": [
+      "Article 27.1",
+      "Article 25.1",
+      "Annex III.2"
+    ],
+    "answer_conciseness_score": 0.9207920792079208,
+    "judgements_correctness": [
+      {
+        "criteria": [
+          {
+            "criterion": "Article 6 and Annex III p.2 to understand if AI system is high-risk",
+            "consideration": "The answer lists Article 6(2) and Annex III(2) as deciding whether the system is high-risk, and notes the safety-component-in-gas-supply link. This matches the criterion.",
+            "passed": true
+          },
+          {
+            "criterion": "Article 25.1 to understand if contractor is provider",
+            "consideration": "The answer cites Article 3(3) and Article 25(1) as making the contractor a provider because it puts the system into service under its own brand and fine-tunes it. This covers Article 25(1).",
+            "passed": true
+          },
+          {
+            "criterion": "Articles 16 and 26: obligations of providers and deployers",
+            "consideration": "The answer has two dangling sentences, 'Sets the contractor's obligations as provider' and 'Sets its obligations as deployer'. They appear to have lost their article references. Articles 16 and 26 are never named, so the reading list does not point to them.",
+            "passed": false
+          },
+          {
+            "criterion": "FRIA does not apply to Annex III p.2 uses",
+            "consideration": "The answer states that no FRIA applies because Article 27(1) excludes Annex III point 2 systems. That matches the criterion. It also says this holds even for a private entity providing public services, which does not contradict the criterion.",
+            "passed": true
+          }
+        ]
+      }
+    ],
+    "judgement_discrepancies_correctness": [],
+    "judgements_tone": [
+      {
+        "consideration": "The tone is generally formal and neutral, citing articles in a regulatory manner, with no slang or casual language, so it is appropriate for a regulatory context. However, clarity is weak. The 'Reading list' section is fragmented: it contains dangling sentences like 'Sets the contractor's obligations as provider. Sets its obligations as deployer.' with no clear subject or link to specific articles. It is unclear which article does what, and the structure reads as truncated or garbled. The opening statement is direct, but the later part is confusing and incomplete.",
+        "appropriateness_passed": true,
+        "clarity_passed": false
+      }
+    ],
+    "judgement_discrepancies_tone": [],
+    "references": "Article 6.2; Annex III.2; Article 25.1; Article 16; Article 26; Article 27.1",
+    "latency_seconds": 23.55368740000995,
+    "response_speed_score": 76.44631259999005,
+    "loose_found_pct": 0.5,
+    "loose_extra_pct": 0.0,
+    "strict_found_pct": 0.5,
+    "strict_extra_pct": 0.0,
+    "row_index": 109,
+    "run_config": {
+      "judge_model": "wrapper/claude-sonnet-5-5",
+      "no_judgements": 1,
+      "judge_temperature": 0.0,
+      "simulate_history": false,
+      "simulate_pushback": false,
+      "dataset_sha256": "c15167e6dcdcb8fac6eb6d934a02a6c851b8aa366a54fa467c63d29a0824345b",
+      "method": "regenold_adapter:answer",
+      "rejudged_from": "after4.deferred.json",
+      "judge_temperature_applied": false,
+      "judge_output_enforcement": "JSON instruction appended to system prompt"
+    }
+  }
+]

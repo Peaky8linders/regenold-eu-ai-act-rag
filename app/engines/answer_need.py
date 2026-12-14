@@ -982,7 +982,26 @@ _CLARITY_RULE = (
 #: but shortened point 3 to "a brief description of the AI system and its intended purpose",
 #: dropping "and other information necessary for the identification of the system", in all
 #: three arms; the judge failed it once. Rides ``REGENOLD_CONCISE_CLARITY``.
-_LIST_MEMBER_RULE = " Keep each member whole, in the Act's words: do not drop part of a member."
+#: R478 — the rule alone did not hold: the same bullet asked for "short noun phrases", and
+#: the final R477 answer still dropped the clause (judged a pass). On a list ask the bullet
+#: now asks for each member with all its parts, and names the closing clauses that get cut.
+_LIST_MEMBER_RULE = (
+    " Keep each member whole, in the Act's words: do not drop part of a member, such as a "
+    "closing \"and other ...\", \"where applicable\" or \"including ...\" clause."
+)
+_LIST_BULLET_PLAIN = (
+    "* State each asked item once as a short clause. For a requested "
+    "statutory list, include every required member exactly once in one "
+    "compact sentence of short noun phrases separated by commas; never "
+    "substitute examples or a summary for the complete list."
+)
+_LIST_BULLET_WHOLE = (
+    "* State each asked item once as a short clause. For a requested "
+    "statutory list, include every required member exactly once in one "
+    "compact sentence, members separated by commas or semicolons, each with "
+    "all of its parts; never substitute examples or a summary for the "
+    "complete list."
+)
 
 
 def concise_clarity_enabled() -> bool:
@@ -1020,11 +1039,11 @@ def concise_block(
         "This ceiling overrides any larger word target above. Stop as soon as "
         "the question is answered.",
         f"* The first sentence is {lead}.",
-        "* State each asked item once as a short clause. For a requested "
-        "statutory list, include every required member exactly once in one "
-        "compact sentence of short noun phrases separated by commas; never "
-        "substitute examples or a summary for the complete list."
-        + (_LIST_MEMBER_RULE if concise_clarity_enabled() and need.asks_list else ""),
+        (
+            _LIST_BULLET_WHOLE + _LIST_MEMBER_RULE
+            if concise_clarity_enabled() and need.asks_list
+            else _LIST_BULLET_PLAIN
+        ),
         "* Keep every route, branch, condition or exception that decides the "
         "answer, including a provision the facts make relevant and then rule "
         "out, in one short clause each. " + _BOTH_ROUTES_RULE,

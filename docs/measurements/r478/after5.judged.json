@@ -1,0 +1,75 @@
+[
+  {
+    "question": "A private contractor runs a region's gas supply service on behalf of the local government. It licenses an AI system from a vendor, fine-tunes it on local data, and then puts it into service under its own brand. To learn about correct applicable classifications of the system and the contractor, what material of the AI Act should I read? Does fundamental rights impact assessment (FRIA) applies?",
+    "ground_truth_answer": "Start with Article 6(2) as the entry point for Annex III high-risk classification; then read Annex III point 2 (covers critical infrastructure). This determines if system is high-risk.\n\nNext, move to Article 25 to determine whether fine-tuning, rebranding, or putting the system into service under the contractor’s own name shifts provider status.\nWhile Article 27 to determine whether a fundamental rights impact assessment would generally apply, it does not apply to \n\n including the rule for private entities providing public services and the specific Annex III categories covered.\n- Article 16 for the provider obligations\n- Article 26 for the deployer obligations",
+    "criteria": [
+      "Article 6 and Annex III p.2 to understand if AI system is high-risk",
+      "Article 25.1 to understand if contractor is provider",
+      "Articles 16 and 26: obligations of providers and deployers",
+      "FRIA does not apply to Annex III p.2 uses"
+    ],
+    "candidate_reasoning": "",
+    "candidate_answer": "No, a fundamental rights impact assessment (FRIA) is not required. Article 27(1) excludes systems in the Annex III point 2 area, even where the deployer is a private entity providing public services. Classification: read Article 6(2) with Annex III(2). The system is high-risk only where it is a safety component in the management and operation of gas supply. The contractor's role: read Article 25(1). The contractor becomes the provider by putting the system into service under its own name or trademark, or by substantially modifying it. Obligations: read Article 16 for the duties of the provider and Article 26 for the duties of the deployer.",
+    "candidate_references": [
+      "Article 27.1",
+      "Article 25.1",
+      "Annex III.2"
+    ],
+    "answer_conciseness_score": 1.0396039603960396,
+    "judgements_correctness": [
+      {
+        "criteria": [
+          {
+            "criterion": "Article 6 and Annex III p.2 to understand if AI system is high-risk",
+            "consideration": "The answer directs the reader to Article 6(2) with Annex III(2) and explains the safety-component condition for critical infrastructure (gas supply). This matches the criterion.",
+            "passed": true
+          },
+          {
+            "criterion": "Article 25.1 to understand if contractor is provider",
+            "consideration": "The answer cites Article 25(1) and explains that the contractor becomes the provider by putting the system into service under its own name or trademark, or by substantially modifying it. This matches the criterion.",
+            "passed": true
+          },
+          {
+            "criterion": "Articles 16 and 26: obligations of providers and deployers",
+            "consideration": "The answer cites Article 16 for provider duties and Article 26 for deployer duties. This matches the criterion.",
+            "passed": true
+          },
+          {
+            "criterion": "FRIA does not apply to Annex III p.2 uses",
+            "consideration": "The answer concludes that FRIA is not required because Article 27(1) excludes Annex III point 2 systems. This matches the criterion's conclusion. The answer also says the contractor is a private entity providing public services, but that doesn't change the conclusion.",
+            "passed": true
+          }
+        ]
+      }
+    ],
+    "judgement_discrepancies_correctness": [],
+    "judgements_tone": [
+      {
+        "consideration": "The answer uses a formal, neutral, professional register suited to a regulatory context. It cites specific articles and avoids slang, casual phrasing, or emotive language, so the tone is appropriate. On clarity, the answer opens with a direct 'No' and gives a reason. The structure is somewhat terse and telegraphic, using imperative fragments such as 'Classification: read Article 6(2) with Annex III(2)' and 'Obligations: read Article 16...'. This reads like a list of pointers rather than a connected explanation. Even so, it is not evasive or ambiguous. Each statement is definite, the conclusion is stated plainly, and the reader can tell what is being claimed and where to look. The wording is a little clipped, but it is clear enough to pass.",
+        "appropriateness_passed": true,
+        "clarity_passed": true
+      }
+    ],
+    "judgement_discrepancies_tone": [],
+    "references": "Article 6.2; Annex III.2; Article 25.1; Article 16; Article 26; Article 27.1",
+    "latency_seconds": 19.73678940004902,
+    "response_speed_score": 80.26321059995098,
+    "loose_found_pct": 0.5,
+    "loose_extra_pct": 0.0,
+    "strict_found_pct": 0.5,
+    "strict_extra_pct": 0.0,
+    "row_index": 109,
+    "run_config": {
+      "judge_model": "wrapper/claude-sonnet-5-5",
+      "no_judgements": 1,
+      "judge_temperature": 0.0,
+      "simulate_history": false,
+      "simulate_pushback": false,
+      "dataset_sha256": "c15167e6dcdcb8fac6eb6d934a02a6c851b8aa366a54fa467c63d29a0824345b",
+      "method": "regenold_adapter:answer",
+      "rejudged_from": "after5.deferred.json",
+      "judge_temperature_applied": false,
+      "judge_output_enforcement": "JSON instruction appended to system prompt"
+    }
+  }
+]

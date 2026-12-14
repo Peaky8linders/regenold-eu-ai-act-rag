@@ -1,0 +1,265 @@
+{
+  "rows": 40,
+  "judge": [
+    "wrapper/claude-sonnet-5-5"
+  ],
+  "identical_answers": [
+    2,
+    5,
+    6,
+    12,
+    16,
+    19,
+    24,
+    28,
+    29,
+    32,
+    33,
+    46,
+    48,
+    50,
+    55,
+    56,
+    59,
+    69,
+    74,
+    75,
+    80,
+    89,
+    90,
+    94,
+    100,
+    104,
+    108
+  ],
+  "void": [],
+  "outcomes": {
+    "answer_conciseness": {
+      "n": 40,
+      "mean_a": 84.35119368874425,
+      "mean_b": 84.71416836810911,
+      "mean_difference": 0.362974679364865,
+      "b_better": 3,
+      "b_worse": 2,
+      "equal": 35,
+      "sign_test_p": 1.0,
+      "rows_b_worse": [
+        106,
+        109
+      ]
+    },
+    "criteria_passed": {
+      "n": 40,
+      "mean_a": 92.83333333333334,
+      "mean_b": 100.0,
+      "mean_difference": 7.166666666666667,
+      "b_better": 6,
+      "b_worse": 0,
+      "equal": 34,
+      "sign_test_p": 0.03125,
+      "rows_b_worse": []
+    },
+    "all_criteria_passed": {
+      "n": 40,
+      "mean_a": 85.0,
+      "mean_b": 100.0,
+      "mean_difference": 15.0,
+      "b_better": 6,
+      "b_worse": 0,
+      "equal": 34,
+      "sign_test_p": 0.03125,
+      "rows_b_worse": []
+    },
+    "reference_head_found": {
+      "n": 38,
+      "mean_a": 98.24561403508773,
+      "mean_b": 98.6842105263158,
+      "mean_difference": 0.4385964912280703,
+      "b_better": 1,
+      "b_worse": 0,
+      "equal": 37,
+      "sign_test_p": 1.0,
+      "rows_b_worse": []
+    },
+    "reference_sublevel_found": {
+      "n": 38,
+      "mean_a": 98.24561403508773,
+      "mean_b": 98.6842105263158,
+      "mean_difference": 0.4385964912280703,
+      "b_better": 1,
+      "b_worse": 0,
+      "equal": 37,
+      "sign_test_p": 1.0,
+      "rows_b_worse": []
+    },
+    "reference_conciseness": {
+      "n": 38,
+      "mean_a": 82.01754385964912,
+      "mean_b": 83.33333333333333,
+      "mean_difference": 1.3157894736842104,
+      "b_better": 3,
+      "b_worse": 1,
+      "equal": 34,
+      "sign_test_p": 0.625,
+      "rows_b_worse": [
+        49
+      ]
+    },
+    "speed": {
+      "n": 40,
+      "mean_a": 86.58500873249868,
+      "mean_b": 85.51816396250214,
+      "mean_difference": -1.0668447699965327,
+      "b_better": 2,
+      "b_worse": 11,
+      "equal": 27,
+      "sign_test_p": 0.0224609375,
+      "rows_b_worse": [
+        31,
+        36,
+        44,
+        49,
+        54,
+        58,
+        63,
+        64,
+        68,
+        81,
+        109
+      ]
+    },
+    "answer_words": {
+      "n": 40,
+      "mean_a": 62.6,
+      "mean_b": 65.85,
+      "mean_difference": 3.25,
+      "b_better": 6,
+      "b_worse": 5,
+      "equal": 29,
+      "sign_test_p": 1.0,
+      "rows_b_worse": [
+        36,
+        58,
+        64,
+        106,
+        109
+      ]
+    },
+    "references_cited": {
+      "n": 40,
+      "mean_a": 1.625,
+      "mean_b": 1.575,
+      "mean_difference": -0.05,
+      "b_better": 4,
+      "b_worse": 2,
+      "equal": 34,
+      "sign_test_p": 0.6875,
+      "rows_b_worse": [
+        49,
+        109
+      ]
+    }
+  },
+  "summary_a": {
+    "rows": 40,
+    "judge_runs": 1,
+    "metrics": {
+      "Answer correctness (loose)": {
+        "mean": 93.45794392523365,
+        "min": 93.45794392523365,
+        "max": 93.45794392523365
+      },
+      "Answer correctness (strict)": {
+        "mean": 85.0,
+        "min": 85.0,
+        "max": 85.0
+      },
+      "Answer conciseness": {
+        "mean": 84.35119368874425,
+        "min": 84.35119368874425,
+        "max": 84.35119368874425
+      },
+      "Reference correctness (loose)": {
+        "mean": 98.24561403508773,
+        "min": 98.24561403508773,
+        "max": 98.24561403508773
+      },
+      "Reference correctness (strict)": {
+        "mean": 98.24561403508773,
+        "min": 98.24561403508773,
+        "max": 98.24561403508773
+      },
+      "Reference conciseness": {
+        "mean": 82.01754385964912,
+        "min": 82.01754385964912,
+        "max": 82.01754385964912
+      },
+      "Regulatory tone": {
+        "mean": 97.5,
+        "min": 97.5,
+        "max": 97.5
+      },
+      "Response speed": {
+        "mean": 86.58500873249868,
+        "min": 86.58500873249868,
+        "max": 86.58500873249868
+      }
+    },
+    "overall": {
+      "mean": 90.44578875405894,
+      "min": 90.44578875405894,
+      "max": 90.44578875405894
+    }
+  },
+  "summary_b": {
+    "rows": 40,
+    "judge_runs": 1,
+    "metrics": {
+      "Answer correctness (loose)": {
+        "mean": 100.0,
+        "min": 100.0,
+        "max": 100.0
+      },
+      "Answer correctness (strict)": {
+        "mean": 100.0,
+        "min": 100.0,
+        "max": 100.0
+      },
+      "Answer conciseness": {
+        "mean": 84.71416836810911,
+        "min": 84.71416836810911,
+        "max": 84.71416836810911
+      },
+      "Reference correctness (loose)": {
+        "mean": 98.6842105263158,
+        "min": 98.6842105263158,
+        "max": 98.6842105263158
+      },
+      "Reference correctness (strict)": {
+        "mean": 98.6842105263158,
+        "min": 98.6842105263158,
+        "max": 98.6842105263158
+      },
+      "Reference conciseness": {
+        "mean": 83.33333333333333,
+        "min": 83.33333333333333,
+        "max": 83.33333333333333
+      },
+      "Regulatory tone": {
+        "mean": 97.5,
+        "min": 97.5,
+        "max": 97.5
+      },
+      "Response speed": {
+        "mean": 85.51816396250214,
+        "min": 85.51816396250214,
+        "max": 85.51816396250214
+      }
+    },
+    "overall": {
+      "mean": 93.28066670906114,
+      "min": 93.28066670906114,
+      "max": 93.28066670906114
+    }
+  }
+}

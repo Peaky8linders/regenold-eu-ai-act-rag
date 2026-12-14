@@ -28,13 +28,29 @@ C. **Sibling of a named paragraph.** When the question names a paragraph ("as li
    Article 79(6)") and that paragraph is on the wire, other paragraphs of the same Article
    that the question does not name are dropped.
 
+R478 adds two rules (``docs/measurements/r478/CHECKPOINT.md``):
+
+D. **A reference the answer never names.** The reconcile pass keeps one reference the prose
+   never names when it would otherwise empty the list, and a later pass then adds the
+   provision the prose does name (row 66: ``Article 53.2``, a keyword anchor for "GPAI",
+   beside the ``Article 51.1.b`` the answer is about). Once a reference the prose names is
+   kept, a reference neither the prose nor the question names is dropped. References the
+   reconcile pass protects are kept, and scenario questions are skipped, as reconcile skips
+   them. Switch ``REGENOLD_CITATION_FOCUS_UNNAMED``.
+E. **The question lists what it asks about.** When the question names two or more
+   provisions and every one is cited, other provisions are dropped (row 91 asked about
+   Annexes I, II and III; the wire added ``Article 5.1.h``). On all 110 released questions,
+   each of the keyed rows that list two or more provisions expects only listed ones.
+   Switch ``REGENOLD_CITATION_FOCUS_QUESTION_LIST``.
+
 Never empties the list, never adds, never reorders. Fail-soft: any error returns the
-input. Deny-list switch ``REGENOLD_CITATION_FOCUS`` (default ON).
+input. Deny-list switch ``REGENOLD_CITATION_FOCUS`` (default ON) covers every rule.
 """
 from __future__ import annotations
 
 import os
 import re
+from collections.abc import Callable
 
 _ON_DEFAULT = "1"
 
@@ -56,6 +72,9 @@ _GENERIC = frozenset(
     "other those these under within model models general purpose obligations listed".split()
 )
 
+
+#: Rule E: a provision a question names ("Annex II", "Article 31"), head level.
+_QUESTION_HEAD_RE = re.compile(r"\b(Article|Annex)\s+([0-9]+|[IVXLC]+)\b(?![IVXLC])")
 
 _ANNEX_I_ROUTE_RE = re.compile(
     r"\bAnnex\s+I\b(?!\s*[IVX])|\bArticle\s+6\s*\(\s*1\s*\)|\bArticle\s+6\.1\b|safety\s+component",
@@ -80,6 +99,20 @@ def _mentions_role(question: str, role: str) -> bool:
 def citation_focus_enabled() -> bool:
     """``REGENOLD_CITATION_FOCUS`` (default ON, deny-list)."""
     return os.getenv("REGENOLD_CITATION_FOCUS", _ON_DEFAULT).strip().lower() not in {
+        "0", "off", "false", "no",
+    }
+
+
+def unnamed_drop_enabled() -> bool:
+    """R478 rule D, ``REGENOLD_CITATION_FOCUS_UNNAMED`` (default ON, deny-list)."""
+    return os.getenv("REGENOLD_CITATION_FOCUS_UNNAMED", _ON_DEFAULT).strip().lower() not in {
+        "0", "off", "false", "no",
+    }
+
+
+def question_list_enabled() -> bool:
+    """R478 rule E, ``REGENOLD_CITATION_FOCUS_QUESTION_LIST`` (default ON, deny-list)."""
+    return os.getenv("REGENOLD_CITATION_FOCUS_QUESTION_LIST", _ON_DEFAULT).strip().lower() not in {
         "0", "off", "false", "no",
     }
 
@@ -119,18 +152,76 @@ def _question_articles(question: str) -> tuple[set[str], set[str], set[tuple[str
     return named, definitional - named, paragraphs
 
 
-def _rules_out(question: str, words: set[str]) -> bool:
-    """True when the question puts a negator within three words before one of ``words``."""
+def _negated(text: str, words: set[str], window: int = 3) -> set[str]:
+    """The ``words`` that ``text`` puts a negator within ``window`` words before."""
     # Hyphenated words are one token: "non-compliance" is a noun, not a negated word.
-    tokens = re.findall(r"[a-z]+(?:-[a-z]+)*", (question or "").lower())
-    for i, token in enumerate(tokens):
-        if token in words and any(_NEGATOR_RE.fullmatch(t) for t in tokens[max(0, i - 3):i]):
-            return True
-    return False
+    tokens = re.findall(r"[a-z]+(?:-[a-z]+)*", (text or "").lower())
+    return {
+        token for i, token in enumerate(tokens)
+        if token in words and any(_NEGATOR_RE.fullmatch(t) for t in tokens[max(0, i - window):i])
+    }
 
 
-def focus_citations(references: list[str], question: str, answer: str = "") -> list[str]:
-    """Apply rules A, B and C to a generated answer's reference list."""
+def _rules_out(question: str, words: set[str], own_text: str = "") -> bool:
+    """True when the question negates one of ``words`` that the referring text does not.
+
+    R478 — a negation the referring provision's own text makes the same way is its own
+    condition, not a ruling-out: released row 61 asked about a system "not in conformity",
+    which is the condition Article 24(2) states ("is not in conformity with the
+    requirements"), and the guard kept the Article 79 that 24(2) refers to. The Act's own
+    phrasing is read with a five-word window: Article 24(4) says "not to be in conformity".
+    """
+    return bool(_negated(question, words) - _negated(own_text, words, window=5))
+
+
+def _head(ref: str) -> str:
+    p = _parts(ref)
+    return f"{p[0]} {p[1]}" if p else ref
+
+
+def _unnamed_drop(
+    references: list[str],
+    question: str,
+    answer: str,
+    protected: frozenset[str],
+    described: Callable[[str, str], bool],
+) -> list[str]:
+    """Rule D: keep references the prose or the question names, once one the prose names is kept."""
+    if not any(described(r, answer) for r in references):
+        return references
+    return [
+        r for r in references
+        if r in protected or described(r, answer) or described(r, question)
+    ]
+
+
+def _question_list(references: list[str], question: str) -> list[str]:
+    """Rule E: the question lists two or more provisions and all are cited: drop the others."""
+    asked = {f"{kind} {number}" for kind, number in _QUESTION_HEAD_RE.findall(question or "")}
+    if len(asked) < 2:
+        return references
+    heads = {r: _head(r) for r in references}
+    if not asked <= set(heads.values()):
+        return references
+    return [r for r in references if heads[r] in asked]
+
+
+def focus_citations(
+    references: list[str],
+    question: str,
+    answer: str = "",
+    *,
+    protected: frozenset[str] = frozenset(),
+    described: Callable[[str, str], bool] | None = None,
+    scenario: bool | None = None,
+) -> list[str]:
+    """Apply rules A to E to a generated answer's reference list.
+
+    ``protected`` are references rule D must keep (the route passes the reconcile pass's
+    protected set). ``described`` and ``scenario`` default to the route's own readings
+    (``_reference_described_in_prose``, ``_looks_like_scenario_shape``) so rule D drops
+    exactly what the reconcile pass would.
+    """
     if len(references) < 2 or not citation_focus_enabled():
         return references
     try:
@@ -174,7 +265,7 @@ def focus_citations(references: list[str], question: str, answer: str = "") -> l
                 # The question rules out the referring paragraph's own subject
                 # ("even if not with systemic risk" beside Article 55(1)).
                 own = {w for w in _WORD_RE.findall(text.lower()) if w not in _GENERIC}
-                if _rules_out(question, own):
+                if _rules_out(question, own, text):
                     continue
                 # The referred provision binds another operator the question asks about
                 # (a distributor's duty refers to the importer's: both are operative).
@@ -194,7 +285,25 @@ def focus_citations(references: list[str], question: str, answer: str = "") -> l
                     if p[2].split(".")[0] != para and (number, p[2].split(".")[0]) not in named_paragraphs:
                         drop.add(ref)
 
-        kept = [r for r in references if r not in drop]
-        return kept or references
+        kept = [r for r in references if r not in drop] or references
+
+        # D. a reference the answer never names, beside one it names.
+        if len(kept) >= 2 and unnamed_drop_enabled():
+            if described is None or scenario is None:
+                from app.routes import (
+                    regenold as _route,  # loaded by the caller; no cycle at import
+                )
+
+                described = described or _route._reference_described_in_prose
+                if scenario is None:
+                    scenario = bool(_route._looks_like_scenario_shape(question))
+            if not scenario:
+                kept = _unnamed_drop(kept, question, answer, protected, described) or kept
+
+        # E. the question lists the provisions it asks about.
+        if len(kept) >= 2 and question_list_enabled():
+            kept = _question_list(kept, question) or kept
+
+        return kept
     except Exception:  # noqa: BLE001 — never 500 the route on a precision pass
         return references

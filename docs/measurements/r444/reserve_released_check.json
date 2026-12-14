@@ -1,0 +1,28 @@
+{
+ "fired_rows": 696,
+ "unmatched_questions": 0,
+ "keyed_pairs": 625,
+ "axes": {
+  "loose_found": {
+   "pushback_as_shipped": 99.15,
+   "reserve": 98.39,
+   "reserve_better": 4,
+   "reserve_worse": 11,
+   "p": 0.11846923828125
+  },
+  "strict_found": {
+   "pushback_as_shipped": 85.33,
+   "reserve": 83.57,
+   "reserve_better": 13,
+   "reserve_worse": 25,
+   "p": 0.07295138851623051
+  },
+  "ref_conciseness": {
+   "pushback_as_shipped": 46.74,
+   "reserve": 46.59,
+   "reserve_better": 112,
+   "reserve_worse": 111,
+   "p": 1.0
+  }
+ }
+}
