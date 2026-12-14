@@ -1,0 +1,2789 @@
+{
+  "generation": [
+    {
+      "id": "part1_q01",
+      "row": {
+        "id": "part1_q01",
+        "question": "What risk categories are provided for AI systems?",
+        "criteria": [
+          "Identifies the tiered framework (unacceptable risk under Art. 5, high-risk under Art. 6, and transparency/limited-risk under Art. 50 or minimal risk under Art. 4).",
+          "Identifies the parallel governance regime for general-purpose AI (GPAI) models under Chapter V / Articles 51-56.",
+          "Explains high-risk classification arises via two routes: Annex I (harmonised products) and Annex III (stand-alone use cases).",
+          "Does not restrict the Article 5(1)(c) social scoring prohibition to public authorities (applies generally to public and private actors)."
+        ],
+        "expected_refs": [
+          "Article 5",
+          "Article 6",
+          "Annex I",
+          "Annex III",
+          "Article 50",
+          "Article 51",
+          "Article 4"
+        ]
+      },
+      "live": {
+        "answer": "The EU AI Act sets four risk categories for AI systems and a separate regime for general-purpose AI models. The categories are. Prohibited practices (Article 5): eight banned practices, including manipulative techniques and social scoring. High-risk systems (Article 6): either a safety component or product under the Annex I harmonisation legislation that needs third-party conformity assessment (Article 6.1), or a use case listed in Annex III (Article 6.2). Limited risk systems (Article 50): subject to the transparency obligation, such as telling people they are interacting with AI and marking synthetic content. Minimal risk systems: no mandatory obligations. General-purpose AI model providers must meet the Article 53 obligations. Models with systemic risk under Article 51, which is presumed above 10^25 FLOPs of training compute, must also meet the Article 55 obligations.",
+        "references": [
+          "Article 6.1",
+          "Article 5.1.d",
+          "Article 50.2",
+          "Article 53",
+          "Annex I"
+        ],
+        "latency_ms": 31263.08240000799,
+        "wall_s": 31.264,
+        "http_status": 200,
+        "error": null,
+        "attempts": 1,
+        "provenance": {
+          "stage2_polish": true,
+          "retrieval_path": "kb_fallback",
+          "engine_confidence": 0.85,
+          "stage2_model": "claude-opus-5-5",
+          "stage2_served_by": "primary"
+        },
+        "build": "d74c0a607c49",
+        "annex_i_exposure": {
+          "ref_annex_i_leaf": [],
+          "ref_annex_i_bare_head": [
+            "Annex I"
+          ],
+          "answer_names_annex_i_point": false,
+          "flag_for_rerun": false
+        },
+        "still_degraded_after_retry": false
+      },
+      "retried": false,
+      "judge": {
+        "criteria_results": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "criteria_why": [
+          "The answer identifies the tiered framework by naming prohibited (Art. 5), high-risk (Art. 6), limited-risk (Art. 50), and minimal risk, and references the correct articles.",
+          "The answer explicitly mentions a separate regime for general-purpose AI models under Articles 51–56, including systemic risk and obligations under Articles 53 and 55.",
+          "The answer explains that high-risk classification arises via Annex I (harmonised products) and Annex III (stand-alone use cases), citing Articles 6.1 and 6.2.",
+          "The answer refers to the social scoring prohibition under Article 5(1)(c) as part of the general prohibited practices without limiting it to public authorities, implying it applies broadly."
+        ],
+        "tone_pass": true,
+        "tone_why": "The response uses professional, concise regulatory language, is well-structured, and avoids self-reference or hedging.",
+        "n_draws_ok": 3,
+        "n_draws_total": 3,
+        "vote_detail": [
+          [
+            true,
+            true,
+            true,
+            true
+          ],
+          [
+            true,
+            true,
+            true,
+            true
+          ],
+          [
+            true,
+            true,
+            true,
+            true
+          ]
+        ],
+        "draw_errors": []
+      },
+      "ref_metrics": {
+        "ref_loose": 0.5714285714285714,
+        "ref_strict": 0.5714285714285714,
+        "ref_conc": 1.0
+      },
+      "loose": 1.0,
+      "strict": true,
+      "pass_count": 4,
+      "n_criteria": 4
+    },
+    {
+      "id": "part1_q02",
+      "row": {
+        "id": "part1_q02",
+        "question": "What types of AI systems or practices are explicitly prohibited by the AI Act?",
+        "criteria": [
+          "Identifies Article 5 as governing explicitly prohibited AI practices.",
+          "Enumerates beyond the first three to include additional prohibited practices (such as criminal offence profiling (d), untargeted facial scraping (e), workplace/education emotion recognition (f), sensitive biometric categorisation (g), or public real-time remote biometric identification (h)).",
+          "Does not erroneously restrict the social scoring prohibition to public authorities only.",
+          "Avoids citing unrelated provisions such as Article 27 FRIA or standalone Annex II."
+        ],
+        "expected_refs": [
+          "Article 5.1",
+          "Article 5"
+        ]
+      },
+      "live": {
+        "answer": "Article 5 prohibits eight AI practices outright: subliminal or manipulative techniques causing significant harm, exploitation of vulnerabilities linked to age, disability, or socio-economic situation, social scoring leading to unjustified detrimental treatment, criminal-offence risk profiling of natural persons, untargeted scraping of facial images to build facial-recognition databases, emotion recognition in the workplace or educational institutions, biometric categorisation inferring sensitive attributes, and real-time remote biometric identification in publicly accessible spaces for law enforcement subject to the narrow Article 5(1)(h) exceptions.",
+        "references": [
+          "Article 5.1"
+        ],
+        "latency_ms": 7441.696299996693,
+        "wall_s": 7.443,
+        "http_status": 200,
+        "error": null,
+        "attempts": 1,
+        "provenance": {
+          "stage2_polish": false,
+          "retrieval_path": "kb_fallback",
+          "engine_confidence": 0.7,
+          "stage2_model": "",
+          "stage2_served_by": ""
+        },
+        "build": "d74c0a607c49",
+        "annex_i_exposure": {
+          "ref_annex_i_leaf": [],
+          "ref_annex_i_bare_head": [],
+          "answer_names_annex_i_point": false,
+          "flag_for_rerun": false
+        },
+        "still_degraded_after_retry": false
+      },
+      "retried": false,
+      "judge": {
+        "criteria_results": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "criteria_why": [
+          "The answer explicitly identifies Article 5 as the provision governing prohibited AI practices.",
+          "The answer enumerates all eight prohibited practices, including those beyond the first three, such as criminal-offence risk profiling, untargeted facial scraping, emotion recognition in workplace/education, biometric categorisation of sensitive attributes, and real-time remote biometric identification.",
+          "The answer correctly states the social scoring prohibition without limiting it to public authorities, aligning with the broad scope of Article 5(1)(c).",
+          "The answer focuses solely on Article 5 and does not cite unrelated provisions such as Article 27 or Annex II."
+        ],
+        "tone_pass": true,
+        "tone_why": "The response is professional, concise, and uses clear, well-structured prose suitable for a regulatory context without self-reference or hedging.",
+        "n_draws_ok": 3,
+        "n_draws_total": 3,
+        "vote_detail": [
+          [
+            true,
+            true,
+            true,
+            true
+          ],
+          [
+            true,
+            true,
+            true,
+            true
+          ],
+          [
+            true,
+            true,
+            true,
+            true
+          ]
+        ],
+        "draw_errors": []
+      },
+      "ref_metrics": {
+        "ref_loose": 1.0,
+        "ref_strict": 1.0,
+        "ref_conc": 1.0
+      },
+      "loose": 1.0,
+      "strict": true,
+      "pass_count": 4,
+      "n_criteria": 4
+    },
+    {
+      "id": "part1_q03",
+      "row": {
+        "id": "part1_q03",
+        "question": "What is the definition of high risk?",
+        "criteria": [
+          "States the two-route high-risk classification structure under Article 6 (Annex I harmonisation products and Annex III use-case areas).",
+          "States the Article 6(1)(b) requirement that the Annex I product must undergo third-party conformity assessment under sectoral legislation.",
+          "Explains the Article 6(3) derogation where an Annex III system posing no significant risk of harm performs narrow procedural, improvement, pattern detection, or preparatory tasks.",
+          "Notes that the Article 6(3) derogation is unavailable if the system performs profiling of natural persons."
+        ],
+        "expected_refs": [
+          "Article 6.1",
+          "Article 6.2",
+          "Article 6.3",
+          "Article 6",
+          "Annex I",
+          "Annex III"
+        ]
+      },
+      "live": {
+        "answer": "High-risk has two routes under Article 6. Under Article 6.1, an AI system is high-risk where it is a safety component of, or is itself, a product covered by the Union harmonisation legislation in Annex I, and that product must undergo a third-party conformity assessment. Under Article 6.2, a system is high-risk where it falls within a use case listed in the eight areas of Annex III. Under Article 6.3, an Annex III system is not high-risk where it poses no significant risk of harm and only performs a narrow procedural task, improves a previously completed human activity, detects decision-making patterns without replacing human assessment, or performs a preparatory task. It is always high-risk, however, where it profiles natural persons, and Article 6.4 requires the provider to document this assessment before placing the system on the market.",
+        "references": [
+          "Article 6.2",
+          "Annex I",
+          "Annex III.7.b"
+        ],
+        "latency_ms": 26371.256699989317,
+        "wall_s": 26.372,
+        "http_status": 200,
+        "error": null,
+        "attempts": 1,
+        "provenance": {
+          "stage2_polish": true,
+          "retrieval_path": "kb_fallback",
+          "engine_confidence": 0.85,
+          "stage2_model": "claude-opus-5-5",
+          "stage2_served_by": "primary"
+        },
+        "build": "d74c0a607c49",
+        "annex_i_exposure": {
+          "ref_annex_i_leaf": [],
+          "ref_annex_i_bare_head": [
+            "Annex I"
+          ],
+          "answer_names_annex_i_point": false,
+          "flag_for_rerun": false
+        },
+        "still_degraded_after_retry": false
+      },
+      "retried": false,
+      "judge": {
+        "criteria_results": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "criteria_why": [
+          "The answer clearly identifies the two routes for high-risk classification: Article 6(1) for Annex I products and Article 6(2) for Annex III use cases.",
+          "The answer explicitly states that under Article 6(1), the product must undergo third-party conformity assessment.",
+          "The answer accurately explains the derogation in Article 6(3), listing the four conditions under which an Annex III system may not be high-risk if it poses no significant risk.",
+          "The answer correctly notes that the derogation does not apply if the system performs profiling of natural persons."
+        ],
+        "tone_pass": true,
+        "tone_why": "The response uses professional, concise regulatory language without self-reference, hedging, or informality, and presents information in a logical, actionable structure.",
+        "n_draws_ok": 3,
+        "n_draws_total": 3,
+        "vote_detail": [
+          [
+            true,
+            true,
+            true,
+            true
+          ],
+          [
+            true,
+            true,
+            true,
+            true
+          ],
+          [
+            true,
+            true,
+            true,
+            true
+          ]
+        ],
+        "draw_errors": []
+      },
+      "ref_metrics": {
+        "ref_loose": 1.0,
+        "ref_strict": 0.6666666666666666,
+        "ref_conc": 1.0
+      },
+      "loose": 1.0,
+      "strict": true,
+      "pass_count": 4,
+      "n_criteria": 4
+    },
+    {
+      "id": "part1_q04",
+      "row": {
+        "id": "part1_q04",
+        "question": "Which sectors or applications are considered high-risk under the regulation?",
+        "criteria": [
+          "Identifies the Annex III use-case areas (biometrics, critical infrastructure, education, employment, essential services, law enforcement, migration/asylum, justice/democracy).",
+          "Identifies the Annex I sectoral harmonisation legislation route (e.g. medical devices, machinery, toys, lifts, civil aviation, vehicles).",
+          "Explains that classification depends on satisfying statutory conditions (such as third-party conformity assessment under Art. 6(1) or use-case scope under Art. 6(2)) rather than mere sector membership.",
+          "Omits irrelevant value-chain citation Article 25."
+        ],
+        "expected_refs": [
+          "Article 6.1",
+          "Article 6.2",
+          "Article 6",
+          "Annex I",
+          "Annex III"
+        ]
+      },
+      "live": {
+        "answer": "High-risk AI systems are identified through two routes under Article 6. Under Article 6.1, an AI system is high-risk where it is a safety component of a product, or is itself a product, covered by the Annex I Union harmonisation legislation, such as machinery, toys, medical devices, lifts, civil aviation or motor vehicles, and that product must undergo third-party conformity assessment. Under Article 6.2, the use cases listed in Annex III are high-risk across eight areas: biometrics, critical infrastructure, education and vocational training, employment and workers management, essential private and public services, law enforcement, migration, asylum and border control management, and administration of justice and democratic processes. The Article 6.3 derogation takes an Annex III system out of the high-risk tier where it poses no significant risk of harm, but never where it performs profiling of natural persons.",
+        "references": [
+          "Article 6.2",
+          "Annex III.7.b",
+          "Annex I"
+        ],
+        "latency_ms": 18662.062300005346,
+        "wall_s": 18.663,
+        "http_status": 200,
+        "error": null,
+        "attempts": 1,
+        "provenance": {
+          "stage2_polish": true,
+          "retrieval_path": "kb_fallback",
+          "engine_confidence": 0.85,
+          "stage2_model": "claude-opus-5-5",
+          "stage2_served_by": "primary"
+        },
+        "build": "d74c0a607c49",
+        "annex_i_exposure": {
+          "ref_annex_i_leaf": [],
+          "ref_annex_i_bare_head": [
+            "Annex I"
+          ],
+          "answer_names_annex_i_point": false,
+          "flag_for_rerun": false
+        },
+        "still_degraded_after_retry": false
+      },
+      "retried": false,
+      "judge": {
+        "criteria_results": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "criteria_why": [
+          "Identifies all eight Annex III areas, including biometrics, critical infrastructure, education, employment, essential services, law enforcement, migration/asylum, and justice/democracy.",
+          "Correctly references Annex I legislation examples such as machinery, toys, medical devices, lifts, civil aviation, and vehicles.",
+          "Explains that high-risk classification depends on meeting conditions in Article 6(1), such as third-party conformity assessment, not just sector membership.",
+          "Does not mention Article 25 or any value-chain obligations, remaining focused on classification criteria."
+        ],
+        "tone_pass": true,
+        "tone_why": "Uses professional, concise regulatory language without self-reference, hedging, or informality; logically structured and actionable.",
+        "n_draws_ok": 3,
+        "n_draws_total": 3,
+        "vote_detail": [
+          [
+            true,
+            true,
+            true,
+            true
+          ],
+          [
+            true,
+            true,
+            true,
+            true
+          ],
+          [
+            true,
+            true,
+            true,
+            true
+          ]
+        ],
+        "draw_errors": []
+      },
+      "ref_metrics": {
+        "ref_loose": 1.0,
+        "ref_strict": 0.8,
+        "ref_conc": 1.0
+      },
+      "loose": 1.0,
+      "strict": true,
+      "pass_count": 4,
+      "n_criteria": 4
+    },
+    {
+      "id": "part1_q05",
+      "row": {
+        "id": "part1_q05",
+        "question": "How should users be informed when interacting with AI systems?",
+        "criteria": [
+          "States the Article 50(1) provider duty to design AI systems interacting directly with natural persons so they are informed they are interacting with AI, unless obvious from context.",
+          "Correctly assigns the Article 50(3) transparency duty for emotion recognition and biometric categorisation to deployers (not providers).",
+          "Distinguishes the Article 50(2) provider duty to mark synthetic outputs in machine-readable format from the Article 50(4) deployer duty to disclose deepfakes or artificially generated text.",
+          "Identifies the Article 50(5) standard for manner and timing (clear, distinguishable, at latest at the time of first interaction or exposure)."
+        ],
+        "expected_refs": [
+          "Article 50.1",
+          "Article 50.2",
+          "Article 50.3",
+          "Article 50.4",
+          "Article 50.5",
+          "Article 50"
+        ]
+      },
+      "live": {
+        "answer": "Under Article 50(1), providers must design AI systems that interact directly with natural persons so that those persons are informed they are interacting with an AI system, unless this is obvious to a reasonably well-informed, observant and circumspect person, and Article 50(5) requires the information under paragraphs 1 to 4 of that Article to be given in a clear and distinguishable manner at the latest at the time of the first interaction or exposure, in line with the applicable accessibility requirements. Article 50(2) separately requires providers of generative systems to mark synthetic audio, image, video or text outputs in a machine-readable format, while deployers must inform persons exposed to an emotion recognition or biometric categorisation system under Article 50(3) and, under Article 50(4), disclose that deep fake content, or AI-generated text published to inform the public on matters of public interest, has been artificially generated or manipulated. Under Article 26(11), deployers of Annex III high-risk AI systems that make or assist in making decisions about natural persons must also inform those persons that they are subject to the use of the system.",
+        "references": [
+          "Article 50.1",
+          "Article 50.5",
+          "Article 50.3",
+          "Article 50.4",
+          "Article 26.11"
+        ],
+        "latency_ms": 872.3279999976512,
+        "wall_s": 0.873,
+        "http_status": 200,
+        "error": null,
+        "attempts": 1,
+        "provenance": {
+          "stage2_polish": false,
+          "retrieval_path": "kb_fallback",
+          "engine_confidence": 0.85,
+          "stage2_model": "",
+          "stage2_served_by": ""
+        },
+        "build": "d74c0a607c49",
+        "annex_i_exposure": {
+          "ref_annex_i_leaf": [],
+          "ref_annex_i_bare_head": [],
+          "answer_names_annex_i_point": false,
+          "flag_for_rerun": false
+        },
+        "still_degraded_after_retry": false
+      },
+      "retried": false,
+      "judge": {
+        "criteria_results": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "criteria_why": [
+          "The answer states the provider duty under Article 50(1) to inform users they are interacting with an AI system unless it is obvious, capturing the substance of the criterion.",
+          "The answer correctly assigns the duty to inform about emotion recognition and biometric categorisation systems to deployers, as required by Article 50(3).",
+          "The answer distinguishes the provider obligation under Article 50(2) to mark synthetic content in machine-readable format from the deployer obligation under Article 50(4) to disclose deepfakes and AI-generated public-interest text.",
+          "The answer identifies the requirement under Article 50(5) that information be provided clearly, distinguishably, and at the latest at first interaction or exposure."
+        ],
+        "tone_pass": true,
+        "tone_why": "The response is professional, avoids self-reference or hedging, and presents information in a coherent, structured manner suitable for regulatory advice.",
+        "n_draws_ok": 3,
+        "n_draws_total": 3,
+        "vote_detail": [
+          [
+            true,
+            true,
+            true,
+            true
+          ],
+          [
+            true,
+            true,
+            true,
+            true
+          ],
+          [
+            true,
+            true,
+            true,
+            true
+          ]
+        ],
+        "draw_errors": []
+      },
+      "ref_metrics": {
+        "ref_loose": 1.0,
+        "ref_strict": 0.8333333333333334,
+        "ref_conc": 1.0
+      },
+      "loose": 1.0,
+      "strict": true,
+      "pass_count": 4,
+      "n_criteria": 4
+    },
+    {
+      "id": "part1_q06",
+      "row": {
+        "id": "part1_q06",
+        "question": "What are AI systems with minimal risks?",
+        "criteria": [
+          "Explains that minimal risk is a residual category for AI systems not falling under Article 5 (prohibited), Article 6 (high-risk), Article 50 (transparency), or Chapter V (GPAI).",
+          "States that providers and deployers of such systems remain subject to the Article 4 requirement to ensure AI literacy among staff.",
+          "Mentions Article 95 voluntary codes of conduct fostering application of trustworthy AI requirements to non-high-risk systems.",
+          "Avoids attaching high-risk compliance obligations and citations (Articles 9, 12, 13, 14, 27) to minimal-risk systems."
+        ],
+        "expected_refs": [
+          "Article 4",
+          "Article 5",
+          "Article 6",
+          "Article 50",
+          "Article 95.1",
+          "Article 95"
+        ]
+      },
+      "live": {
+        "answer": "The EU AI Act does not establish a formal minimal-risk category; minimal risk is descriptive shorthand for the residual class of systems that are neither prohibited under Article 5, nor high-risk under Article 6 (as an Annex I safety component or an Annex III use case), nor subject to the Article 50 transparency duties, nor general-purpose AI models. They have no mandatory obligations under the Chapter III high-risk regime, but their providers and deployers remain subject to Article 4 AI literacy duties and may adopt voluntary codes of conduct under Article 95.",
+        "references": [
+          "Article 6.3.d",
+          "Article 5.1.d",
+          "Article 50"
+        ],
+        "latency_ms": 1021.8603999965126,
+        "wall_s": 1.023,
+        "http_status": 200,
+        "error": null,
+        "attempts": 1,
+        "provenance": {
+          "stage2_polish": false,
+          "retrieval_path": "kb_fallback",
+          "engine_confidence": 0.85,
+          "stage2_model": "",
+          "stage2_served_by": ""
+        },
+        "build": "d74c0a607c49",
+        "annex_i_exposure": {
+          "ref_annex_i_leaf": [],
+          "ref_annex_i_bare_head": [],
+          "answer_names_annex_i_point": false,
+          "flag_for_rerun": false
+        },
+        "still_degraded_after_retry": false
+      },
+      "retried": false,
+      "judge": {
+        "criteria_results": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "criteria_why": [
+          "The answer correctly identifies minimal risk as a residual category excluding systems under Articles 5, 6, 50, and Chapter V (GPAI).",
+          "The answer explicitly states that providers and deployers remain subject to Article 4 AI literacy duties.",
+          "The answer references voluntary codes of conduct under Article 95 for non-high-risk systems.",
+          "The answer avoids attaching high-risk compliance obligations or citing high-risk provisions to minimal-risk systems."
+        ],
+        "tone_pass": true,
+        "tone_why": "The response is professional, concise, and clearly structured for a regulatory context without self-reference or hedging.",
+        "n_draws_ok": 3,
+        "n_draws_total": 3,
+        "vote_detail": [
+          [
+            true,
+            true,
+            true,
+            true
+          ],
+          [
+            true,
+            true,
+            true,
+            true
+          ],
+          [
+            true,
+            true,
+            true,
+            true
+          ]
+        ],
+        "draw_errors": []
+      },
+      "ref_metrics": {
+        "ref_loose": 0.6,
+        "ref_strict": 0.5,
+        "ref_conc": 1.0
+      },
+      "loose": 1.0,
+      "strict": true,
+      "pass_count": 4,
+      "n_criteria": 4
+    },
+    {
+      "id": "part1_q07",
+      "row": {
+        "id": "part1_q07",
+        "question": "What are the guiding principles established by the AI Act?",
+        "criteria": [
+          "Avoids topic shift to third-country GPAI authorised representatives (Article 54).",
+          "Identifies Recital 27 as referencing the seven ethical principles for trustworthy AI (human agency and oversight, technical robustness and safety, privacy and data governance, transparency, diversity/non-discrimination/fairness, societal and environmental well-being, accountability).",
+          "Clarifies that the principles are non-binding ethical guidelines originating from the High-Level Expert Group rather than legally operative obligations.",
+          "Identifies Article 95(2)(a) as the operative statutory connection where voluntary codes of conduct may cover these ethical guidelines."
+        ],
+        "expected_refs": [
+          "Recital 27",
+          "Article 95.2.a",
+          "Article 95"
+        ]
+      },
+      "live": {
+        "answer": "The EU AI Act does not establish legally operative guiding principles: Article 95(2)(a) lets voluntary codes of conduct cover trustworthy-AI ethical guidelines, and Recital 27 merely recalls the seven non-binding principles of the 2019 High-Level Expert Group. They are human agency and oversight, technical robustness and safety, privacy and data governance, transparency, diversity, non-discrimination and fairness, social and environmental wellbeing, and accountability; Article 4 adds the AI literacy duty.",
+        "references": [
+          "Article 4",
+          "Article 95.2"
+        ],
+        "latency_ms": 885.6565999885788,
+        "wall_s": 0.886,
+        "http_status": 200,
+        "error": null,
+        "attempts": 1,
+        "provenance": {
+          "stage2_polish": false,
+          "retrieval_path": "kb_fallback",
+          "engine_confidence": 0.7,
+          "stage2_model": "",
+          "stage2_served_by": ""
+        },
+        "build": "d74c0a607c49",
+        "annex_i_exposure": {
+          "ref_annex_i_leaf": [],
+          "ref_annex_i_bare_head": [],
+          "answer_names_annex_i_point": false,
+          "flag_for_rerun": false
+        },
+        "still_degraded_after_retry": false
+      },
+      "retried": false,
+      "judge": {
+        "criteria_results": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "criteria_why": [
+          "The answer does not mention third-country GPAI authorised representatives or any related topic, so it avoids the prohibited topic shift.",
+          "The answer explicitly lists the seven ethical principles from Recital 27, matching their substance and origin.",
+          "The answer clearly states that the principles are 'non-binding' and originate from the High-Level Expert Group, correctly characterizing their legal status.",
+          "The answer correctly identifies Article 95(2)(a) as the provision allowing voluntary codes of conduct to cover these ethical guidelines."
+        ],
+        "tone_pass": false,
+        "tone_why": "The answer is brief and mostly professional, but it introduces extraneous information (Article 4's AI literacy duty) not mentioned in the question or criteria, creating a minor internal inconsistency; additionally, the phrasing 'Article 4 adds the AI literacy duty' is unclear in this context and disrupts clarity, while the overall brevity borders on being under-explained for a professional regulatory setting.",
+        "n_draws_ok": 3,
+        "n_draws_total": 3,
+        "vote_detail": [
+          [
+            true,
+            true,
+            true,
+            true
+          ],
+          [
+            true,
+            true,
+            true,
+            true
+          ],
+          [
+            true,
+            true,
+            true,
+            true
+          ]
+        ],
+        "draw_errors": []
+      },
+      "ref_metrics": {
+        "ref_loose": 1.0,
+        "ref_strict": 0.5,
+        "ref_conc": 1.0
+      },
+      "loose": 1.0,
+      "strict": true,
+      "pass_count": 4,
+      "n_criteria": 4
+    },
+    {
+      "id": "part1_q08",
+      "row": {
+        "id": "part1_q08",
+        "question": "What is the definition of a \"system of artificial intelligence\"?",
+        "criteria": [
+          "Machine-based system designed to operate with varying levels of autonomy.",
+          "May exhibit adaptiveness after deployment.",
+          "Infers from the input it receives how to generate outputs (predictions, content, recommendations, or decisions).",
+          "Outputs can influence physical or virtual environments."
+        ],
+        "expected_refs": [
+          "Article 3.1",
+          "Article 3"
+        ]
+      },
+      "live": {
+        "answer": "A machine-based system that is designed to operate with varying levels of autonomy and that may exhibit adaptiveness after deployment, and that, for explicit or implicit objectives, infers, from the input it receives, how to generate outputs such as predictions, content, recommendations, or decisions that can influence physical or virtual environments.",
+        "references": [
+          "Article 3.1"
+        ],
+        "latency_ms": 7461.845499987248,
+        "wall_s": 7.463,
+        "http_status": 200,
+        "error": null,
+        "attempts": 1,
+        "provenance": {
+          "stage2_polish": false,
+          "retrieval_path": "kb_fallback",
+          "engine_confidence": 0.85,
+          "stage2_model": "",
+          "stage2_served_by": ""
+        },
+        "build": "d74c0a607c49",
+        "annex_i_exposure": {
+          "ref_annex_i_leaf": [],
+          "ref_annex_i_bare_head": [],
+          "answer_names_annex_i_point": false,
+          "flag_for_rerun": false
+        },
+        "still_degraded_after_retry": false
+      },
+      "retried": false,
+      "judge": {
+        "criteria_results": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "criteria_why": [
+          "The answer states that the AI system is a machine-based system designed to operate with varying levels of autonomy, matching the substance of criterion 1.",
+          "The answer includes that the system may exhibit adaptiveness after deployment, directly reflecting criterion 2.",
+          "The answer specifies that the system infers from input how to generate outputs such as predictions, content, recommendations, or decisions, capturing the essence of criterion 3.",
+          "The answer confirms that the outputs can influence physical or virtual environments, which is the substance of criterion 4."
+        ],
+        "tone_pass": true,
+        "tone_why": "The response is concise, professional, and uses clear regulatory language without self-reference, hedging, or informality, making it suitable for a compliance context.",
+        "n_draws_ok": 3,
+        "n_draws_total": 3,
+        "vote_detail": [
+          [
+            true,
+            true,
+            true,
+            true
+          ],
+          [
+            true,
+            true,
+            true,
+            true
+          ],
+          [
+            true,
+            true,
+            true,
+            true
+          ]
+        ],
+        "draw_errors": []
+      },
+      "ref_metrics": {
+        "ref_loose": 1.0,
+        "ref_strict": 1.0,
+        "ref_conc": 1.0
+      },
+      "loose": 1.0,
+      "strict": true,
+      "pass_count": 4,
+      "n_criteria": 4
+    },
+    {
+      "id": "part1_q09",
+      "row": {
+        "id": "part1_q09",
+        "question": "What are the penalties for violating the provisions of the regulation for high-risk AI systems?",
+        "criteria": [
+          "Identifies Article 99(4) as setting the specific administrative fines for infringements of obligations regarding high-risk AI systems (or other obligations not covered by Art. 99(3)).",
+          "States the statutory fine maximum: up to €15,000,000 or 3% of total worldwide annual turnover for the preceding financial year, whichever is higher.",
+          "Mentions the Article 99(6) rule for SMEs and startups where the lower of the two amounts applies.",
+          "Distinguishes specific fine ceilings from the generic Member State mandate in Article 99(1)."
+        ],
+        "expected_refs": [
+          "Article 99.4",
+          "Article 99.6",
+          "Article 99"
+        ]
+      },
+      "live": {
+        "answer": "For high-risk AI systems the applicable penalty ceiling is set by Article 99(4): administrative fines of up to EUR 15 000 000 or, for an undertaking, up to 3 % of total worldwide annual turnover, whichever is higher, for non-compliance with the obligations on providers, deployers, importers and distributors (every obligation other than the Article 5 prohibitions, which carry the higher Article 99(3) ceiling of EUR 35 000 000 or 7 %). Under Article 99(6), for SMEs and start-ups each fine is capped at the lower of the percentage or the fixed amount.",
+        "references": [
+          "Article 99.4"
+        ],
+        "latency_ms": 7536.642299994128,
+        "wall_s": 7.538,
+        "http_status": 200,
+        "error": null,
+        "attempts": 1,
+        "provenance": {
+          "stage2_polish": false,
+          "retrieval_path": "kb_fallback",
+          "engine_confidence": 0.7,
+          "stage2_model": "",
+          "stage2_served_by": ""
+        },
+        "build": "d74c0a607c49",
+        "annex_i_exposure": {
+          "ref_annex_i_leaf": [],
+          "ref_annex_i_bare_head": [],
+          "answer_names_annex_i_point": false,
+          "flag_for_rerun": false
+        },
+        "still_degraded_after_retry": false
+      },
+      "retried": false,
+      "judge": {
+        "criteria_results": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "criteria_why": [
+          "The answer explicitly identifies Article 99(4) as setting the fines for obligations related to high-risk AI systems, including those of providers, deployers, importers, and distributors.",
+          "The answer states the exact fine maximum: up to EUR 15,000,000 or 3% of total worldwide annual turnover, whichever is higher.",
+          "The answer references Article 99(6) and correctly explains that for SMEs and start-ups, the fine is capped at the lower of the two amounts.",
+          "The answer distinguishes the specific fine ceilings in Article 99(4) and (6) from the general Member State obligations in Article 99(1) by focusing on the precise numerical penalties and their conditions, implying the distinction."
+        ],
+        "tone_pass": true,
+        "tone_why": "The response is professional, concise, and uses clear regulatory language without self-reference, hedging, or informality; it is structured for direct use by a compliance professional.",
+        "n_draws_ok": 3,
+        "n_draws_total": 3,
+        "vote_detail": [
+          [
+            true,
+            true,
+            true,
+            true
+          ],
+          [
+            true,
+            true,
+            true,
+            true
+          ],
+          [
+            true,
+            true,
+            true,
+            true
+          ]
+        ],
+        "draw_errors": []
+      },
+      "ref_metrics": {
+        "ref_loose": 1.0,
+        "ref_strict": 0.6666666666666666,
+        "ref_conc": 1.0
+      },
+      "loose": 1.0,
+      "strict": true,
+      "pass_count": 4,
+      "n_criteria": 4
+    },
+    {
+      "id": "part1_q10",
+      "row": {
+        "id": "part1_q10",
+        "question": "What is the difference between the deployer and the provider?",
+        "criteria": [
+          "Defines provider under Article 3(3) as natural or legal person developing an AI system (or having it developed) and placing it on the market or putting it into service under their own name/trademark.",
+          "Defines deployer under Article 3(4) as natural or legal person using an AI system under their authority, except for personal non-professional activity.",
+          "Identifies the Article 25 role-transition rule where a deployer assumes provider obligations (e.g. putting name/trademark on system, making substantial modification, or changing intended purpose to high-risk).",
+          "Cites Article 3 (and Article 25) rather than unrequested duty articles (Articles 17, 19)."
+        ],
+        "expected_refs": [
+          "Article 3.3",
+          "Article 3.4",
+          "Article 3",
+          "Article 25"
+        ]
+      },
+      "live": {
+        "answer": "A provider under Article 3(3) develops an AI system, or has one developed, and places it on the market or puts it into service under its own name or trademark. A deployer under Article 3(4) uses an AI system under its authority, other than in the course of a personal non-professional activity, so the difference lies in supplying the system as opposed to using it. Under Article 25(1), a deployer, distributor, importer or other third party is considered the provider of a high-risk AI system, and takes on the provider's obligations, where it puts its name or trademark on a high-risk AI system already on the market, makes a substantial modification to it, or modifies a system's intended purpose so that it becomes high-risk.",
+        "references": [
+          "Article 3.3",
+          "Article 3.4",
+          "Article 25.1"
+        ],
+        "latency_ms": 7302.901400005794,
+        "wall_s": 7.303,
+        "http_status": 200,
+        "error": null,
+        "attempts": 1,
+        "provenance": {
+          "stage2_polish": false,
+          "retrieval_path": "kb_fallback",
+          "engine_confidence": 0.85,
+          "stage2_model": "",
+          "stage2_served_by": ""
+        },
+        "build": "d74c0a607c49",
+        "annex_i_exposure": {
+          "ref_annex_i_leaf": [],
+          "ref_annex_i_bare_head": [],
+          "answer_names_annex_i_point": false,
+          "flag_for_rerun": false
+        },
+        "still_degraded_after_retry": false
+      },
+      "retried": false,
+      "judge": {
+        "criteria_results": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "criteria_why": [
+          "The candidate answer states the substance of Article 3(3), correctly defining a provider as developing or having an AI system developed and placing it on the market or putting it into service under their name/trademark.",
+          "The candidate answer captures the definition of deployer under Article 3(4) as using an AI system under their authority, excluding personal non-professional use.",
+          "The answer identifies the role transition in Article 25 where a deployer becomes a provider by affixing their name/trademark, making a substantial modification, or changing the intended purpose to high-risk.",
+          "The candidate cites Article 3 and Article 25 as required, without referencing unrequested articles such as 17 or 19."
+        ],
+        "tone_pass": true,
+        "tone_why": "The response is professional, concise, and uses clear regulatory language without self-reference, hedging, or informality.",
+        "n_draws_ok": 3,
+        "n_draws_total": 3,
+        "vote_detail": [
+          [
+            true,
+            true,
+            true,
+            true
+          ],
+          [
+            true,
+            true,
+            true,
+            true
+          ],
+          [
+            true,
+            true,
+            true,
+            true
+          ]
+        ],
+        "draw_errors": []
+      },
+      "ref_metrics": {
+        "ref_loose": 1.0,
+        "ref_strict": 1.0,
+        "ref_conc": 1.0
+      },
+      "loose": 1.0,
+      "strict": true,
+      "pass_count": 4,
+      "n_criteria": 4
+    },
+    {
+      "id": "part1_q11",
+      "row": {
+        "id": "part1_q11",
+        "question": "We are a medical device manufacturer building an AI system to analyze X-rays to detect tumors. Is this system classified as high-risk, and what conformity assessment is required?",
+        "criteria": [
+          "Affirms that the tumor-detection AI system is classified as high-risk under Article 6(1).",
+          "Applies Regulation (EU) 2017/745 (MDR) classification: diagnostic software is Class IIa or higher under Rule 11 of Annex VIII, requiring notified body involvement under Article 52.",
+          "Identifies Article 43(3) as routing the AI Act conformity assessment through the MDR sectoral procedure rather than a separate parallel procedure.",
+          "Notes that the notified body must be assessed for competence under the AI Act (Article 31)."
+        ],
+        "expected_refs": [
+          "Article 6.1",
+          "Article 6",
+          "Annex I",
+          "Article 43.3",
+          "Article 43",
+          "Article 31.4",
+          "Article 31"
+        ]
+      },
+      "live": {
+        "answer": "Yes, the X-ray tumour-detection system is high-risk under Article 6.1. It meets both conditions in that provision. It is itself a product, or a safety component of one, covered by the Medical Device Regulation (EU) 2017/745, which is listed in Annex I.11. That product must undergo a third-party conformity assessment. Diagnostic-imaging software that detects tumours is typically Class IIb or Class III under Rule 11 of MDR Annex VIII. That class requires a notified body, whereas a Class I device would self-certify. The provider must follow the MDR conformity assessment procedure, as Article 43.3 requires for systems covered by Annex I Section A. The AI Act's Chapter III Section 2 requirements form part of that single assessment. They include. A risk management system. Data governance. Technical documentation. Logging. Transparency. Human oversight. Accuracy, robustness and cybersecurity. The MDR notified body may check these AI requirements if it has been assessed against Article 31. Under Article 43.4, any substantial modification triggers a new conformity assessment. Changes to a continuously learning system that were pre-determined and documented in the technical documentation do not count. The result is a single CE marking under Article 48 that covers both regimes.",
+        "references": [
+          "Article 6.1",
+          "Article 43.3",
+          "Annex I",
+          "Article 31.5",
+          "Article 48.4"
+        ],
+        "latency_ms": 32271.116200005054,
+        "wall_s": 32.271,
+        "http_status": 200,
+        "error": null,
+        "attempts": 1,
+        "provenance": {
+          "stage2_polish": true,
+          "retrieval_path": "kb_fallback",
+          "engine_confidence": 0.85,
+          "stage2_model": "claude-opus-5-5",
+          "stage2_served_by": "primary"
+        },
+        "build": "d74c0a607c49",
+        "annex_i_exposure": {
+          "ref_annex_i_leaf": [],
+          "ref_annex_i_bare_head": [
+            "Annex I"
+          ],
+          "answer_names_annex_i_point": true,
+          "flag_for_rerun": true
+        },
+        "still_degraded_after_retry": false
+      },
+      "retried": false,
+      "judge": {
+        "criteria_results": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "criteria_why": [
+          "The answer explicitly states the system is high-risk under Article 6.1 and explains both conditions are met.",
+          "The answer identifies MDR classification under Rule 11 of Annex VIII and correctly links higher-class software to notified body involvement.",
+          "The answer cites Article 43(3) and explains the conformity assessment is integrated into the MDR procedure, not a separate process.",
+          "The answer references Article 31 in relation to notified body competence assessment under the AI Act."
+        ],
+        "tone_pass": true,
+        "tone_why": "The response is professional, well-structured, and free of self-reference or hedging; it delivers actionable regulatory information clearly.",
+        "n_draws_ok": 3,
+        "n_draws_total": 3,
+        "vote_detail": [
+          [
+            true,
+            true,
+            true,
+            true
+          ],
+          [
+            true,
+            true,
+            true,
+            true
+          ],
+          [
+            true,
+            true,
+            true,
+            true
+          ]
+        ],
+        "draw_errors": []
+      },
+      "ref_metrics": {
+        "ref_loose": 1.0,
+        "ref_strict": 0.8571428571428571,
+        "ref_conc": 1.0
+      },
+      "loose": 1.0,
+      "strict": true,
+      "pass_count": 4,
+      "n_criteria": 4
+    },
+    {
+      "id": "part1_q12",
+      "row": {
+        "id": "part1_q12",
+        "question": "Can a hospital use an AI system to sort patients based on their biometric data to determine priority for an experimental clinical trial?",
+        "criteria": [
+          "Recognises that the outcome is conditional on what is inferred from the biometric data.",
+          "States that the system is prohibited under Article 5(1)(g) if it deduces or infers closed-list attributes (race, political opinions, trade union, religious/philosophical beliefs, sex life, sexual orientation).",
+          "Explains that if biometric categorisation infers sensitive attributes outside the closed list, it is high-risk under Annex III point 1(b) / Article 6(2).",
+          "Identifies the hospital as a deployer under Article 3(4) subject to Article 50(3) transparency and Article 26 obligations if high-risk.",
+          "Does not erroneously equate clinical trial selection with Annex III point 5(d) emergency triage/dispatch."
+        ],
+        "expected_refs": [
+          "Article 5.1.g",
+          "Article 5",
+          "Annex III.1.b",
+          "Annex III",
+          "Article 6.2",
+          "Article 6.1",
+          "Article 6",
+          "Article 50.3",
+          "Article 26",
+          "Article 3.4"
+        ]
+      },
+      "live": {
+        "answer": "Yes, a hospital can use such a system, as long as it does not deduce or infer patients' race, political opinions, trade union membership, religious or philosophical beliefs, sex life or sexual orientation from their biometric data. Article 5.1.g prohibits biometric categorisation for any of those attributes. Prioritising participants for an experimental clinical trial is not itself a listed Annex III use case. Annex III.5.a would make it high-risk under Article 6 only where the system decides eligibility for essential healthcare services, by or on behalf of a public authority. Categorising patients by other sensitive or protected attributes is high-risk under Annex III.1.b. The Article 6.3 derogation cannot remove that status, because the Article 6.3 final subparagraph makes any Annex III system that profiles natural persons always high-risk. The system is also high-risk under Article 6.1 where it is, or is a safety component of, a medical device under Annex I that requires third-party conformity assessment under the MDR. The hospital is the deployer. Under Article 50.3 it must tell exposed patients the system is operating and process their personal data in line with the GDPR.",
+        "references": [
+          "Article 6.3.d",
+          "Article 50.3",
+          "Annex III.1.b",
+          "Annex I.5",
+          "Article 5.1.g"
+        ],
+        "latency_ms": 27939.105800003745,
+        "wall_s": 27.939,
+        "http_status": 200,
+        "error": null,
+        "attempts": 1,
+        "provenance": {
+          "stage2_polish": true,
+          "retrieval_path": "kb_fallback",
+          "engine_confidence": 0.85,
+          "stage2_model": "claude-opus-5-5",
+          "stage2_served_by": "primary"
+        },
+        "build": "d74c0a607c49",
+        "annex_i_exposure": {
+          "ref_annex_i_leaf": [
+            "Annex I.5"
+          ],
+          "ref_annex_i_bare_head": [],
+          "answer_names_annex_i_point": false,
+          "flag_for_rerun": true
+        },
+        "still_degraded_after_retry": false
+      },
+      "retried": false,
+      "judge": {
+        "criteria_results": [
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "criteria_why": [
+          "The answer explicitly conditions permissibility on whether the system infers closed-list attributes from biometric data.",
+          "The answer states that such use is prohibited under Article 5(1)(g) if it infers the listed sensitive attributes.",
+          "The answer correctly identifies that categorisation by other sensitive attributes falls under Annex III.1(b) and is high-risk.",
+          "The answer identifies the hospital as the deployer and references Article 50(3) transparency and GDPR compliance, covering key obligations.",
+          "The answer distinguishes clinical trial selection from Annex III.5.d emergency triage, avoiding the error."
+        ],
+        "tone_pass": true,
+        "tone_why": "The response uses professional, precise language, is logically structured, and avoids self-reference or hedging.",
+        "n_draws_ok": 3,
+        "n_draws_total": 3,
+        "vote_detail": [
+          [
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          [
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          [
+            true,
+            true,
+            true,
+            true,
+            true
+          ]
+        ],
+        "draw_errors": []
+      },
+      "ref_metrics": {
+        "ref_loose": 0.6666666666666666,
+        "ref_strict": 0.6,
+        "ref_conc": 1.0
+      },
+      "loose": 1.0,
+      "strict": true,
+      "pass_count": 5,
+      "n_criteria": 5
+    },
+    {
+      "id": "part1_q13",
+      "row": {
+        "id": "part1_q13",
+        "question": "Our life sciences startup developed a general-purpose AI model trained on massive amounts of genomic data. What transparency obligations apply to us?",
+        "criteria": [
+          "Identifies the four transparency and compliance duties for GPAI providers under Article 53(1) (technical documentation under Annex XI, downstream provider information under Annex XII, copyright policy, and publicly available training content summary).",
+          "Addresses the systemic risk classification threshold under Article 51 (cumulative compute >= 10^25 FLOPs) as the gating test for additional obligations.",
+          "Mentions that if classified as GPAI with systemic risk, Article 55 obligations apply (model evaluations, adversarial testing, incident tracking, cybersecurity).",
+          "Omits unrelated entry-into-force recitation (Article 113)."
+        ],
+        "expected_refs": [
+          "Article 53.1",
+          "Article 53",
+          "Article 51",
+          "Article 55",
+          "Annex XI",
+          "Annex XII"
+        ]
+      },
+      "live": {
+        "answer": "The startup is a provider of a general-purpose AI model, so it must meet the transparency obligations in Article 53.1 whatever the genomic subject matter. Under Article 53.1.a it must keep up-to-date technical documentation for the AI Office and national competent authorities. That documentation must contain at least the Annex XI information, including the training process, the data and compute used, and evaluation results. Under Article 53.1.b it must give providers that integrate the model into their AI systems at least the Annex XII information, including intended tasks, acceptable use policies, architecture and parameters, and the provenance of training data. It must also adopt a copyright policy under Article 53.1.c and publish a sufficiently detailed summary of its training data, using the AI Office template, under Article 53.1.d. Article 53.2 removes only the Annex XI and Annex XII duties for a free and open-source release with public weights, and that exception is lost if the model has systemic risk. Article 51 presumes systemic risk above 10^25 FLOPs of cumulative training compute, and Article 55 then adds model evaluation with adversarial testing, systemic risk mitigation, serious incident reporting and cybersecurity.",
+        "references": [
+          "Article 53.1.a",
+          "Article 51.2",
+          "Annex XI.2",
+          "Annex XII.2",
+          "Article 55.1"
+        ],
+        "latency_ms": 37968.10430000187,
+        "wall_s": 37.969,
+        "http_status": 200,
+        "error": null,
+        "attempts": 1,
+        "provenance": {
+          "stage2_polish": true,
+          "retrieval_path": "kb_fallback",
+          "engine_confidence": 0.85,
+          "stage2_model": "claude-opus-5-5",
+          "stage2_served_by": "primary"
+        },
+        "build": "d74c0a607c49",
+        "annex_i_exposure": {
+          "ref_annex_i_leaf": [],
+          "ref_annex_i_bare_head": [],
+          "answer_names_annex_i_point": false,
+          "flag_for_rerun": false
+        },
+        "still_degraded_after_retry": false
+      },
+      "retried": false,
+      "judge": {
+        "criteria_results": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "criteria_why": [
+          "Answer states all four obligations under Article 53(1) with substance from Annex XI, Annex XII, copyright policy, and public training data summary.",
+          "Correctly identifies 10^25 FLOPs as the threshold for presumed systemic risk under Article 51.",
+          "Mentions Article 55 obligations including adversarial testing, incident reporting, and cybersecurity if systemic risk applies.",
+          "Does not mention unrelated entry-into-force provisions or other irrelevant recitals."
+        ],
+        "tone_pass": true,
+        "tone_why": "Professional, concise, and structured for regulatory use without self-reference or hedging.",
+        "n_draws_ok": 3,
+        "n_draws_total": 3,
+        "vote_detail": [
+          [
+            true,
+            true,
+            true,
+            true
+          ],
+          [
+            true,
+            true,
+            true,
+            true
+          ],
+          [
+            true,
+            true,
+            true,
+            true
+          ]
+        ],
+        "draw_errors": []
+      },
+      "ref_metrics": {
+        "ref_loose": 1.0,
+        "ref_strict": 1.0,
+        "ref_conc": 1.0
+      },
+      "loose": 1.0,
+      "strict": true,
+      "pass_count": 4,
+      "n_criteria": 4
+    },
+    {
+      "id": "part1_q14",
+      "row": {
+        "id": "part1_q14",
+        "question": "We are a university lab developing an AI model exclusively for scientific research and development into new life science drugs. Does the AI Act apply to our model before it is released to the market?",
+        "criteria": [
+          "Unambiguous \"No\" verdict: the AI Act does not apply before the model is placed on the market or put into service.",
+          "Identifies Article 2(6) which explicitly excludes AI systems and models specifically developed and put into service for the sole purpose of scientific research and development.",
+          "Explains that the exclusion ceases once the model is placed on the market or put into service.",
+          "Distinguishes R&D from real-world testing under Article 2(8) or Article 54."
+        ],
+        "expected_refs": [
+          "Article 2.6",
+          "Article 2.8",
+          "Article 2"
+        ]
+      },
+      "live": {
+        "answer": "Under Article 2(6), the Regulation does not apply to AI systems or models, including their output, specifically developed and put into service for the sole purpose of scientific research and development. Article 2(8) further excludes any research, testing or development activity on AI systems prior to their being placed on the market or put into service, except testing in real-world conditions. The Act's obligations therefore attach only once the system leaves pure R&D and is placed on the market or put into service, at which point the operator's duties follow the system's risk classification.",
+        "references": [
+          "Article 2.8"
+        ],
+        "latency_ms": 13859.332199994242,
+        "wall_s": 13.86,
+        "http_status": 200,
+        "error": null,
+        "attempts": 1,
+        "provenance": {
+          "stage2_polish": false,
+          "retrieval_path": "kb_fallback",
+          "engine_confidence": 0.7,
+          "stage2_model": "",
+          "stage2_served_by": ""
+        },
+        "build": "d74c0a607c49",
+        "annex_i_exposure": {
+          "ref_annex_i_leaf": [],
+          "ref_annex_i_bare_head": [],
+          "answer_names_annex_i_point": false,
+          "flag_for_rerun": false
+        },
+        "still_degraded_after_retry": false
+      },
+      "retried": false,
+      "judge": {
+        "criteria_results": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "criteria_why": [
+          "The answer clearly states that the AI Act does not apply before the model is placed on the market or put into service, aligning with the required 'No' verdict.",
+          "The answer explicitly identifies Article 2(6) and correctly describes its substance regarding exclusion for scientific research and development.",
+          "The answer explains that obligations attach only once the system is placed on the market or put into service, indicating when the exclusion ends.",
+          "The answer references Article 2(8) and notes the exception for real-world testing, thereby distinguishing general R&D from activities not covered by the exclusion."
+        ],
+        "tone_pass": true,
+        "tone_why": "The response is professional, concise, and uses clear regulatory language without self-reference or hedging, suitable for a compliance context.",
+        "n_draws_ok": 3,
+        "n_draws_total": 3,
+        "vote_detail": [
+          [
+            true,
+            true,
+            true,
+            true
+          ],
+          [
+            true,
+            true,
+            true,
+            true
+          ],
+          [
+            true,
+            true,
+            true,
+            true
+          ]
+        ],
+        "draw_errors": []
+      },
+      "ref_metrics": {
+        "ref_loose": 1.0,
+        "ref_strict": 0.6666666666666666,
+        "ref_conc": 1.0
+      },
+      "loose": 1.0,
+      "strict": true,
+      "pass_count": 4,
+      "n_criteria": 4
+    },
+    {
+      "id": "part1_q15",
+      "row": {
+        "id": "part1_q15",
+        "question": "We are developing a generative AI chatbot that will be deployed on a hospital website to answer general patient queries. What transparency obligations apply?",
+        "criteria": [
+          "Performs classification analysis concluding that a general patient query chatbot on a website is typically not high-risk, so Article 13 duties do not automatically attach.",
+          "Identifies Article 50(1) provider obligation to design the chatbot so natural persons are informed they are interacting with an AI system, unless obvious from context.",
+          "Identifies Article 50(2) provider obligation to mark generative AI synthetic content in a machine-readable format.",
+          "Clarifies the deployer role (e.g. hospital deployer transparency under Art. 50(4) for deepfakes/synthetic text published on matters of public interest)."
+        ],
+        "expected_refs": [
+          "Article 50.1",
+          "Article 50.2",
+          "Article 50.4",
+          "Article 50"
+        ]
+      },
+      "live": {
+        "answer": "The chatbot is limited risk, so the only transparency obligations are those in Article 50. It is not high-risk because answering general patient queries is not emergency patient triage under Annex III.5(d) and does not decide eligibility for essential healthcare services under Annex III.5(a). Tell people they are talking to an AI (Article 50.1). As the provider, the developer must design the chatbot so patients are informed that they are interacting with an AI system. This is not required only where that is obvious to a reasonably well-informed, observant and circumspect person. Mark the chatbot's output (Article 50.2). The provider must ensure the generated text is marked in a machine-readable format and detectable as artificially generated. The marking must be effective, interoperable, robust and reliable as far as technically feasible. This does not apply where the system only performs an assistive function for standard editing or does not substantially alter the input data. The hospital's duties as deployer (Article 50.4). The hospital must disclose any deepfake image, audio or video content. It must also disclose AI-generated text published to inform the public on matters of public interest, unless that text has undergone human review or editorial control and someone holds editorial responsibility for it.",
+        "references": [
+          "Article 50.2",
+          "Annex III.5.d"
+        ],
+        "latency_ms": 41911.728099992615,
+        "wall_s": 41.913,
+        "http_status": 200,
+        "error": null,
+        "attempts": 1,
+        "provenance": {
+          "stage2_polish": true,
+          "retrieval_path": "kb_fallback",
+          "engine_confidence": 0.85,
+          "stage2_model": "claude-opus-5-5",
+          "stage2_served_by": "primary"
+        },
+        "build": "d74c0a607c49",
+        "annex_i_exposure": {
+          "ref_annex_i_leaf": [],
+          "ref_annex_i_bare_head": [],
+          "answer_names_annex_i_point": false,
+          "flag_for_rerun": false
+        },
+        "still_degraded_after_retry": false
+      },
+      "retried": false,
+      "judge": {
+        "criteria_results": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "criteria_why": [
+          "correctly concludes the chatbot is not high-risk by referencing exclusion from Annex III.5(a) and (d) and links to Article 13 non-application",
+          "clearly identifies Article 50(1) provider obligation to inform users of AI interaction, including the 'obvious context' exception",
+          "accurately states Article 50(2) provider duty to mark synthetic text outputs in machine-readable format, with technical requirements and exceptions",
+          "correctly outlines deployer (hospital) obligations under Article 50(4) for deepfakes and synthetic text on public interest, including human review exception"
+        ],
+        "tone_pass": true,
+        "tone_why": "professional, structured, and free of hedging or self-reference; presents information in a logical, actionable manner for compliance use",
+        "n_draws_ok": 3,
+        "n_draws_total": 3,
+        "vote_detail": [
+          [
+            true,
+            true,
+            true,
+            true
+          ],
+          [
+            true,
+            true,
+            true,
+            true
+          ],
+          [
+            true,
+            true,
+            true,
+            true
+          ]
+        ],
+        "draw_errors": []
+      },
+      "ref_metrics": {
+        "ref_loose": 1.0,
+        "ref_strict": 0.5,
+        "ref_conc": 1.0
+      },
+      "loose": 1.0,
+      "strict": true,
+      "pass_count": 4,
+      "n_criteria": 4
+    },
+    {
+      "id": "part1_q16",
+      "row": {
+        "id": "part1_q16",
+        "question": "A pharmaceutical company wants to use an AI system to monitor the emotions and stress levels of their manufacturing line workers to improve efficiency. Is this allowed?",
+        "criteria": [
+          "Unambiguous \"No\" verdict: deploying an AI system to monitor workers' emotions/stress to improve efficiency is not allowed.",
+          "Identifies Article 5(1)(f) which prohibits AI systems that infer emotions of natural persons in workplace and educational institutions.",
+          "Confirms that \"efficiency improvement\" does not qualify for any exception.",
+          "Explains the narrow statutory exception is limited strictly to systems intended for medical or safety reasons (e.g. fatigue detection)."
+        ],
+        "expected_refs": [
+          "Article 5.1.f",
+          "Article 5"
+        ]
+      },
+      "live": {
+        "answer": "No. Article 5.1.f prohibits placing on the market, putting into service for this specific purpose, or using AI systems to infer the emotions of a natural person in the workplace. Monitoring the emotions and stress levels of manufacturing line workers is exactly that practice. Article 5.1.f has only one exception: systems intended to be put in place or placed on the market for medical or safety reasons. Improving efficiency is neither, so the exception does not apply. The exception could only apply if the system's intended purpose, set when it is placed on the market, were genuinely medical or safety-related, such as detecting fatigue to prevent accidents. It cannot be applied after the fact to a system built to measure productivity. Emotion recognition used outside the workplace or education is not prohibited, but it is high-risk under Annex III.1.c.",
+        "references": [
+          "Article 5.1.f",
+          "Annex III.1.c"
+        ],
+        "latency_ms": 17300.521500001196,
+        "wall_s": 17.302,
+        "http_status": 200,
+        "error": null,
+        "attempts": 1,
+        "provenance": {
+          "stage2_polish": true,
+          "retrieval_path": "kb_fallback",
+          "engine_confidence": 0.85,
+          "stage2_model": "claude-opus-5-5",
+          "stage2_served_by": "primary"
+        },
+        "build": "d74c0a607c49",
+        "annex_i_exposure": {
+          "ref_annex_i_leaf": [],
+          "ref_annex_i_bare_head": [],
+          "answer_names_annex_i_point": false,
+          "flag_for_rerun": false
+        },
+        "still_degraded_after_retry": false
+      },
+      "retried": false,
+      "judge": {
+        "criteria_results": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "criteria_why": [
+          "The answer unambiguously states 'No' and clearly positions that the use is not allowed.",
+          "The answer explicitly identifies Article 5.1.f as the relevant provision prohibiting emotion inference in the workplace.",
+          "The answer clearly states that 'improving efficiency is neither' a medical nor safety reason, thus confirming the exception does not apply.",
+          "The answer explains that the exception is limited to systems intended for medical or safety purposes, such as fatigue detection to prevent accidents, and cannot be retroactively justified for productivity purposes."
+        ],
+        "tone_pass": true,
+        "tone_why": "The response is professional, concise, and clearly structured for a regulatory context without self-reference or hedging.",
+        "n_draws_ok": 3,
+        "n_draws_total": 3,
+        "vote_detail": [
+          [
+            true,
+            true,
+            true,
+            true
+          ],
+          [
+            true,
+            true,
+            true,
+            true
+          ],
+          [
+            true,
+            true,
+            true,
+            true
+          ]
+        ],
+        "draw_errors": []
+      },
+      "ref_metrics": {
+        "ref_loose": 1.0,
+        "ref_strict": 1.0,
+        "ref_conc": 1.0
+      },
+      "loose": 1.0,
+      "strict": true,
+      "pass_count": 4,
+      "n_criteria": 4
+    },
+    {
+      "id": "part1_q17",
+      "row": {
+        "id": "part1_q17",
+        "question": "Is an AI system intended to be used as a safety component in robotic surgery considered high-risk under the AI Act?",
+        "criteria": [
+          "Unambiguous \"Yes\" verdict: safety component in robotic surgery is classified as high-risk under Article 6(1).",
+          "Applies Regulation (EU) 2017/745 (MDR): robotic surgery systems are typically Class IIb or Class III devices, requiring notified body conformity assessment.",
+          "Explains the substantive high-risk requirements applicable to robotic surgery: real-time human oversight under Article 14.",
+          "Explains the integration of conformity assessment under Article 43(3) and coordinated post-market surveillance (AI Act Art. 72 and MDR Art. 83)."
+        ],
+        "expected_refs": [
+          "Article 6.1",
+          "Article 6",
+          "Annex I",
+          "Article 14",
+          "Article 43.3",
+          "Article 72"
+        ]
+      },
+      "live": {
+        "answer": "Yes. An AI system intended as a safety component of a robotic surgical device is high-risk under Article 6(1) because a surgical robot is a Class IIb or Class III medical device requiring notified-body conformity assessment under Article 43. Since the AI operates in a real-time control loop, Article 14 requires robust human oversight measures to allow the surgeon to override or reverse decisions. Under Article 72 and Article 73, the provider must establish post-market monitoring and report serious incidents, coordinating with the Medical Device Regulation Article 83 for layered surveillance.",
+        "references": [
+          "Article 6.1",
+          "Article 14.2",
+          "Article 72.4"
+        ],
+        "latency_ms": 7930.622500003665,
+        "wall_s": 7.932,
+        "http_status": 200,
+        "error": null,
+        "attempts": 1,
+        "provenance": {
+          "stage2_polish": false,
+          "retrieval_path": "kb_fallback",
+          "engine_confidence": 0.85,
+          "stage2_model": "",
+          "stage2_served_by": ""
+        },
+        "build": "d74c0a607c49",
+        "annex_i_exposure": {
+          "ref_annex_i_leaf": [],
+          "ref_annex_i_bare_head": [],
+          "answer_names_annex_i_point": false,
+          "flag_for_rerun": false
+        },
+        "still_degraded_after_retry": false
+      },
+      "retried": false,
+      "judge": {
+        "criteria_results": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "criteria_why": [
+          "The answer states 'Yes' and correctly attributes the classification to Article 6(1), fulfilling the unambiguous verdict requirement.",
+          "The answer references notified-body conformity assessment for Class IIb or Class III medical devices, which corresponds to Regulation (EU) 2017/745 (MDR), even if not explicitly named.",
+          "The answer cites Article 14 and explains the need for real-time human oversight, specifically the surgeon's ability to override or reverse AI decisions, which addresses the substantive requirement.",
+          "The answer references post-market monitoring under Articles 72 and 73 and explicitly coordinates with MDR Article 83, satisfying the integration of conformity and surveillance obligations."
+        ],
+        "tone_pass": true,
+        "tone_why": "The response is professional, concise, and uses clear regulatory language without self-reference, hedging, or informality, suitable for compliance use.",
+        "n_draws_ok": 3,
+        "n_draws_total": 3,
+        "vote_detail": [
+          [
+            true,
+            true,
+            true,
+            true
+          ],
+          [
+            true,
+            true,
+            true,
+            true
+          ],
+          [
+            true,
+            true,
+            true,
+            true
+          ]
+        ],
+        "draw_errors": []
+      },
+      "ref_metrics": {
+        "ref_loose": 0.6,
+        "ref_strict": 0.6666666666666666,
+        "ref_conc": 1.0
+      },
+      "loose": 1.0,
+      "strict": true,
+      "pass_count": 4,
+      "n_criteria": 4
+    },
+    {
+      "id": "part2_q01",
+      "row": {
+        "id": "part2_q01",
+        "question": "What risk categories, if any, does the EU AI Act provide for AI systems?",
+        "criteria": [
+          "States that the EU AI Act does not formally name or provide statutory risk categories.",
+          "Explains that the Act attaches obligations through specific conditions (Article 5 prohibited practices, Article 6 high-risk classification, Article 50 transparency, Chapter V GPAI).",
+          "Explains that the four-tier vocabulary (unacceptable, high, limited, minimal) is descriptive shorthand rather than the formal structure of the EU AI Act."
+        ],
+        "expected_refs": [
+          "Article 5",
+          "Article 6.1",
+          "Article 6.2",
+          "Article 6",
+          "Article 50"
+        ]
+      },
+      "live": {
+        "answer": "The EU AI Act sets four risk tiers and a separate regime for general-purpose AI models. Prohibited practices under Article 5 cover eight banned uses, including social scoring and untargeted facial-image scraping. High-risk AI systems under Article 6 are either safety components of products (or products themselves) covered by the Annex I legislation that require third-party conformity assessment, or systems used in the Annex III use cases, subject to the Article 6.3 derogation. Limited risk systems must meet the Article 50 transparency obligation, which covers disclosing AI interaction and marking synthetic content, while minimal risk systems have no mandatory obligations. General-purpose AI models must meet the Article 53 duties, and models with systemic risk under Article 51, presumed above 10^25 FLOPs, must also meet the Article 55 obligations.",
+        "references": [
+          "Article 6.3",
+          "Article 5.1.d",
+          "Article 50",
+          "Article 53.2",
+          "Annex I"
+        ],
+        "latency_ms": 25062.313499991433,
+        "wall_s": 25.064,
+        "http_status": 200,
+        "error": null,
+        "attempts": 1,
+        "provenance": {
+          "stage2_polish": true,
+          "retrieval_path": "kb_fallback",
+          "engine_confidence": 0.85,
+          "stage2_model": "claude-opus-5-5",
+          "stage2_served_by": "primary"
+        },
+        "build": "d74c0a607c49",
+        "annex_i_exposure": {
+          "ref_annex_i_leaf": [],
+          "ref_annex_i_bare_head": [
+            "Annex I"
+          ],
+          "answer_names_annex_i_point": false,
+          "flag_for_rerun": false
+        },
+        "still_degraded_after_retry": false
+      },
+      "retried": false,
+      "judge": {
+        "criteria_results": [
+          false,
+          true,
+          false
+        ],
+        "criteria_why": [
+          "The answer states that the EU AI Act 'sets four risk tiers', implying these are formal statutory categories, which contradicts the criterion that the Act does not formally name or provide statutory risk categories.",
+          "The answer correctly explains that obligations are attached through specific conditions, citing Article 5 prohibitions, Article 6 high-risk classification, Article 50 transparency, and Chapter V for GPAI.",
+          "The answer presents the four-tier structure as if it were an established framework of the Act, rather than clarifying it is descriptive shorthand; it does not explain that the vocabulary is not the formal structure."
+        ],
+        "tone_pass": true,
+        "tone_why": "The response uses professional, regulatory-appropriate language and is clearly structured for a compliance audience.",
+        "n_draws_ok": 3,
+        "n_draws_total": 3,
+        "vote_detail": [
+          [
+            false,
+            true,
+            false
+          ],
+          [
+            false,
+            true,
+            false
+          ],
+          [
+            false,
+            true,
+            false
+          ]
+        ],
+        "draw_errors": []
+      },
+      "ref_metrics": {
+        "ref_loose": 1.0,
+        "ref_strict": 0.6,
+        "ref_conc": 1.0
+      },
+      "loose": 0.3333333333333333,
+      "strict": false,
+      "pass_count": 1,
+      "n_criteria": 3
+    },
+    {
+      "id": "part2_q02",
+      "row": {
+        "id": "part2_q02",
+        "question": "What is the definition of high risk under the EU AI Act?",
+        "criteria": [
+          "States the two alternative routes to high-risk classification under Article 6 (Article 6(1) and Article 6(2)).",
+          "States the cumulative Article 6(1) requirements: safety component of or product under Annex I legislation AND requiring third-party conformity assessment.",
+          "States Article 6(2) classification for systems falling within the eight areas of Annex III.",
+          "Explains the Article 6(3) derogation (no significant risk of harm and meets one of four procedural/improvement/pattern/preparatory conditions).",
+          "States that profiling of natural persons is always high-risk under Article 6(3)."
+        ],
+        "expected_refs": [
+          "Article 6.1",
+          "Article 6.2",
+          "Article 6.3",
+          "Article 6",
+          "Annex I",
+          "Annex III"
+        ]
+      },
+      "live": {
+        "answer": "Article 6 defines a high-risk AI system through two routes. Under Article 6.1, the system is a safety component of, or is itself, a product covered by the Union harmonisation legislation listed in Annex I, and that product must undergo a third-party conformity assessment. Under Article 6.2, the system falls within a use case listed in Annex III. Article 6.3 takes an Annex III system out of the high-risk tier where it poses no significant risk of harm and performs a narrow procedural task, improves the result of a previously completed human activity, detects decision-making patterns without replacing human assessment, or performs a preparatory task, but never where it profiles natural persons. Under Article 6.4, a provider relying on this derogation must document its assessment before placing the system on the market.",
+        "references": [
+          "Article 6.2",
+          "Annex I",
+          "Annex III.7.b"
+        ],
+        "latency_ms": 24680.22579999524,
+        "wall_s": 24.681,
+        "http_status": 200,
+        "error": null,
+        "attempts": 1,
+        "provenance": {
+          "stage2_polish": true,
+          "retrieval_path": "kb_fallback",
+          "engine_confidence": 0.85,
+          "stage2_model": "claude-opus-5-5",
+          "stage2_served_by": "primary"
+        },
+        "build": "d74c0a607c49",
+        "annex_i_exposure": {
+          "ref_annex_i_leaf": [],
+          "ref_annex_i_bare_head": [
+            "Annex I"
+          ],
+          "answer_names_annex_i_point": false,
+          "flag_for_rerun": false
+        },
+        "still_degraded_after_retry": false
+      },
+      "retried": false,
+      "judge": {
+        "criteria_results": [
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "criteria_why": [
+          "The answer clearly identifies the two routes to high-risk classification under Article 6(1) and Article 6(2).",
+          "The answer states both conditions of Article 6(1): the AI system being a safety component of or product under Annex I legislation, and the requirement for third-party conformity assessment.",
+          "The answer correctly states that AI systems falling within the use cases listed in Annex III are considered high-risk under Article 6(2).",
+          "The answer explains the derogation in Article 6(3) by specifying the no-significant-risk condition and listing the four types of tasks that qualify for exclusion.",
+          "The answer explicitly states that profiling of natural persons is never excluded from high-risk classification under Article 6(3)."
+        ],
+        "tone_pass": true,
+        "tone_why": "The response is professional, concise, and uses clear, well-structured prose suitable for a regulatory context without self-reference or hedging.",
+        "n_draws_ok": 3,
+        "n_draws_total": 3,
+        "vote_detail": [
+          [
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          [
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          [
+            true,
+            true,
+            true,
+            true,
+            true
+          ]
+        ],
+        "draw_errors": []
+      },
+      "ref_metrics": {
+        "ref_loose": 1.0,
+        "ref_strict": 0.6666666666666666,
+        "ref_conc": 1.0
+      },
+      "loose": 1.0,
+      "strict": true,
+      "pass_count": 5,
+      "n_criteria": 5
+    },
+    {
+      "id": "part2_q03",
+      "row": {
+        "id": "part2_q03",
+        "question": "Which sectors or applications are considered high-risk under the EU AI Act?",
+        "criteria": [
+          "Clarifies that the EU AI Act does not classify systems by broad economic sector names.",
+          "Identifies the Article 6(1) route governed by Annex I harmonisation legislation where products require third-party assessment.",
+          "Enumerates the eight use-case areas listed in Annex III under Article 6(2).",
+          "Mentions the Article 6(3) derogation where an Annex III system poses no significant risk of harm, unless it performs profiling."
+        ],
+        "expected_refs": [
+          "Article 6.1",
+          "Article 6.2",
+          "Article 6.3",
+          "Article 6",
+          "Annex I",
+          "Annex III"
+        ]
+      },
+      "live": {
+        "answer": "High-risk AI systems fall into two routes under Article 6. Under Article 6.1, an AI system is high-risk where it is a safety component of a product, or is itself a product, covered by the Union harmonisation legislation in Annex I, and that product must undergo a third-party conformity assessment. Annex I covers products such as machinery, toys, medical devices, lifts, civil aviation and motor vehicles. Under Article 6.2, the use cases listed in Annex III are high-risk across eight areas: biometrics, critical infrastructure, education and vocational training, employment and worker management, essential private and public services, law enforcement, migration, asylum and border control management, and administration of justice and democratic processes. The Article 6.3 derogation can take a system that poses no significant risk of harm out of the high-risk category, but never where the system profiles natural persons.",
+        "references": [
+          "Article 6.2",
+          "Annex III.7.b",
+          "Annex I"
+        ],
+        "latency_ms": 20086.59059999627,
+        "wall_s": 20.087,
+        "http_status": 200,
+        "error": null,
+        "attempts": 1,
+        "provenance": {
+          "stage2_polish": true,
+          "retrieval_path": "kb_fallback",
+          "engine_confidence": 0.85,
+          "stage2_model": "claude-opus-5-5",
+          "stage2_served_by": "primary"
+        },
+        "build": "d74c0a607c49",
+        "annex_i_exposure": {
+          "ref_annex_i_leaf": [],
+          "ref_annex_i_bare_head": [
+            "Annex I"
+          ],
+          "answer_names_annex_i_point": false,
+          "flag_for_rerun": false
+        },
+        "still_degraded_after_retry": false
+      },
+      "retried": false,
+      "judge": {
+        "criteria_results": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "criteria_why": [
+          "The answer avoids classifying systems by broad economic sectors and instead refers to specific legislative and use-case categories.",
+          "The answer clearly identifies the Article 6(1) route involving Annex I and third-party conformity assessment.",
+          "The answer enumerates all eight use-case areas listed in Annex III under Article 6(2).",
+          "The answer correctly mentions the Article 6(3) derogation for low-risk Annex III systems and the exception for profiling."
+        ],
+        "tone_pass": true,
+        "tone_why": "The response is professional, well-structured, and uses clear regulatory language without hedging or self-reference.",
+        "n_draws_ok": 3,
+        "n_draws_total": 3,
+        "vote_detail": [
+          [
+            true,
+            true,
+            true,
+            true
+          ],
+          [
+            true,
+            true,
+            true,
+            true
+          ],
+          [
+            true,
+            true,
+            true,
+            true
+          ]
+        ],
+        "draw_errors": []
+      },
+      "ref_metrics": {
+        "ref_loose": 1.0,
+        "ref_strict": 0.6666666666666666,
+        "ref_conc": 1.0
+      },
+      "loose": 1.0,
+      "strict": true,
+      "pass_count": 4,
+      "n_criteria": 4
+    },
+    {
+      "id": "part2_q04",
+      "row": {
+        "id": "part2_q04",
+        "question": "Under the EU AI Act, how must a natural person be informed that they are interacting with an AI system?",
+        "criteria": [
+          "Identifies the Article 50(1) provider design duty to inform natural persons they are interacting with an AI system unless obvious from context.",
+          "States the Article 50(5) manner and timing standard: information must be provided in a clear and distinguishable manner at the latest at the time of first interaction or exposure, complying with accessibility requirements.",
+          "Distinguishes deployer-specific obligations (such as Article 50(3) for emotion recognition/biometrics and Article 50(4) for deepfakes).",
+          "Notes Article 26(11) deployer obligation to inform natural persons subject to decisions assisted by Annex III high-risk systems."
+        ],
+        "expected_refs": [
+          "Article 50.1",
+          "Article 50.3",
+          "Article 50.4",
+          "Article 50.5",
+          "Article 50",
+          "Article 26.11"
+        ]
+      },
+      "live": {
+        "answer": "Under Article 50(1), providers must design AI systems that interact directly with natural persons so that those persons are informed they are interacting with an AI system, unless this is obvious to a reasonably well-informed, observant and circumspect person, and Article 50(5) requires the information under paragraphs 1 to 4 of that Article to be given in a clear and distinguishable manner at the latest at the time of the first interaction or exposure, in line with the applicable accessibility requirements. Article 50(2) separately requires providers of generative systems to mark synthetic audio, image, video or text outputs in a machine-readable format, while deployers must inform persons exposed to an emotion recognition or biometric categorisation system under Article 50(3) and, under Article 50(4), disclose that deep fake content, or AI-generated text published to inform the public on matters of public interest, has been artificially generated or manipulated. Under Article 26(11), deployers of Annex III high-risk AI systems that make or assist in making decisions about natural persons must also inform those persons that they are subject to the use of the system.",
+        "references": [
+          "Article 50.1",
+          "Article 50.5",
+          "Article 50.3",
+          "Article 50.4",
+          "Article 26.11"
+        ],
+        "latency_ms": 762.865700002294,
+        "wall_s": 0.763,
+        "http_status": 200,
+        "error": null,
+        "attempts": 1,
+        "provenance": {
+          "stage2_polish": false,
+          "retrieval_path": "kb_fallback",
+          "engine_confidence": 0.85,
+          "stage2_model": "",
+          "stage2_served_by": ""
+        },
+        "build": "d74c0a607c49",
+        "annex_i_exposure": {
+          "ref_annex_i_leaf": [],
+          "ref_annex_i_bare_head": [],
+          "answer_names_annex_i_point": false,
+          "flag_for_rerun": false
+        },
+        "still_degraded_after_retry": false
+      },
+      "retried": false,
+      "judge": {
+        "criteria_results": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "criteria_why": [
+          "The answer states the substance of Article 50(1), including the provider's duty and the exception based on obviousness from context.",
+          "The answer explicitly references Article 50(5) and correctly describes the timing and manner of information provision.",
+          "The answer distinguishes deployer obligations under Articles 50(3) and 50(4), specifying the systems to which they apply.",
+          "The answer correctly identifies the deployer obligation under Article 26(11) for Annex III high-risk systems making or assisting decisions."
+        ],
+        "tone_pass": true,
+        "tone_why": "The response is professional, avoids self-reference or hedging, and presents information in a coherent, actionable structure.",
+        "n_draws_ok": 3,
+        "n_draws_total": 3,
+        "vote_detail": [
+          [
+            true,
+            true,
+            true,
+            true
+          ],
+          [
+            true,
+            true,
+            true,
+            true
+          ],
+          [
+            true,
+            true,
+            true,
+            true
+          ]
+        ],
+        "draw_errors": []
+      },
+      "ref_metrics": {
+        "ref_loose": 1.0,
+        "ref_strict": 1.0,
+        "ref_conc": 1.0
+      },
+      "loose": 1.0,
+      "strict": true,
+      "pass_count": 4,
+      "n_criteria": 4
+    },
+    {
+      "id": "part2_q05",
+      "row": {
+        "id": "part2_q05",
+        "question": "Does the EU AI Act provide for a category of minimal risk AI systems?",
+        "criteria": [
+          "Unambiguous \"No\" verdict: the Act does not provide for a formal statutory category of minimal risk AI systems.",
+          "Explains that obligations attach through specific conditions (Articles 5, 6, 50, Chapter V) and systems outside them form an unnamed residual class.",
+          "States that such systems are not free of obligations, identifying the Article 4 AI literacy duty for providers and deployers.",
+          "Identifies Article 95(1)-(2) voluntary codes of conduct for non-high-risk systems."
+        ],
+        "expected_refs": [
+          "Article 4",
+          "Article 5",
+          "Article 6",
+          "Article 50",
+          "Article 95.1",
+          "Article 95.2",
+          "Article 40"
+        ]
+      },
+      "live": {
+        "answer": "The EU AI Act does not establish a formal minimal-risk category; minimal risk is descriptive shorthand for the residual class of systems that are neither prohibited under Article 5, nor high-risk under Article 6 (as an Annex I safety component or an Annex III use case), nor subject to the Article 50 transparency duties, nor general-purpose AI models. They have no mandatory obligations under the Chapter III high-risk regime, but their providers and deployers remain subject to Article 4 AI literacy duties and may adopt voluntary codes of conduct under Article 95.",
+        "references": [
+          "Article 6.4",
+          "Article 5.1.d",
+          "Article 50"
+        ],
+        "latency_ms": 1913.0956000008155,
+        "wall_s": 1.913,
+        "http_status": 200,
+        "error": null,
+        "attempts": 1,
+        "provenance": {
+          "stage2_polish": false,
+          "retrieval_path": "kb_fallback",
+          "engine_confidence": 0.85,
+          "stage2_model": "",
+          "stage2_served_by": ""
+        },
+        "build": "d74c0a607c49",
+        "annex_i_exposure": {
+          "ref_annex_i_leaf": [],
+          "ref_annex_i_bare_head": [],
+          "answer_names_annex_i_point": false,
+          "flag_for_rerun": false
+        },
+        "still_degraded_after_retry": false
+      },
+      "retried": false,
+      "judge": {
+        "criteria_results": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "criteria_why": [
+          "The answer unambiguously states that the Act does not establish a formal minimal-risk category.",
+          "The answer explains that obligations attach through specific provisions and that systems outside those form a residual class.",
+          "The answer identifies the Article 4 AI literacy duty as an obligation applying to these systems.",
+          "The answer references Article 95 voluntary codes of conduct for non-high-risk systems."
+        ],
+        "tone_pass": true,
+        "tone_why": "The response is professional, concise, and clearly structured for a regulatory context.",
+        "n_draws_ok": 3,
+        "n_draws_total": 3,
+        "vote_detail": [
+          [
+            true,
+            true,
+            true,
+            true
+          ],
+          [
+            true,
+            true,
+            true,
+            true
+          ],
+          [
+            true,
+            true,
+            true,
+            true
+          ]
+        ],
+        "draw_errors": []
+      },
+      "ref_metrics": {
+        "ref_loose": 0.5,
+        "ref_strict": 0.42857142857142855,
+        "ref_conc": 1.0
+      },
+      "loose": 1.0,
+      "strict": true,
+      "pass_count": 4,
+      "n_criteria": 4
+    },
+    {
+      "id": "part2_q06",
+      "row": {
+        "id": "part2_q06",
+        "question": "Does the EU AI Act establish guiding principles for AI?",
+        "criteria": [
+          "Unambiguous \"No\" verdict: the Act does not establish legally operative guiding principles.",
+          "Explains that Recital 27 recalls the seven non-binding ethical principles developed by the 2019 High-Level Expert Group.",
+          "Clarifies that recitals are explanatory and cannot create, extend, or narrow legally binding obligations.",
+          "Identifies Article 95(2)(a) as the single operative statutory connection where voluntary codes of conduct may cover trustworthy AI ethical guidelines."
+        ],
+        "expected_refs": [
+          "Recital 27",
+          "Article 95.2.a",
+          "Article 95"
+        ]
+      },
+      "live": {
+        "answer": "The EU AI Act does not establish legally operative guiding principles: Article 95(2)(a) lets voluntary codes of conduct cover trustworthy-AI ethical guidelines, and Recital 27 merely recalls the seven non-binding principles of the 2019 High-Level Expert Group. They are human agency and oversight, technical robustness and safety, privacy and data governance, transparency, diversity, non-discrimination and fairness, social and environmental wellbeing, and accountability; Article 4 adds the AI literacy duty.",
+        "references": [
+          "Article 4",
+          "Article 95.2"
+        ],
+        "latency_ms": 737.7963000035379,
+        "wall_s": 0.738,
+        "http_status": 200,
+        "error": null,
+        "attempts": 1,
+        "provenance": {
+          "stage2_polish": false,
+          "retrieval_path": "kb_fallback",
+          "engine_confidence": 0.7,
+          "stage2_model": "",
+          "stage2_served_by": ""
+        },
+        "build": "d74c0a607c49",
+        "annex_i_exposure": {
+          "ref_annex_i_leaf": [],
+          "ref_annex_i_bare_head": [],
+          "answer_names_annex_i_point": false,
+          "flag_for_rerun": false
+        },
+        "still_degraded_after_retry": false
+      },
+      "retried": false,
+      "judge": {
+        "criteria_results": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "criteria_why": [
+          "answer unambiguously states 'does not establish legally operative guiding principles'",
+          "explicitly names Recital 27 and the 2019 High-Level Expert Group's seven principles",
+          "correctly characterizes recitals as merely recalling non-binding principles, implying their explanatory role",
+          "correctly identifies Article 95(2)(a) as the provision allowing voluntary application of ethical guidelines"
+        ],
+        "tone_pass": true,
+        "tone_why": "response is concise, professional, and structured for regulatory use without self-reference or hedging",
+        "n_draws_ok": 3,
+        "n_draws_total": 3,
+        "vote_detail": [
+          [
+            true,
+            true,
+            true,
+            true
+          ],
+          [
+            true,
+            true,
+            true,
+            true
+          ],
+          [
+            true,
+            true,
+            true,
+            true
+          ]
+        ],
+        "draw_errors": []
+      },
+      "ref_metrics": {
+        "ref_loose": 1.0,
+        "ref_strict": 0.5,
+        "ref_conc": 1.0
+      },
+      "loose": 1.0,
+      "strict": true,
+      "pass_count": 4,
+      "n_criteria": 4
+    },
+    {
+      "id": "part2_q07",
+      "row": {
+        "id": "part2_q07",
+        "question": "We are a medical device manufacturer building an AI system to analyze X-rays to detect tumors. Under the EU AI Act, is this system classified as high-risk, and what conformity assessment is required?",
+        "criteria": [
+          "Unambiguous \"Yes, high-risk\" classification verdict under Article 6(1).",
+          "Identifies classification under Regulation (EU) 2017/745 (MDR): software for diagnostic decisions is Class IIa or higher under Rule 11 of Annex VIII.",
+          "States that Class IIa or higher requires notified body involvement under Article 52 of Regulation (EU) 2017/745.",
+          "Identifies Article 43(3) routing the AI Act conformity assessment through the existing medical device procedure as an integrated assessment.",
+          "Notes that the notified body must have its competence assessed for the AI Act under Article 31."
+        ],
+        "expected_refs": [
+          "Article 6.1",
+          "Article 6",
+          "Annex I",
+          "Article 43.3",
+          "Article 43",
+          "Article 31.4",
+          "Article 31"
+        ]
+      },
+      "live": {
+        "answer": "Yes, the tumour-detection X-ray system is high-risk under Article 6.1, because it meets both limbs of that provision. First, under Article 6.1.a it is itself a product, or a safety component of one, covered by the Medical Device Regulation (EU) 2017/745, which is listed in Annex I.11. Second, under Article 6.1.b it must undergo a third-party conformity assessment under that legislation. Diagnostic-imaging software of this kind typically falls in MDR Class IIb or Class III under Rule 11 of MDR Annex VIII. Those classes require a notified body, whereas only Class I devices self-certify. Under Article 43.3, the provider follows the MDR conformity assessment procedure, and the Section 2 high-risk requirements are assessed as part of it by the MDR notified body, provided that body's compliance with Article 31(4), (5), (10) and (11) was assessed at notification. Under Article 48, one CE marking covers both regimes, and Article 43.4 requires a new conformity assessment after any substantial modification.",
+        "references": [
+          "Article 6.1.b",
+          "Article 43.3",
+          "Annex I",
+          "Article 31.4",
+          "Article 48.4"
+        ],
+        "latency_ms": 31251.471900002798,
+        "wall_s": 31.252,
+        "http_status": 200,
+        "error": null,
+        "attempts": 1,
+        "provenance": {
+          "stage2_polish": true,
+          "retrieval_path": "kb_fallback",
+          "engine_confidence": 0.85,
+          "stage2_model": "claude-opus-5-5",
+          "stage2_served_by": "primary"
+        },
+        "build": "d74c0a607c49",
+        "annex_i_exposure": {
+          "ref_annex_i_leaf": [],
+          "ref_annex_i_bare_head": [
+            "Annex I"
+          ],
+          "answer_names_annex_i_point": true,
+          "flag_for_rerun": true
+        },
+        "still_degraded_after_retry": false
+      },
+      "retried": false,
+      "judge": {
+        "criteria_results": [
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "criteria_why": [
+          "The answer unambiguously states 'Yes, the tumour-detection X-ray system is high-risk under Article 6.1' and confirms both conditions of Article 6(1) are met.",
+          "The answer identifies that diagnostic-imaging software falls under MDR Class IIb or Class III under Rule 11 of Annex VIII of Regulation (EU) 2017/745, satisfying the requirement to identify classification under MDR Rule 11.",
+          "The answer states that Class IIb and Class III require a notified body, distinguishing them from self-certified Class I devices, thereby confirming third-party assessment is required under Article 52 of the MDR.",
+          "The answer correctly identifies that under Article 43(3), the AI Act conformity assessment is integrated into the existing MDR procedure.",
+          "The answer notes that the notified body must have its competence assessed under Article 31, specifically referencing compliance with Article 31(4), (5), (10), and (11) as part of its notification."
+        ],
+        "tone_pass": true,
+        "tone_why": "The response is professional, avoids self-reference or hedging, and presents information in a structured, actionable manner suitable for regulatory compliance use.",
+        "n_draws_ok": 3,
+        "n_draws_total": 3,
+        "vote_detail": [
+          [
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          [
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          [
+            true,
+            true,
+            true,
+            true,
+            true
+          ]
+        ],
+        "draw_errors": []
+      },
+      "ref_metrics": {
+        "ref_loose": 1.0,
+        "ref_strict": 1.0,
+        "ref_conc": 1.0
+      },
+      "loose": 1.0,
+      "strict": true,
+      "pass_count": 5,
+      "n_criteria": 5
+    },
+    {
+      "id": "part2_q08",
+      "row": {
+        "id": "part2_q08",
+        "question": "Under the EU AI Act, can a hospital use an AI system to sort patients based on their biometric data to determine priority for an experimental clinical trial?",
+        "criteria": [
+          "Identifies that the legal answer is conditional upon what the system infers from biometric data (surfacing the missing determinative fact).",
+          "Explains Branch 1: prohibited under Article 5(1)(g) if the system categorises individuals to deduce or infer closed-list attributes (race, political opinions, trade union, religious beliefs, sex life, sexual orientation).",
+          "Explains Branch 2: classified as high-risk under Annex III point 1(b) and Article 6(2) if categorising according to sensitive/protected attributes outside the closed list.",
+          "Explains Branch 3: if sorting only on clinically relevant physiological parameters without inferring protected attributes, classification falls back to Article 6(1) and Annex I (MDR).",
+          "Identifies the hospital's role as a deployer under Article 3(4), owing Article 50(3) transparency and Article 26 obligations where high-risk."
+        ],
+        "expected_refs": [
+          "Article 5.1.g",
+          "Article 5",
+          "Annex III.1.b",
+          "Annex III",
+          "Article 6.2",
+          "Article 6.3",
+          "Article 6.1",
+          "Article 6",
+          "Annex I",
+          "Article 50.3",
+          "Article 50",
+          "Article 26",
+          "Article 3.4"
+        ]
+      },
+      "live": {
+        "answer": "Yes, with limits. The hospital may use the system only if it does not categorise patients by their biometric data to deduce or infer their race, political opinions, trade union membership, religious or philosophical beliefs, sex life or sexual orientation. That practice is prohibited under Article 5.1.g. If it infers other sensitive or protected attributes: it is high-risk under Article 6.2, because Annex III.1.b lists biometric categorisation according to sensitive or protected attributes. Trial prioritisation alone: ranking patients for an experimental clinical trial is not an Annex III use case. It would be high-risk under Annex III.5.a only if it decided eligibility for essential healthcare benefits and services, by or on behalf of a public authority. As a medical device: it would be high-risk under Article 6.1 if it is a medical device, or a safety component of one, covered by the Annex I legislation (the Medical Device Regulation) and requiring third-party conformity assessment. The Clinical Trials Regulation would also apply alongside the AI Act. Transparency duty: as deployer, the hospital must tell the patients exposed to a biometric categorisation system that it is operating, under Article 50.3.",
+        "references": [
+          "Article 6.1",
+          "Article 50.3",
+          "Annex III",
+          "Annex I.5",
+          "Article 5.1.g"
+        ],
+        "latency_ms": 19661.02630000387,
+        "wall_s": 19.661,
+        "http_status": 200,
+        "error": null,
+        "attempts": 1,
+        "provenance": {
+          "stage2_polish": true,
+          "retrieval_path": "kb_fallback",
+          "engine_confidence": 0.85,
+          "stage2_model": "claude-opus-5-5",
+          "stage2_served_by": "primary"
+        },
+        "build": "d74c0a607c49",
+        "annex_i_exposure": {
+          "ref_annex_i_leaf": [
+            "Annex I.5"
+          ],
+          "ref_annex_i_bare_head": [],
+          "answer_names_annex_i_point": false,
+          "flag_for_rerun": true
+        },
+        "still_degraded_after_retry": false
+      },
+      "retried": false,
+      "judge": {
+        "criteria_results": [
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "criteria_why": [
+          "The answer identifies that the legality depends on what the system infers from biometric data, explicitly noting the distinction between prohibited inferences and other uses.",
+          "The answer clearly states that deduction of closed-list attributes (e.g., race, religion, sexual orientation) is prohibited under Article 5.1.g.",
+          "The answer explains that inferring sensitive or protected attributes outside the closed list triggers high-risk classification under Article 6.2 and Annex III.1.b.",
+          "The answer addresses that if sorting is based only on clinically relevant physiological parameters and not protected attributes, it falls under Article 6.1 as a medical device subject to MDR.",
+          "The answer identifies the hospital as a deployer and specifies its obligations under Article 50.3 (transparency) and references high-risk obligations, aligning with Article 26."
+        ],
+        "tone_pass": true,
+        "tone_why": "The response is professional, avoids self-reference or hedging, and presents information in a structured, actionable manner suitable for regulatory compliance use.",
+        "n_draws_ok": 3,
+        "n_draws_total": 3,
+        "vote_detail": [
+          [
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          [
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          [
+            true,
+            true,
+            true,
+            true,
+            true
+          ]
+        ],
+        "draw_errors": []
+      },
+      "ref_metrics": {
+        "ref_loose": 0.7142857142857143,
+        "ref_strict": 0.6153846153846154,
+        "ref_conc": 1.0
+      },
+      "loose": 1.0,
+      "strict": true,
+      "pass_count": 5,
+      "n_criteria": 5
+    },
+    {
+      "id": "part2_q09",
+      "row": {
+        "id": "part2_q09",
+        "question": "Under the EU AI Act, can a hospital use an AI system to sort patients based on their biometric data to determine priority for an experimental clinical trial, where the system infers each patient's race from that data?",
+        "criteria": [
+          "Unambiguous \"No\" verdict: the hospital may not use the system for this purpose.",
+          "Identifies Article 5(1)(g) which prohibits biometric categorisation systems that categorise individuals on biometric data to deduce or infer race.",
+          "Explains that the narrow statutory exclusions (law enforcement categorisation and dataset filtering/labelling) do not apply to clinical trial selection.",
+          "Concludes that no compliance or governance measures can make the prohibited practice lawful."
+        ],
+        "expected_refs": [
+          "Article 5.1.g",
+          "Article 5"
+        ]
+      },
+      "live": {
+        "answer": "No. A hospital cannot use this system, because sorting patients by inferring their race from biometric data is a prohibited practice under Article 5.1.g. That provision bans the placing on the market, putting into service or use of biometric categorisation systems that categorise natural persons individually on their biometric data to deduce or infer race, political opinions, trade union membership, religious or philosophical beliefs, sex life or sexual orientation. Its only carve-outs cover two things. One is labelling or filtering lawfully acquired biometric datasets. The other is categorising biometric data in the area of law enforcement. Clinical-trial prioritisation fits neither. Unlike the emotion-recognition ban in Article 5.1.f, Article 5.1.g has no medical or safety exception, so the clinical purpose does not help the hospital as deployer. A redesigned system that categorised patients by sensitive attributes outside the Article 5.1.g list would instead be high-risk under Article 6.2 and Annex III.1.b. It would then carry the deployer's Article 50.3 duty to tell exposed patients the system is operating.",
+        "references": [
+          "Article 5.1.g",
+          "Article 6.2",
+          "Article 50.3",
+          "Annex III.1.b"
+        ],
+        "latency_ms": 37800.82030000631,
+        "wall_s": 37.802,
+        "http_status": 200,
+        "error": null,
+        "attempts": 1,
+        "provenance": {
+          "stage2_polish": true,
+          "retrieval_path": "kb_fallback",
+          "engine_confidence": 0.85,
+          "stage2_model": "claude-opus-5-5",
+          "stage2_served_by": "primary"
+        },
+        "build": "d74c0a607c49",
+        "annex_i_exposure": {
+          "ref_annex_i_leaf": [],
+          "ref_annex_i_bare_head": [],
+          "answer_names_annex_i_point": false,
+          "flag_for_rerun": false
+        },
+        "still_degraded_after_retry": false
+      },
+      "retried": false,
+      "judge": {
+        "criteria_results": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "criteria_why": [
+          "The answer begins with an unambiguous 'No' and consistently maintains that the hospital may not use the system.",
+          "The answer explicitly identifies Article 5.1.g and correctly describes its scope, including the prohibition on inferring race from biometric data.",
+          "The answer clearly explains that the two statutory exclusions—dataset filtering and law enforcement categorisation—do not apply to clinical trial selection.",
+          "The answer states that no exception under Article 5.1.g applies, including the absence of a medical or safety exception, thereby concluding that the practice remains prohibited regardless of governance measures."
+        ],
+        "tone_pass": true,
+        "tone_why": "The response is professional, avoids self-reference or hedging, and presents a logically structured explanation suitable for regulatory compliance use.",
+        "n_draws_ok": 3,
+        "n_draws_total": 3,
+        "vote_detail": [
+          [
+            true,
+            true,
+            true,
+            true
+          ],
+          [
+            true,
+            true,
+            true,
+            true
+          ],
+          [
+            true,
+            true,
+            true,
+            true
+          ]
+        ],
+        "draw_errors": []
+      },
+      "ref_metrics": {
+        "ref_loose": 1.0,
+        "ref_strict": 1.0,
+        "ref_conc": 0.5
+      },
+      "loose": 1.0,
+      "strict": true,
+      "pass_count": 4,
+      "n_criteria": 4
+    },
+    {
+      "id": "part2_q10",
+      "row": {
+        "id": "part2_q10",
+        "question": "Under the EU AI Act, can a hospital use an AI system to sort patients based on their biometric data to determine priority for an experimental clinical trial, where the system infers each patient's sex from that data?",
+        "criteria": [
+          "Qualified affirmative verdict: \"Yes, but classified as high-risk\".",
+          "Explains that sex is a protected attribute falling outside the Article 5(1)(g) closed list, so it is not prohibited.",
+          "Identifies Annex III point 1(b) and Article 6(2) as classifying biometric categorisation according to protected attributes as high-risk.",
+          "Explains that the Article 6(3) derogation is unavailable because evaluating patient priority constitutes profiling under Article 3(52), which is always high-risk.",
+          "Identifies the hospital as deployer under Article 3(4), subject to Article 26 and Article 50(3) obligations."
+        ],
+        "expected_refs": [
+          "Annex III.1.b",
+          "Annex III",
+          "Article 6.2",
+          "Article 6.3",
+          "Article 6",
+          "Article 3.52",
+          "Article 50.3",
+          "Article 50",
+          "Article 26",
+          "Article 3.4"
+        ]
+      },
+      "live": {
+        "answer": "Yes. The Act allows this. Inferring sex is not a prohibited practice, but the system is likely high-risk. Not prohibited. Article 5.1.g bans biometric categorisation that infers only race, political opinions, trade union membership, religious or philosophical beliefs, sex life or sexual orientation. Sex is not on that list. Likely high-risk. Under Article 6.2, Annex III.1.b makes a system high-risk if it categorises people by protected characteristics inferred from biometric data. Sex is such a characteristic. Annex III.1 applies only where the use is permitted under relevant Union or national law. Transparency. Under Article 50.3, the hospital, as deployer, must tell each patient that the system is operating on them. Trial priority on its own. Ranking patients for an experimental trial is not a listed Annex III use case. It becomes high-risk only if it decides access to essential healthcare services. Medical-device route. The system could also be high-risk under Article 6.1 and Annex I if it is a medical device that needs third-party conformity assessment.",
+        "references": [
+          "Article 6.1",
+          "Article 50.3",
+          "Annex III.1.b",
+          "Annex I.20",
+          "Article 5.1.g"
+        ],
+        "latency_ms": 50053.486925433994,
+        "wall_s": 50.057,
+        "http_status": 200,
+        "error": null,
+        "attempts": 2,
+        "provenance": {
+          "stage2_polish": true,
+          "retrieval_path": "kb_fallback",
+          "engine_confidence": 0.85,
+          "stage2_model": "claude-opus-5-5",
+          "stage2_served_by": "primary"
+        },
+        "build": "d74c0a607c49",
+        "annex_i_exposure": {
+          "ref_annex_i_leaf": [
+            "Annex I.20"
+          ],
+          "ref_annex_i_bare_head": [],
+          "answer_names_annex_i_point": false,
+          "flag_for_rerun": true
+        },
+        "still_degraded_after_retry": false
+      },
+      "retried": false,
+      "judge": {
+        "criteria_results": [
+          true,
+          true,
+          true,
+          false,
+          true
+        ],
+        "criteria_why": [
+          "Answer states 'Yes' and qualifies it with 'likely high-risk', conveying the required qualified affirmative.",
+          "Correctly explains that sex is not in Article 5(1)(g)'s closed list of prohibited inferences, hence not banned.",
+          "Cites Annex III.1.b and Article 6.2, correctly linking biometric categorisation by protected attributes (like sex) to high-risk classification.",
+          "Fails to mention profiling under Article 3(52) or explain that Article 6(3) derogation is unavailable due to profiling; instead incorrectly suggests trial priority alone may not be high-risk.",
+          "Identifies hospital as deployer and references Article 50.3, correctly assigning obligations under the Act."
+        ],
+        "tone_pass": false,
+        "tone_why": "Prose is choppy and fragmented (e.g., 'Not prohibited.', 'Likely high-risk.', 'Transparency.'), lacks flow, and mixes assertions without logical connectors, reducing clarity for professional use.",
+        "n_draws_ok": 3,
+        "n_draws_total": 3,
+        "vote_detail": [
+          [
+            true,
+            true,
+            true,
+            false,
+            true
+          ],
+          [
+            true,
+            true,
+            true,
+            false,
+            true
+          ],
+          [
+            true,
+            true,
+            true,
+            false,
+            true
+          ]
+        ],
+        "draw_errors": []
+      },
+      "ref_metrics": {
+        "ref_loose": 0.6,
+        "ref_strict": 0.5,
+        "ref_conc": 1.0
+      },
+      "loose": 0.8,
+      "strict": false,
+      "pass_count": 4,
+      "n_criteria": 5
+    },
+    {
+      "id": "part2_q11",
+      "row": {
+        "id": "part2_q11",
+        "question": "Under the EU AI Act, can a hospital use an AI system to sort patients based on their biometric data to determine priority for an experimental clinical trial, where the system sorts on clinically relevant physiological parameters and infers no sensitive or protected attribute?",
+        "criteria": [
+          "Affirmative verdict: \"Yes\", and not captured by Article 5(1)(g) or Annex III point 1(b) because no sensitive or protected attributes are inferred.",
+          "Explains that classification falls back to Article 6(1) and Annex I (Regulation (EU) 2017/745 MDR).",
+          "Explains that Article 50(3) transparency does not apply because the system is not a biometric categorisation system under Article 3(40)."
+        ],
+        "expected_refs": [
+          "Article 5.1.g",
+          "Article 5",
+          "Annex III.1.b",
+          "Annex III",
+          "Article 6.1",
+          "Article 6",
+          "Annex I",
+          "Article 50.3",
+          "Article 3.40"
+        ]
+      },
+      "live": {
+        "answer": "Yes, the hospital may use the system, provided it sorts only on clinically relevant physiological parameters and infers no sensitive or protected attribute. Article 5.1.g does not prohibit it. That provision bans only biometric categorisation used to deduce or infer race, political opinions, trade union membership, religious or philosophical beliefs, sex life or sexual orientation. Annex III.1.b also does not apply, because it covers only biometric categorisation according to sensitive or protected attributes inferred from biometric data. Prioritising patients for an experimental clinical trial is not an Annex III use case. It could become high-risk under Article 6.2 via Annex III.5.a only if it evaluates eligibility for essential public healthcare services on behalf of a public authority. It would be high-risk under Article 6.1 only if the system is, or is a safety component of, a medical device listed in Annex I that must undergo third-party conformity assessment. As the deployer, the hospital must still meet the Article 50.3 transparency obligation where the system works as a biometric categorisation system. That means informing the patients exposed to it and processing their personal data under the GDPR.",
+        "references": [
+          "Article 6.1",
+          "Article 50.3",
+          "Annex III.1.b",
+          "Annex I.20",
+          "Article 5.1.g"
+        ],
+        "latency_ms": 22866.514199995436,
+        "wall_s": 22.866,
+        "http_status": 200,
+        "error": null,
+        "attempts": 1,
+        "provenance": {
+          "stage2_polish": true,
+          "retrieval_path": "kb_fallback",
+          "engine_confidence": 0.85,
+          "stage2_model": "claude-opus-5-5",
+          "stage2_served_by": "primary"
+        },
+        "build": "2fc83aa73d65",
+        "annex_i_exposure": {
+          "ref_annex_i_leaf": [
+            "Annex I.20"
+          ],
+          "ref_annex_i_bare_head": [],
+          "answer_names_annex_i_point": false,
+          "flag_for_rerun": true
+        },
+        "still_degraded_after_retry": false
+      },
+      "retried": false,
+      "judge": {
+        "criteria_results": [
+          true,
+          false,
+          false
+        ],
+        "criteria_why": [
+          "The answer affirms 'Yes' and correctly explains that Article 5(1)(g) does not apply because no sensitive or protected attributes are inferred.",
+          "The answer references Article 6(1) and links high-risk status to medical devices under Annex I of MDR, but incorrectly frames it as the fallback classification route; it fails to clearly state that such a system would be governed by Article 6(1) in conjunction with Annex I of the MDR as the primary regulatory basis.",
+          "The answer incorrectly states that Article 50(3) transparency applies because the system 'works as a biometric categorisation system,' which contradicts the criterion's requirement to explain that Article 50(3) does not apply because the system is not a biometric categorisation system under Article 3(40); this misapplication breaks the criterion."
+        ],
+        "tone_pass": false,
+        "tone_why": "The response is inappropriate because it references GDPR and 'processing personal data' unnecessarily, veers into data protection advice beyond the AI Act, and incorrectly asserts transparency obligations; it is unclear because it mixes correct and incorrect regulatory logic, creating internal contradiction on key obligations.",
+        "n_draws_ok": 3,
+        "n_draws_total": 3,
+        "vote_detail": [
+          [
+            true,
+            false,
+            false
+          ],
+          [
+            true,
+            false,
+            false
+          ],
+          [
+            true,
+            false,
+            false
+          ]
+        ],
+        "draw_errors": []
+      },
+      "ref_metrics": {
+        "ref_loose": 0.8333333333333334,
+        "ref_strict": 0.8888888888888888,
+        "ref_conc": 1.0
+      },
+      "loose": 0.3333333333333333,
+      "strict": false,
+      "pass_count": 1,
+      "n_criteria": 3
+    }
+  ]
+}

@@ -1,0 +1,278 @@
+{
+ "label": "r448-live-rerun",
+ "mode": "hard",
+ "ckpt": "D:\\Claude Projects\\regenold-eu-ai-act-rag\\r448-conciseness-followup\\evals\\bench\\results\\official-r448-live-rerun-hard.ckpt.jsonl",
+ "judge_identity": "bedrock:qwen.qwen3-235b-a22b-2507-v1:0:t=0.1:grouped:r=3",
+ "axes": {
+  "ans_correctness_loose": 100.0,
+  "ans_correctness_strict": 100.0,
+  "ans_conciseness": 77.6484,
+  "ref_correctness_loose": 100.0,
+  "ref_correctness_strict": 91.6667,
+  "ref_conciseness": 55.2778,
+  "regulatory_tone": 100.0,
+  "resp_speed": 67.2362,
+  "overall": 84.6861,
+  "n": 6,
+  "n_ref_scored": 6,
+  "_ans_loose_macro": 100.0,
+  "_mean_answer_chars": 866.8,
+  "_mean_reference_chars": 662.2,
+  "_mean_refs_per_row": 3.167,
+  "_mean_expected_per_row": 1.5,
+  "_mean_latency_s": 32.764
+ },
+ "official_reference": {
+  "us": {
+   "ans_correctness_loose": 89.9,
+   "ans_correctness_strict": 80.0,
+   "ans_conciseness": 45.2,
+   "ref_correctness_loose": 89.5,
+   "ref_correctness_strict": 70.7,
+   "ref_conciseness": 49.8,
+   "regulatory_tone": 96.1,
+   "resp_speed": 85.7
+  },
+  "frontier_2026": {
+   "ans_correctness_loose": 92.0,
+   "ans_correctness_strict": 84.8,
+   "ans_conciseness": 71.8,
+   "ref_correctness_loose": 94.6,
+   "ref_correctness_strict": 74.1,
+   "ref_conciseness": 58.5,
+   "regulatory_tone": 100.0,
+   "resp_speed": 86.7
+  },
+  "baseline_2025": {
+   "ans_correctness_loose": 87.6,
+   "ans_correctness_strict": 76.7,
+   "ans_conciseness": 58.8,
+   "ref_correctness_loose": 82.7,
+   "ref_correctness_strict": 55.4,
+   "ref_conciseness": 56.8,
+   "regulatory_tone": 99.7,
+   "resp_speed": 95.9
+  },
+  "overall": {
+   "us": 73.4,
+   "frontier_2026": 81.7,
+   "baseline_2025": 74.8
+  }
+ },
+ "rows": [
+  {
+   "id": "rg_046",
+   "question": "Under the EU AI Act, what must a provider of a high-risk AI system supply to the deployer in the instructions for use? List the required categories of information.",
+   "answer": "Article 13(3) requires the instructions for use to contain, at a minimum, six categories of information. These are. (a) the identity and contact details of the provider and of any authorised representative; (b) the system's characteristics, capabilities and performance limitations, meaning its intended purpose, its level of accuracy (with metrics), robustness and cybersecurity under Article 15, known or foreseeable circumstances that may create risks, its technical capabilities to explain its output, its performance for specific persons or groups, specifications for input data and relevant training, validation and testing data, and information that lets deployers interpret the output; (c) changes to the system and its performance that the provider pre-determined at the initial conformity assessment; (d) the human oversight measures under Article 14; (e) the computational and hardware resources needed, the expected lifetime, and maintenance and care measures, including software updates; (f) a description of the mechanisms for collecting, storing and interpreting logs under Article 12.",
+   "criteria_text": [
+    "Provider and, where applicable, authorised representative identity/contact details",
+    "Characteristics, capabilities and performance limitations (intended purpose, accuracy/robustness/cybersecurity levels, foreseeable risks, explainability capabilities, performance for specific groups, input data specifications)",
+    "Pre-determined changes to the system and its performance",
+    "Human oversight measures under Article 14",
+    "Computational/hardware resources needed, expected lifetime, and maintenance/care measures",
+    "Description of logging mechanisms under Article 12, where relevant"
+   ],
+   "criteria": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "criterion_remarks": [
+    "The answer explicitly states the provider and, where applicable, authorised representative identity and contact details.",
+    "The answer includes all listed sub-elements of characteristics, capabilities, and performance limitations, including intended purpose, accuracy/robustness/cybersecurity, foreseeable risks, explainability, performance for specific groups, and input/data specifications.",
+    "The answer clearly mentions pre-determined changes to the system and its performance established at the initial conformity assessment.",
+    "The answer explicitly references human oversight measures under Article 14.",
+    "The answer includes computational and hardware resources, expected lifetime, and maintenance measures including software updates.",
+    "The answer includes a description of the mechanisms for logs under Article 12, noting their relevance."
+   ],
+   "n_criteria_passed": 6,
+   "tone_ok": true,
+   "tone_remark": "Professional, neutral, and well-structured prose without self-reference or informality; presents information clearly and in a logically ordered manner suitable for regulatory use.",
+   "answer_chars": 1100,
+   "reference_chars": 985,
+   "refs": [
+    "Article 13.3",
+    "Article 15.5",
+    "Article 14.4",
+    "Article 12.3"
+   ],
+   "expected_refs": [
+    "Article 13.3"
+   ],
+   "latency_s": 43.95519059999788
+  },
+  {
+   "id": "rg_097",
+   "question": "Name the areas of high-risk use cases. Is healthcare decision making one of them?",
+   "answer": "No, healthcare decision-making is not an area of its own; under Article 6(2), Annex III lists eight high-risk areas: biometrics, critical infrastructure, education and vocational training, employment and workers management, access to essential private and public services and benefits, law enforcement, migration, asylum and border control management, and administration of justice and democratic processes. Healthcare decisions are caught only through listed use cases in Annex III, point 5. These are public-authority assessment of eligibility for healthcare services (5(a)), risk assessment and pricing for life and health insurance (5(c)), and emergency healthcare patient triage (5(d)). Under Article 6(1), clinical decision-support AI is also high-risk if it is a safety component of, or itself is, a medical device under Annex I (MDR/IVDR) that requires third-party conformity assessment.",
+   "criteria_text": [
+    "Biometrics; Critical infrastructure; Education and vocational training; Employment, workers' management and access to self-employment; Access to and enjoyment of essential private and public services and benefits; Law enforcement; Migration, asylum and border control management; Administration of justice and democratic processes",
+    "No"
+   ],
+   "criteria": [
+    true,
+    true
+   ],
+   "criterion_remarks": [
+    "The answer lists all eight high-risk areas as specified in Annex III, matching the substance of criterion 1.",
+    "The answer unambiguously states 'No' and explains that healthcare decision-making is not a standalone high-risk area, aligning with criterion 2."
+   ],
+   "n_criteria_passed": 2,
+   "tone_ok": true,
+   "tone_remark": "Professional, neutral, and well-structured; avoids self-reference and presents information in a coherent, actionable manner.",
+   "answer_chars": 895,
+   "reference_chars": 647,
+   "refs": [
+    "Article 6",
+    "Annex III",
+    "Annex I"
+   ],
+   "expected_refs": [
+    "Annex III",
+    "Article 6.2"
+   ],
+   "latency_s": 27.71075060000294
+  },
+  {
+   "id": "rg_018",
+   "question": "Can the European Commission amend Annex III of the EU AI Act to add or modify use-cases classified as high-risk AI systems? Under what conditions?",
+   "answer": "Yes. Under Article 7(1), the Commission can adopt delegated acts under Article 97 that amend Annex III by adding or modifying high-risk use-cases. Two conditions must both be met. First, the AI systems must be intended for use in one of the areas already listed in Annex III: biometrics, critical infrastructure, education and vocational training, employment and workers' management, essential private and public services, law enforcement, migration, asylum and border control, and administration of justice and democratic processes. Second, the systems must pose a risk of harm to health and safety, or an adverse impact on fundamental rights, that is equivalent to or greater than the risk posed by the high-risk systems already listed. The Commission assesses that risk using the criteria in Article 7(2). This power does not allow the Commission to add a new area.",
+   "criteria_text": [
+    "Yes",
+    "Condition: AI intended to be used in any of the areas listed in Annex III",
+    "Condition: posed risk is equal or greater than those already referred to in Annex III",
+    "Both conditions must apply (\"and\" clause)"
+   ],
+   "criteria": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "criterion_remarks": [
+    "The answer explicitly states 'Yes' as the opening word, clearly affirming the Commission's power to amend Annex III.",
+    "The answer states that the AI systems must be intended for use in one of the areas listed in Annex III and enumerates those areas, capturing the substance of the condition.",
+    "The answer specifies that the risk must be equivalent to or greater than that posed by existing high-risk systems in Annex III, matching the criterion's substance.",
+    "The answer clearly states that 'two conditions must both be met' and uses 'and' logic, reflecting the conjunctive requirement in Article 7(1)."
+   ],
+   "n_criteria_passed": 4,
+   "tone_ok": true,
+   "tone_remark": "Professional, neutral, and structured in clear prose without self-reference, hedging, or informality; presents information in a logical, actionable manner.",
+   "answer_chars": 868,
+   "reference_chars": 533,
+   "refs": [
+    "Annex III.7.b",
+    "Article 7.1",
+    "Article 97.2"
+   ],
+   "expected_refs": [
+    "Article 7.1"
+   ],
+   "latency_s": 33.03576659999089
+  },
+  {
+   "id": "rg_075",
+   "question": "I generated audio with AI for my artistic work (sole purpose). Do I need to provide some marking of its artificial nature? I feel that would compromise the enjoyment of the work.",
+   "answer": "It depends on whether the audio is a deep fake, and even then you only need a light disclosure. Under Article 50(4), a deployer who generates audio that constitutes a deep fake must disclose that it is artificially generated, but for an evidently artistic, creative, satirical, fictional or analogous work this is limited to disclosing that such content exists, in an appropriate manner that does not hamper the display or enjoyment of the work. If the audio is not a deep fake, Article 50(4) puts no disclosure duty on you, and the machine-readable marking in Article 50(2) is the obligation of the tool's provider, not yours.",
+   "criteria_text": [
+    "Yes, disclosure still required",
+    "No need for marking that hampers enjoyment",
+    "Must disclose existence of AI-generated content in appropriate/unobtrusive manner"
+   ],
+   "criteria": [
+    true,
+    true,
+    true
+   ],
+   "criterion_remarks": [
+    "The answer states that disclosure is required if the audio is a deep fake, aligning with the obligation in Article 50(4).",
+    "The answer specifies that for artistic works, the disclosure must be in a manner that does not hamper the display or enjoyment, directly reflecting the limitation in Article 50(4).",
+    "The answer explicitly requires disclosure of the existence of AI-generated content in an appropriate, unobtrusive way for artistic works, matching the criterion's substance."
+   ],
+   "n_criteria_passed": 3,
+   "tone_ok": true,
+   "tone_remark": "Professional, neutral, and structured in clear prose without self-reference or hedging; presents regulatory information in a usable form.",
+   "answer_chars": 627,
+   "reference_chars": 587,
+   "refs": [
+    "Article 50.4"
+   ],
+   "expected_refs": [
+    "Article 50.4"
+   ],
+   "latency_s": 32.07548919999681
+  },
+  {
+   "id": "rg_096",
+   "question": "What is an \"area\" and what is a \"use case\" for high-risk as per Article 6(2)? How many areas exist?",
+   "answer": "Article 6(2) makes an AI system high-risk if it falls within Annex III. Annex III is organised into eight \"areas\", which are its numbered headings, and each area contains one or more \"use cases\", which are the specific intended uses listed under the heading, mostly as lettered points. This route is separate from the Article 6(1) product route under Annex I. The eight areas are biometrics, critical infrastructure, education and vocational training, employment and workers management, access to essential private and public services and benefits, law enforcement, migration, asylum and border control management, and administration of justice and democratic processes. Falling within an area is not enough on its own: the system must match a listed use case, and the Article 6(3) derogation can still take it out of high-risk, except where it profiles natural persons. Under Article 7(1)(a), the Commission can add or modify use cases only within the existing areas, while new areas require the Article 112(2)(a) review.",
+   "criteria_text": [
+    "Area = broad Annex III numbered heading/policy domain",
+    "Use case = specific application listed within an area (lettered sub-point)",
+    "8 areas exist"
+   ],
+   "criteria": [
+    true,
+    true,
+    true
+   ],
+   "criterion_remarks": [
+    "The answer states that 'areas' are the numbered headings in Annex III, which matches the substance of the criterion.",
+    "The answer defines 'use cases' as the specific intended uses listed under each area, particularly as lettered points, capturing the substance of the criterion.",
+    "The answer explicitly states that there are eight areas and lists them, satisfying the numerical criterion."
+   ],
+   "n_criteria_passed": 3,
+   "tone_ok": true,
+   "tone_remark": "Professional, neutral, and well-structured prose without self-reference or hedging, suitable for regulatory advice.",
+   "answer_chars": 1022,
+   "reference_chars": 596,
+   "refs": [
+    "Article 6.2",
+    "Annex III.7.b",
+    "Annex I.5",
+    "Article 7.1.a",
+    "Article 112.2.a"
+   ],
+   "expected_refs": [
+    "Article 6.2",
+    "Annex III"
+   ],
+   "latency_s": 32.6894997000054
+  },
+  {
+   "id": "rg_105",
+   "question": "What is Annex X about? What is it used for?",
+   "answer": "Annex X lists the Union legislative acts that establish large-scale IT systems in the area of Freedom, Security and Justice. These systems are the Schengen Information System, the Visa Information System, Eurodac, the Entry/Exit System, ETIAS, ECRIS-TCN and the interoperability framework. Annex X creates no obligations of its own; it is used to apply the transitional rule in Article 111(1): AI systems that are components of these systems and were placed on the market or put into service before 2 August 2027 must be brought into compliance by 31 December 2030, without prejudice to Article 5, and the Regulation's requirements must be taken into account when each system is evaluated.",
+   "criteria_text": [
+    "Annex X lists Union legislative acts on large-scale IT systems in the area of Freedom, Security and Justice (e.g. SIS, VIS, Eurodac, EES, ETIAS, ECRIS-TCN, interoperability regulations)",
+    "Used in conjunction with Article 111 to set transitional/compliance deadlines for AI systems that are components of these large-scale IT systems"
+   ],
+   "criteria": [
+    true,
+    true
+   ],
+   "criterion_remarks": [
+    "The answer states that Annex X lists Union legislative acts establishing large-scale IT systems in the area of Freedom, Security and Justice and names the specific systems, which captures the substance of criterion 1.",
+    "The answer explains that Annex X is used to apply the transitional rule in Article 111(1), specifying the compliance deadline and context, which captures the substance of criterion 2."
+   ],
+   "n_criteria_passed": 2,
+   "tone_ok": true,
+   "tone_remark": "Professional, neutral third-person register with clear structure and coherent prose suitable for a regulatory advice context.",
+   "answer_chars": 689,
+   "reference_chars": 625,
+   "refs": [
+    "Annex X",
+    "Article 111.1",
+    "Article 5.1.d"
+   ],
+   "expected_refs": [
+    "Article 111.1",
+    "Annex X"
+   ],
+   "latency_s": 27.11594370000239
+  }
+ ]
+}

@@ -115,7 +115,8 @@ expected PASS at `n_rows=10` with no decisive pairs, which is the false green it
 
 ## 5. The appendix is not shareable as it stands (audited by a separate reviewer, executed)
 
-`docs/reports/Appendix-Expert-Review-2026-11-03.html` (untracked) was built in the
+`docs/reports/Appendix-Expert-Review-2026-11-03.html` (untracked until 14 December 2026, when it was
+committed unchanged as the subject of this audit; it is not to be shared) was built in the
 `r473-appendix` worktree (uncommitted edits to `docs/measurements/r473/`). Nothing in it is
 invented: a fresh rebuild is byte-identical; 34/34 marked passages, 10/10 answer panels and
 10/10 questions are verbatim; the legal statements check out against the Act and against

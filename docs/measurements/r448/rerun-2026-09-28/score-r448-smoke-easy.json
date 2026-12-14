@@ -1,0 +1,107 @@
+{
+ "label": "r448-smoke",
+ "mode": "easy",
+ "ckpt": "evals/bench/results/official-r448-smoke-easy.ckpt.jsonl",
+ "judge_identity": "bedrock:qwen.qwen3-235b-a22b-2507-v1:0:t=0.1:grouped:r=3",
+ "axes": {
+  "ans_correctness_loose": 100.0,
+  "ans_correctness_strict": 100.0,
+  "ans_conciseness": 95.0772,
+  "ref_correctness_loose": 100.0,
+  "ref_correctness_strict": 100.0,
+  "ref_conciseness": 33.3333,
+  "regulatory_tone": 100.0,
+  "resp_speed": 74.2302,
+  "overall": 83.453,
+  "n": 1,
+  "n_ref_scored": 1,
+  "_ans_loose_macro": 100.0,
+  "_mean_answer_chars": 1036.0,
+  "_mean_reference_chars": 985.0,
+  "_mean_refs_per_row": 3.0,
+  "_mean_expected_per_row": 1.0,
+  "_mean_latency_s": 25.77
+ },
+ "official_reference": {
+  "us": {
+   "ans_correctness_loose": 89.7,
+   "ans_correctness_strict": 81.2,
+   "ans_conciseness": 51.9,
+   "ref_correctness_loose": 89.4,
+   "ref_correctness_strict": 68.3,
+   "ref_conciseness": 50.4,
+   "regulatory_tone": 99.1,
+   "resp_speed": 87.6
+  },
+  "frontier_2026": {
+   "ans_correctness_loose": 94.4,
+   "ans_correctness_strict": 89.1,
+   "ans_conciseness": 67.9,
+   "ref_correctness_loose": 96.1,
+   "ref_correctness_strict": 78.5,
+   "ref_conciseness": 51.9,
+   "regulatory_tone": 100.0,
+   "resp_speed": 81.8
+  },
+  "baseline_2025": {
+   "ans_correctness_loose": 83.8,
+   "ans_correctness_strict": 70.9,
+   "ans_conciseness": 51.1,
+   "ref_correctness_loose": 79.9,
+   "ref_correctness_strict": 52.0,
+   "ref_conciseness": 48.7,
+   "regulatory_tone": 99.1,
+   "resp_speed": 95.3
+  },
+  "overall": {
+   "us": 75.1,
+   "frontier_2026": 80.9,
+   "baseline_2025": 70.1
+  }
+ },
+ "rows": [
+  {
+   "id": "rg_046",
+   "question": "Under the EU AI Act, what must a provider of a high-risk AI system supply to the deployer in the instructions for use? List the required categories of information.",
+   "answer": "Article 13.3 requires the provider to accompany a high-risk AI system with instructions for use that give deployers concise, complete, correct and clear information that is relevant, accessible and comprehensible. The instructions must cover the identity and contact details of the provider and any authorised representative, and the system's characteristics, capabilities and limitations of performance. That performance category includes the intended purpose, the levels of accuracy, robustness and cybersecurity, circumstances that may lead to risks, the technical capabilities to explain output, performance on specific persons or groups, input data specifications and information for interpreting output. The instructions must also cover pre-determined changes, the human oversight measures required by Article 14, the computational and hardware resources needed, the expected lifetime and maintenance measures including software updates, and the mechanisms for collecting, storing and interpreting the logs required by Article 12.",
+   "criteria_text": [
+    "Provider and, where applicable, authorised representative identity/contact details",
+    "Characteristics, capabilities and performance limitations (intended purpose, accuracy/robustness/cybersecurity levels, foreseeable risks, explainability capabilities, performance for specific groups, input data specifications)",
+    "Pre-determined changes to the system and its performance",
+    "Human oversight measures under Article 14",
+    "Computational/hardware resources needed, expected lifetime, and maintenance/care measures",
+    "Description of logging mechanisms under Article 12, where relevant"
+   ],
+   "criteria": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "criterion_remarks": [
+    "The answer explicitly states that the instructions must include the identity and contact details of the provider and, where applicable, the authorised representative.",
+    "The answer lists all required sub-elements under characteristics, capabilities, and performance limitations, including intended purpose, accuracy/robustness/cybersecurity, foreseeable risks, explainability, performance on specific groups, input data specs, and interpretation support.",
+    "The answer clearly includes pre-determined changes to the system and its performance as a required element.",
+    "The answer explicitly references human oversight measures required by Article 14.",
+    "The answer includes computational/hardware resources, expected lifetime, and maintenance measures including software updates.",
+    "The answer refers to mechanisms for collecting, storing, and interpreting logs under Article 12 where relevant."
+   ],
+   "n_criteria_passed": 6,
+   "tone_ok": true,
+   "tone_remark": "Professional, neutral, and well-structured prose that clearly conveys regulatory requirements without self-reference, hedging, or informality.",
+   "answer_chars": 1036,
+   "reference_chars": 985,
+   "refs": [
+    "Article 13.3",
+    "Article 14.4",
+    "Article 12.3"
+   ],
+   "expected_refs": [
+    "Article 13.3"
+   ],
+   "latency_s": 25.769792699997197
+  }
+ ]
+}
