@@ -1,0 +1,72 @@
+{
+  "label": "r448-paid-paired-screen-rg037-rg085-20260927",
+  "status": "complete",
+  "started_at": "2026-09-27T18:30:33.605082+00:00",
+  "settings": {
+    "generation_provider": "openai_wrapper",
+    "stage2_model": "claude-opus-5-5",
+    "tracked_stage2_model": "claude-opus-5-5",
+    "tracked_complex_model": "claude-opus-5-5",
+    "dotenv_loaded": true
+  },
+  "protocol": "R448 concise contract OFF/ON, 3 generations per arm per target; Bedrock Qwen grouped judge x3 per captured answer.",
+  "artifacts": {
+    "generations": "generations.jsonl",
+    "judgements": "judgements.jsonl",
+    "preflights": "preflights.json",
+    "results": "results.json"
+  },
+  "preflights": {
+    "stage2_primary": {
+      "ok": true,
+      "transport": "openai_wrapper_primary",
+      "configured_model": "claude-opus-5-5",
+      "wire_model": "claude-opus-5-5",
+      "elapsed_ms": 6300.0,
+      "reported_elapsed_ms": 6299,
+      "prompt_tokens": 10,
+      "completion_tokens": 1,
+      "error_category": null
+    },
+    "judge": {
+      "ok": true,
+      "transport": "bedrock_judge",
+      "model": "qwen.qwen3-235b-a22b-2507-v1:0",
+      "elapsed_ms": 784.1,
+      "reported_elapsed_ms": 781,
+      "input_tokens": 16,
+      "output_tokens": 3,
+      "error_category": null
+    }
+  },
+  "generation_count": 12,
+  "finished_at": "2026-09-27T18:54:16.544429+00:00",
+  "resume_started_at": "2026-09-27T18:52:14.761919+00:00",
+  "generation_attempt_count": 15,
+  "invalid_generation_attempts": [
+    {
+      "key": "rg_037#OFF#s2",
+      "reasons": []
+    },
+    {
+      "key": "rg_037#OFF#s2",
+      "reasons": [
+        "Stage-2 polish did not land",
+        "answer was not marked as served by the Stage-2 primary",
+        "Stage-2 fallback was attempted",
+        "Stage-2 primary reported a failed call"
+      ]
+    },
+    {
+      "key": "rg_037#ON#s2",
+      "reasons": [
+        "Stage-2 polish did not land",
+        "answer was not marked as served by the Stage-2 primary",
+        "Stage-2 fallback was attempted",
+        "Stage-2 primary reported a failed call"
+      ]
+    }
+  ],
+  "bounded_attempt_cap": 16,
+  "judged_answer_count": 12
+}

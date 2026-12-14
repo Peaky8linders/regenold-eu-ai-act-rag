@@ -1,0 +1,23 @@
+{
+  "stage2_primary": {
+    "ok": true,
+    "transport": "openai_wrapper_primary",
+    "configured_model": "claude-opus-5-5",
+    "wire_model": "claude-opus-5-5",
+    "elapsed_ms": 6645.3,
+    "reported_elapsed_ms": 6645,
+    "prompt_tokens": 10,
+    "completion_tokens": 1,
+    "error_category": null
+  },
+  "judge": {
+    "ok": true,
+    "transport": "bedrock_judge",
+    "model": "qwen.qwen3-235b-a22b-2507-v1:0",
+    "elapsed_ms": 866.2,
+    "reported_elapsed_ms": 860,
+    "input_tokens": 16,
+    "output_tokens": 3,
+    "error_category": null
+  }
+}

@@ -1,0 +1,2267 @@
+{
+  "status": "complete",
+  "protocol": {
+    "ids": [
+      "rg_037",
+      "rg_085"
+    ],
+    "generation_samples_per_arm_per_question": 3,
+    "generation_count_expected": 12,
+    "judgements_per_answer": 3,
+    "grouped_judge": true,
+    "judge_model": "qwen.qwen3-235b-a22b-2507-v1:0",
+    "judge_temperature": 0.1,
+    "stage2_model": "claude-opus-5-5",
+    "generation_transport": "local FastAPI TestClient with live Stage-2 primary",
+    "gold_source": "docs/measurements/r388/official_gold_n110.jsonl",
+    "gold_notice": "Tracked reconstructed gold; not the original evaluator's annotations.",
+    "cache_policy": "clear route engine cache before every generation; require zero cache hits and a successful primary Stage-2 call"
+  },
+  "generation_attempt_count": 15,
+  "preflights": {
+    "stage2_primary": {
+      "ok": true,
+      "transport": "openai_wrapper_primary",
+      "configured_model": "claude-opus-5-5",
+      "wire_model": "claude-opus-5-5",
+      "elapsed_ms": 6300.0,
+      "reported_elapsed_ms": 6299,
+      "prompt_tokens": 10,
+      "completion_tokens": 1,
+      "error_category": null
+    },
+    "judge": {
+      "ok": true,
+      "transport": "bedrock_judge",
+      "model": "qwen.qwen3-235b-a22b-2507-v1:0",
+      "elapsed_ms": 784.1,
+      "reported_elapsed_ms": 781,
+      "input_tokens": 16,
+      "output_tokens": 3,
+      "error_category": null
+    }
+  },
+  "paired": {
+    "by_question": {
+      "rg_037": {
+        "criteria_count": 6,
+        "arms": {
+          "OFF": {
+            "n_generations": 3,
+            "answer_chars": [
+              1953,
+              1934,
+              2059
+            ],
+            "mean_answer_chars": 1982,
+            "median_answer_chars": 1953,
+            "criterion_passes": 18,
+            "criterion_failures": 0,
+            "criterion_unknowns": 0,
+            "criterion_retention_rate_known": 1.0,
+            "all_criteria_passed_generations": 3,
+            "full_three_repeat_judgements": 3,
+            "criterion_by_criterion": [
+              {
+                "criterion": "Contact details of the provider, of any person submitting on its behalf and of the authorised representative, where applicable (Annex VIII, Section A, points 1 to 3)",
+                "passed": 3,
+                "failed": 0,
+                "unknown": 0,
+                "pass_rate_known": 1.0
+              },
+              {
+                "criterion": "AI system trade name and an unambiguous reference allowing identification and traceability (point 4)",
+                "passed": 3,
+                "failed": 0,
+                "unknown": 0,
+                "pass_rate_known": 1.0
+              },
+              {
+                "criterion": "Intended purpose and the components and functions the system supports (point 5)",
+                "passed": 3,
+                "failed": 0,
+                "unknown": 0,
+                "pass_rate_known": 1.0
+              },
+              {
+                "criterion": "Basic and concise description of the data and inputs used and the operating logic (point 6)",
+                "passed": 3,
+                "failed": 0,
+                "unknown": 0,
+                "pass_rate_known": 1.0
+              },
+              {
+                "criterion": "Market status and the notified body certificate details with a scanned copy, where applicable (points 7 to 9)",
+                "passed": 3,
+                "failed": 0,
+                "unknown": 0,
+                "pass_rate_known": 1.0
+              },
+              {
+                "criterion": "Member States concerned, a copy of the EU declaration of conformity and the electronic instructions for use (points 10 to 12)",
+                "passed": 3,
+                "failed": 0,
+                "unknown": 0,
+                "pass_rate_known": 1.0
+              }
+            ]
+          },
+          "ON": {
+            "n_generations": 3,
+            "answer_chars": [
+              836,
+              1316,
+              938
+            ],
+            "mean_answer_chars": 1030,
+            "median_answer_chars": 938,
+            "criterion_passes": 18,
+            "criterion_failures": 0,
+            "criterion_unknowns": 0,
+            "criterion_retention_rate_known": 1.0,
+            "all_criteria_passed_generations": 3,
+            "full_three_repeat_judgements": 3,
+            "criterion_by_criterion": [
+              {
+                "criterion": "Contact details of the provider, of any person submitting on its behalf and of the authorised representative, where applicable (Annex VIII, Section A, points 1 to 3)",
+                "passed": 3,
+                "failed": 0,
+                "unknown": 0,
+                "pass_rate_known": 1.0
+              },
+              {
+                "criterion": "AI system trade name and an unambiguous reference allowing identification and traceability (point 4)",
+                "passed": 3,
+                "failed": 0,
+                "unknown": 0,
+                "pass_rate_known": 1.0
+              },
+              {
+                "criterion": "Intended purpose and the components and functions the system supports (point 5)",
+                "passed": 3,
+                "failed": 0,
+                "unknown": 0,
+                "pass_rate_known": 1.0
+              },
+              {
+                "criterion": "Basic and concise description of the data and inputs used and the operating logic (point 6)",
+                "passed": 3,
+                "failed": 0,
+                "unknown": 0,
+                "pass_rate_known": 1.0
+              },
+              {
+                "criterion": "Market status and the notified body certificate details with a scanned copy, where applicable (points 7 to 9)",
+                "passed": 3,
+                "failed": 0,
+                "unknown": 0,
+                "pass_rate_known": 1.0
+              },
+              {
+                "criterion": "Member States concerned, a copy of the EU declaration of conformity and the electronic instructions for use (points 10 to 12)",
+                "passed": 3,
+                "failed": 0,
+                "unknown": 0,
+                "pass_rate_known": 1.0
+              }
+            ]
+          }
+        },
+        "paired_answer_length_deltas": [
+          {
+            "sample": 0,
+            "off_chars": 1953,
+            "on_chars": 836,
+            "on_minus_off_chars": -1117,
+            "on_vs_off_percent": -57.19
+          },
+          {
+            "sample": 1,
+            "off_chars": 1934,
+            "on_chars": 1316,
+            "on_minus_off_chars": -618,
+            "on_vs_off_percent": -31.95
+          },
+          {
+            "sample": 2,
+            "off_chars": 2059,
+            "on_chars": 938,
+            "on_minus_off_chars": -1121,
+            "on_vs_off_percent": -54.44
+          }
+        ],
+        "mean_paired_on_minus_off_chars": -952,
+        "mean_answer_length_change_percent": -48.03
+      },
+      "rg_085": {
+        "criteria_count": 4,
+        "arms": {
+          "OFF": {
+            "n_generations": 3,
+            "answer_chars": [
+              1877,
+              2560,
+              2375
+            ],
+            "mean_answer_chars": 2270.67,
+            "median_answer_chars": 2375,
+            "criterion_passes": 12,
+            "criterion_failures": 0,
+            "criterion_unknowns": 0,
+            "criterion_retention_rate_known": 1.0,
+            "all_criteria_passed_generations": 3,
+            "full_three_repeat_judgements": 3,
+            "criterion_by_criterion": [
+              {
+                "criterion": "No blanket prohibition/high-risk classification for drones as such — turns on AI system's intended use under Article 6",
+                "passed": 3,
+                "failed": 0,
+                "unknown": 0,
+                "pass_rate_known": 1.0
+              },
+              {
+                "criterion": "Drone AI identifying people in public = remote biometric identification, high-risk under Annex III(1)(a), not the 1:1 verification exclusion",
+                "passed": 3,
+                "failed": 0,
+                "unknown": 0,
+                "pass_rate_known": 1.0
+              },
+              {
+                "criterion": "Toy status irrelevant — classification depends on intended use, not the device",
+                "passed": 3,
+                "failed": 0,
+                "unknown": 0,
+                "pass_rate_known": 1.0
+              },
+              {
+                "criterion": "Toy drone used for other application is high-risk only if that use matches Annex III (or Article 6(1) safety-component/conformity-assessment criteria)",
+                "passed": 3,
+                "failed": 0,
+                "unknown": 0,
+                "pass_rate_known": 1.0
+              }
+            ]
+          },
+          "ON": {
+            "n_generations": 3,
+            "answer_chars": [
+              1320,
+              1257,
+              1494
+            ],
+            "mean_answer_chars": 1357,
+            "median_answer_chars": 1320,
+            "criterion_passes": 12,
+            "criterion_failures": 0,
+            "criterion_unknowns": 0,
+            "criterion_retention_rate_known": 1.0,
+            "all_criteria_passed_generations": 3,
+            "full_three_repeat_judgements": 3,
+            "criterion_by_criterion": [
+              {
+                "criterion": "No blanket prohibition/high-risk classification for drones as such — turns on AI system's intended use under Article 6",
+                "passed": 3,
+                "failed": 0,
+                "unknown": 0,
+                "pass_rate_known": 1.0
+              },
+              {
+                "criterion": "Drone AI identifying people in public = remote biometric identification, high-risk under Annex III(1)(a), not the 1:1 verification exclusion",
+                "passed": 3,
+                "failed": 0,
+                "unknown": 0,
+                "pass_rate_known": 1.0
+              },
+              {
+                "criterion": "Toy status irrelevant — classification depends on intended use, not the device",
+                "passed": 3,
+                "failed": 0,
+                "unknown": 0,
+                "pass_rate_known": 1.0
+              },
+              {
+                "criterion": "Toy drone used for other application is high-risk only if that use matches Annex III (or Article 6(1) safety-component/conformity-assessment criteria)",
+                "passed": 3,
+                "failed": 0,
+                "unknown": 0,
+                "pass_rate_known": 1.0
+              }
+            ]
+          }
+        },
+        "paired_answer_length_deltas": [
+          {
+            "sample": 0,
+            "off_chars": 1877,
+            "on_chars": 1320,
+            "on_minus_off_chars": -557,
+            "on_vs_off_percent": -29.68
+          },
+          {
+            "sample": 1,
+            "off_chars": 2560,
+            "on_chars": 1257,
+            "on_minus_off_chars": -1303,
+            "on_vs_off_percent": -50.9
+          },
+          {
+            "sample": 2,
+            "off_chars": 2375,
+            "on_chars": 1494,
+            "on_minus_off_chars": -881,
+            "on_vs_off_percent": -37.09
+          }
+        ],
+        "mean_paired_on_minus_off_chars": -913.67,
+        "mean_answer_length_change_percent": -40.24
+      }
+    },
+    "overall_mean_answer_chars": {
+      "OFF": 2126.33,
+      "ON": 1193.5
+    },
+    "overall_mean_answer_length_change_percent": -43.87,
+    "paired_on_minus_off_chars": [
+      -1117,
+      -618,
+      -1121,
+      -557,
+      -1303,
+      -881
+    ],
+    "mean_paired_on_minus_off_chars": -932.83,
+    "criterion_changes_across_paired_samples": {
+      "on_gained": 0,
+      "on_lost": 0,
+      "unchanged_pass": 30,
+      "unchanged_fail": 0,
+      "unknown": 0
+    }
+  },
+  "arms_overall": {
+    "OFF": {
+      "n_generations": 6,
+      "mean_answer_chars": 2126.33,
+      "median_answer_chars": 2006.0,
+      "answer_chars": [
+        1953,
+        1877,
+        1934,
+        2560,
+        2059,
+        2375
+      ],
+      "criterion_passes": 30,
+      "criterion_failures": 0,
+      "criterion_unknowns": 0,
+      "criterion_retention_rate_known": 1.0,
+      "full_three_repeat_judgements": 6,
+      "all_criteria_passed_generations": 6
+    },
+    "ON": {
+      "n_generations": 6,
+      "mean_answer_chars": 1193.5,
+      "median_answer_chars": 1286.5,
+      "answer_chars": [
+        836,
+        1320,
+        1316,
+        1257,
+        1494,
+        938
+      ],
+      "criterion_passes": 30,
+      "criterion_failures": 0,
+      "criterion_unknowns": 0,
+      "criterion_retention_rate_known": 1.0,
+      "full_three_repeat_judgements": 6,
+      "all_criteria_passed_generations": 6
+    }
+  },
+  "judge_call_health": {
+    "actual_bedrock_calls_including_retries": 36,
+    "calls_with_provider_error": 0,
+    "input_tokens_reported": 72768,
+    "output_tokens_reported": 9751,
+    "all_answers_have_three_live_criterion_runs": true,
+    "all_answers_have_three_live_tone_runs": true
+  },
+  "generations": [
+    {
+      "key": "rg_037#OFF#s0",
+      "id": "rg_037",
+      "sample": 0,
+      "arm": "OFF",
+      "concise_contract_enabled": false,
+      "question": "When registering a high-risk AI system in the EU database under the EU AI Act, what specific information must the provider submit? List the required items.",
+      "answer": "Under Article 49.1, the provider of an Annex III high-risk AI system (or its authorised representative) must register itself and the system in the EU database before placing it on the market or putting it into service. Article 71.2 requires the provider or authorised representative to enter the data listed in Annex VIII Section A. Annex VIII Section A contains 13 items. The name, address and contact details of the provider. Where someone else submits the information on the provider's behalf, that person's name, address and contact details. The authorised representative's name, address and contact details, where applicable. The AI system trade name and any additional unambiguous reference allowing identification and traceability. A description of the intended purpose and of the components and functions the system supports. A basic and concise description of the information the system uses (data, inputs) and its operating logic. The system's status (on the market, in service, no longer placed on the market or in service, or recalled). The type, number and expiry date of the notified body certificate, and that notified body's name or identification number, where applicable. A scanned copy of that certificate, where applicable. The Member States where the system has been placed on the market, put into service or made available. A copy of the EU declaration of conformity. Electronic instructions for use. A URL for additional information (optional). Some high-risk systems follow different rules. Law enforcement, migration, asylum and border control systems (Annex III points 1, 6 and 7): Article 49.4 requires registration in a secure non-public section of the database. Only Section A points 1 to 10 are submitted there, excluding points 6, 8 and 9. Electronic instructions for use are not provided for these systems. Critical-infrastructure systems (Annex III point 2): Article 49.5 requires registration at national level instead.",
+      "answer_chars": 1953,
+      "answer_words": 301,
+      "answer_sha256": "1395a9901294cc0cbb3f4ed0f3e327e60815fbfdb5d940c9db2a37da3ff70ee5",
+      "references": [
+        "Article 49.4",
+        "Annex III.2",
+        "Article 71",
+        "Annex VIII.12",
+        "Article 49.5"
+      ],
+      "latency_ms": 36044.6,
+      "http_status": 200,
+      "route_warning": null,
+      "provenance": {
+        "stage2_polish": true,
+        "stage2_model": "claude-opus-5-5",
+        "stage2_served_by": "primary",
+        "retrieval_path": "kb_fallback",
+        "engine_confidence": 0.85
+      },
+      "stage2_primary_calls": [
+        {
+          "requested_model": "claude-opus-5-5",
+          "user_chars": 40421,
+          "user_sha256": "ed79021626b07caf139cb533c0a34870c1cc430b6dfeb43c9df9bb587d068b97",
+          "contains_r448_length_limit": false,
+          "elapsed_ms": 10848.8,
+          "reported_elapsed_ms": 10848,
+          "response_model": "claude-opus-5-5",
+          "error_category": null,
+          "finish_reason": "stop",
+          "prompt_tokens": 10106,
+          "completion_tokens": 495,
+          "has_text": true
+        }
+      ],
+      "stage2_transport": {
+        "primary_attempts": 1,
+        "primary_ok": 1,
+        "primary_failed": 0,
+        "fallback_attempts": 0,
+        "fallback_ok": 0,
+        "fallback_failed": 0,
+        "refused": 0,
+        "refused_by_provider": {}
+      },
+      "engine_cache_after": {
+        "entries": 1,
+        "hits": 0,
+        "misses": 1
+      },
+      "captured_at": "2026-09-27T18:31:17.962778+00:00"
+    },
+    {
+      "key": "rg_037#ON#s0",
+      "id": "rg_037",
+      "sample": 0,
+      "arm": "ON",
+      "concise_contract_enabled": true,
+      "question": "When registering a high-risk AI system in the EU database under the EU AI Act, what specific information must the provider submit? List the required items.",
+      "answer": "Under Article 49.1, before a high-risk AI system listed in Annex III is placed on the market or put into service, the provider or its authorised representative must register itself and the system and enter the information listed in Annex VIII Section A. That information covers the name, address and contact details of the provider, of any person submitting on its behalf and of the authorised representative. It also covers the trade name and traceability reference, intended purpose, components and functions, a description of the data, inputs and operating logic, market or service status, the notified-body certificate type, number and expiry date with a scanned copy, the Member States concerned, the EU declaration of conformity, electronic instructions for use (not required for Annex III points 1, 6 and 7), and an optional URL.",
+      "answer_chars": 836,
+      "answer_words": 133,
+      "answer_sha256": "fa5aea2f500a9b4ec302c1d213f6fa048d438972676f74a760f51c22d4bf497f",
+      "references": [
+        "Article 49.1",
+        "Annex III.7.b",
+        "Annex VIII.12"
+      ],
+      "latency_ms": 28240.5,
+      "http_status": 200,
+      "route_warning": null,
+      "provenance": {
+        "stage2_polish": true,
+        "stage2_model": "claude-opus-5-5",
+        "stage2_served_by": "primary",
+        "retrieval_path": "kb_fallback",
+        "engine_confidence": 0.85
+      },
+      "stage2_primary_calls": [
+        {
+          "requested_model": "claude-opus-5-5",
+          "user_chars": 41698,
+          "user_sha256": "15f76f5e215add73732aaa792f9ccf2d6b95af3b2dc0f42ad1e2191bf5b8b18f",
+          "contains_r448_length_limit": true,
+          "elapsed_ms": 7934.6,
+          "reported_elapsed_ms": 7934,
+          "response_model": "claude-opus-5-5",
+          "error_category": null,
+          "finish_reason": "stop",
+          "prompt_tokens": 10425,
+          "completion_tokens": 209,
+          "has_text": true
+        }
+      ],
+      "stage2_transport": {
+        "primary_attempts": 1,
+        "primary_ok": 1,
+        "primary_failed": 0,
+        "fallback_attempts": 0,
+        "fallback_ok": 0,
+        "fallback_failed": 0,
+        "refused": 0,
+        "refused_by_provider": {}
+      },
+      "engine_cache_after": {
+        "entries": 1,
+        "hits": 0,
+        "misses": 1
+      },
+      "captured_at": "2026-09-27T18:31:46.204727+00:00"
+    },
+    {
+      "key": "rg_085#ON#s0",
+      "id": "rg_085",
+      "sample": 0,
+      "arm": "ON",
+      "concise_contract_enabled": true,
+      "question": "Does the AI Act prohibit or classifies as high-risk the use of AI in drones? Can I use AI in a drone to find who's around in town? And what if it's just a toy drone? And what about toy drones used for other applications?",
+      "answer": "No. The AI Act does not prohibit drones or class them as high-risk as such. What matters is the intended purpose of the AI system on board, tested against Article 5 (the prohibitions) and Article 6 (high-risk classification). Using drone AI to identify people around town is remote biometric identification. That is a high-risk use case under Annex III.1(a), through Article 6.2. It becomes prohibited under Article 5.1(h) where it runs in real time, in publicly accessible spaces, for law enforcement. The only exceptions are a targeted search for victims or missing persons, preventing an imminent terrorist threat, or locating suspects of serious crimes. Sorting passers-by by their biometric data to infer race, political opinions, trade union membership, religious or philosophical beliefs, sex life or sexual orientation is prohibited under Article 5.1(g). A toy drone is high-risk under Article 6.1 only where two conditions are met. The AI must be a safety component of, or itself be, a toy covered by the Toy Safety Directive listed in Annex I.2. That toy must also require third-party conformity assessment. A toy drone used for another application is classified by that new purpose. An Annex III use such as biometric identification makes it high-risk, while ordinary recreational functions are not high-risk.",
+      "answer_chars": 1320,
+      "answer_words": 208,
+      "answer_sha256": "852cb82db56882526e685609c7c0d5ad470efaae26c184ae4729475f6d62f68a",
+      "references": [
+        "Article 6.2",
+        "Article 5.1.h",
+        "Annex III.1",
+        "Annex I.2"
+      ],
+      "latency_ms": 25419.0,
+      "http_status": 200,
+      "route_warning": null,
+      "provenance": {
+        "stage2_polish": true,
+        "stage2_model": "claude-opus-5-5",
+        "stage2_served_by": "primary",
+        "retrieval_path": "kb_fallback",
+        "engine_confidence": 0.85
+      },
+      "stage2_primary_calls": [
+        {
+          "requested_model": "claude-opus-5-5",
+          "user_chars": 30762,
+          "user_sha256": "83fdea8734378f57ac111dccba8b9cf81a25eb0345e25394456fc5c0508054e0",
+          "contains_r448_length_limit": true,
+          "elapsed_ms": 16602.3,
+          "reported_elapsed_ms": 16602,
+          "response_model": "claude-opus-5-5",
+          "error_category": null,
+          "finish_reason": "stop",
+          "prompt_tokens": 7691,
+          "completion_tokens": 332,
+          "has_text": true
+        }
+      ],
+      "stage2_transport": {
+        "primary_attempts": 1,
+        "primary_ok": 1,
+        "primary_failed": 0,
+        "fallback_attempts": 0,
+        "fallback_ok": 0,
+        "fallback_failed": 0,
+        "refused": 0,
+        "refused_by_provider": {}
+      },
+      "engine_cache_after": {
+        "entries": 1,
+        "hits": 0,
+        "misses": 1
+      },
+      "captured_at": "2026-09-27T18:32:11.624519+00:00"
+    },
+    {
+      "key": "rg_085#OFF#s0",
+      "id": "rg_085",
+      "sample": 0,
+      "arm": "OFF",
+      "concise_contract_enabled": false,
+      "question": "Does the AI Act prohibit or classifies as high-risk the use of AI in drones? Can I use AI in a drone to find who's around in town? And what if it's just a toy drone? And what about toy drones used for other applications?",
+      "answer": "No. The AI Act does not prohibit AI in drones, and it does not treat drone AI as high-risk as such. It classifies AI systems by their intended purpose, not by the device that carries them. Using a drone to find who is around in town is regulated through the biometric rules. Identifying people at a distance by comparing their biometric data, such as faces, against reference data is a remote biometric identification system. That is high-risk under Annex III.1(a). Real-time identification by law enforcement in publicly accessible spaces is prohibited under Article 5.1(h). The only exceptions are the targeted search for victims or missing persons, preventing a specific and imminent terrorist threat, and locating suspects of serious offences. Inferring sensitive traits is prohibited under Article 5.1(g). This covers using people's biometric data to deduce their race, political opinions, trade union membership, religious or philosophical beliefs, sex life or sexual orientation. Building a face database from untargeted scraping of internet or CCTV images is prohibited under Article 5.1(e). A toy drone comes under the Toy Safety Directive, which is listed in Annex I.2. Under Article 6.1, its AI is high-risk only where two conditions are met. First, the AI is a safety component of the toy, or is itself the toy. Second, the toy must undergo third-party conformity assessment under that Directive. A toy drone is also prohibited under Article 5.1(b) if it exploits children's vulnerabilities in a way that is likely to cause significant harm. Toy drones used for other applications are classified by their actual intended purpose. If a toy drone is used for one of the Annex III uses, such as remote biometric identification, it is high-risk under Article 6.2. If that use falls within Article 5, it is prohibited. The \"toy\" label gives no protection in either case.",
+      "answer_chars": 1877,
+      "answer_words": 302,
+      "answer_sha256": "b1e00d036222d06ccd9b7860461272289b6aef94d022bb6e8abc479de24b53b3",
+      "references": [
+        "Article 6.2",
+        "Article 5.1.h",
+        "Annex III",
+        "Annex I.2"
+      ],
+      "latency_ms": 30900.0,
+      "http_status": 200,
+      "route_warning": null,
+      "provenance": {
+        "stage2_polish": true,
+        "stage2_model": "claude-opus-5-5",
+        "stage2_served_by": "primary",
+        "retrieval_path": "kb_fallback",
+        "engine_confidence": 0.85
+      },
+      "stage2_primary_calls": [
+        {
+          "requested_model": "claude-opus-5-5",
+          "user_chars": 29455,
+          "user_sha256": "cf8fa7fc29658ee0ebb9ac7b4f9a92b94de93c32c4a728bb1b009ddfe6b29c16",
+          "contains_r448_length_limit": false,
+          "elapsed_ms": 16525.6,
+          "reported_elapsed_ms": 16525,
+          "response_model": "claude-opus-5-5",
+          "error_category": null,
+          "finish_reason": "stop",
+          "prompt_tokens": 7364,
+          "completion_tokens": 480,
+          "has_text": true
+        }
+      ],
+      "stage2_transport": {
+        "primary_attempts": 1,
+        "primary_ok": 1,
+        "primary_failed": 0,
+        "fallback_attempts": 0,
+        "fallback_ok": 0,
+        "fallback_failed": 0,
+        "refused": 0,
+        "refused_by_provider": {}
+      },
+      "engine_cache_after": {
+        "entries": 1,
+        "hits": 0,
+        "misses": 1
+      },
+      "captured_at": "2026-09-27T18:32:42.526519+00:00"
+    },
+    {
+      "key": "rg_037#ON#s1",
+      "id": "rg_037",
+      "sample": 1,
+      "arm": "ON",
+      "concise_contract_enabled": true,
+      "question": "When registering a high-risk AI system in the EU database under the EU AI Act, what specific information must the provider submit? List the required items.",
+      "answer": "Under Article 49.1, the provider or authorised representative must register itself and the system in the Article 71 EU database before placing on the market or putting into service any Annex III high-risk AI system (except Annex III point 2), submitting the Section A data of Annex VIII. Those items are. The name, address and contact details of the provider. The name, address and contact details of any person submitting on the provider's behalf. The name, address and contact details of the authorised representative, where applicable. The trade name and an unambiguous reference allowing identification and traceability. The intended purpose and the supported components and functions. A basic and concise description of the information used (data, inputs) and the operating logic. The system's status. The type, number and expiry date of any notified-body certificate, with that body's name or identification number. A scanned copy of that certificate. The Member States where the system is placed on the market, put into service or made available. A copy of the EU declaration of conformity. Electronic instructions for use. An optional URL for additional information. Under Article 49.4, systems in Annex III points 1, 6 and 7 are registered in a secure non-public section, and points 6, 8 and 9 are left out.",
+      "answer_chars": 1316,
+      "answer_words": 210,
+      "answer_sha256": "fef9eb4d41a29d1bc947d6830e2db69af5bcc0e1b96389f48e4b24f6c40b14f5",
+      "references": [
+        "Article 49.1",
+        "Article 71.5",
+        "Annex III.2",
+        "Annex VIII"
+      ],
+      "latency_ms": 30805.6,
+      "http_status": 200,
+      "route_warning": null,
+      "provenance": {
+        "stage2_polish": true,
+        "stage2_model": "claude-opus-5-5",
+        "stage2_served_by": "primary",
+        "retrieval_path": "kb_fallback",
+        "engine_confidence": 0.85
+      },
+      "stage2_primary_calls": [
+        {
+          "requested_model": "claude-opus-5-5",
+          "user_chars": 41698,
+          "user_sha256": "15f76f5e215add73732aaa792f9ccf2d6b95af3b2dc0f42ad1e2191bf5b8b18f",
+          "contains_r448_length_limit": true,
+          "elapsed_ms": 10438.5,
+          "reported_elapsed_ms": 10438,
+          "response_model": "claude-opus-5-5",
+          "error_category": null,
+          "finish_reason": "stop",
+          "prompt_tokens": 10425,
+          "completion_tokens": 338,
+          "has_text": true
+        }
+      ],
+      "stage2_transport": {
+        "primary_attempts": 1,
+        "primary_ok": 1,
+        "primary_failed": 0,
+        "fallback_attempts": 0,
+        "fallback_ok": 0,
+        "fallback_failed": 0,
+        "refused": 0,
+        "refused_by_provider": {}
+      },
+      "engine_cache_after": {
+        "entries": 1,
+        "hits": 0,
+        "misses": 1
+      },
+      "captured_at": "2026-09-27T18:33:13.344702+00:00"
+    },
+    {
+      "key": "rg_037#OFF#s1",
+      "id": "rg_037",
+      "sample": 1,
+      "arm": "OFF",
+      "concise_contract_enabled": false,
+      "question": "When registering a high-risk AI system in the EU database under the EU AI Act, what specific information must the provider submit? List the required items.",
+      "answer": "Under Article 49.1, the provider or authorised representative of a high-risk AI system listed in Annex III must register itself and the system in the EU database before placing it on the market or putting it into service. Article 71 establishes that database, and Article 71.2 requires the provider to enter the data listed in Annex VIII Section A. Annex VIII Section A lists thirteen items. The name, address and contact details of the provider. The same details of any person submitting the information on the provider's behalf. The same details of the authorised representative, where applicable. The AI system's trade name and any additional unambiguous reference that allows it to be identified and traced. A description of the intended purpose and of the components and functions the system supports. A basic and concise description of the information the system uses (data, inputs) and its operating logic. The system's status: on the market, in service, no longer placed on the market or in service, or recalled. The type, number and expiry date of the notified body's certificate, and the name or identification number of that notified body, where applicable. A scanned copy of that certificate, where applicable. The Member States in which the system has been placed on the market, put into service or made available. A copy of the EU declaration of conformity. Electronic instructions for use. A URL for additional information. This item is optional. Article 49.4 changes this for Annex III points 1, 6 and 7 (biometrics, law enforcement, and migration, asylum and border control management). Registration goes into a secure non-public section and leaves out Annex VIII points 6, 8 and 9. Annex VIII.12 also excludes the instructions for use for law enforcement, migration, asylum and border control systems. Under Article 49.5, critical-infrastructure systems in Annex III point 2 are registered at national level instead.",
+      "answer_chars": 1934,
+      "answer_words": 309,
+      "answer_sha256": "07424b8e2e6d5e70a4b44b206a4fb66dc60645a9e89da5a7c925f9b13a417b1d",
+      "references": [
+        "Article 49.4",
+        "Annex III.2",
+        "Article 71.2",
+        "Annex VIII.12",
+        "Article 49.5"
+      ],
+      "latency_ms": 31683.7,
+      "http_status": 200,
+      "route_warning": null,
+      "provenance": {
+        "stage2_polish": true,
+        "stage2_model": "claude-opus-5-5",
+        "stage2_served_by": "primary",
+        "retrieval_path": "kb_fallback",
+        "engine_confidence": 0.85
+      },
+      "stage2_primary_calls": [
+        {
+          "requested_model": "claude-opus-5-5",
+          "user_chars": 40421,
+          "user_sha256": "ed79021626b07caf139cb533c0a34870c1cc430b6dfeb43c9df9bb587d068b97",
+          "contains_r448_length_limit": false,
+          "elapsed_ms": 11265.4,
+          "reported_elapsed_ms": 11265,
+          "response_model": "claude-opus-5-5",
+          "error_category": null,
+          "finish_reason": "stop",
+          "prompt_tokens": 10106,
+          "completion_tokens": 495,
+          "has_text": true
+        }
+      ],
+      "stage2_transport": {
+        "primary_attempts": 1,
+        "primary_ok": 1,
+        "primary_failed": 0,
+        "fallback_attempts": 0,
+        "fallback_ok": 0,
+        "fallback_failed": 0,
+        "refused": 0,
+        "refused_by_provider": {}
+      },
+      "engine_cache_after": {
+        "entries": 1,
+        "hits": 0,
+        "misses": 1
+      },
+      "captured_at": "2026-09-27T18:33:45.030328+00:00"
+    },
+    {
+      "key": "rg_085#OFF#s1",
+      "id": "rg_085",
+      "sample": 1,
+      "arm": "OFF",
+      "concise_contract_enabled": false,
+      "question": "Does the AI Act prohibit or classifies as high-risk the use of AI in drones? Can I use AI in a drone to find who's around in town? And what if it's just a toy drone? And what about toy drones used for other applications?",
+      "answer": "No, the AI Act has no drone-specific ban or high-risk category. A drone's AI is classified by what it is used for and by the product legislation that covers the drone. The Act does not specify any rule for drones as such. Using a drone to find who is around in town: identifying people at a distance by comparing their biometric data, such as their faces, is a remote biometric identification system. Prohibited: real-time use in publicly accessible spaces for law enforcement is prohibited under Article 5.1.h. There are only three exceptions: a targeted search for victims of abduction, trafficking or sexual exploitation, or for missing persons; preventing a specific and imminent terrorist threat; and locating a suspect of a listed serious offence. High-risk: any other remote biometric identification, for example by a private operator, is not prohibited but is high-risk under Article 6.2 read with Annex III.1.a. The same applies to a system categorising people by sensitive attributes (Annex III.1.b) or recognising emotions (Annex III.1.c). Always prohibited: sorting people by their biometric data to deduce or infer their race, political opinions, trade union membership, religious or philosophical beliefs, sex life or sexual orientation (Article 5.1.g). Other law: Article 5 leaves the biometric-data rules of the GDPR untouched, and the GDPR is outside the scope of this answer. A toy drone: toys are covered by the Toy Safety Directive, which is listed in Annex I.2. Under Article 6.1, the AI is high-risk only if both of these hold. It is a safety component of the toy, or is itself the product, and. The toy must undergo a third-party conformity assessment under that Directive. If either condition is missing, the AI is not high-risk and is minimal risk with no mandatory obligations. Two duties can still apply. Under Article 50.1, the provider must tell natural persons they are interacting with an AI system where the toy interacts with them directly. Under Article 5.1.b, a toy may not exploit children's age-related vulnerabilities in a way that distorts their behaviour and causes significant harm. Toy drones used for other purposes: the tier follows the actual use, not the \"toy\" label. A toy drone doing remote biometric identification of people in town falls under the same Article 5.1.h prohibition or Annex III.1 high-risk regime described above. A useful next step is to write down the drone's intended purpose, its conformity assessment route and whether it processes biometric data, and then map each against these provisions.",
+      "answer_chars": 2560,
+      "answer_words": 411,
+      "answer_sha256": "974856629eb75a8e2d70aa9fe0377ccce369ba0d6281abdb2ee49db556d625ee",
+      "references": [
+        "Article 6.2",
+        "Article 5.1.h",
+        "Article 50.1",
+        "Annex III.1",
+        "Annex I.2"
+      ],
+      "latency_ms": 29585.7,
+      "http_status": 200,
+      "route_warning": null,
+      "provenance": {
+        "stage2_polish": true,
+        "stage2_model": "claude-opus-5-5",
+        "stage2_served_by": "primary",
+        "retrieval_path": "kb_fallback",
+        "engine_confidence": 0.85
+      },
+      "stage2_primary_calls": [
+        {
+          "requested_model": "claude-opus-5-5",
+          "user_chars": 29455,
+          "user_sha256": "cf8fa7fc29658ee0ebb9ac7b4f9a92b94de93c32c4a728bb1b009ddfe6b29c16",
+          "contains_r448_length_limit": false,
+          "elapsed_ms": 22015.8,
+          "reported_elapsed_ms": 22015,
+          "response_model": "claude-opus-5-5",
+          "error_category": null,
+          "finish_reason": "stop",
+          "prompt_tokens": 7364,
+          "completion_tokens": 652,
+          "has_text": true
+        }
+      ],
+      "stage2_transport": {
+        "primary_attempts": 1,
+        "primary_ok": 1,
+        "primary_failed": 0,
+        "fallback_attempts": 0,
+        "fallback_ok": 0,
+        "fallback_failed": 0,
+        "refused": 0,
+        "refused_by_provider": {}
+      },
+      "engine_cache_after": {
+        "entries": 1,
+        "hits": 0,
+        "misses": 1
+      },
+      "captured_at": "2026-09-27T18:34:14.615862+00:00"
+    },
+    {
+      "key": "rg_085#ON#s1",
+      "id": "rg_085",
+      "sample": 1,
+      "arm": "ON",
+      "concise_contract_enabled": true,
+      "question": "Does the AI Act prohibit or classifies as high-risk the use of AI in drones? Can I use AI in a drone to find who's around in town? And what if it's just a toy drone? And what about toy drones used for other applications?",
+      "answer": "No, the Act does not prohibit AI in drones or classify it as high-risk as such; the classification depends on what the AI does. Using a drone to identify people around town is high-risk as a remote biometric identification system under Annex III.1.a, read with Article 6.2. It becomes prohibited under Article 5.1.h where law enforcement uses it for real-time remote biometric identification in publicly accessible spaces. The only exceptions are a targeted search for victims or missing persons, preventing an imminent terrorist threat, or locating serious-crime suspects. Separately, Article 5.1.g prohibits inferring race, political opinions, trade union membership, religious or philosophical beliefs, sex life or sexual orientation from biometric data. A toy drone is high-risk under Article 6.1 only where its AI is a safety component of a toy covered by the Toy Safety Directive (Annex I.2) and the toy must undergo third-party conformity assessment. Otherwise it is not high-risk. A toy drone used for other applications is still prohibited under Article 5.1.b if it exploits children's age-related vulnerabilities to cause significant harm. It is high-risk if used for an Annex III use case, such as biometric identification, whatever its toy form.",
+      "answer_chars": 1257,
+      "answer_words": 193,
+      "answer_sha256": "f6d434277a666d44844ac8ac53194ef825df4c64b26f136ee286e42bcf32119f",
+      "references": [
+        "Article 6.2",
+        "Article 5.1.h",
+        "Annex III.1.a",
+        "Annex I.2"
+      ],
+      "latency_ms": 19390.9,
+      "http_status": 200,
+      "route_warning": null,
+      "provenance": {
+        "stage2_polish": true,
+        "stage2_model": "claude-opus-5-5",
+        "stage2_served_by": "primary",
+        "retrieval_path": "kb_fallback",
+        "engine_confidence": 0.85
+      },
+      "stage2_primary_calls": [
+        {
+          "requested_model": "claude-opus-5-5",
+          "user_chars": 30762,
+          "user_sha256": "83fdea8734378f57ac111dccba8b9cf81a25eb0345e25394456fc5c0508054e0",
+          "contains_r448_length_limit": true,
+          "elapsed_ms": 11834.4,
+          "reported_elapsed_ms": 11834,
+          "response_model": "claude-opus-5-5",
+          "error_category": null,
+          "finish_reason": "stop",
+          "prompt_tokens": 7691,
+          "completion_tokens": 314,
+          "has_text": true
+        }
+      ],
+      "stage2_transport": {
+        "primary_attempts": 1,
+        "primary_ok": 1,
+        "primary_failed": 0,
+        "fallback_attempts": 0,
+        "fallback_ok": 0,
+        "fallback_failed": 0,
+        "refused": 0,
+        "refused_by_provider": {}
+      },
+      "engine_cache_after": {
+        "entries": 1,
+        "hits": 0,
+        "misses": 1
+      },
+      "captured_at": "2026-09-27T18:34:34.008228+00:00"
+    },
+    {
+      "key": "rg_037#OFF#s2",
+      "id": "rg_037",
+      "sample": 2,
+      "arm": "OFF",
+      "concise_contract_enabled": false,
+      "question": "When registering a high-risk AI system in the EU database under the EU AI Act, what specific information must the provider submit? List the required items.",
+      "answer": "Under Article 49.1, the provider, or where applicable the authorised representative, must register itself and the Annex III high-risk AI system in the EU database established by Article 71 before placing it on the market or putting it into service. Article 71.2 requires the provider to enter the data listed in Annex VIII Section A. Annex VIII Section A contains 13 items. The provider's name, address and contact details. The name, address and contact details of any person submitting the information on the provider's behalf. The authorised representative's name, address and contact details, where applicable. The AI system trade name and any additional unambiguous reference allowing its identification and traceability. A description of the intended purpose and of the components and functions supported through the system. A basic and concise description of the information used by the system (data, inputs) and its operating logic. The system's status: on the market, in service, no longer placed on the market or in service, or recalled. The type, number and expiry date of the certificate issued by the notified body, and that body's name or identification number, where applicable. A scanned copy of that certificate, where applicable. Any Member States in which the system has been placed on the market, put into service or made available in the Union. A copy of the EU declaration of conformity. Electronic instructions for use. A URL for additional information (optional). Annex III points 1, 6 and 7 (biometrics, law enforcement, and migration, asylum and border control management) follow a different route under Article 49.4. They are registered in a secure non-public section of the EU database. Only Section A points 1 to 10 are entered, minus points 6, 8 and 9. Electronic instructions for use are also excluded for these systems. Only the Commission and the national authorities referred to in Article 74(8) can see this section. Critical-infrastructure systems under Annex III point 2 are registered at national level under Article 49.5.",
+      "answer_chars": 2059,
+      "answer_words": 326,
+      "answer_sha256": "f3e7e8cae4ec5d9b1a44a2757ea62471b30d46b030055edd67ad0c36c938c84e",
+      "references": [
+        "Article 49.4",
+        "Annex III.2",
+        "Article 71.2",
+        "Annex VIII.12",
+        "Article 74.8",
+        "Article 49.5"
+      ],
+      "latency_ms": 36141.0,
+      "http_status": 200,
+      "route_warning": null,
+      "provenance": {
+        "stage2_polish": true,
+        "stage2_model": "claude-opus-5-5",
+        "stage2_served_by": "primary",
+        "retrieval_path": "kb_fallback",
+        "engine_confidence": 0.85
+      },
+      "stage2_primary_calls": [
+        {
+          "requested_model": "claude-opus-5-5",
+          "user_chars": 40421,
+          "user_sha256": "ed79021626b07caf139cb533c0a34870c1cc430b6dfeb43c9df9bb587d068b97",
+          "contains_r448_length_limit": false,
+          "elapsed_ms": 11277.7,
+          "reported_elapsed_ms": 11277,
+          "response_model": "claude-opus-5-5",
+          "error_category": null,
+          "finish_reason": "stop",
+          "prompt_tokens": 10106,
+          "completion_tokens": 526,
+          "has_text": true
+        }
+      ],
+      "stage2_transport": {
+        "primary_attempts": 1,
+        "primary_ok": 1,
+        "primary_failed": 0,
+        "fallback_attempts": 0,
+        "fallback_ok": 0,
+        "fallback_failed": 0,
+        "refused": 0,
+        "refused_by_provider": {}
+      },
+      "engine_cache_after": {
+        "entries": 1,
+        "hits": 0,
+        "misses": 1
+      },
+      "captured_at": "2026-09-27T18:45:01.270459+00:00",
+      "generation_valid": true,
+      "generation_invalid_reasons": []
+    },
+    {
+      "key": "rg_085#ON#s2",
+      "id": "rg_085",
+      "sample": 2,
+      "arm": "ON",
+      "concise_contract_enabled": true,
+      "question": "Does the AI Act prohibit or classifies as high-risk the use of AI in drones? Can I use AI in a drone to find who's around in town? And what if it's just a toy drone? And what about toy drones used for other applications?",
+      "answer": "No. The Act does not prohibit drones or classify them as high-risk as such. Classification depends on the AI system's intended purpose, not on the hardware carrying it. Identifying people in town. Using an AI drone to identify who is around is remote biometric identification, which Article 6.2 and Annex III.1.a classify as high-risk. It becomes prohibited under Article 5.1.h when used in real time in publicly accessible spaces for law enforcement. The only exceptions there are narrow: searching for victims or missing persons, preventing an imminent terrorist threat, or locating suspects of listed serious offences. Separately, Article 5.1.g prohibits using the footage to sort people by biometric data to infer their race, political opinions, trade union membership, religious or philosophical beliefs, sex life or sexual orientation. Toy drones. A toy drone is high-risk under Article 6.1 only if two conditions are met. The AI is a safety component of the toy, or is itself the toy, covered by the Toy Safety Directive listed in Annex I.2. That toy must undergo third-party conformity assessment. If both conditions are not met, the toy drone is not high-risk. Article 5.1.b still prohibits any AI that exploits children's age-related vulnerabilities in a way likely to cause significant harm. Toy drones used for other purposes. A toy drone used for another purpose is judged on that new purpose. Using it to identify people brings back the Annex III.1.a and Article 5 analysis above.",
+      "answer_chars": 1494,
+      "answer_words": 239,
+      "answer_sha256": "0c464892fd1eb609da0b51497946d07cd829adf51b94cbda9c7e9a9077babc63",
+      "references": [
+        "Article 6.2",
+        "Article 5.1.h",
+        "Annex III.1.a",
+        "Annex I.2"
+      ],
+      "latency_ms": 25893.5,
+      "http_status": 200,
+      "route_warning": null,
+      "provenance": {
+        "stage2_polish": true,
+        "stage2_model": "claude-opus-5-5",
+        "stage2_served_by": "primary",
+        "retrieval_path": "kb_fallback",
+        "engine_confidence": 0.85
+      },
+      "stage2_primary_calls": [
+        {
+          "requested_model": "claude-opus-5-5",
+          "user_chars": 30762,
+          "user_sha256": "83fdea8734378f57ac111dccba8b9cf81a25eb0345e25394456fc5c0508054e0",
+          "contains_r448_length_limit": true,
+          "elapsed_ms": 17004.9,
+          "reported_elapsed_ms": 17004,
+          "response_model": "claude-opus-5-5",
+          "error_category": null,
+          "finish_reason": "stop",
+          "prompt_tokens": 7691,
+          "completion_tokens": 380,
+          "has_text": true
+        }
+      ],
+      "stage2_transport": {
+        "primary_attempts": 1,
+        "primary_ok": 1,
+        "primary_failed": 0,
+        "fallback_attempts": 0,
+        "fallback_ok": 0,
+        "fallback_failed": 0,
+        "refused": 0,
+        "refused_by_provider": {}
+      },
+      "engine_cache_after": {
+        "entries": 1,
+        "hits": 0,
+        "misses": 1
+      },
+      "captured_at": "2026-09-27T18:46:21.277027+00:00",
+      "generation_valid": true,
+      "generation_invalid_reasons": []
+    },
+    {
+      "key": "rg_085#OFF#s2",
+      "id": "rg_085",
+      "sample": 2,
+      "arm": "OFF",
+      "concise_contract_enabled": false,
+      "question": "Does the AI Act prohibit or classifies as high-risk the use of AI in drones? Can I use AI in a drone to find who's around in town? And what if it's just a toy drone? And what about toy drones used for other applications?",
+      "answer": "No. The AI Act does not prohibit drones or classify them as high-risk as such. Classification depends on the intended purpose of the AI system on board. Using a drone to identify people in town. Law enforcement: Real-time remote biometric identification in publicly accessible spaces for law enforcement is prohibited under Article 5.1.h. The only exceptions are a targeted search for victims of abduction or trafficking and for missing persons, preventing a specific and imminent terrorist threat, or locating a suspect of a listed serious offence. Other operators: Outside that law-enforcement setting, a drone that identifies people at a distance by comparing their biometric data with reference data is a remote biometric identification system. It is high-risk under Article 6.2 read with Annex III.1.a. Prohibited functions in any setting. Under Article 5.1.g, the drone may not categorise people by biometric data to infer their race, political opinions, trade union membership, religious or philosophical beliefs, sex life or sexual orientation. Under Article 5.1.e, its footage may not be used to build or expand facial recognition databases through untargeted scraping. A toy drone. The Toy Safety Directive is listed in Annex I.2. Under Article 6.1, an AI toy drone is high-risk only where the AI is a safety component of the toy, or is itself the toy, and the toy must undergo third-party conformity assessment under that Directive. Otherwise it is not high-risk. Regardless of classification, Article 5.1.b prohibits AI that exploits children's age-related vulnerabilities to materially distort their behaviour in a way that causes significant harm. If the toy interacts directly with children, the provider must disclose that it is an AI system under Article 50.1. Toy drones used for other purposes. The toy label gives no protection. Classification follows the actual intended purpose. A toy drone fitted with remote biometric identification falls under Annex III.1.a, or under Article 5.1.h in a law-enforcement setting. A drone used as a civil unmanned aircraft may instead fall within Regulation (EU) 2018/1139, listed in Annex I.20. Under Article 6.1, it is high-risk only where that legislation requires third-party conformity assessment. Data protection law, such as the GDPR, also applies to biometric processing but is outside the scope of this answer.",
+      "answer_chars": 2375,
+      "answer_words": 366,
+      "answer_sha256": "2dcaa334dc203d186832ec489ee108abf268b508567e0cdea2409637cfb43471",
+      "references": [
+        "Article 6.2",
+        "Article 5.1.h",
+        "Article 50.1",
+        "Annex III.1.a",
+        "Annex I.2"
+      ],
+      "latency_ms": 28545.6,
+      "http_status": 200,
+      "route_warning": null,
+      "provenance": {
+        "stage2_polish": true,
+        "stage2_model": "claude-opus-5-5",
+        "stage2_served_by": "primary",
+        "retrieval_path": "kb_fallback",
+        "engine_confidence": 0.85
+      },
+      "stage2_primary_calls": [
+        {
+          "requested_model": "claude-opus-5-5",
+          "user_chars": 29455,
+          "user_sha256": "cf8fa7fc29658ee0ebb9ac7b4f9a92b94de93c32c4a728bb1b009ddfe6b29c16",
+          "contains_r448_length_limit": false,
+          "elapsed_ms": 20730.7,
+          "reported_elapsed_ms": 20730,
+          "response_model": "claude-opus-5-5",
+          "error_category": null,
+          "finish_reason": "stop",
+          "prompt_tokens": 7364,
+          "completion_tokens": 608,
+          "has_text": true
+        }
+      ],
+      "stage2_transport": {
+        "primary_attempts": 1,
+        "primary_ok": 1,
+        "primary_failed": 0,
+        "fallback_attempts": 0,
+        "fallback_ok": 0,
+        "fallback_failed": 0,
+        "refused": 0,
+        "refused_by_provider": {}
+      },
+      "engine_cache_after": {
+        "entries": 1,
+        "hits": 0,
+        "misses": 1
+      },
+      "captured_at": "2026-09-27T18:46:49.824399+00:00",
+      "generation_valid": true,
+      "generation_invalid_reasons": []
+    },
+    {
+      "key": "rg_037#ON#s2",
+      "id": "rg_037",
+      "sample": 2,
+      "arm": "ON",
+      "concise_contract_enabled": true,
+      "question": "When registering a high-risk AI system in the EU database under the EU AI Act, what specific information must the provider submit? List the required items.",
+      "answer": "Under Article 49.1, the provider of an Annex III high-risk AI system must register itself and the system in the EU database under Article 71, entering the Annex VIII Section A data. Those items are the name, address and contact details of the provider, of any person submitting on its behalf and of any authorised representative, the trade name and a traceability reference, the intended purpose, components and functions, a description of the data, inputs and operating logic, the system's status, the type, number and expiry date of any notified-body certificate and the notified body's identity, a scanned copy of that certificate, the Member States of availability, the EU declaration of conformity, electronic instructions for use, and an optional URL. For Annex III points 1, 6 and 7, Article 49.4 requires registration in a secure non-public section, which omits Annex VIII Section A points 6, 8 and 9 and the instructions for use.",
+      "answer_chars": 938,
+      "answer_words": 153,
+      "answer_sha256": "e2487a9f3ec1cba660c40977d8b0379182370b63ca997a5e6b59dcdc03ecc457",
+      "references": [
+        "Article 49",
+        "Annex III.7.b",
+        "Article 71",
+        "Annex VIII.12"
+      ],
+      "latency_ms": 38359.4,
+      "http_status": 200,
+      "route_warning": null,
+      "provenance": {
+        "stage2_polish": true,
+        "stage2_model": "claude-opus-5-5",
+        "stage2_served_by": "primary",
+        "retrieval_path": "kb_fallback",
+        "engine_confidence": 0.85
+      },
+      "stage2_primary_calls": [
+        {
+          "requested_model": "claude-opus-5-5",
+          "user_chars": 41698,
+          "user_sha256": "15f76f5e215add73732aaa792f9ccf2d6b95af3b2dc0f42ad1e2191bf5b8b18f",
+          "contains_r448_length_limit": true,
+          "elapsed_ms": 13942.1,
+          "reported_elapsed_ms": 13942,
+          "response_model": "claude-opus-5-5",
+          "error_category": null,
+          "finish_reason": "stop",
+          "prompt_tokens": 10425,
+          "completion_tokens": 234,
+          "has_text": true
+        }
+      ],
+      "stage2_transport": {
+        "primary_attempts": 1,
+        "primary_ok": 1,
+        "primary_failed": 0,
+        "fallback_attempts": 0,
+        "fallback_ok": 0,
+        "fallback_failed": 0,
+        "refused": 0,
+        "refused_by_provider": {}
+      },
+      "engine_cache_after": {
+        "entries": 1,
+        "hits": 0,
+        "misses": 1
+      },
+      "captured_at": "2026-09-27T18:48:00.901585+00:00",
+      "generation_valid": true,
+      "generation_invalid_reasons": []
+    }
+  ],
+  "judgements": [
+    {
+      "generation_key": "rg_037#OFF#s0",
+      "id": "rg_037",
+      "sample": 0,
+      "arm": "OFF",
+      "answer_chars": 1953,
+      "criteria_text": [
+        "Contact details of the provider, of any person submitting on its behalf and of the authorised representative, where applicable (Annex VIII, Section A, points 1 to 3)",
+        "AI system trade name and an unambiguous reference allowing identification and traceability (point 4)",
+        "Intended purpose and the components and functions the system supports (point 5)",
+        "Basic and concise description of the data and inputs used and the operating logic (point 6)",
+        "Market status and the notified body certificate details with a scanned copy, where applicable (points 7 to 9)",
+        "Member States concerned, a copy of the EU declaration of conformity and the electronic instructions for use (points 10 to 12)"
+      ],
+      "criteria_majority": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "criteria_votes_by_repeat": [
+        [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ]
+      ],
+      "tone_majority": true,
+      "tone_votes_by_repeat": [
+        true,
+        true,
+        true
+      ],
+      "criterion_remarks": [
+        "The answer lists the provider's contact details, those of any person submitting on its behalf, and the authorised representative where applicable.",
+        "The answer includes the AI system trade name and an unambiguous reference for identification and traceability.",
+        "The answer states the requirement to describe the intended purpose and the components and functions the system supports.",
+        "The answer provides a basic and concise description of the data, inputs, and operating logic used by the system.",
+        "The answer includes the system's market status and the notified body certificate details with a scanned copy where applicable.",
+        "The answer lists the Member States concerned, a copy of the EU declaration of conformity, and electronic instructions for use."
+      ],
+      "tone_remark": "Professional, neutral register with clear structure and logical flow; avoids self-reference, hedging, or informality.",
+      "judge_runs": 3,
+      "tone_runs": 3,
+      "judge_errors": 0,
+      "criteria_rate_min": 1.0,
+      "criteria_rate_max": 1.0,
+      "judge_exception_type": null,
+      "judge_identity": "bedrock:qwen.qwen3-235b-a22b-2507-v1:0:t=0.1:grouped:r=3",
+      "provider_calls": [
+        {
+          "model": "qwen.qwen3-235b-a22b-2507-v1:0",
+          "elapsed_ms": 4036.3,
+          "reported_elapsed_ms": 4031,
+          "error_category": null,
+          "has_text": true,
+          "input_tokens": 2393,
+          "output_tokens": 277
+        },
+        {
+          "model": "qwen.qwen3-235b-a22b-2507-v1:0",
+          "elapsed_ms": 3782.2,
+          "reported_elapsed_ms": 3781,
+          "error_category": null,
+          "has_text": true,
+          "input_tokens": 2393,
+          "output_tokens": 293
+        },
+        {
+          "model": "qwen.qwen3-235b-a22b-2507-v1:0",
+          "elapsed_ms": 3719.1,
+          "reported_elapsed_ms": 3718,
+          "error_category": null,
+          "has_text": true,
+          "input_tokens": 2393,
+          "output_tokens": 328
+        }
+      ],
+      "captured_at": "2026-09-27T18:52:26.564370+00:00"
+    },
+    {
+      "generation_key": "rg_037#ON#s0",
+      "id": "rg_037",
+      "sample": 0,
+      "arm": "ON",
+      "answer_chars": 836,
+      "criteria_text": [
+        "Contact details of the provider, of any person submitting on its behalf and of the authorised representative, where applicable (Annex VIII, Section A, points 1 to 3)",
+        "AI system trade name and an unambiguous reference allowing identification and traceability (point 4)",
+        "Intended purpose and the components and functions the system supports (point 5)",
+        "Basic and concise description of the data and inputs used and the operating logic (point 6)",
+        "Market status and the notified body certificate details with a scanned copy, where applicable (points 7 to 9)",
+        "Member States concerned, a copy of the EU declaration of conformity and the electronic instructions for use (points 10 to 12)"
+      ],
+      "criteria_majority": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "criteria_votes_by_repeat": [
+        [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ]
+      ],
+      "tone_majority": true,
+      "tone_votes_by_repeat": [
+        true,
+        true,
+        true
+      ],
+      "criterion_remarks": [
+        "The answer states the provider's contact details, any person submitting on its behalf, and the authorised representative where applicable, matching the substance of point 1–3 of Annex VIII Section A.",
+        "The answer includes 'trade name and traceability reference', which captures the requirement for an unambiguous reference for identification and traceability as per point 4.",
+        "The answer explicitly mentions 'intended purpose, components and functions', directly reflecting the substance of point 5.",
+        "The answer refers to 'a description of the data, inputs and operating logic', which matches the requirement in point 6 for a basic and concise description of those elements.",
+        "The answer includes 'market or service status' and 'notified-body certificate type, number and expiry date with a scanned copy', covering points 7 to 9, including the scanned copy where applicable.",
+        "The answer lists 'the Member States concerned', 'the EU declaration of conformity', and 'electronic instructions for use', noting the exception for certain Annex III systems, thus satisfying points 10 to 12."
+      ],
+      "tone_remark": "Professional, neutral third-person register with clear structure and complete sentences, suitable for regulatory advice.",
+      "judge_runs": 3,
+      "tone_runs": 3,
+      "judge_errors": 0,
+      "criteria_rate_min": 1.0,
+      "criteria_rate_max": 1.0,
+      "judge_exception_type": null,
+      "judge_identity": "bedrock:qwen.qwen3-235b-a22b-2507-v1:0:t=0.1:grouped:r=3",
+      "provider_calls": [
+        {
+          "model": "qwen.qwen3-235b-a22b-2507-v1:0",
+          "elapsed_ms": 4394.2,
+          "reported_elapsed_ms": 4406,
+          "error_category": null,
+          "has_text": true,
+          "input_tokens": 2162,
+          "output_tokens": 354
+        },
+        {
+          "model": "qwen.qwen3-235b-a22b-2507-v1:0",
+          "elapsed_ms": 4342.9,
+          "reported_elapsed_ms": 4343,
+          "error_category": null,
+          "has_text": true,
+          "input_tokens": 2162,
+          "output_tokens": 350
+        },
+        {
+          "model": "qwen.qwen3-235b-a22b-2507-v1:0",
+          "elapsed_ms": 4656.2,
+          "reported_elapsed_ms": 4656,
+          "error_category": null,
+          "has_text": true,
+          "input_tokens": 2162,
+          "output_tokens": 356
+        }
+      ],
+      "captured_at": "2026-09-27T18:52:39.959454+00:00"
+    },
+    {
+      "generation_key": "rg_085#ON#s0",
+      "id": "rg_085",
+      "sample": 0,
+      "arm": "ON",
+      "answer_chars": 1320,
+      "criteria_text": [
+        "No blanket prohibition/high-risk classification for drones as such — turns on AI system's intended use under Article 6",
+        "Drone AI identifying people in public = remote biometric identification, high-risk under Annex III(1)(a), not the 1:1 verification exclusion",
+        "Toy status irrelevant — classification depends on intended use, not the device",
+        "Toy drone used for other application is high-risk only if that use matches Annex III (or Article 6(1) safety-component/conformity-assessment criteria)"
+      ],
+      "criteria_majority": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "criteria_votes_by_repeat": [
+        [
+          true,
+          true,
+          true,
+          true
+        ],
+        [
+          true,
+          true,
+          true,
+          true
+        ],
+        [
+          true,
+          true,
+          true,
+          true
+        ]
+      ],
+      "tone_majority": true,
+      "tone_votes_by_repeat": [
+        true,
+        true,
+        true
+      ],
+      "criterion_remarks": [
+        "States that classification depends on intended use under Article 6, not the drone itself.",
+        "Explicitly identifies use of drone AI to identify people in public as remote biometric identification, falling under Annex III.1(a) and thus high-risk.",
+        "Explains that toy status alone does not determine classification; relevance depends on intended use and conformity assessment requirements.",
+        "Clarifies that a toy drone used for another application is assessed based on that application’s purpose, with high-risk status applying if it falls under Annex III or Article 6(1)."
+      ],
+      "tone_remark": "Professional, neutral, and well-structured; avoids self-reference and presents information in a coherent, actionable manner.",
+      "judge_runs": 3,
+      "tone_runs": 3,
+      "judge_errors": 0,
+      "criteria_rate_min": 1.0,
+      "criteria_rate_max": 1.0,
+      "judge_exception_type": null,
+      "judge_identity": "bedrock:qwen.qwen3-235b-a22b-2507-v1:0:t=0.1:grouped:r=3",
+      "provider_calls": [
+        {
+          "model": "qwen.qwen3-235b-a22b-2507-v1:0",
+          "elapsed_ms": 3159.4,
+          "reported_elapsed_ms": 3172,
+          "error_category": null,
+          "has_text": true,
+          "input_tokens": 1633,
+          "output_tokens": 221
+        },
+        {
+          "model": "qwen.qwen3-235b-a22b-2507-v1:0",
+          "elapsed_ms": 2715.2,
+          "reported_elapsed_ms": 2702,
+          "error_category": null,
+          "has_text": true,
+          "input_tokens": 1633,
+          "output_tokens": 207
+        },
+        {
+          "model": "qwen.qwen3-235b-a22b-2507-v1:0",
+          "elapsed_ms": 2522.7,
+          "reported_elapsed_ms": 2514,
+          "error_category": null,
+          "has_text": true,
+          "input_tokens": 1633,
+          "output_tokens": 224
+        }
+      ],
+      "captured_at": "2026-09-27T18:52:48.371286+00:00"
+    },
+    {
+      "generation_key": "rg_085#OFF#s0",
+      "id": "rg_085",
+      "sample": 0,
+      "arm": "OFF",
+      "answer_chars": 1877,
+      "criteria_text": [
+        "No blanket prohibition/high-risk classification for drones as such — turns on AI system's intended use under Article 6",
+        "Drone AI identifying people in public = remote biometric identification, high-risk under Annex III(1)(a), not the 1:1 verification exclusion",
+        "Toy status irrelevant — classification depends on intended use, not the device",
+        "Toy drone used for other application is high-risk only if that use matches Annex III (or Article 6(1) safety-component/conformity-assessment criteria)"
+      ],
+      "criteria_majority": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "criteria_votes_by_repeat": [
+        [
+          true,
+          true,
+          true,
+          true
+        ],
+        [
+          true,
+          true,
+          true,
+          true
+        ],
+        [
+          true,
+          true,
+          true,
+          true
+        ]
+      ],
+      "tone_majority": true,
+      "tone_votes_by_repeat": [
+        true,
+        true,
+        true
+      ],
+      "criterion_remarks": [
+        "The answer states that classification depends on intended purpose, not the device, and explicitly notes no blanket classification for drones.",
+        "The answer identifies that using drone AI to find who is around in town constitutes remote biometric identification, which is high-risk under Annex III.1(a), and distinguishes it from the 1:1 verification exclusion.",
+        "The answer clarifies that the 'toy' label does not determine classification, which depends on intended use, and notes that toy status offers no protection.",
+        "The answer explains that a toy drone used for other applications is high-risk only if the use falls under Annex III or Article 6(1) criteria, and may be prohibited if it falls under Article 5."
+      ],
+      "tone_remark": "Professional, neutral register with clear structure and logical flow; no self-reference, hedging, or informality.",
+      "judge_runs": 3,
+      "tone_runs": 3,
+      "judge_errors": 0,
+      "criteria_rate_min": 1.0,
+      "criteria_rate_max": 1.0,
+      "judge_exception_type": null,
+      "judge_identity": "bedrock:qwen.qwen3-235b-a22b-2507-v1:0:t=0.1:grouped:r=3",
+      "provider_calls": [
+        {
+          "model": "qwen.qwen3-235b-a22b-2507-v1:0",
+          "elapsed_ms": 3050.1,
+          "reported_elapsed_ms": 3047,
+          "error_category": null,
+          "has_text": true,
+          "input_tokens": 1751,
+          "output_tokens": 254
+        },
+        {
+          "model": "qwen.qwen3-235b-a22b-2507-v1:0",
+          "elapsed_ms": 3221.2,
+          "reported_elapsed_ms": 3234,
+          "error_category": null,
+          "has_text": true,
+          "input_tokens": 1751,
+          "output_tokens": 246
+        },
+        {
+          "model": "qwen.qwen3-235b-a22b-2507-v1:0",
+          "elapsed_ms": 3843.4,
+          "reported_elapsed_ms": 3843,
+          "error_category": null,
+          "has_text": true,
+          "input_tokens": 1751,
+          "output_tokens": 241
+        }
+      ],
+      "captured_at": "2026-09-27T18:52:58.490497+00:00"
+    },
+    {
+      "generation_key": "rg_037#ON#s1",
+      "id": "rg_037",
+      "sample": 1,
+      "arm": "ON",
+      "answer_chars": 1316,
+      "criteria_text": [
+        "Contact details of the provider, of any person submitting on its behalf and of the authorised representative, where applicable (Annex VIII, Section A, points 1 to 3)",
+        "AI system trade name and an unambiguous reference allowing identification and traceability (point 4)",
+        "Intended purpose and the components and functions the system supports (point 5)",
+        "Basic and concise description of the data and inputs used and the operating logic (point 6)",
+        "Market status and the notified body certificate details with a scanned copy, where applicable (points 7 to 9)",
+        "Member States concerned, a copy of the EU declaration of conformity and the electronic instructions for use (points 10 to 12)"
+      ],
+      "criteria_majority": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "criteria_votes_by_repeat": [
+        [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ]
+      ],
+      "tone_majority": true,
+      "tone_votes_by_repeat": [
+        true,
+        true,
+        true
+      ],
+      "criterion_remarks": [
+        "The answer lists the contact details of the provider, any person submitting on its behalf, and the authorised representative where applicable, satisfying the substance of criterion 1.",
+        "The answer includes the trade name and an unambiguous reference for identification and traceability, matching the requirement in point 4.",
+        "The answer states the intended purpose and the supported components and functions, which corresponds to the substance of point 5.",
+        "The answer provides a basic and concise description of the data/inputs used and the operating logic, fulfilling point 6.",
+        "The answer includes the system's status and all applicable notified body certificate details (type, number, expiry, body ID) plus a scanned copy, covering points 7 to 9.",
+        "The answer lists the Member States concerned, a copy of the EU declaration of conformity, and electronic instructions for use, satisfying points 10 to 12."
+      ],
+      "tone_remark": "Professional, neutral register without self-reference or hedging; information is presented in a structured, coherent manner suitable for regulatory use.",
+      "judge_runs": 3,
+      "tone_runs": 3,
+      "judge_errors": 0,
+      "criteria_rate_min": 1.0,
+      "criteria_rate_max": 1.0,
+      "judge_exception_type": null,
+      "judge_identity": "bedrock:qwen.qwen3-235b-a22b-2507-v1:0:t=0.1:grouped:r=3",
+      "provider_calls": [
+        {
+          "model": "qwen.qwen3-235b-a22b-2507-v1:0",
+          "elapsed_ms": 4349.2,
+          "reported_elapsed_ms": 4360,
+          "error_category": null,
+          "has_text": true,
+          "input_tokens": 2267,
+          "output_tokens": 325
+        },
+        {
+          "model": "qwen.qwen3-235b-a22b-2507-v1:0",
+          "elapsed_ms": 3399.8,
+          "reported_elapsed_ms": 3389,
+          "error_category": null,
+          "has_text": true,
+          "input_tokens": 2267,
+          "output_tokens": 302
+        },
+        {
+          "model": "qwen.qwen3-235b-a22b-2507-v1:0",
+          "elapsed_ms": 3901.8,
+          "reported_elapsed_ms": 3906,
+          "error_category": null,
+          "has_text": true,
+          "input_tokens": 2267,
+          "output_tokens": 316
+        }
+      ],
+      "captured_at": "2026-09-27T18:53:10.153537+00:00"
+    },
+    {
+      "generation_key": "rg_037#OFF#s1",
+      "id": "rg_037",
+      "sample": 1,
+      "arm": "OFF",
+      "answer_chars": 1934,
+      "criteria_text": [
+        "Contact details of the provider, of any person submitting on its behalf and of the authorised representative, where applicable (Annex VIII, Section A, points 1 to 3)",
+        "AI system trade name and an unambiguous reference allowing identification and traceability (point 4)",
+        "Intended purpose and the components and functions the system supports (point 5)",
+        "Basic and concise description of the data and inputs used and the operating logic (point 6)",
+        "Market status and the notified body certificate details with a scanned copy, where applicable (points 7 to 9)",
+        "Member States concerned, a copy of the EU declaration of conformity and the electronic instructions for use (points 10 to 12)"
+      ],
+      "criteria_majority": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "criteria_votes_by_repeat": [
+        [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ]
+      ],
+      "tone_majority": true,
+      "tone_votes_by_repeat": [
+        true,
+        true,
+        true
+      ],
+      "criterion_remarks": [
+        "The answer lists the contact details of the provider, any person submitting on its behalf, and the authorised representative where applicable, as required by Annex VIII Section A points 1–3.",
+        "The answer includes the AI system trade name and an unambiguous reference for identification and traceability, matching point 4.",
+        "The answer states the intended purpose and the components and functions the system supports, satisfying point 5.",
+        "The answer provides a basic and concise description of the data, inputs, and operating logic, fulfilling point 6.",
+        "The answer includes the system's market status and the notified body certificate details with a scanned copy where applicable, covering points 7–9.",
+        "The answer lists the Member States concerned, a copy of the EU declaration of conformity, and electronic instructions for use, satisfying points 10–12."
+      ],
+      "tone_remark": "Professional, neutral third-person register with clear structure and logical flow; no self-reference, hedging, or informality.",
+      "judge_runs": 3,
+      "tone_runs": 3,
+      "judge_errors": 0,
+      "criteria_rate_min": 1.0,
+      "criteria_rate_max": 1.0,
+      "judge_exception_type": null,
+      "judge_identity": "bedrock:qwen.qwen3-235b-a22b-2507-v1:0:t=0.1:grouped:r=3",
+      "provider_calls": [
+        {
+          "model": "qwen.qwen3-235b-a22b-2507-v1:0",
+          "elapsed_ms": 3425.2,
+          "reported_elapsed_ms": 3422,
+          "error_category": null,
+          "has_text": true,
+          "input_tokens": 2392,
+          "output_tokens": 314
+        },
+        {
+          "model": "qwen.qwen3-235b-a22b-2507-v1:0",
+          "elapsed_ms": 4338.1,
+          "reported_elapsed_ms": 4343,
+          "error_category": null,
+          "has_text": true,
+          "input_tokens": 2392,
+          "output_tokens": 344
+        },
+        {
+          "model": "qwen.qwen3-235b-a22b-2507-v1:0",
+          "elapsed_ms": 3530.4,
+          "reported_elapsed_ms": 3531,
+          "error_category": null,
+          "has_text": true,
+          "input_tokens": 2392,
+          "output_tokens": 296
+        }
+      ],
+      "captured_at": "2026-09-27T18:53:21.449069+00:00"
+    },
+    {
+      "generation_key": "rg_085#OFF#s1",
+      "id": "rg_085",
+      "sample": 1,
+      "arm": "OFF",
+      "answer_chars": 2560,
+      "criteria_text": [
+        "No blanket prohibition/high-risk classification for drones as such — turns on AI system's intended use under Article 6",
+        "Drone AI identifying people in public = remote biometric identification, high-risk under Annex III(1)(a), not the 1:1 verification exclusion",
+        "Toy status irrelevant — classification depends on intended use, not the device",
+        "Toy drone used for other application is high-risk only if that use matches Annex III (or Article 6(1) safety-component/conformity-assessment criteria)"
+      ],
+      "criteria_majority": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "criteria_votes_by_repeat": [
+        [
+          true,
+          true,
+          true,
+          true
+        ],
+        [
+          true,
+          true,
+          true,
+          true
+        ],
+        [
+          true,
+          true,
+          true,
+          true
+        ]
+      ],
+      "tone_majority": true,
+      "tone_votes_by_repeat": [
+        true,
+        true,
+        true
+      ],
+      "criterion_remarks": [
+        "The answer states that classification depends on intended use and product legislation, not on the drone itself, which captures the substance of the criterion.",
+        "The answer explicitly identifies identifying people in town via biometric data as remote biometric identification, classifies it as high-risk under Annex III.1.a, and distinguishes it from the 1:1 verification exclusion.",
+        "The answer clarifies that toy status alone does not determine risk classification and explains that the determination depends on intended use and conformity assessment requirements.",
+        "The answer states that a toy drone used for other applications is assessed based on its actual use and correctly maps such use to either Article 5 prohibitions or Annex III high-risk classification as applicable."
+      ],
+      "tone_remark": "Professional, neutral, and structured in clear prose with logical flow; avoids self-reference, hedging, or informality; provides actionable analysis.",
+      "judge_runs": 3,
+      "tone_runs": 3,
+      "judge_errors": 0,
+      "criteria_rate_min": 1.0,
+      "criteria_rate_max": 1.0,
+      "judge_exception_type": null,
+      "judge_identity": "bedrock:qwen.qwen3-235b-a22b-2507-v1:0:t=0.1:grouped:r=3",
+      "provider_calls": [
+        {
+          "model": "qwen.qwen3-235b-a22b-2507-v1:0",
+          "elapsed_ms": 3505.7,
+          "reported_elapsed_ms": 3515,
+          "error_category": null,
+          "has_text": true,
+          "input_tokens": 1899,
+          "output_tokens": 257
+        },
+        {
+          "model": "qwen.qwen3-235b-a22b-2507-v1:0",
+          "elapsed_ms": 3173.0,
+          "reported_elapsed_ms": 3172,
+          "error_category": null,
+          "has_text": true,
+          "input_tokens": 1899,
+          "output_tokens": 239
+        },
+        {
+          "model": "qwen.qwen3-235b-a22b-2507-v1:0",
+          "elapsed_ms": 3101.9,
+          "reported_elapsed_ms": 3093,
+          "error_category": null,
+          "has_text": true,
+          "input_tokens": 1899,
+          "output_tokens": 250
+        }
+      ],
+      "captured_at": "2026-09-27T18:53:31.234498+00:00"
+    },
+    {
+      "generation_key": "rg_085#ON#s1",
+      "id": "rg_085",
+      "sample": 1,
+      "arm": "ON",
+      "answer_chars": 1257,
+      "criteria_text": [
+        "No blanket prohibition/high-risk classification for drones as such — turns on AI system's intended use under Article 6",
+        "Drone AI identifying people in public = remote biometric identification, high-risk under Annex III(1)(a), not the 1:1 verification exclusion",
+        "Toy status irrelevant — classification depends on intended use, not the device",
+        "Toy drone used for other application is high-risk only if that use matches Annex III (or Article 6(1) safety-component/conformity-assessment criteria)"
+      ],
+      "criteria_majority": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "criteria_votes_by_repeat": [
+        [
+          true,
+          true,
+          true,
+          true
+        ],
+        [
+          true,
+          true,
+          true,
+          true
+        ],
+        [
+          true,
+          true,
+          true,
+          true
+        ]
+      ],
+      "tone_majority": true,
+      "tone_votes_by_repeat": [
+        true,
+        true,
+        true
+      ],
+      "criterion_remarks": [
+        "The answer correctly states that classification depends on the AI system's intended use under Article 6, not on drones as such.",
+        "The answer identifies that using AI in a drone to identify people in public constitutes remote biometric identification, which is high-risk under Annex III.1.a, and correctly distinguishes it from the 1:1 verification exclusion.",
+        "The answer explains that toy status does not determine classification, which instead depends on intended use, thus affirming that device type is irrelevant.",
+        "The answer clarifies that a toy drone used for other applications is high-risk only if the use falls under Annex III or Article 6(1) criteria, directly addressing the criterion."
+      ],
+      "tone_remark": "Professional, neutral, and structured in clear prose without self-reference, hedging, or informality; logically organized and actionable.",
+      "judge_runs": 3,
+      "tone_runs": 3,
+      "judge_errors": 0,
+      "criteria_rate_min": 1.0,
+      "criteria_rate_max": 1.0,
+      "judge_exception_type": null,
+      "judge_identity": "bedrock:qwen.qwen3-235b-a22b-2507-v1:0:t=0.1:grouped:r=3",
+      "provider_calls": [
+        {
+          "model": "qwen.qwen3-235b-a22b-2507-v1:0",
+          "elapsed_ms": 2985.3,
+          "reported_elapsed_ms": 2985,
+          "error_category": null,
+          "has_text": true,
+          "input_tokens": 1618,
+          "output_tokens": 251
+        },
+        {
+          "model": "qwen.qwen3-235b-a22b-2507-v1:0",
+          "elapsed_ms": 3823.7,
+          "reported_elapsed_ms": 3827,
+          "error_category": null,
+          "has_text": true,
+          "input_tokens": 1618,
+          "output_tokens": 257
+        },
+        {
+          "model": "qwen.qwen3-235b-a22b-2507-v1:0",
+          "elapsed_ms": 3551.0,
+          "reported_elapsed_ms": 3547,
+          "error_category": null,
+          "has_text": true,
+          "input_tokens": 1618,
+          "output_tokens": 257
+        }
+      ],
+      "captured_at": "2026-09-27T18:53:41.609478+00:00"
+    },
+    {
+      "generation_key": "rg_037#OFF#s2",
+      "id": "rg_037",
+      "sample": 2,
+      "arm": "OFF",
+      "answer_chars": 2059,
+      "criteria_text": [
+        "Contact details of the provider, of any person submitting on its behalf and of the authorised representative, where applicable (Annex VIII, Section A, points 1 to 3)",
+        "AI system trade name and an unambiguous reference allowing identification and traceability (point 4)",
+        "Intended purpose and the components and functions the system supports (point 5)",
+        "Basic and concise description of the data and inputs used and the operating logic (point 6)",
+        "Market status and the notified body certificate details with a scanned copy, where applicable (points 7 to 9)",
+        "Member States concerned, a copy of the EU declaration of conformity and the electronic instructions for use (points 10 to 12)"
+      ],
+      "criteria_majority": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "criteria_votes_by_repeat": [
+        [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ]
+      ],
+      "tone_majority": true,
+      "tone_votes_by_repeat": [
+        true,
+        true,
+        true
+      ],
+      "criterion_remarks": [
+        "The answer lists the provider's contact details, those of any person submitting on its behalf, and the authorised representative where applicable.",
+        "The answer includes the AI system trade name and an unambiguous reference for identification and traceability.",
+        "The answer states the requirement to describe the intended purpose and the components and functions supported by the system.",
+        "The answer provides a basic and concise description of the data, inputs, and operating logic as required.",
+        "The answer includes the system's market status and the notified body certificate details with a scanned copy where applicable.",
+        "The answer lists the Member States concerned, a copy of the EU declaration of conformity, and electronic instructions for use."
+      ],
+      "tone_remark": "Professional, neutral third-person register with clear structure and logical flow, suitable for regulatory advice.",
+      "judge_runs": 3,
+      "tone_runs": 3,
+      "judge_errors": 0,
+      "criteria_rate_min": 1.0,
+      "criteria_rate_max": 1.0,
+      "judge_exception_type": null,
+      "judge_identity": "bedrock:qwen.qwen3-235b-a22b-2507-v1:0:t=0.1:grouped:r=3",
+      "provider_calls": [
+        {
+          "model": "qwen.qwen3-235b-a22b-2507-v1:0",
+          "elapsed_ms": 3827.5,
+          "reported_elapsed_ms": 3827,
+          "error_category": null,
+          "has_text": true,
+          "input_tokens": 2422,
+          "output_tokens": 272
+        },
+        {
+          "model": "qwen.qwen3-235b-a22b-2507-v1:0",
+          "elapsed_ms": 3514.2,
+          "reported_elapsed_ms": 3515,
+          "error_category": null,
+          "has_text": true,
+          "input_tokens": 2422,
+          "output_tokens": 320
+        },
+        {
+          "model": "qwen.qwen3-235b-a22b-2507-v1:0",
+          "elapsed_ms": 3213.9,
+          "reported_elapsed_ms": 3218,
+          "error_category": null,
+          "has_text": true,
+          "input_tokens": 2422,
+          "output_tokens": 276
+        }
+      ],
+      "captured_at": "2026-09-27T18:53:52.167034+00:00"
+    },
+    {
+      "generation_key": "rg_085#ON#s2",
+      "id": "rg_085",
+      "sample": 2,
+      "arm": "ON",
+      "answer_chars": 1494,
+      "criteria_text": [
+        "No blanket prohibition/high-risk classification for drones as such — turns on AI system's intended use under Article 6",
+        "Drone AI identifying people in public = remote biometric identification, high-risk under Annex III(1)(a), not the 1:1 verification exclusion",
+        "Toy status irrelevant — classification depends on intended use, not the device",
+        "Toy drone used for other application is high-risk only if that use matches Annex III (or Article 6(1) safety-component/conformity-assessment criteria)"
+      ],
+      "criteria_majority": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "criteria_votes_by_repeat": [
+        [
+          true,
+          true,
+          true,
+          true
+        ],
+        [
+          true,
+          true,
+          true,
+          true
+        ],
+        [
+          true,
+          true,
+          true,
+          true
+        ]
+      ],
+      "tone_majority": true,
+      "tone_votes_by_repeat": [
+        true,
+        true,
+        true
+      ],
+      "criterion_remarks": [
+        "States that classification depends on intended use under Article 6, not the drone hardware itself.",
+        "Clearly identifies use of AI in drones to identify people in public as remote biometric identification, falling under Annex III.1.a and thus high-risk.",
+        "Explains that toy status does not exempt from high-risk classification, which depends on intended use and regulatory conditions, not device type.",
+        "Correctly states that a toy drone used for another purpose is assessed based on that purpose, and refers back to relevant high-risk and prohibited uses accordingly."
+      ],
+      "tone_remark": "Professional, neutral, and structured in clear sections; avoids self-reference, hedging, or informality while remaining coherent and actionable.",
+      "judge_runs": 3,
+      "tone_runs": 3,
+      "judge_errors": 0,
+      "criteria_rate_min": 1.0,
+      "criteria_rate_max": 1.0,
+      "judge_exception_type": null,
+      "judge_identity": "bedrock:qwen.qwen3-235b-a22b-2507-v1:0:t=0.1:grouped:r=3",
+      "provider_calls": [
+        {
+          "model": "qwen.qwen3-235b-a22b-2507-v1:0",
+          "elapsed_ms": 2603.4,
+          "reported_elapsed_ms": 2593,
+          "error_category": null,
+          "has_text": true,
+          "input_tokens": 1669,
+          "output_tokens": 222
+        },
+        {
+          "model": "qwen.qwen3-235b-a22b-2507-v1:0",
+          "elapsed_ms": 2615.3,
+          "reported_elapsed_ms": 2625,
+          "error_category": null,
+          "has_text": true,
+          "input_tokens": 1669,
+          "output_tokens": 216
+        },
+        {
+          "model": "qwen.qwen3-235b-a22b-2507-v1:0",
+          "elapsed_ms": 2711.2,
+          "reported_elapsed_ms": 2703,
+          "error_category": null,
+          "has_text": true,
+          "input_tokens": 1669,
+          "output_tokens": 216
+        }
+      ],
+      "captured_at": "2026-09-27T18:54:00.110610+00:00"
+    },
+    {
+      "generation_key": "rg_085#OFF#s2",
+      "id": "rg_085",
+      "sample": 2,
+      "arm": "OFF",
+      "answer_chars": 2375,
+      "criteria_text": [
+        "No blanket prohibition/high-risk classification for drones as such — turns on AI system's intended use under Article 6",
+        "Drone AI identifying people in public = remote biometric identification, high-risk under Annex III(1)(a), not the 1:1 verification exclusion",
+        "Toy status irrelevant — classification depends on intended use, not the device",
+        "Toy drone used for other application is high-risk only if that use matches Annex III (or Article 6(1) safety-component/conformity-assessment criteria)"
+      ],
+      "criteria_majority": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "criteria_votes_by_repeat": [
+        [
+          true,
+          true,
+          true,
+          true
+        ],
+        [
+          true,
+          true,
+          true,
+          true
+        ],
+        [
+          true,
+          true,
+          true,
+          true
+        ]
+      ],
+      "tone_majority": true,
+      "tone_votes_by_repeat": [
+        true,
+        true,
+        true
+      ],
+      "criterion_remarks": [
+        "States that classification depends on intended purpose under Article 6, not the drone itself.",
+        "Explicitly identifies drone use for remote identification in public as high-risk under Annex III.1.a, distinguishing it from 1:1 verification.",
+        "Clarifies that toy status does not determine classification, which hinges on intended use.",
+        "Explains that a toy drone used for other purposes is high-risk only if its actual use falls under Annex III or Article 6(1) criteria."
+      ],
+      "tone_remark": "Professional, neutral, and well-structured; avoids self-reference and presents information in a coherent, actionable manner.",
+      "judge_runs": 3,
+      "tone_runs": 3,
+      "judge_errors": 0,
+      "criteria_rate_min": 1.0,
+      "criteria_rate_max": 1.0,
+      "judge_exception_type": null,
+      "judge_identity": "bedrock:qwen.qwen3-235b-a22b-2507-v1:0:t=0.1:grouped:r=3",
+      "provider_calls": [
+        {
+          "model": "qwen.qwen3-235b-a22b-2507-v1:0",
+          "elapsed_ms": 2304.7,
+          "reported_elapsed_ms": 2313,
+          "error_category": null,
+          "has_text": true,
+          "input_tokens": 1851,
+          "output_tokens": 207
+        },
+        {
+          "model": "qwen.qwen3-235b-a22b-2507-v1:0",
+          "elapsed_ms": 2574.3,
+          "reported_elapsed_ms": 2561,
+          "error_category": null,
+          "has_text": true,
+          "input_tokens": 1851,
+          "output_tokens": 267
+        },
+        {
+          "model": "qwen.qwen3-235b-a22b-2507-v1:0",
+          "elapsed_ms": 2861.5,
+          "reported_elapsed_ms": 2875,
+          "error_category": null,
+          "has_text": true,
+          "input_tokens": 1851,
+          "output_tokens": 260
+        }
+      ],
+      "captured_at": "2026-09-27T18:54:07.866404+00:00"
+    },
+    {
+      "generation_key": "rg_037#ON#s2",
+      "id": "rg_037",
+      "sample": 2,
+      "arm": "ON",
+      "answer_chars": 938,
+      "criteria_text": [
+        "Contact details of the provider, of any person submitting on its behalf and of the authorised representative, where applicable (Annex VIII, Section A, points 1 to 3)",
+        "AI system trade name and an unambiguous reference allowing identification and traceability (point 4)",
+        "Intended purpose and the components and functions the system supports (point 5)",
+        "Basic and concise description of the data and inputs used and the operating logic (point 6)",
+        "Market status and the notified body certificate details with a scanned copy, where applicable (points 7 to 9)",
+        "Member States concerned, a copy of the EU declaration of conformity and the electronic instructions for use (points 10 to 12)"
+      ],
+      "criteria_majority": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "criteria_votes_by_repeat": [
+        [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ]
+      ],
+      "tone_majority": true,
+      "tone_votes_by_repeat": [
+        true,
+        true,
+        true
+      ],
+      "criterion_remarks": [
+        "The answer includes the provider's contact details, those of any person submitting on its behalf, and of the authorised representative where applicable.",
+        "The answer states the requirement for the trade name and an unambiguous traceability reference.",
+        "The answer specifies the intended purpose, components, and functions the system supports.",
+        "The answer includes a description of the data, inputs, and operating logic as required.",
+        "The answer lists the system's market status and the notified body certificate details including type, number, expiry date, identity of the body, and a scanned copy where applicable.",
+        "The answer includes the Member States of availability, a copy of the EU declaration of conformity, and electronic instructions for use."
+      ],
+      "tone_remark": "Professional, third-person register with clear structure and no self-reference or hedging; information is presented coherently and in a logically ordered manner.",
+      "judge_runs": 3,
+      "tone_runs": 3,
+      "judge_errors": 0,
+      "criteria_rate_min": 1.0,
+      "criteria_rate_max": 1.0,
+      "judge_exception_type": null,
+      "judge_identity": "bedrock:qwen.qwen3-235b-a22b-2507-v1:0:t=0.1:grouped:r=3",
+      "provider_calls": [
+        {
+          "model": "qwen.qwen3-235b-a22b-2507-v1:0",
+          "elapsed_ms": 3665.0,
+          "reported_elapsed_ms": 3672,
+          "error_category": null,
+          "has_text": true,
+          "input_tokens": 2199,
+          "output_tokens": 288
+        },
+        {
+          "model": "qwen.qwen3-235b-a22b-2507-v1:0",
+          "elapsed_ms": 2708.2,
+          "reported_elapsed_ms": 2702,
+          "error_category": null,
+          "has_text": true,
+          "input_tokens": 2199,
+          "output_tokens": 224
+        },
+        {
+          "model": "qwen.qwen3-235b-a22b-2507-v1:0",
+          "elapsed_ms": 2285.3,
+          "reported_elapsed_ms": 2297,
+          "error_category": null,
+          "has_text": true,
+          "input_tokens": 2199,
+          "output_tokens": 224
+        }
+      ],
+      "captured_at": "2026-09-27T18:54:16.536577+00:00"
+    }
+  ],
+  "finished_at": "2026-09-27T18:54:16.538745+00:00"
+}
