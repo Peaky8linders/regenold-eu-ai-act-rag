@@ -1683,8 +1683,15 @@ def healthz_llm(request: Request, probe_bedrock: str = "0") -> dict[str, object]
 @app.get("/healthz/graph", dependencies=_PARTNER_ONLY)
 @limiter.limit("30/minute")
 def healthz_graph(request: Request) -> dict[str, object]:
-    """Neo4j connectivity + seed status (partner key required)."""
-    return _healthz_graph_probe()
+    """Neo4j connectivity + seed status, and the reranker's state (partner key required)."""
+    out = _healthz_graph_probe()
+    try:
+        from app.engines.cohere_rerank import reranker_status
+
+        out["reranker"] = reranker_status()
+    except Exception as exc:  # noqa: BLE001 — a status line must never fail the probe
+        out["reranker"] = {"error": f"{type(exc).__name__}"}
+    return out
 
 
 @app.get("/healthz/email", dependencies=_PARTNER_ONLY)
