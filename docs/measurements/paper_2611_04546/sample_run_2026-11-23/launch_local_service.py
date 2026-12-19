@@ -1,6 +1,8 @@
 """Start this repo's API for a released-benchmark run (arXiv:2611.04546).
 
-The service runs on CODE DEFAULTS plus credentials, the regime Railway runs (R330):
+The service runs on CODE DEFAULTS plus credentials. Railway does not match that exactly: its trace on
+18 December 2026 shows REGENOLD_GRAPH_VECTOR_RECALL=1 (R479), which this launcher leaves at its OFF
+default unless you pass ``--set REGENOLD_GRAPH_VECTOR_RECALL=1``:
 
 * only the credential keys below are read from the repo ``.env``; its ``REGENOLD_*``
   behaviour flags are not, and ``REGENOLD_SKIP_DOTENV=1`` stops ``app.config`` loading them;

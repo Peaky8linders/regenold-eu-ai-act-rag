@@ -106,7 +106,8 @@ judgement), on `main` at `0a1bd783` (R477 code): `base.deferred.json`, `base.jud
 | --: | --: | --: | --: | --: | --: | --: | --: |
 | 34 of 40 rows (85.0) | 92.8 | 84.4 | 98.3 | 98.3 | 82.0 | 97.5 | 86.6 |
 
-None of these rows had been judged in any earlier run. **This is the honest out-of-sample figure for
+(Corrected in R479: this said none of these rows had been judged before. They were outside the R477
+sample, but 28 of the 40 had been judged in earlier rounds.) **This is the figure outside the sample R477 was tuned on, for
 R477: six of 40 held-out rows fail a criterion.**
 
 | row | failed criterion | cause | R478 fix |
