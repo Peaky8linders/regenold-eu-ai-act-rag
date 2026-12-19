@@ -299,6 +299,19 @@ Full record: `docs/measurements/r478/CHECKPOINT.md`.
   provider." The engine's stubs use "Art. N:"; the full-word form is now kept
   (`REGENOLD_KEEP_ARTICLE_LABELS`).
 
+## R479 — 70 released rows live on the merged R478 code; production runs a flag we never measured
+
+Full record: `docs/measurements/r479/CHECKPOINT.md`.
+
+* **67 of 70 rows pass every criterion** (95.7%, 95% CI 88-99%), released overall 92.5, every Stage-2
+  call on the primary leg. On R478's 40 rows a complete draw gives 38, not the 40 R478 reported from 13
+  reruns plus 27 replays; against R477 that is 5 better, 1 worse (p = 0.22).
+* **Rows 58 and 65 are evidence defects**: the Article 68 excerpt drops the paragraphs asked about, and
+  Annex VIII's items never reach the prompt. Check the dispatched message before blaming variation.
+* **Production had `REGENOLD_GRAPH_VECTOR_RECALL=1` on 18 December; every local benchmark ran with it
+  OFF** (the code default). It changes the prompt on about 70% of generated rows and is unmeasured.
+* **No released row is unseen any more**, so later tuning has no out-of-sample check on this benchmark.
+
 ## ⛔ R475 — the released benchmark is the instrument; our length targets were set on the wrong key
 
 Full record: `docs/reviews/2026-11-23-released-benchmark-review.md` (with its 8 December
