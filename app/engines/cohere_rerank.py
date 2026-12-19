@@ -384,6 +384,25 @@ def rerank_enabled() -> bool:
     return bool(os.getenv("COHERE_API_KEY", "").strip())
 
 
+def reranker_status() -> dict[str, object]:
+    """What ``/healthz/graph`` reports about the reranker; never the key itself.
+
+    Nothing else exposes it: the reranker writes no trace note and switches itself off
+    silently when ``COHERE_API_KEY`` is missing, so whether production reranks could not be
+    read from any endpoint. ``stats`` are this worker's counters since it started (the
+    service runs two uvicorn workers, so a probe sees one of them); ``attempts`` 0 means it
+    has not run in that worker.
+    """
+    gate_off = os.getenv(_ENV_GATE, "1").strip().lower() in _FALSY
+    return {
+        "enabled": rerank_enabled(),
+        "gate": "off" if gate_off else "on",
+        "key_present": bool(os.getenv("COHERE_API_KEY", "").strip()),
+        "model": _effective_model(),
+        "stats": rerank_stats(),
+    }
+
+
 def rerank_documents(
     query: str,
     documents: Sequence[str],
