@@ -28,14 +28,33 @@ def _full_excerpt(message: str, head: str, body: str) -> str:
     return message[:at] + body + message[end:]
 
 
-def _with_annex(message: str, annex: str, article: str, body: str) -> str:
+LABEL_R475 = "state it, and cite the Annex"
+#: The annex alone did not help: 11 of 12 answers named its Sections, not what they hold.
+LABEL_STATE = (
+    "say in plain words what it lists, grouping like items; naming the Annex or its "
+    "Sections does not state their content. Cite the Annex"
+)
+CLAUSE_STATE = (
+    "\nCONTENT TO STATE: this question asks for content that {article} leaves to {annex}. Say in "
+    "plain words what that content is, grouping like items and leaving out none of the groups; "
+    "writing only that {annex} or one of its Sections sets it does not answer the question.\n"
+)
+
+
+def _with_clause(message: str, annex: str, article: str) -> str:
+    """Add the closing clause just before PROVISIONS TO NAME, as the engine appends clauses."""
+    at = message.index("\nPROVISIONS TO NAME:")
+    return message[:at] + CLAUSE_STATE.format(annex=annex, article=article) + message[at:]
+
+
+def _with_annex(message: str, annex: str, article: str, body: str, label: str = LABEL_R475) -> str:
     """Add a delegated annex the way ``_render_grounding_text`` renders one."""
     block = (
         "\nREFERENCED ANNEXES AND RECITALS (supporting context — Recitals are "
         "interpretive and are NEVER a wire citation; cite an Annex only if it "
         "is already listed above):\n"
         f"- [{annex}] (the content {article} refers to this Annex for: "
-        f"state it, and cite the Annex) {body}\n"
+        f"{label}) {body}\n"
     )
     at = message.index("\n ANSWER CONTRACT (evidence):")
     return message[:at] + block + message[at:]
@@ -66,6 +85,9 @@ def main() -> None:
         "65_annex8": (call65, _with_annex(m65, "Annex VIII", "Article 71", text("Annex VIII"))),
         "65_both": (call65, _with_annex(m65_article, "Annex VIII", "Article 71", text("Annex VIII"))),
     }
+    labelled = _with_annex(m65_article, "Annex VIII", "Article 71", text("Annex VIII"), LABEL_STATE)
+    arms["65_both_label"] = (call65, labelled)
+    arms["65_both_label_clause"] = (call65, _with_clause(labelled, "Annex VIII", "Article 71"))
     done = set()
     if out.exists():
         done = {(r["arm"], r["draw"]) for r in map(json.loads, out.read_text(encoding="utf-8").splitlines())}

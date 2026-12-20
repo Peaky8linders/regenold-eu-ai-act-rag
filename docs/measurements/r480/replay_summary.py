@@ -24,7 +24,7 @@ FACTS = {
         "not-high-risk entries": r"not (?:considered |to be )?(?:as )?high-risk|non-high-risk",
         "provider and system info": r"(?:name|contact|intended purpose|trade name)",
         "conformity info": r"certificate|declaration of conformity",
-        "public-authority deployers": r"public authorit|public bod",
+        "public-authority deployers": r"public[- ]authorit|public bod",
         "Commission controls": r"Commission[^.]{0,80}controller|controller[^.]{0,80}Commission",
     },
 }
