@@ -9356,6 +9356,10 @@ def _full_provision_max_chars() -> int:
 _LEAD_FULL_MAX_CHARS = 3200
 
 
+#: "And what does it require?" is one ask; ``ask_shape`` reads its "and what" as a join.
+_OPENING_AND_RE = re.compile(r"(^|[.?!:]\s+)and\s+", re.IGNORECASE)
+
+
 def _lead_provision_full_enabled() -> bool:
     """R480 — see :func:`_quote_lead_in_full`. Default ON, deny-list; cache-keyed in the route."""
     return os.getenv("REGENOLD_LEAD_PROVISION_FULL", "1").strip().lower() not in (
@@ -9379,7 +9383,7 @@ def _quote_lead_in_full(question: str) -> bool:
     try:
         from app.engines.answer_need import ask_shape  # noqa: PLC0415
 
-        lead, asks = ask_shape(question)
+        lead, asks = ask_shape(_OPENING_AND_RE.sub(r"\1", question or ""))
         return lead == "open" and asks >= 2
     except Exception:  # noqa: BLE001 — an evidence add-on must not break Stage-2
         logger.debug("lead_provision_full_failed", exc_info=True)

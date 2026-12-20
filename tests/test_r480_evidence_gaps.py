@@ -136,6 +136,19 @@ def test_other_questions_keep_the_excerpt(dispatched, question) -> None:
     assert dispatched(question) == dispatched(question, **{LEAD: "0"})
 
 
+@pytest.mark.parametrize(("question", "whole"), [
+    # "And" that opens a question joins it to the previous turn; it is not a second ask
+    ("And what does that article require of deployers?", False),
+    ("Conversation so far:\nUser: What is Article 28?\n\nLatest question:\nAnd what does it require?", False),
+    ("What is the EU database? And who is its controller?", True),
+    ("What is the EU database and who is its controller?", True),
+])
+def test_an_opening_and_is_not_a_second_ask(question, whole) -> None:
+    from app.engines import _graph_rag_impl as impl
+
+    assert impl._quote_lead_in_full(question) is whole
+
+
 # -- the long annex -------------------------------------------------------------------
 
 
