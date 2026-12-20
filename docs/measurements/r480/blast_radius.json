@@ -1,0 +1,94 @@
+{
+ "released": {
+  "asked": 110,
+  "generated": 78,
+  "changed": {
+   "lead": {
+    "48": {
+     "question": "Under the EU AI Act (Regulation (EU) 2024/1689) Article 95, who may draw up codes of conduct, and which bodies must encourage and facilitate their drawing up?",
+     "chars": 1180
+    },
+    "58": {
+     "question": "Under the EU AI Act, what is the scientific panel of independent experts, what are its main support/advisory tasks, and what key characteristics/selection requirements apply to its members?",
+     "chars": 1900
+    },
+    "65": {
+     "question": "Under the EU AI Act, what is the EU database for high-risk AI systems, what categories of information must it contain, and who is the controller of that database?",
+     "chars": 1043
+    },
+    "94": {
+     "question": "Who, if at all, needs to establish the post-market monitoring system for a high-risk AI system? Provider/deployer/AI office? Is it possible that the monitoring system may need to also include info on interaction with other AI systems than the high-risk one in consideration? ",
+     "chars": 1404
+    }
+   },
+   "annex": {
+    "36": {
+     "question": "When registering a high-risk AI system in the EU database under the EU AI Act, what specific information must the provider submit? List the required items.",
+     "chars": 3041
+    },
+    "65": {
+     "question": "Under the EU AI Act, what is the EU database for high-risk AI systems, what categories of information must it contain, and who is the controller of that database?",
+     "chars": 4540
+    }
+   },
+   "both": {
+    "36": {
+     "question": "When registering a high-risk AI system in the EU database under the EU AI Act, what specific information must the provider submit? List the required items.",
+     "chars": 3041
+    },
+    "48": {
+     "question": "Under the EU AI Act (Regulation (EU) 2024/1689) Article 95, who may draw up codes of conduct, and which bodies must encourage and facilitate their drawing up?",
+     "chars": 1180
+    },
+    "58": {
+     "question": "Under the EU AI Act, what is the scientific panel of independent experts, what are its main support/advisory tasks, and what key characteristics/selection requirements apply to its members?",
+     "chars": 1900
+    },
+    "65": {
+     "question": "Under the EU AI Act, what is the EU database for high-risk AI systems, what categories of information must it contain, and who is the controller of that database?",
+     "chars": 5583
+    },
+    "94": {
+     "question": "Who, if at all, needs to establish the post-market monitoring system for a high-risk AI system? Provider/deployer/AI office? Is it possible that the monitoring system may need to also include info on interaction with other AI systems than the high-risk one in consideration? ",
+     "chars": 1404
+    }
+   }
+  }
+ },
+ "pool": {
+  "asked": 400,
+  "generated": 255,
+  "changed": {
+   "lead": {
+    "p151": {
+     "question": "And what does that article require of deployers?",
+     "chars": 519
+    }
+   },
+   "annex": {
+    "p248": {
+     "question": "Which information belongs in Annex VIII Section B?",
+     "chars": 3041
+    },
+    "p383": {
+     "question": "What must the technical documentation of a general-purpose AI model contain?",
+     "chars": 3343
+    }
+   },
+   "both": {
+    "p151": {
+     "question": "And what does that article require of deployers?",
+     "chars": 519
+    },
+    "p248": {
+     "question": "Which information belongs in Annex VIII Section B?",
+     "chars": 3041
+    },
+    "p383": {
+     "question": "What must the technical documentation of a general-purpose AI model contain?",
+     "chars": 3343
+    }
+   }
+  }
+ }
+}

@@ -38,6 +38,13 @@ from app.data.kb_search import (
     top_articles_by_relevance_in_chapters,
     top_articles_by_relevance_in_sections,
 )
+from app.engines.annex_content import (
+    LONG_ANNEXES,
+    asks_for_annex_content,
+    content_to_state_clause,
+    long_annex_enabled,
+    whole_annex_text,
+)
 from app.engines.prompt_budget import _shrink_user_for_groq as _shrink_user_for_groq
 from app.engines.scenario_classifier import (
     ScenarioVerdict,
@@ -8832,6 +8839,52 @@ def _expand_delegated_annexes(context: GraphContext) -> None:
         logger.debug("delegated_annex_expansion_failed", exc_info=True)
 
 
+def _asked_annexes(context: GraphContext) -> list[str]:
+    """R480 — the long annexes in the evidence whose content the question asks for.
+
+    An annex counts when it was retrieved or added by :func:`_expand_long_annexes`. The
+    renderer and the CONTENT TO STATE clause both read this, so the instruction never goes
+    out without the text.
+    """
+    if not long_annex_enabled():
+        return []
+    question = str(getattr(context, "question", "") or "")
+    present = set(_context_article_refs(context)[:_grounding_max_refs()]) | {
+        str(entry.get("ref", ""))
+        for entry in getattr(context, "referenced_annexes_and_recitals", None) or []
+        if isinstance(entry, dict) and entry.get("delegated_by")
+    }
+    return [
+        annex for annex in LONG_ANNEXES
+        if annex in present and asks_for_annex_content(question, annex) and whole_annex_text(annex)
+    ]
+
+
+def _expand_long_annexes(context: GraphContext) -> None:
+    """R480 — add a long annex that a retrieved article leaves its content to, when the
+    question asks for that content (``app/engines/annex_content.py``). Never raises."""
+    try:
+        question = str(getattr(context, "question", "") or "")
+        retrieved = _context_article_refs(context)
+        have = {str(e.get("ref", "")) for e in context.referenced_annexes_and_recitals}
+        for annex, spec in LONG_ANNEXES.items():
+            if annex in retrieved or annex in have or not asks_for_annex_content(question, annex):
+                continue
+            by = next((a for a in spec.delegated_by if a.replace("Article", "Art.") in retrieved), None)
+            body = whole_annex_text(annex)
+            if not by or not body:
+                continue
+            context.referenced_annexes_and_recitals.insert(0, {
+                "id": f"delegated-annex-{annex}",
+                "type": "Annex",
+                "ref": annex,
+                "text": body,
+                "delegated_by": by,
+            })
+    except Exception:  # noqa: BLE001 — evidence add-on; never break retrieval
+        logger.debug("long_annex_expansion_failed", exc_info=True)
+
+
 def _expand_referenced_annexes_and_recitals(context: GraphContext) -> None:
     """Parse primary retrieved context for referenced Annexes and Recitals and append them to context."""
     import re
@@ -8844,6 +8897,8 @@ def _expand_referenced_annexes_and_recitals(context: GraphContext) -> None:
 
     if _delegated_annex_text_enabled():
         _expand_delegated_annexes(context)
+    if long_annex_enabled():
+        _expand_long_annexes(context)
 
     extracted_annexes = []
     extracted_recitals = []
@@ -9295,6 +9350,41 @@ def _full_provision_max_chars() -> int:
         return 12000
 
 
+#: R480 — the first provision is quoted whole up to this length. Article 68 is 3,073 and
+#: Article 71 is 2,233; caps from 3,100 to 3,400 change the same messages, 4,000 triples them.
+_LEAD_FULL_MAX_CHARS = 3200
+
+
+def _lead_provision_full_enabled() -> bool:
+    """R480 — see :func:`_quote_lead_in_full`. Default ON, deny-list; cache-keyed in the route."""
+    return os.getenv("REGENOLD_LEAD_PROVISION_FULL", "1").strip().lower() not in (
+        "0", "false", "no", "off",
+    )
+
+
+def _quote_lead_in_full(question: str) -> bool:
+    """R480 — True when the first retrieved provision is quoted whole, not as an excerpt.
+
+    ``select_relevant_paragraphs`` fills 1,200 characters with whole paragraphs, best score
+    first and then whatever still fits, so on a question that asks several things the
+    paragraphs asked about can lose to short ones that fit: released row 58 (tasks and
+    members of the scientific panel) got Article 68(1), (4) and (5), and row 65 (what the EU
+    database holds and who controls it) got Article 71(1), (2) and (5). Limited to open
+    questions that ask two or more things: 4 of 78 released Stage-2 messages and 4 of 300
+    others change, against 11 and 59 for every question, with the same required facts gained.
+    """
+    if not _lead_provision_full_enabled():
+        return False
+    try:
+        from app.engines.answer_need import ask_shape  # noqa: PLC0415
+
+        lead, asks = ask_shape(question)
+        return lead == "open" and asks >= 2
+    except Exception:  # noqa: BLE001 — an evidence add-on must not break Stage-2
+        logger.debug("lead_provision_full_failed", exc_info=True)
+        return False
+
+
 def _closed_set_skeleton_enabled() -> bool:
     """R393 — show the COMPLETE closed statutory set for a cited head (default OFF).
 
@@ -9552,9 +9642,21 @@ def _render_grounding_text(context: GraphContext) -> list[str]:
             logger.debug("grounding: need estimate failed", exc_info=True)
             engaged = None
             unanchored = False
-    for ref in _context_article_refs(context)[:_grounding_max_refs()]:
+    lead_in_full = _quote_lead_in_full(question)
+    asked_annexes = _asked_annexes(context)
+    for position, ref in enumerate(_context_article_refs(context)[:_grounding_max_refs()]):
         try:
             body = select_relevant_paragraphs(ref, question, budget)
+            # R480 — the first provision whole, for an open question with several asks.
+            if lead_in_full and position == 0:
+                from app.data.provision_text import get_provision_text  # noqa: PLC0415
+
+                whole = get_provision_text(ref)
+                if whole and len(whole) <= _LEAD_FULL_MAX_CHARS:
+                    body = whole
+            # R480 — a retrieved annex whose content the question asks for, whole.
+            if ref in asked_annexes:
+                body = whole_annex_text(ref) or body
             # R391 — closed-set evidence completeness. MEASURED root cause of
             # the R390 s5.2 enumeration family (~25 of 65 failed criteria):
             # ``select_relevant_paragraphs`` drills into the question-relevant
@@ -9634,9 +9736,16 @@ def _render_grounding_text(context: GraphContext) -> list[str]:
             # to the 400-char wording budget, and it may be cited.
             body = " ".join(str(entry.get("text", "") or "").split())
             if ref and body:
+                # R480 — a long annex needs telling: named Sections are not their content.
+                what = (
+                    "say in plain words what it lists, grouping like items; naming the Annex "
+                    "or its Sections does not state their content. Cite the Annex"
+                    if ref in asked_annexes
+                    else "state it, and cite the Annex"
+                )
                 rows.append(
                     f"- [{ref}] (the content {delegated_by} refers to this Annex for: "
-                    f"state it, and cite the Annex) {body}"
+                    f"{what}) {body}"
                 )
             continue
         body = _clip_grounding(entry.get("text", ""))
@@ -11261,6 +11370,13 @@ def _claude_max_enhance_answer(
             from app.data.graph_rag_prompts import act_terms_clause  # noqa: PLC0415
 
             user_message += act_terms_clause(orig_q)
+        except Exception:  # noqa: BLE001 — a prompt add-on must never break Stage-2
+            pass
+        # R480 — a long annex whose content is asked for comes with an instruction to
+        # state it: with the text alone, 11 of 12 answers only named its Sections.
+        try:
+            if context is not None:
+                user_message += content_to_state_clause(_asked_annexes(context))
         except Exception:  # noqa: BLE001 — a prompt add-on must never break Stage-2
             pass
         # R456 — name only the provisions that answer the question: every named
