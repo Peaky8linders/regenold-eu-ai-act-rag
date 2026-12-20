@@ -26,6 +26,7 @@ from pydantic import SecretStr  # noqa: E402
 from app.config import settings  # noqa: E402
 from app.data.provision_text import get_provision_text  # noqa: E402
 from app.engines import annex_content  # noqa: E402
+from app.integrations.regenold.citation_focus import focus_citations  # noqa: E402
 from app.main import app  # noqa: E402
 from app.routes.regenold import _engine_cache_key  # noqa: E402
 
@@ -335,6 +336,31 @@ def test_an_annex_retrieved_too_low_to_be_quoted_is_still_added(monkeypatch) -> 
     impl._expand_long_annexes(context)
     assert [e["ref"] for e in context.referenced_annexes_and_recitals] == ["Annex VIII"]
     assert impl._asked_annexes(context) == ["Annex VIII"]
+
+
+# -- the citation of the provision the answer is about --------------------------------
+
+#: A live answer (20 December) that shipped ``Annex VIII`` alone; the key is Article 71.
+DATABASE_ANSWER = (
+    "The EU database under Article 71 is set up and maintained by the Commission with the Member States. It "
+    "records high-risk AI systems and systems assessed as not high-risk. Under Annex VIII, providers enter "
+    "their contact details, trade name, intended purpose and declaration of conformity. Under Article 71(6), "
+    "the Commission is the controller."
+)
+
+
+@pytest.mark.parametrize("unnamed", ["Article 49.1", "Article 26.8"])
+def test_a_provision_the_answer_never_names_cannot_drop_one_it_names(unnamed) -> None:
+    """Articles 49(1) and 26(8) refer to Article 71, so rule B dropped 71(6) for them, and rule D
+    then dropped them because the answer names neither: both were gone."""
+    refs = ["Article 71.6", unnamed, "Annex VIII"]
+    assert focus_citations(refs, DATABASE, DATABASE_ANSWER) == ["Article 71.6", "Annex VIII"]
+
+
+def test_a_named_provision_still_drops_its_cross_reference() -> None:
+    answer = "Under Article 99(3), breaching the prohibitions in Article 5 is fined up to EUR 35 000 000 or 7 %."
+    refs = ["Article 99.3", "Article 5.1"]
+    assert focus_citations(refs, "What fine applies to prohibited practices?", answer) == ["Article 99.3"]
 
 
 @pytest.mark.parametrize("flag", [LEAD, ANNEX])
