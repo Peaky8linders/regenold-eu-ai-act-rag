@@ -8868,7 +8868,8 @@ def _expand_long_annexes(context: GraphContext) -> None:
         retrieved = _context_article_refs(context)
         have = {str(e.get("ref", "")) for e in context.referenced_annexes_and_recitals}
         for annex, spec in LONG_ANNEXES.items():
-            if annex in retrieved or annex in have or not asks_for_annex_content(question, annex):
+            quoted = annex in retrieved[:_grounding_max_refs()]
+            if quoted or annex in have or not asks_for_annex_content(question, annex):
                 continue
             by = next((a for a in spec.delegated_by if a.replace("Article", "Art.") in retrieved), None)
             body = whole_annex_text(annex)

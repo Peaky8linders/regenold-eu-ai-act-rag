@@ -26,7 +26,6 @@ from pydantic import SecretStr  # noqa: E402
 from app.config import settings  # noqa: E402
 from app.data.provision_text import get_provision_text  # noqa: E402
 from app.engines import annex_content  # noqa: E402
-from app.integrations.regenold.citation_focus import focus_citations  # noqa: E402
 from app.main import app  # noqa: E402
 from app.routes.regenold import _engine_cache_key  # noqa: E402
 
@@ -219,22 +218,28 @@ def test_the_table_matches_the_law_text() -> None:
             assert annex in " ".join(str(get_provision_text(article)).split()), (annex, article)
 
 
-# -- the citation the annex text could cost -------------------------------------------
+@pytest.mark.parametrize("question", [
+    "What personal data does the EU database contain?",
+    "Which personal data does the EU database for high-risk AI systems hold?",
+])
+def test_personal_data_in_the_database_is_article_71_5_not_the_annex(question) -> None:
+    from app.engines.annex_content import asks_for_annex_content
+
+    assert not asks_for_annex_content(question, "Annex VIII")
 
 
-def test_article_71_survives_beside_the_registration_article() -> None:
-    """Annex VIII names Article 49(1) to (3), and Article 49(1) refers to Article 71.
+def test_an_annex_retrieved_too_low_to_be_quoted_is_still_added(monkeypatch) -> None:
+    """Only the first eight provisions are quoted; a ninth-placed annex was neither quoted nor added."""
+    from types import SimpleNamespace
 
-    Article 71 refers to Article 49 too, so neither is the other's cross-reference; the
-    guard read only the cited paragraph, and 71(6) does not mention Article 49.
-    """
-    refs = ["Article 49.1", "Article 71.5", "Article 71.6"]
-    assert focus_citations(refs, DATABASE, "", scenario=True) == refs
+    from app.engines import _graph_rag_impl as impl
 
-
-def test_a_one_way_cross_reference_is_still_dropped() -> None:
-    refs = ["Article 99.3", "Article 5.1"]
-    assert focus_citations(refs, "What fine applies to prohibited practices?", "", scenario=True) == ["Article 99.3"]
+    refs = ["Art. 71", *[f"Art. {n}" for n in range(8, 15)], "Annex VIII"]
+    monkeypatch.setattr(impl, "_context_article_refs", lambda _context: refs)
+    context = SimpleNamespace(question=DATABASE, referenced_annexes_and_recitals=[])
+    impl._expand_long_annexes(context)
+    assert [e["ref"] for e in context.referenced_annexes_and_recitals] == ["Annex VIII"]
+    assert impl._asked_annexes(context) == ["Annex VIII"]
 
 
 @pytest.mark.parametrize("flag", [LEAD, ANNEX])

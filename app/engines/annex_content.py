@@ -55,6 +55,9 @@ _CONTENT_ASK_RE = re.compile(
     re.IGNORECASE,
 )
 
+#: The personal data in the database is Article 71(5), not Annex VIII.
+_PERSONAL_DATA_ASK_RE = re.compile(r"\b(?:what|which)\s+personal\s+data\b", re.IGNORECASE)
+
 
 def long_annex_enabled() -> bool:
     """``REGENOLD_LONG_ANNEX_TEXT``: default ON, deny-list opt-out. Cache-keyed in the route."""
@@ -69,7 +72,9 @@ def asks_for_annex_content(question: str, annex: str) -> bool:
     live = question or ""
     if "Latest question:" in live:
         live = live.split("Latest question:", 1)[-1]
-    return bool(spec and spec.subject.search(live) and _CONTENT_ASK_RE.search(live))
+    if not spec or _PERSONAL_DATA_ASK_RE.search(live):
+        return False
+    return bool(spec.subject.search(live) and _CONTENT_ASK_RE.search(live))
 
 
 def whole_annex_text(annex: str) -> str:

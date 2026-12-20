@@ -258,12 +258,9 @@ def focus_citations(
                     continue
                 if p[1] not in mentioned or p[1] in named:
                     continue
-                # Mutual reference: no operative side to prefer. R480 — read on the whole
-                # referred Article: 71(6) does not mention Article 49, but 71(1) does, and
-                # ``Article 49.1`` beside ``Article 71.6`` dropped Article 71.
+                # Mutual reference: no operative side to prefer.
                 other = texts.get(ref) or get_provision_text(ref) or ""
-                whole = get_provision_text(f"Article {p[1]}") or other
-                if r_head in _referred_articles(whole):
+                if r_head in _referred_articles(other):
                     continue
                 # The question rules out the referring paragraph's own subject
                 # ("even if not with systemic risk" beside Article 55(1)).

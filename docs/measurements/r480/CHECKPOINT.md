@@ -36,3 +36,27 @@ the annex may not be enough on its own; the 88-word limit may matter. One answer
    annex, risks.
 3. Then failing tests, the fix, the full suite, and a paired live check with both arms drawn afresh.
 4. Correct row 58 in the R479 record.
+
+## State on 20 December 2026 (not finished; the Claude usage limit was reached)
+
+Done on branch `r480-impl` (local, not pushed): `REGENOLD_LEAD_PROVISION_FULL`,
+`REGENOLD_LONG_ANNEX_TEXT`, their tests, and `live_pairs.py` / `run_judge.sh`, which have **not been
+run**. 86 related tests pass on the final code; the full suite has not been run on it.
+
+Corrections from the two skeptic reports:
+
+* Row 58 is mostly not missing text. The short live message already holds Article 68 in full, and
+  shipped answers still left out gender and geography in 3 of 6; with the article also quoted first
+  it was 1 of 6. That difference is not significant. Judge it live before calling row 58 fixed.
+* The article-level mutual-reference guard in `citation_focus.py` was written and withdrawn. With the
+  route's own arguments it made 2 of 279 recorded answers worse (row 76 keeps `Article 6.3`) and none
+  better. An earlier replay that read "0 of 328 changed" was run where the route could not be
+  imported, so it did not exercise the rule; ignore it.
+* Fixed: "What personal data does the EU database contain?" (Article 71(5)) no longer gets Annex VIII,
+  and an annex retrieved ninth or lower is added instead of being neither quoted nor added.
+* Open: a question that starts with "And what ..." counts as two asks, so the lead rule can fire on it.
+  On rows 48 and 94 the lead rule adds only text the question does not ask about.
+* `blast_radius.json` predates these fixes. Re-run it.
+
+Left: the "And what" case, the blast radius, the full suite, an independent review, the live paired
+run and judge, then the records in `CLAUDE.md` (including R479's wrong row 58 diagnosis) and a PR.
