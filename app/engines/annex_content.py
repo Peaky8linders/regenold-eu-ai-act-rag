@@ -35,28 +35,54 @@ LONG_ANNEXES: dict[str, LongAnnex] = {
     "Annex VIII": LongAnnex(
         delegated_by=("Article 49", "Article 71"),
         subject=re.compile(
-            r"\b(?:EU|Union)\s+(?:AI\s+)?(?:database|register|registry)\b|\bAnnex\s+VIII\b"
-            r"|\bregister(?:ing)?\b|\bregistration\b",
+            r"\b(?:EU|European|Union|public)\s+(?:AI\s+|public\s+)?(?:database|register|registry)\b"
+            r"|\bdatabase\s+(?:of|for)\s+high-risk\b|\bAnnex\s+VIII\b"
+            r"|\bregister(?:ing|s)?\b|\bregistration\b"
+            r"|\bregistered\b(?!\s+(?:trade|office|place|address|name))",
             re.IGNORECASE,
         ),
     ),
 }
 
-#: "What information ...", "List the details ...", "What must it contain ...", "the contents of".
-#: Verbs such as "cover", "include" and "find" are left out: "Which systems does the EU database
-#: cover?" and "What if a deployer cannot find the system in it?" do not ask for the list.
+_KIND = (
+    r"(?:(?:specific|exact|precise|particular|required|mandatory|minimum|necessary|relevant|registration|other"
+    r"|further|additional|same|types?|kinds?|sorts?|categor(?:y|ies)|items?|pieces?|sets?)\s+(?:of\s+)?){0,3}"
+)
+_CONTENT = r"(?:information|data(?!\s+(?:governance|protection))|details|elements|items|fields|particulars|entries|contents?)"
+
+#: One ask for the list: "what categories of information", "List the details ...", "What must it
+#: contain?", "What goes into ...", "the contents of". The noun has to belong to the question word:
+#: "What happens if the information ..." and "Which systems does it cover?" do not ask for the list.
 _CONTENT_ASK_RE = re.compile(
-    r"\b(?:what|which|list|specify|name|give|state|describe)\b[^.?!;:]{0,60}?"
-    r"\b(?:information|(?<!personal\s)data(?!\s+(?:governance|protection))|details|elements|contents?"
-    r"|items|fields|particulars|entries|documents)\b"
-    r"|\bwhat\b[^.?!;:]{0,90}?\b(?:contain|submit|enter|hold|upload|fill\s+in|put\s+in|go\s+in|goes\s+in)"
-    r"(?:s|ed|ted)?\b"
-    r"|\b(?:its|their|the)\s+contents?\b|\bcontents?\s+of\b",
+    rf"\b(?:what|which)\s+(?:(?:is|are)\s+the\s+)?{_KIND}{_CONTENT}\b"
+    r"|\b(?:list|specify|name|give|state|describe|explain|set\s+out)\s+"
+    rf"(?:(?:me|us|all|each|every|the|what|which)\s+){{0,3}}{_KIND}{_CONTENT}\b"
+    r"|\bwhat\s+(?:else\s+|exactly\s+)?(?:does|do|must|should|shall|is|are|has|have|needs?|can|will)\b"
+    r"(?:(?!\bif\b).){0,90}?\b(?:contain(?:s|ed)?|include(?:s|d)?|hold|held|submit(?:ted)?|enter(?:ed)?"
+    r"|upload(?:ed)?|record(?:ed)?|stor(?:e|ed)|disclosed?|fill\s+in|put\s+in(?:to)?|go\s+in(?:to)?)\b"
+    r"|\bwhat\s+goes\s+in(?:to)?\b"
+    r"|\bcontents?\s+of\b|\b(?:its|their)\s+contents\b",
     re.IGNORECASE,
 )
 
-#: The personal data in the database is Article 71(5), not Annex VIII.
-_PERSONAL_DATA_ASK_RE = re.compile(r"\b(?:what|which)\s+personal\s+data\b", re.IGNORECASE)
+#: Where one ask ends and the next begins: a sentence, "and" before a question word or an
+#: auxiliary, or a comma before a question word.
+_ASK_BREAK_RE = re.compile(
+    r"(?<=[.?!;:])\s+|\n+"
+    r"|,?\s+and\s+(?=(?:also\s+)?(?:what|which|who|whom|whose|how|why|where|when|do|does|did|is|are|can|could"
+    r"|must|should|shall|will|would|may|has|have)\b)"
+    r"|,\s+(?=(?:what|which|who|whom|whose|how|why|where|when)\b)",
+    re.IGNORECASE,
+)
+#: An ask that names no subject of its own points back to the database with one of these.
+_POINTS_BACK_RE = re.compile(r"\b(?:it|they|there|submit(?:ted)?|enter(?:ed)?|upload(?:ed)?|register)\b", re.IGNORECASE)
+#: Content that is set elsewhere: personal data in Article 71(5), and what people must be told.
+_OTHER_CONTENT_RE = re.compile(
+    r"\b(?:what|which)\s+personal\s+data\b|\b(?:customers?|workers?|employees?|consumers?|affected\s+persons?)\b",
+    re.IGNORECASE,
+)
+#: Testing in real-world conditions is registered with the information in Annex IX, not VIII.
+_REAL_WORLD_RE = re.compile(r"\breal[- ]world\b", re.IGNORECASE)
 
 
 def long_annex_enabled() -> bool:
@@ -66,15 +92,38 @@ def long_annex_enabled() -> bool:
     )
 
 
+def live_ask(question: str) -> str:
+    """The question to answer now, without the earlier turns the route puts before it."""
+    text = question or ""
+    for marker in ("Target inquiry to answer:", "Latest question:"):
+        if marker in text:
+            return text.rsplit(marker, 1)[-1].strip()
+    return text
+
+
 def asks_for_annex_content(question: str, annex: str) -> bool:
-    """True when the live question asks what ``annex`` (one of the table's) lists."""
+    """True when the live question asks what ``annex`` (one of the table's) lists.
+
+    Read ask by ask. The ask for content must name the subject itself ("what information must be
+    submitted to register"), or point back to a subject named before it ("what is the EU database,
+    and what must it contain"). Reading the question as a whole took "What must the technical
+    documentation contain and who has to register the system?" for a question about Annex VIII.
+    """
     spec = LONG_ANNEXES.get(annex)
-    live = question or ""
-    if "Latest question:" in live:
-        live = live.split("Latest question:", 1)[-1]
-    if not spec or _PERSONAL_DATA_ASK_RE.search(live):
+    live = live_ask(question)
+    if not spec or _REAL_WORLD_RE.search(live):
         return False
-    return bool(spec.subject.search(live) and _CONTENT_ASK_RE.search(live))
+    subject_named = False
+    for ask in _ASK_BREAK_RE.split(live):
+        names_it = bool(spec.subject.search(ask))
+        if (
+            _CONTENT_ASK_RE.search(ask)
+            and not _OTHER_CONTENT_RE.search(ask)
+            and (names_it or (subject_named and _POINTS_BACK_RE.search(ask)))
+        ):
+            return True
+        subject_named = subject_named or names_it
+    return False
 
 
 def whole_annex_text(annex: str) -> str:

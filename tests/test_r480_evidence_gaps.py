@@ -142,6 +142,8 @@ def test_other_questions_keep_the_excerpt(dispatched, question) -> None:
     ("Conversation so far:\nUser: What is Article 28?\n\nLatest question:\nAnd what does it require?", False),
     ("What is the EU database? And who is its controller?", True),
     ("What is the EU database and who is its controller?", True),
+    # a pushback that is itself a question; the route repeats the original one after it
+    (f"Latest question:\nAre you sure?\n\nTarget inquiry to answer:\n{DATABASE}", True),
 ])
 def test_an_opening_and_is_not_a_second_ask(question, whole) -> None:
     from app.engines import _graph_rag_impl as impl
@@ -194,6 +196,16 @@ def test_other_questions_are_unchanged(dispatched, question) -> None:
     "What must the EU database contain?",
     "What are the contents of the EU database?",
     "Which information belongs in Annex VIII Section B?",
+    "What goes into the EU database?",
+    "What is recorded in the EU database for high-risk AI systems?",
+    "What is stored in the EU database, and who controls it?",
+    "What do providers have to disclose in the EU database?",
+    "What information does the public database of high-risk AI systems under Article 71 contain?",
+    "What information must be provided when a high-risk AI system is registered?",
+    "What information must the European database for high-risk AI systems contain?",
+    "What is the EU database, and what does it include?",
+    "We have to register our system in the EU database. What information do we submit?",
+    "What is post-market monitoring, and what information must be submitted to register the system?",
 ])
 def test_questions_that_ask_for_the_annexs_content(question) -> None:
     assert annex_content.asks_for_annex_content(question, "Annex VIII")
@@ -208,9 +220,79 @@ def test_questions_that_ask_for_the_annexs_content(question) -> None:
     "When must a provider register a high-risk AI system?",
     "What must the technical documentation of a high-risk AI system contain?",
     "What information must deployers give to workers?",
+    # registration and the content asked for are two different asks
+    "What must the technical documentation contain and who has to register the high-risk AI system in the EU database?",
+    "Who has to register the high-risk AI system in the EU database, and what must the technical documentation contain?",
+    "We are a bank using AI credit scoring. What information must we give to customers, and do we need to register "
+    "in the EU database?",
+    "What information must deployers give workers before using a high-risk AI system at work, and do public "
+    "authorities have to register it?",
+    # not a question about the list
+    "What documents must a provider draw up before registering a high-risk AI system in the EU database?",
+    "What happens if the information in the EU database is wrong?",
+    "Which article says who keeps the data in the EU database up to date?",
+    "Which details, such as its registered trade mark, must an importer put on the system?",
+    # testing in real-world conditions is registered with the information in Annex IX
+    "What information must a provider register in the EU database when testing a high-risk AI system in real-world "
+    "conditions outside a regulatory sandbox?",
 ])
 def test_questions_that_do_not(question) -> None:
     assert not annex_content.asks_for_annex_content(question, "Annex VIII")
+
+
+def test_a_multi_part_question_keeps_the_annex(dispatched) -> None:
+    """Each part is retrieved on its own, and the merge dropped the annex found for one part."""
+    message = dispatched("What is post-market monitoring, and what information must be submitted to register the system?")
+    assert annex_content.whole_annex_text("Annex VIII") in " ".join(message.split())
+    assert message.count(CLAUSE) == 1
+
+
+def test_real_world_testing_gets_annex_ix_only(dispatched) -> None:
+    message = dispatched(
+        "What information must a provider register in the EU database when testing a high-risk AI system in "
+        "real-world conditions outside a regulatory sandbox?"
+    )
+    assert CLAUSE not in message
+    assert annex_content.whole_annex_text("Annex VIII") not in " ".join(message.split())
+
+
+def _context(refs, monkeypatch, entries=()):
+    from types import SimpleNamespace
+
+    from app.engines import _graph_rag_impl as impl
+
+    monkeypatch.setattr(impl, "_context_article_refs", lambda _context: list(refs))
+    return impl, SimpleNamespace(question=DATABASE, referenced_annexes_and_recitals=list(entries))
+
+
+def test_no_instruction_when_the_annex_is_not_in_the_evidence(monkeypatch) -> None:
+    impl, context = _context(["Art. 71"], monkeypatch)
+    assert impl._asked_annexes(context) == []
+
+
+def test_no_instruction_when_the_law_text_is_switched_off(monkeypatch) -> None:
+    impl, context = _context(["Art. 71", "Annex VIII"], monkeypatch)
+    assert impl._asked_annexes(context) == ["Annex VIII"]
+    monkeypatch.setenv("REGENOLD_GROUNDING_TEXT", "0")
+    assert impl._asked_annexes(context) == []
+
+
+def test_no_instruction_for_an_annex_too_far_down_to_be_shown(monkeypatch) -> None:
+    impl, _ = _context([], monkeypatch)
+    entry = {"ref": "Annex VIII", "text": "x", "delegated_by": "Article 71"}
+    others = [{"ref": f"Recital {n}", "text": "y"} for n in range(impl._GROUNDING_MAX_ANNEX_RECITALS)]
+    assert impl._asked_annexes(_context(["Art. 71"], monkeypatch, [entry, *others])[1]) == ["Annex VIII"]
+    assert impl._asked_annexes(_context(["Art. 71"], monkeypatch, [*others, entry])[1]) == []
+
+
+def test_the_annex_needs_the_article_that_refers_to_it(monkeypatch) -> None:
+    impl, context = _context(["Art. 16"], monkeypatch)
+    impl._expand_long_annexes(context)
+    assert context.referenced_annexes_and_recitals == []
+
+
+def test_the_annex_row_asks_for_its_content_in_words(dispatched) -> None:
+    assert "naming the Annex or its Sections does not state their content" in dispatched(DATABASE)
 
 
 def test_an_annex_outside_the_table_is_never_asked_for() -> None:

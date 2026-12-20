@@ -42,6 +42,7 @@ from app.engines.annex_content import (
     LONG_ANNEXES,
     asks_for_annex_content,
     content_to_state_clause,
+    live_ask,
     long_annex_enabled,
     whole_annex_text,
 )
@@ -8846,12 +8847,12 @@ def _asked_annexes(context: GraphContext) -> list[str]:
     renderer and the CONTENT TO STATE clause both read this, so the instruction never goes
     out without the text.
     """
-    if not long_annex_enabled():
+    if not (long_annex_enabled() and _grounding_text_enabled()):
         return []
     question = str(getattr(context, "question", "") or "")
     present = set(_context_article_refs(context)[:_grounding_max_refs()]) | {
         str(entry.get("ref", ""))
-        for entry in getattr(context, "referenced_annexes_and_recitals", None) or []
+        for entry in (getattr(context, "referenced_annexes_and_recitals", None) or [])[:_GROUNDING_MAX_ANNEX_RECITALS]
         if isinstance(entry, dict) and entry.get("delegated_by")
     }
     return [
@@ -8863,6 +8864,8 @@ def _asked_annexes(context: GraphContext) -> list[str]:
 def _expand_long_annexes(context: GraphContext) -> None:
     """R480 — add a long annex that a retrieved article leaves its content to, when the
     question asks for that content (``app/engines/annex_content.py``). Never raises."""
+    if not long_annex_enabled():
+        return
     try:
         question = str(getattr(context, "question", "") or "")
         retrieved = _context_article_refs(context)
@@ -8898,8 +8901,7 @@ def _expand_referenced_annexes_and_recitals(context: GraphContext) -> None:
 
     if _delegated_annex_text_enabled():
         _expand_delegated_annexes(context)
-    if long_annex_enabled():
-        _expand_long_annexes(context)
+    _expand_long_annexes(context)
 
     extracted_annexes = []
     extracted_recitals = []
@@ -9383,7 +9385,7 @@ def _quote_lead_in_full(question: str) -> bool:
     try:
         from app.engines.answer_need import ask_shape  # noqa: PLC0415
 
-        lead, asks = ask_shape(_OPENING_AND_RE.sub(r"\1", question or ""))
+        lead, asks = ask_shape(_OPENING_AND_RE.sub(r"\1", live_ask(question)))
         return lead == "open" and asks >= 2
     except Exception:  # noqa: BLE001 — an evidence add-on must not break Stage-2
         logger.debug("lead_provision_full_failed", exc_info=True)
@@ -13375,6 +13377,8 @@ def _maybe_sufficient_context_hop(
                     sub_q_label,
                     exc,
                 )
+        # R480 — each part was expanded on its own context, and the merge copies none of that.
+        _expand_long_annexes(context)
         record_note(
             f"sufficient_context_hop reason={verdict.reason} "
             f"sub_queries={len(verdict.sub_queries)}"
