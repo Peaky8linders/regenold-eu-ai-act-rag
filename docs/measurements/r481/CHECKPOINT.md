@@ -121,6 +121,16 @@ Design, written down before the first draw:
   pairs; answer length paired.
 * **Mechanism:** prose-named coordinates the Regulation does not have (`coordinate_exists`), prose-named
   coordinates, sub-paragraph references on the wire; graph chars delivered; latency.
+* **Two corrections, neither decided by a result.** (1) The first launch ran under an interpreter without the
+  `neo4j` driver, so the graph never connected ("NEO4J_URI is set but the graph client did not activate"); its two
+  rows are set aside, unscored, and every live call runs under the project `.venv` (graph enabled, checked before
+  the launch). (2) The frame above was built without the graph, where the budget limit is 16,000; with the graph
+  live, semantic layers raise it to 26,000 and the blocks differ. `capture.py probe --graph` (live Neo4j and Cohere,
+  Stage-2 intercepted, no LLM call) gives the production-condition frame: 91 of 95 reach Stage-2, 86 change, the old
+  budget drops a block on 59. 85 of the 86 pre-drawn rows are in it, so the analysed sample is the seeded order
+  restricted to those 85 (`sample_probe_live.json`). The one row outside it (`multiarticle_r268:ma_11`) sends a
+  byte-identical message to both arms with the graph live; its verdict (baseline) is generation noise and is
+  reported separately. The restriction is a message diff, made after 12 rows had been judged and independent of their verdicts; the rows already answered were a prefix of the restricted order, so none was redrawn.
 * **Power.** The judge resolves only large effects at this size: with about half the pairs tied, 43 decisive pairs
   need 29 wins for p < 0.05. The reference measures are scored on every row and carry most of the power.
 

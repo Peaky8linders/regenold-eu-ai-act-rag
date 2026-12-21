@@ -33,7 +33,34 @@ _NETWORK_KEYS = (
 POOL_SEED = 20261221
 
 
-def environment(flags: list[str]) -> None:
+GRAPH_KEYS = ("NEO4J_URI", "NEO4J_USERNAME", "NEO4J_PASSWORD", "COHERE_API_KEY")
+MAIN_ENV = Path("D:/Claude Projects/regenold-eu-ai-act-rag/.env")
+
+
+def graph_environment() -> None:
+    """``--graph``: the live graph and the Cohere reranker, as production has them; still no LLM call.
+
+    Loads only the Neo4j and Cohere credentials (``MAIN_ENV``), lifts the offline socket refusal and
+    keeps ``OPENAI_API_BASE`` dead, so Stage-0 and Stage-2 never leave the machine. Needs an
+    interpreter with the ``neo4j`` driver (the project ``.venv``).
+    """
+    from dotenv import dotenv_values
+
+    values = dotenv_values(MAIN_ENV)
+    for name in GRAPH_KEYS:
+        os.environ[name] = values.get(name) or ""
+    os.environ.pop("REGENOLD_EXTERNAL_EMBEDDINGS", None)
+    sys.path.insert(0, str(REPO / "docs/measurements/paper_2611_04546/sample_run_2026-11-23"))
+    from launch_local_service import _auto_ca_bundle  # noqa: PLC0415
+
+    bundle = _auto_ca_bundle()
+    if bundle:
+        os.environ.pop("SSLKEYLOGFILE", None)
+        for name in ("SSL_CERT_FILE", "REQUESTS_CA_BUNDLE"):
+            os.environ[name] = bundle
+
+
+def environment(flags: list[str], graph: bool = False) -> None:
     os.environ.update({
         "REGENOLD_SKIP_DOTENV": "1", "NEO4J_AUTO_SEED": "0", "OPENAI_API_KEY": "dummy",
         "P2P_GRAPH_RAG_PROVIDER": "openai_wrapper", "P2P_REGENOLD_API_KEY": KEY,
@@ -49,7 +76,10 @@ def environment(flags: list[str]) -> None:
             raise ConnectionRefusedError("capture runs offline")
         return real(self, address)
 
-    socket.socket.connect = refuse
+    if graph:
+        graph_environment()
+    else:
+        socket.socket.connect = refuse
     for item in flags:
         name, sep, value = item.partition("=")
         if not sep or not name.startswith(("REGENOLD_", "P2P_GRAPH_RAG_")):
@@ -121,21 +151,24 @@ def main() -> None:
     rel.add_argument("out", type=Path)
     rel.add_argument("--rows", default="all")
     rel.add_argument("--set", dest="flags", action="append", default=[])
+    rel.add_argument("--graph", action="store_true")
     poo = sub.add_parser("pool")
     poo.add_argument("seed", type=int)
     poo.add_argument("n", type=int)
     poo.add_argument("out", type=Path)
     poo.add_argument("--set", dest="flags", action="append", default=[])
+    poo.add_argument("--graph", action="store_true")
     pro = sub.add_parser("probe")
     pro.add_argument("out", type=Path)
     pro.add_argument("--set", dest="flags", action="append", default=[])
+    pro.add_argument("--graph", action="store_true")
     args = parser.parse_args()
     out_path = args.out.resolve()
     if args.mode == "released":
         rows = json.loads(args.released.resolve().read_text(encoding="utf-8"))
         wanted = None if args.rows == "all" else {int(x) for x in args.rows.split(",")}
         questions = [(str(r["row"]), r["question"]) for r in rows if wanted is None or int(r["row"]) in wanted]
-    environment(args.flags)
+    environment(args.flags, graph=args.graph)
     if args.mode == "pool":
         questions = pool_sample(args.seed, args.n)
     if args.mode == "probe":

@@ -1301,6 +1301,25 @@ def _budget_context_parts_trimmed(parts: list[str], total_limit: int) -> tuple[l
     return [kept[i] for i in sorted(kept)], trimmed
 
 
+def _budget_note(before: list[str], after: list[str]) -> str:
+    """Trace text for the R481 budget: how many blocks it shortened and how many it dropped.
+
+    The pre-R481 note read ``dropped_over_budget=True`` whenever the budget cut anything, which
+    was accurate only while a trimmed block was always lost. Blocks are matched by their header.
+    """
+    kept = {block.strip().splitlines()[0]: block for block in after if block.strip()}
+    trimmed = dropped = 0
+    for block in before:
+        if not block.strip():
+            continue
+        out = kept.get(block.strip().splitlines()[0])
+        if out is None:
+            dropped += 1
+        elif len(out) < len(block):
+            trimmed += 1
+    return f" over_budget trimmed={trimmed} dropped={dropped}"
+
+
 def _budget_context_parts(parts: list[str], total_limit: int) -> tuple[list[str], bool]:
     if _kg_budget_trim_enabled():
         return _budget_context_parts_trimmed(parts, total_limit)
@@ -1591,6 +1610,7 @@ def render_kg_context(refs: list[str], question: str = "") -> list[str]:
         )
     else:
         max_chars = _int_env("REGENOLD_KG_MAX_CHARS", _DEFAULT_MAX_CHARS, 1200, 60000)
+    before = list(parts)
     parts, dropped = _budget_context_parts(parts, max_chars)
 
     if parts:
@@ -1599,7 +1619,9 @@ def render_kg_context(refs: list[str], question: str = "") -> list[str]:
                 record_note,
             )
             note = f"kg_context sections={len(parts)} refs={len(refs or [])}"
-            if dropped:
+            if dropped and _kg_budget_trim_enabled():
+                note += _budget_note(before, parts)
+            elif dropped:
                 note += f" dropped_over_budget={dropped}"
             record_note(note)
         except Exception:  # noqa: BLE001

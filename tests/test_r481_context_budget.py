@@ -183,6 +183,51 @@ def test_render_kg_context_keeps_the_mapping_beside_a_long_structure(monkeypatch
     assert "GDPR Art. 35" in rendered
 
 
+def _trace_notes_for_a_long_structure(monkeypatch: pytest.MonkeyPatch) -> list[str]:
+    """The kg_context trace note for a 14-article structure block beside a short mapping."""
+    from app.integrations.regenold import reasoning_trace as rt
+
+    monkeypatch.setattr(
+        kg,
+        "fetch_provision_hierarchy",
+        lambda _refs: [
+            {"id": f"article_{n}", "cite": f"Article {n}", "title": "Title",
+             "units": [{"num": str(i), "text": "operative text " * 55} for i in range(1, 7)]}
+            for n in range(6, 20)
+        ],
+    )
+    monkeypatch.setattr(kg, "fetch_subpoint_detail", lambda _refs: [])
+    monkeypatch.setattr(
+        kg,
+        "fetch_cross_regulatory_context",
+        lambda _refs: [{"cite": "Article 10", "framework": "GDPR", "ref": "GDPR Art. 35", "topic": "Data Governance"}],
+    )
+    monkeypatch.setattr(kg, "fetch_recital_anchors", lambda _refs: [])
+    monkeypatch.setattr(kg, "_render_semantic_layers", lambda _q, _refs: [])
+    trace = rt.activate()
+    try:
+        kg.render_kg_context(["Article 10"])
+    finally:
+        rt.deactivate()
+    return [n for n in trace.notes if n.startswith("kg_context")]
+
+
+def test_the_trace_says_a_block_was_trimmed_not_dropped(monkeypatch: pytest.MonkeyPatch) -> None:
+    """The note read ``dropped_over_budget=True`` whenever the budget cut anything; now nothing is dropped."""
+    monkeypatch.delenv(BUDGET, raising=False)
+    notes = _trace_notes_for_a_long_structure(monkeypatch)
+    assert len(notes) == 1
+    assert "dropped_over_budget" not in notes[0]
+    assert "over_budget trimmed=1 dropped=0" in notes[0]
+
+
+def test_the_legacy_trace_note_is_unchanged_when_the_switch_is_off(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setenv(BUDGET, "0")
+    notes = _trace_notes_for_a_long_structure(monkeypatch)
+    assert len(notes) == 1
+    assert notes[0].endswith(" dropped_over_budget=True")
+
+
 # --- VALID COORDINATES --------------------------------------------------------------------
 
 _LISTED_BLOCK = """APPLICABLE OBLIGATIONS (3):

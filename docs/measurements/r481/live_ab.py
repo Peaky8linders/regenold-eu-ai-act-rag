@@ -307,7 +307,7 @@ def cmd_report(args: argparse.Namespace) -> None:
     from evals.harness.probe_set import ProbeRow
 
     sample = {r["key"]: r for r in json.loads(Path(args.sample).read_text(encoding="utf-8"))["rows"]}
-    answers = _jsonl(Path(args.answers))
+    answers = [r for r in _jsonl(Path(args.answers)) if r["key"] in sample]
     valid = [r for r in answers if (r["A"]["served"], r["B"]["served"]) == ("primary", "primary")
              and r["A"]["status"] == 200 and r["B"]["status"] == 200]
     report: dict = {"asked": len(answers), "valid": len(valid),
