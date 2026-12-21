@@ -91,6 +91,26 @@ The pool's probe-corpus stratum (95 single-turn questions, all with expected ref
 of section 4): 91 reach Stage-2; the budget fix changes 69 (restores PROVISION STRUCTURE on 67 and
 CROSS-REGULATORY MAPPINGS on 10), the coordinate fix 70 (listed provisions missing 389 -> 0 of 818), both 86.
 
+The same stratum with the live graph and the Cohere reranker (`capture.py probe --graph`; Stage-2 intercepted, no LLM
+call), which is what production sends. Semantic layers raise the budget to 26,000 chars, and more blocks are in play:
+
+| probe stratum, graph live | budget only | coordinates only | both |
+| :--- | ---: | ---: | ---: |
+| messages changed (of 91 that reach Stage-2) | 64 | 73 | 86 |
+| PROVISION STRUCTURE restored | 59 | - | 59 |
+| RECITAL ANCHORS restored | 13 | - | 13 |
+| QUESTION-FOCUSED SUB-PROVISIONS restored | 5 | - | 5 |
+| CROSS-REGULATORY MAPPINGS restored | 5 | (3, noise) | 5 |
+| user message growth, mean over changed messages | +14,118 chars | +22 | +10,600 |
+| listed provisions missing from VALID COORDINATES | 393 -> 395 of 819 | 393 -> 0 | 393 -> 0 |
+| first listed provision missing | 15 -> 8 | 15 -> 0 | 15 -> 0 |
+
+So in production the old budget also dropped the two R326 reserved blocks (recital anchors, question-focused
+sub-provisions), not only the large structure block. Graph retrieval is not deterministic run to run: the
+external-embedding dense fill falls back from Cohere to SVD on a 429 (seen in this run, as R380 recorded), which is
+why the coordinates-only arm, which cannot touch a graph block, shows three mapping blocks "restored". Read the
+graph-live counts as within a few rows.
+
 With the budget fix alone the old coordinate line gets slightly worse (listed missing 325 -> 336, 346 -> 363):
 the restored structure text names more provisions in prose, and the old line takes the first ten prose heads in
 text order. The two fixes belong together. The released counts are a reach check only; the measurement is the

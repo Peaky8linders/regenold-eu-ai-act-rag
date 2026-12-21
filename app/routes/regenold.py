@@ -1517,6 +1517,8 @@ def _engine_cache_key(
             # R481 — the coordinate line also lists every provision the
             # reference block lists, not only those its prose names in full.
             "REGENOLD_COORD_MAP_LISTED",
+            # R481 — a suppressed anchor the answer names returns to the wire.
+            "REGENOLD_RESTORE_NAMED_ANCHORS",
             # R418 — selects the Bedrock model for the Stage-0 de-noiser's
             # fallback leg. A different model writes a different standalone
             # rewrite, and the rewrite IS the retrieval query for multi-turn
@@ -1806,6 +1808,8 @@ def _engine_cache_key(
             "REGENOLD_PREPARED_VERDICT_TRIM",
             "REGENOLD_PREPARED_COMPACT",
             "REGENOLD_STAGE2_SALVAGE_GROUNDED",
+            # R481 — a cut primary answer goes to the repair ladder, not the bin.
+            "REGENOLD_STAGE2_CUT_RECOVERY",
             # R447 — the R442 whole-head floor sets the ANSWER SHAPE target
             # length on the Stage-2 contract, so it is response-affecting.
             "REGENOLD_WHOLE_HEAD_FLOOR",
@@ -8436,6 +8440,25 @@ _NEGATION_AHEAD_RE = re.compile(
 )
 
 
+def _prose_mention_is_foreign(prose: str, start: int, end: int) -> bool:
+    """True when the mention at ``start``/``end`` cites another instrument (GDPR, a Directive, ...)."""
+    ahead = _ahead_window(prose, end)
+    if _CROSS_INSTRUMENT_RE.search(ahead):
+        return True  # GDPR / Directive / Treaty / Charter / Decision
+    # R322 — the same reference, written without the ``of`` ("Article 35 GDPR").
+    if _FOREIGN_INSTRUMENT_AHEAD_RE.search(ahead):
+        return True
+    # R321 — the PREFIX form: "GDPR Art. 5", "EU Charter Art. 21", "MDR
+    # Article 10". Measured: without this, GDPR Article 5 was promoted onto
+    # the wire as AI Act Article 5. See _FOREIGN_INSTRUMENT_BEHIND_RE.
+    if _FOREIGN_INSTRUMENT_BEHIND_RE.search(
+        prose[max(0, start - _BEHIND_WINDOW_CHARS) : start]
+    ):
+        return True
+    m_reg = _NUMBERED_REG_RE.search(ahead)
+    return bool(m_reg and m_reg.group(1) != "2024/1689")  # a different numbered EU Regulation
+
+
 def _prose_mention_is_real_citation(prose: str, start: int, end: int) -> bool:
     """False when a prose ``Article N`` / ``Annex N`` mention is a
     cross-Regulation reference (GDPR / a Directive / a different numbered
@@ -8445,22 +8468,9 @@ def _prose_mention_is_real_citation(prose: str, start: int, end: int) -> bool:
 
     ``start`` / ``end`` bracket the matched mention in ``prose``.
     """
+    if _prose_mention_is_foreign(prose, start, end):
+        return False
     ahead = _ahead_window(prose, end)
-    if _CROSS_INSTRUMENT_RE.search(ahead):
-        return False  # GDPR / Directive / Treaty / Charter / Decision
-    # R322 — the same reference, written without the ``of`` ("Article 35 GDPR").
-    if _FOREIGN_INSTRUMENT_AHEAD_RE.search(ahead):
-        return False
-    # R321 — the PREFIX form: "GDPR Art. 5", "EU Charter Art. 21", "MDR
-    # Article 10". Measured: without this, GDPR Article 5 was promoted onto
-    # the wire as AI Act Article 5. See _FOREIGN_INSTRUMENT_BEHIND_RE.
-    if _FOREIGN_INSTRUMENT_BEHIND_RE.search(
-        prose[max(0, start - _BEHIND_WINDOW_CHARS) : start]
-    ):
-        return False
-    m_reg = _NUMBERED_REG_RE.search(ahead)
-    if m_reg and m_reg.group(1) != "2024/1689":
-        return False  # a different numbered EU Regulation
     # R418 — a postpositive cue only negates the mention when the mention IS the
     # clause subject. "Article 50 does not apply" is a negation; "the exception in
     # Article 5(1)(h) does not apply" negates the exception, and "a system listed
@@ -8739,6 +8749,57 @@ def _expand_citable_bases_with_ontology(
         expanded.update(["Article 51", "Article 52", "Article 53", "Article 54", "Article 55", "Annex XI", "Annex XII", "Annex XIII"])
 
     return frozenset(expanded)
+
+
+def _restore_named_anchors_enabled() -> bool:
+    """``REGENOLD_RESTORE_NAMED_ANCHORS`` (default ON, deny-list)."""
+    return os.getenv("REGENOLD_RESTORE_NAMED_ANCHORS", "1").strip().lower() not in {
+        "0", "false", "no", "off",
+    }
+
+
+def _restore_named_anchors(
+    references: list[str],
+    suppressed: list[str],
+    prose: str,
+    question: str,
+) -> list[str]:
+    """R481 — bring back an anchor ``_suppress_noise_anchors`` dropped when the answer names it.
+
+    The R95 suppressor reads the question only. ``_add_prose_named_refs`` normally repairs a wrong
+    drop, but it skips a mention the prose contrasts away, so "outside the Article 5 prohibited
+    practices" left a spell-checker question with ``Article 101.1`` (fines on GPAI providers) as its
+    only reference. Fires only when neither the prose nor the question names anything on the list,
+    and adds only what retrieval found AND the answer names, one reference per article, never a
+    provision of another instrument. It drops nothing: the reconcile pass that follows removes the
+    unnamed leftover, as it does when the same answer says "Article 5 does not prohibit it".
+    """
+    if not (references and suppressed and prose) or not _restore_named_anchors_enabled():
+        return references
+    try:
+        if any(
+            _reference_described_in_prose(ref, prose) or _reference_described_in_prose(ref, question)
+            for ref in references
+        ):
+            return references
+        named = {
+            f"Article {int(m.group(2))}"
+            for m in _PROSE_CITATION_RE.finditer(prose)
+            if m.group(2) is not None and not _prose_mention_is_foreign(prose, m.start(), m.end())
+        }
+        restored: dict[str, str] = {}
+        for ref in suppressed:
+            base = _canonical_reference_base(ref)
+            if base in named:
+                restored.setdefault(base, ref)
+        if not restored:
+            return references
+        from app.integrations.regenold.reasoning_trace import record_note  # noqa: PLC0415
+
+        record_note("noise_suppress_restored=" + ",".join(restored.values()))
+        return [*references, *restored.values()]
+    except Exception:  # noqa: BLE001 — a repair pass must never break the route
+        return references
 
 
 def _add_prose_named_refs(
@@ -13512,17 +13573,20 @@ def regenold_eu_ai_act_ask(
     # high-risk signal tokens — exactly wrong for a curated answer whose
     # prose names them. Skip suppression for curated intercepts (mirrors
     # the R111.1 extractive-override guard doctrine).
+    _noise_suppressed: list[str] = []
     if not _is_scenario_question and not _is_curated_intercept:
         _scope_wire_for_noise: set[str] = set()
         for _a in scope.anchor_articles or []:
             _w = reference_from_article_ref(_a)
             if _w:
                 _scope_wire_for_noise.add(_w)
+        _before_noise = list(candidates)
         candidates = _suppress_noise_anchors(
             candidates,
             live_user_message or question,
             _scope_wire_for_noise,
         )
+        _noise_suppressed = [c for c in _before_noise if c not in candidates]
 
     if not _is_scenario_question and not _is_curated_intercept and scope.anchor_articles:
         _scope_front: list[str] = []
@@ -14431,6 +14495,12 @@ def regenold_eu_ai_act_ask(
         in ("1", "true", "yes", "on")
         and _is_r265_reconcile_intercept(live_user_message or question)
     )
+    # R481 — an anchor the question-side suppressor dropped, which the landed answer
+    # discusses, when the wire would otherwise cite nothing the answer names.
+    if graph_stats.get("stage2_landed") and not _looks_like_scenario_shape(question):
+        references = _restore_named_anchors(
+            references, _noise_suppressed, answer_text, live_user_message or question
+        )
     if (
         os.getenv("REGENOLD_REFS_RECONCILE", "1") in ("1", "true", "yes", "on")
         and (graph_stats.get("stage2_landed") or _r265_reconcile)

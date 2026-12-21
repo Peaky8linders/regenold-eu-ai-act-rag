@@ -1,0 +1,121 @@
+"""R481 - a Stage-2 stream cut mid-sentence reaches the repair ladder instead of the bin.
+
+The dispatcher raised on a completion that ended without final punctuation, the caller returned
+``None`` and the deterministic draft shipped. The ladder written for that shape (tail repair,
+salvage of the complete sentences, prior answer) runs later, on text it never received. Live, 21
+December 2026: a 319-token Opus 5.5 answer to paper_st_v4:st_v4_014 was discarded this way, the
+Bedrock leg answered 403, and the draft went out.
+"""
+from __future__ import annotations
+
+from types import SimpleNamespace
+from unittest.mock import patch
+
+import pytest
+
+from app.engines import graph_rag as engine
+from app.routes import regenold as route
+
+SWITCH = "REGENOLD_STAGE2_CUT_RECOVERY"
+QUESTION = "What must a deployer of a high-risk AI system do with the logs it generates?"
+FIRST = (
+    "Under Article 26(6), a deployer of a high-risk AI system must keep the logs the system "
+    "automatically generates for at least six months, where those logs are under its control."
+)
+CUT = FIRST + " Financial institutions keep them as part of the documentation required by Union finan"
+#: The tail-repair protocol: ``CONT:`` for a cut inside a word, ``GAP:`` for one between words.
+TAIL = "CONT:cial services law."
+
+
+def _reply(text: str) -> SimpleNamespace:
+    return SimpleNamespace(text=text, error=None, finish_reason="stop", model="claude-opus-5-5",
+                           completion_tokens=max(20, len(text.split())), prompt_tokens=100, thinking=None)
+
+
+def _ask(monkeypatch: pytest.MonkeyPatch, first: str, repair: str = "", bedrock: str | None = None) -> dict:
+    """The engine's answer when the primary returns ``first`` and any later call returns ``repair``."""
+    monkeypatch.setenv("P2P_GRAPH_RAG_PROVIDER", "openai_wrapper")
+    monkeypatch.setenv("P2P_GRAPH_RAG_ENABLE_STAGE2", "1")
+    monkeypatch.setenv("REGENOLD_STAGE2_MIN_CONFIDENCE", "0")
+    monkeypatch.setenv("REGENOLD_STAGE2_DEGENERATE_RETRY", "0")
+    monkeypatch.setenv("OPENAI_API_BASE", "http://127.0.0.1:1/v1")
+    monkeypatch.setenv("OPENAI_API_KEY", "dummy")
+    calls: list[str] = []
+
+    def complete(request, *_a, **_k):
+        calls.append(request.user)
+        return _reply(first if len(calls) == 1 else repair)
+
+    provider = SimpleNamespace(complete=complete)
+    with patch("app.llm.openai_wrapper_provider.get_openai_wrapper_provider", return_value=provider), \
+            patch("app.llm.bedrock_client.is_bedrock_provider_enabled", return_value=bedrock is not None), \
+            patch.object(engine, "_bedrock_complete_for_graph_rag", return_value=bedrock):
+        context = engine._retrieve_from_kb(engine._deterministic_parse(QUESTION))
+        text, used = engine._two_stage_generate(QUESTION, context)
+    return {"text": text, "stage2": used, "served_by": context.stage2_served_by, "calls": len(calls)}
+
+
+def test_a_cut_answer_is_repaired_and_ships(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.delenv(SWITCH, raising=False)
+    got = _ask(monkeypatch, CUT, TAIL)
+    assert got["stage2"] is True
+    assert got["text"] == CUT + "cial services law."
+    assert got["served_by"] == "primary"
+
+
+def test_the_complete_sentences_ship_when_the_repair_fails(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.delenv(SWITCH, raising=False)
+    got = _ask(monkeypatch, CUT, "")
+    assert got["stage2"] is True
+    assert got["text"] == FIRST
+
+
+def test_the_switch_restores_the_draft(monkeypatch: pytest.MonkeyPatch) -> None:
+    """Non-vacuity: with the switch off the same cut stream still ships the deterministic draft."""
+    monkeypatch.setenv(SWITCH, "0")
+    got = _ask(monkeypatch, CUT, TAIL)
+    assert got["stage2"] is False
+    assert got["served_by"] == "deterministic"
+    assert got["calls"] == 1
+
+
+def test_a_fragment_with_no_complete_sentence_still_ships_the_draft(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.delenv(SWITCH, raising=False)
+    got = _ask(monkeypatch, "Under Article 26(6), a deployer must keep the lo", "")
+    assert got["stage2"] is False
+    assert got["served_by"] == "deterministic"
+
+
+def test_an_undelivered_verdict_is_not_recovered(monkeypatch: pytest.MonkeyPatch) -> None:
+    """It ends in a full stop, so the ladder has no cut sentence to repair (R142)."""
+    monkeypatch.delenv(SWITCH, raising=False)
+    got = _ask(monkeypatch, FIRST + " Applying that test to the facts.", TAIL)
+    assert got["stage2"] is False
+
+
+def test_an_open_reasoning_channel_is_never_recovered(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.delenv(SWITCH, raising=False)
+    got = _ask(monkeypatch, "<reasoning_scratchpad>" + CUT, "")
+    assert got["stage2"] is False
+    assert "scratchpad" not in got["text"]
+
+
+def test_a_working_fallback_leg_still_wins(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.delenv(SWITCH, raising=False)
+    complete = "Article 26(6) requires the deployer to keep the logs for at least six months."
+    got = _ask(monkeypatch, CUT, TAIL, bedrock=complete)
+    assert got["text"] == complete
+    assert got["served_by"] == "fallback"
+
+
+def test_a_complete_answer_is_untouched(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.delenv(SWITCH, raising=False)
+    got = _ask(monkeypatch, FIRST, TAIL)
+    assert (got["text"], got["calls"]) == (FIRST, 1)
+
+
+def test_the_switch_is_in_the_cache_key(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setenv(SWITCH, "1")
+    on = route._engine_cache_key(QUESTION, None)
+    monkeypatch.setenv(SWITCH, "0")
+    assert route._engine_cache_key(QUESTION, None) != on

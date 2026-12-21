@@ -1887,6 +1887,10 @@ def _openai_wrapper_complete_for_graph_rag(
         bedrock_answer = _try_bedrock_fallback(f"structural truncation model={response.model}")
         if bedrock_answer is not None:
             return bedrock_answer
+        # R481 — keep the cut text for the repair ladder. Only a cut sentence: an
+        # undelivered verdict ends in a full stop, and the ladder would pass it as complete.
+        if stage_name == "Stage 2 (Polishing)" and _looks_structurally_truncated(response.text):
+            _STAGE2_CUT_TEXT.set(str(response.text))
         raise RuntimeError(f"OpenAI wrapper structurally truncated (model={response.model})")
         
     if getattr(response, "thinking", None):
@@ -10720,6 +10724,7 @@ def _claude_max_enhance_answer(
     # request (the completeness repair and the tail repair both reach the
     # provider through this module).
     _STAGE2_LEG2_SERVED.set(False)
+    _STAGE2_CUT_TEXT.set("")
     try:
         from app.config import settings
         from app.data.graph_rag_prompts import ANSWER_GENERATE_SYSTEM
@@ -12425,6 +12430,42 @@ _STAGE2_LEG2_SERVED: ContextVar[bool] = ContextVar(
     "_STAGE2_LEG2_SERVED", default=False
 )
 
+#: R481 — the primary leg's text when its stream was cut mid-sentence and no other leg
+#: answered. Set by the dispatcher, reset at entry to ``_claude_max_enhance_answer``, read
+#: once by ``_recover_cut_stage2_text``.
+_STAGE2_CUT_TEXT: ContextVar[str] = ContextVar("_STAGE2_CUT_TEXT", default="")
+
+
+def _recover_cut_stage2_text() -> str | None:
+    """R481 — a cut primary answer, cleaned, for ``_guard_stage2_truncation`` to repair.
+
+    The dispatcher discards a completion that ends mid-sentence, so the ladder written for that
+    shape (tail repair, salvage of the complete sentences, prior answer, draft) never saw one and
+    the deterministic draft shipped. ``None`` when ``REGENOLD_STAGE2_CUT_RECOVERY=0`` (deny-list,
+    default ON), when the ladder itself is off, or when an unclosed reasoning channel is left in
+    the text: a scratchpad must never reach the wire.
+    """
+    cut = _STAGE2_CUT_TEXT.get()
+    _STAGE2_CUT_TEXT.set("")
+    if (
+        not cut
+        or os.getenv("REGENOLD_STAGE2_CUT_RECOVERY", "1").strip().lower() in ("0", "false", "no", "off")
+        or not _stage2_truncation_guard_enabled()
+    ):
+        return None
+    try:
+        from app.security.prompt_guard import (  # noqa: PLC0415
+            extract_xml_channels,
+            validate_llm_output,
+        )
+
+        text = validate_llm_output(extract_xml_channels(cut.strip())[0])
+        if not text or not text.strip() or re.search(r"</?(?:reasoning_scratchpad|answer)\b", cut):
+            return None
+        return text.strip()
+    except Exception:  # noqa: BLE001 — recovery must never break Stage-2
+        return None
+
 
 def _stage2_degenerate_retry_enabled() -> bool:
     """Env gate for the one-shot primary retry on a degenerate completion.
@@ -12893,6 +12934,18 @@ def _two_stage_generate_inner(
         original_question=question,
         guard_question=guard_question,
     )
+
+    if enhanced is None:
+        # R481 — a cut stream is an answer with a broken last sentence, not a failed call.
+        enhanced = _recover_cut_stage2_text()
+        if enhanced is not None:
+            logger.warning("stage2_cut_recovery: %d chars handed to the repair ladder", len(enhanced))
+            try:
+                from app.integrations.regenold.reasoning_trace import record_note  # noqa: PLC0415
+
+                record_note("stage2_cut_text_recovered")
+            except Exception:  # noqa: BLE001 — trace is best-effort
+                pass
 
     if enhanced is None:
         # Wrapper call failed (network error, timeout, 429, wrapper auth

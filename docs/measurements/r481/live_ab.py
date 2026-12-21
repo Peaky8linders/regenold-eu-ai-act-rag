@@ -163,7 +163,7 @@ def cmd_answers(args: argparse.Namespace) -> None:
     from evals.harness.ab_judge import _wrapper_up
     from evals.regenold.runner_v2 import _ensure_local_auth
 
-    if not _wrapper_up(8.0):
+    if not _wrapper_up(60.0):  # one real completion; a cold CLI start takes 7 to 18 s (R476)
         raise SystemExit(f"wrapper down at {os.environ['OPENAI_API_BASE']}; nothing spent")
     sample = json.loads(Path(args.sample).read_text(encoding="utf-8"))["rows"]
     out = Path(args.out)
@@ -237,7 +237,7 @@ def cmd_run(args: argparse.Namespace) -> None:
     from evals.harness.ab_judge import _wrapper_up
     from evals.regenold.runner_v2 import _ensure_local_auth
 
-    if not _wrapper_up(8.0):
+    if not _wrapper_up(60.0):  # one real completion; a cold CLI start takes 7 to 18 s (R476)
         raise SystemExit(f"wrapper down at {os.environ['OPENAI_API_BASE']}; nothing spent")
     caller, summaries = _judge_setup(args.model, args.judge_timeout)
     sample = json.loads(Path(args.sample).read_text(encoding="utf-8"))["rows"]
