@@ -1472,6 +1472,9 @@ def _engine_cache_key(
             "REGENOLD_ACT_TERMS_CLAUSE",
             "REGENOLD_ACT_TERMS_LOGS",
             "REGENOLD_DELEGATED_ANNEX_TEXT",
+            # R480 — which law text the Stage-2 evidence quotes whole.
+            "REGENOLD_LEAD_PROVISION_FULL",
+            "REGENOLD_LONG_ANNEX_TEXT",
             # R456 — the PROVISIONS TO NAME clause on the Stage-2 user channel.
             "REGENOLD_PROVISIONS_TO_NAME",
             # R397 — folds a coordinate the Regulation does not contain back

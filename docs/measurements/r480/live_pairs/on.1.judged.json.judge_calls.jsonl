@@ -1,0 +1,10 @@
+{"schema": "JudgeCorrectnessResponse", "attempt": 1, "model_served": "claude-sonnet-5-5", "error": null, "elapsed_s": 19.35}
+{"schema": "JudgeToneResponse", "attempt": 1, "model_served": "claude-sonnet-5-5", "error": null, "elapsed_s": 20.82}
+{"schema": "JudgeCorrectnessResponse", "attempt": 1, "model_served": "claude-sonnet-5-5", "error": null, "elapsed_s": 18.38}
+{"schema": "JudgeToneResponse", "attempt": 1, "model_served": "claude-sonnet-5-5", "error": null, "elapsed_s": 21.8}
+{"schema": "JudgeCorrectnessResponse", "attempt": 1, "model_served": "claude-sonnet-5-5", "error": null, "elapsed_s": 21.3}
+{"schema": "JudgeToneResponse", "attempt": 1, "model_served": "claude-sonnet-5-5", "error": null, "elapsed_s": 19.89}
+{"schema": "JudgeCorrectnessResponse", "attempt": 1, "model_served": "claude-sonnet-5-5", "error": null, "elapsed_s": 25.9}
+{"schema": "JudgeToneResponse", "attempt": 1, "model_served": "claude-sonnet-5-5", "error": null, "elapsed_s": 31.6}
+{"schema": "JudgeCorrectnessResponse", "attempt": 1, "model_served": "claude-sonnet-5-5", "error": null, "elapsed_s": 21.81}
+{"schema": "JudgeToneResponse", "attempt": 1, "model_served": "claude-sonnet-5-5", "error": null, "elapsed_s": 17.59}

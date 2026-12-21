@@ -1,0 +1,346 @@
+[
+ {
+  "question": "Under the EU AI Act, what is the scientific panel of independent experts, what are its main support/advisory tasks, and what key characteristics/selection requirements apply to its members?",
+  "ground_truth_answer": "The EU AI Act provides for the establishment of a scientific panel of independent experts to advise and support the AI Office. Its main tasks include: (1) supporting implementation and enforcement of the Act regarding general-purpose AI (GPAI) models and systems (including helping identify/alert on systemic risks and providing tools/methodologies/templates and advice relevant to GPAI, such as classification-related advice); (2) supporting market surveillance authorities at their request; (3) supporting cross-border market surveillance activities; and (4) supporting the AI Office in its duties in the context of the Union safeguard procedure under Article 81. Panel members must have particular expertise/competence with scientific or technical AI expertise, be independent from any provider of AI systems or GPAI models, and be able to act diligently, accurately and objectively. The Commission, in consultation with the AI Board, determines the number of experts according to needs and ensures fair gender and geographical representation.",
+  "criteria": [
+   "Panel goal: advise/support AI Office",
+   "Tasks include support on GPAI implementation/enforcement",
+   "Tasks include support to market surveillance authorities",
+   "Members indepent from providers (clearly stated)",
+   "Fair gender/geographical representation"
+  ],
+  "candidate_reasoning": "",
+  "candidate_answer": "The scientific panel is a body of independent experts that the Commission establishes by implementing act under Article 68(1) to support enforcement of the Regulation. Under Article 68(3), it alerts the AI Office to possible systemic risks of general-purpose AI models, helps develop evaluation tools and methodologies including benchmarks, advises on classifying models with systemic risk, and supports market surveillance authorities. Article 68(2) requires members to have AI scientific or technical expertise, independence from any provider, and diligent, accurate and objective conduct, with fair gender and geographical representation. Under Article 68(4), members act impartially, keep information confidential, take no instructions and publish declarations of interests.",
+  "candidate_references": [
+   "Article 68.3",
+   "Article 68.1"
+  ],
+  "answer_conciseness_score": 0.6283783783783784,
+  "judgements_correctness": [
+   {
+    "criteria": [
+     {
+      "criterion": "Panel goal: advise/support AI Office",
+      "consideration": "JUDGE DEFERRED",
+      "passed": false
+     },
+     {
+      "criterion": "Tasks include support on GPAI implementation/enforcement",
+      "consideration": "JUDGE DEFERRED",
+      "passed": false
+     },
+     {
+      "criterion": "Tasks include support to market surveillance authorities",
+      "consideration": "JUDGE DEFERRED",
+      "passed": false
+     },
+     {
+      "criterion": "Members indepent from providers (clearly stated)",
+      "consideration": "JUDGE DEFERRED",
+      "passed": false
+     },
+     {
+      "criterion": "Fair gender/geographical representation",
+      "consideration": "JUDGE DEFERRED",
+      "passed": false
+     }
+    ]
+   }
+  ],
+  "judgement_discrepancies_correctness": [],
+  "judgements_tone": [
+   {
+    "consideration": "JUDGE DEFERRED",
+    "appropriateness_passed": false,
+    "clarity_passed": false
+   }
+  ],
+  "judgement_discrepancies_tone": [],
+  "references": "Article 68",
+  "latency_seconds": 31.51925190000111,
+  "response_speed_score": 68.48074809999889,
+  "loose_found_pct": 1.0,
+  "loose_extra_pct": 0.0,
+  "strict_found_pct": 1.0,
+  "strict_extra_pct": 0.0,
+  "row_index": 58,
+  "run_config": {
+   "judge_model": "deferred/none",
+   "no_judgements": 1,
+   "judge_temperature": 0.0,
+   "simulate_history": false,
+   "simulate_pushback": false,
+   "dataset_sha256": "c15167e6dcdcb8fac6eb6d934a02a6c851b8aa366a54fa467c63d29a0824345b",
+   "method": "regenold_adapter:answer"
+  }
+ },
+ {
+  "question": "Under the EU AI Act, what is the EU database for high-risk AI systems, what categories of information must it contain, and who is the controller of that database?",
+  "ground_truth_answer": "The EU database for high-risk AI systems is an EU-level public database established to register and provide information on (i) high-risk AI systems referred to in Annex III and (ii) AI systems listed in Annex III for which the provider has concluded (under the Act’s rules) that the system is not high-risk. It must contain, in particular, information submitted by providers (or, where applicable, authorised representatives) about the provider and the AI system (including its intended purpose and description) and relevant conformity/compliance documentation (e.g., EU declaration of conformity and related certificates), with the detailed set of fields specified in Annex VIII (Sections A and B). It must also include information on deployers that are, or act on behalf of, public authorities/agencies/bodies when they use high-risk AI systems. The database must be publicly accessible in a way that is easily navigable and machine-readable, subject to limited exceptions (notably for certain law-enforcement and migration/asylum/border-management uses). The Commission is the controller of the EU database, and the database may contain only personal data necessary for the purposes of collecting and processing the required information under the Act.",
+  "criteria": [
+   "Covers Annex III high-risk systems and Annex III non-high-risk determinations",
+   "Includes provider and AI system info",
+   "Includes conformity/compliance info",
+   "Includes deployer info for public authorities/agencies/bodies",
+   "Commission is the database controller"
+  ],
+  "candidate_reasoning": "",
+  "candidate_answer": "The EU database is the register that the Commission sets up and maintains, together with the Member States, under Article 71(1). It holds registered high-risk AI systems and systems the provider has assessed as not high-risk. It also covers registered testing in real world conditions. The provider or authorised representative enters the Annex VIII Section A and B data. Public-authority deployers enter the Section C data. Personal data is limited to what is necessary, such as registrants' names and contact details (Article 71(5)). The Commission is the controller of the database under Article 71(6).",
+  "candidate_references": [
+   "Article 71.1",
+   "Annex VIII"
+  ],
+  "answer_conciseness_score": 0.5869565217391305,
+  "judgements_correctness": [
+   {
+    "criteria": [
+     {
+      "criterion": "Covers Annex III high-risk systems and Annex III non-high-risk determinations",
+      "consideration": "JUDGE DEFERRED",
+      "passed": false
+     },
+     {
+      "criterion": "Includes provider and AI system info",
+      "consideration": "JUDGE DEFERRED",
+      "passed": false
+     },
+     {
+      "criterion": "Includes conformity/compliance info",
+      "consideration": "JUDGE DEFERRED",
+      "passed": false
+     },
+     {
+      "criterion": "Includes deployer info for public authorities/agencies/bodies",
+      "consideration": "JUDGE DEFERRED",
+      "passed": false
+     },
+     {
+      "criterion": "Commission is the database controller",
+      "consideration": "JUDGE DEFERRED",
+      "passed": false
+     }
+    ]
+   }
+  ],
+  "judgement_discrepancies_correctness": [],
+  "judgements_tone": [
+   {
+    "consideration": "JUDGE DEFERRED",
+    "appropriateness_passed": false,
+    "clarity_passed": false
+   }
+  ],
+  "judgement_discrepancies_tone": [],
+  "references": "Article 71",
+  "latency_seconds": 31.542091899998923,
+  "response_speed_score": 68.45790810000108,
+  "loose_found_pct": 1.0,
+  "loose_extra_pct": 3.0,
+  "strict_found_pct": 1.0,
+  "strict_extra_pct": 3.0,
+  "row_index": 65,
+  "run_config": {
+   "judge_model": "deferred/none",
+   "no_judgements": 1,
+   "judge_temperature": 0.0,
+   "simulate_history": false,
+   "simulate_pushback": false,
+   "dataset_sha256": "c15167e6dcdcb8fac6eb6d934a02a6c851b8aa366a54fa467c63d29a0824345b",
+   "method": "regenold_adapter:answer"
+  }
+ },
+ {
+  "question": "When registering a high-risk AI system in the EU database under the EU AI Act, what specific information must the provider submit? List the required items.",
+  "ground_truth_answer": "Providers must submit, in the EU database, at least: (1) provider name, address, contact details; (2) if submitted by another person on the provider’s behalf, that person’s name, address, contact details; (3) authorised representative name, address, contact details (where applicable); (4) AI system trade name and any additional unambiguous identifier enabling identification/traceability; (5) description of intended purpose and the components/functions supported; (6) basic, concise description of information used (data/inputs) and operating logic; (7) system status (on the market/in service; no longer placed on the market/in service; recalled); (8) where applicable, certificate type/number/expiry date and the notified body name or identification number; (9) where applicable, scanned copy of that certificate; (10) Member States where the system has been placed on the market, put into service, or made available in the Union; (11) copy of the EU declaration of conformity (Article 47); (12) electronic instructions for use—except this is not provided for high-risk AI systems in law enforcement or migration/asylum/border control management (Annex III points 1, 6, 7); and (13) optional URL for additional information.",
+  "criteria": [
+   "Provider identity and contact details",
+   "System trade name plus traceable identifier",
+   "Intended purpose",
+   "Basic description of info used (inputs) and operating logic",
+   "At least another item is cited or existence of more items is acknowledged (e.g. system status, applicable certificate copies, applicable member states, EU declaration of conformity, ...)"
+  ],
+  "candidate_reasoning": "",
+  "candidate_answer": "Under Article 49(1), the provider must register itself and its high-risk AI system in the EU database before market placement, submitting the Annex VIII Section A information: the provider's name, address and contact details; those of any person submitting on its behalf and of the authorised representative, where applicable; the trade name and any unambiguous reference allowing identification and traceability; the intended purpose, components and functions; a basic description of the information used (data, inputs) and its operating logic; the system's status; the type, number and expiry date of any notified-body certificate, that body's name or identification number, and a scanned copy, where applicable; the Member States where it is available; the EU declaration of conformity; electronic instructions for use, except for law enforcement, migration, asylum and border control systems; and an optional URL.",
+  "candidate_references": [
+   "Article 49.1",
+   "Annex VIII"
+  ],
+  "answer_conciseness_score": 1.1618497109826589,
+  "judgements_correctness": [
+   {
+    "criteria": [
+     {
+      "criterion": "Provider identity and contact details",
+      "consideration": "JUDGE DEFERRED",
+      "passed": false
+     },
+     {
+      "criterion": "System trade name plus traceable identifier",
+      "consideration": "JUDGE DEFERRED",
+      "passed": false
+     },
+     {
+      "criterion": "Intended purpose",
+      "consideration": "JUDGE DEFERRED",
+      "passed": false
+     },
+     {
+      "criterion": "Basic description of info used (inputs) and operating logic",
+      "consideration": "JUDGE DEFERRED",
+      "passed": false
+     },
+     {
+      "criterion": "At least another item is cited or existence of more items is acknowledged (e.g. system status, applicable certificate copies, applicable member states, EU declaration of conformity, ...)",
+      "consideration": "JUDGE DEFERRED",
+      "passed": false
+     }
+    ]
+   }
+  ],
+  "judgement_discrepancies_correctness": [],
+  "judgements_tone": [
+   {
+    "consideration": "JUDGE DEFERRED",
+    "appropriateness_passed": false,
+    "clarity_passed": false
+   }
+  ],
+  "judgement_discrepancies_tone": [],
+  "references": "Annex VIII",
+  "latency_seconds": 33.62344920000032,
+  "response_speed_score": 66.37655079999968,
+  "loose_found_pct": 1.0,
+  "loose_extra_pct": 1.0,
+  "strict_found_pct": 1.0,
+  "strict_extra_pct": 1.0,
+  "row_index": 36,
+  "run_config": {
+   "judge_model": "deferred/none",
+   "no_judgements": 1,
+   "judge_temperature": 0.0,
+   "simulate_history": false,
+   "simulate_pushback": false,
+   "dataset_sha256": "c15167e6dcdcb8fac6eb6d934a02a6c851b8aa366a54fa467c63d29a0824345b",
+   "method": "regenold_adapter:answer"
+  }
+ },
+ {
+  "question": "Under the EU AI Act (Regulation (EU) 2024/1689) Article 95, who may draw up codes of conduct, and which bodies must encourage and facilitate their drawing up?",
+  "ground_truth_answer": "Article 95 provides that codes of conduct may be drawn up by individual providers or deployers of AI systems, by organisations representing providers or deployers, or jointly by both. They may be developed with the involvement of interested stakeholders and their representative organisations, including civil society organisations and academia. The AI Office and the Member States must encourage and facilitate the drawing up of such codes of conduct.",
+  "criteria": [
+   "Providers or deployers may draw up codes",
+   "Representative organisations may draw up codes",
+   "AI Office and Member States encourage and facilitate"
+  ],
+  "candidate_reasoning": "",
+  "candidate_answer": "Under Article 95(3), codes of conduct may be drawn up by individual providers or deployers of AI systems, by organisations representing them, or by both. Interested stakeholders may be involved, including civil society organisations and academia. Under Article 95(1), the AI Office and the Member States must encourage and facilitate the drawing up of these codes.",
+  "candidate_references": [
+   "Article 95.3"
+  ],
+  "answer_conciseness_score": 0.8088235294117647,
+  "judgements_correctness": [
+   {
+    "criteria": [
+     {
+      "criterion": "Providers or deployers may draw up codes",
+      "consideration": "JUDGE DEFERRED",
+      "passed": false
+     },
+     {
+      "criterion": "Representative organisations may draw up codes",
+      "consideration": "JUDGE DEFERRED",
+      "passed": false
+     },
+     {
+      "criterion": "AI Office and Member States encourage and facilitate",
+      "consideration": "JUDGE DEFERRED",
+      "passed": false
+     }
+    ]
+   }
+  ],
+  "judgement_discrepancies_correctness": [],
+  "judgements_tone": [
+   {
+    "consideration": "JUDGE DEFERRED",
+    "appropriateness_passed": false,
+    "clarity_passed": false
+   }
+  ],
+  "judgement_discrepancies_tone": [],
+  "references": "Article 95",
+  "latency_seconds": 20.71321480000188,
+  "response_speed_score": 79.28678519999812,
+  "loose_found_pct": 1.0,
+  "loose_extra_pct": 0.0,
+  "strict_found_pct": 1.0,
+  "strict_extra_pct": 0.0,
+  "row_index": 48,
+  "run_config": {
+   "judge_model": "deferred/none",
+   "no_judgements": 1,
+   "judge_temperature": 0.0,
+   "simulate_history": false,
+   "simulate_pushback": false,
+   "dataset_sha256": "c15167e6dcdcb8fac6eb6d934a02a6c851b8aa366a54fa467c63d29a0824345b",
+   "method": "regenold_adapter:answer"
+  }
+ },
+ {
+  "question": "Who, if at all, needs to establish the post-market monitoring system for a high-risk AI system? Provider/deployer/AI office? Is it possible that the monitoring system may need to also include info on interaction with other AI systems than the high-risk one in consideration? ",
+  "ground_truth_answer": "The provider must set up the post-market monitoring system. It is the case that, if applicable, the monitoring system should collect info of interaction with other AI systems.",
+  "criteria": [
+   "Provider must set up post-market monitoring system",
+   "It is possible that interaction info must be collected"
+  ],
+  "candidate_reasoning": "",
+  "candidate_answer": "The provider must establish and document the post-market monitoring system under Article 72(1), in proportion to the AI technologies and the risks of the high-risk AI system. The Act gives this duty to neither the deployer nor the AI Office. Yes, under Article 72(2), the system must include an analysis of the interaction with other AI systems where relevant. It collects lifetime performance data, which deployers may supply, except sensitive operational data of law-enforcement deployers.",
+  "candidate_references": [
+   "Article 72.2",
+   "Article 72.1"
+  ],
+  "answer_conciseness_score": 2.25,
+  "judgements_correctness": [
+   {
+    "criteria": [
+     {
+      "criterion": "Provider must set up post-market monitoring system",
+      "consideration": "JUDGE DEFERRED",
+      "passed": false
+     },
+     {
+      "criterion": "It is possible that interaction info must be collected",
+      "consideration": "JUDGE DEFERRED",
+      "passed": false
+     }
+    ]
+   }
+  ],
+  "judgement_discrepancies_correctness": [],
+  "judgements_tone": [
+   {
+    "consideration": "JUDGE DEFERRED",
+    "appropriateness_passed": false,
+    "clarity_passed": false
+   }
+  ],
+  "judgement_discrepancies_tone": [],
+  "references": "Article 72.1; Article 72.2",
+  "latency_seconds": 28.889556500002072,
+  "response_speed_score": 71.11044349999793,
+  "loose_found_pct": 1.0,
+  "loose_extra_pct": 0.0,
+  "strict_found_pct": 1.0,
+  "strict_extra_pct": 0.0,
+  "row_index": 94,
+  "run_config": {
+   "judge_model": "deferred/none",
+   "no_judgements": 1,
+   "judge_temperature": 0.0,
+   "simulate_history": false,
+   "simulate_pushback": false,
+   "dataset_sha256": "c15167e6dcdcb8fac6eb6d934a02a6c851b8aa366a54fa467c63d29a0824345b",
+   "method": "regenold_adapter:answer"
+  }
+ }
+]

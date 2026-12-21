@@ -242,6 +242,13 @@ def focus_citations(
                 if p and p[0] == "Article" and p[1] == "6" and (p[2] == "" or p[2].split(".")[0] == "2"):
                     drop.add(ref)
 
+        if described is None:
+            from app.routes import (
+                regenold as _route,  # loaded by the caller; no cycle at import
+            )
+
+            described = _route._reference_described_in_prose
+
         # B. cross-references made by a cited paragraph's own text.
         texts = {
             ref: get_provision_text(ref) or ""
@@ -257,6 +264,10 @@ def focus_citations(
                 if ref in drop or ref == referrer or not p or p[0] != "Article" or p[1] == r_head:
                     continue
                 if p[1] not in mentioned or p[1] in named:
+                    continue
+                # R480 — a referrer the answer never names cannot drop a provision it does name:
+                # rule D then dropped the referrer too, and released row 65 lost Article 71.
+                if described(ref, answer or "") and not described(referrer, answer or ""):
                     continue
                 # Mutual reference: no operative side to prefer.
                 other = texts.get(ref) or get_provision_text(ref) or ""
@@ -289,14 +300,10 @@ def focus_citations(
 
         # D. a reference the answer never names, beside one it names.
         if len(kept) >= 2 and unnamed_drop_enabled():
-            if described is None or scenario is None:
-                from app.routes import (
-                    regenold as _route,  # loaded by the caller; no cycle at import
-                )
+            if scenario is None:
+                from app.routes import regenold as _route  # noqa: PLC0415
 
-                described = described or _route._reference_described_in_prose
-                if scenario is None:
-                    scenario = bool(_route._looks_like_scenario_shape(question))
+                scenario = bool(_route._looks_like_scenario_shape(question))
             if not scenario:
                 kept = _unnamed_drop(kept, question, answer, protected, described) or kept
 
