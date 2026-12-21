@@ -46,7 +46,7 @@ from offline captures (no Cohere, Neo4j or Stage-0 classifier), so the live mess
 
 | row | failed criterion | finding |
 | :-- | :-- | :-- |
-| 58 | "Fair gender/geographical representation" | **Evidence defect**, not plain variation: the verbatim Article 68 excerpt in the prompt drops paragraphs 2 and 3 (members, tasks), the two the question asks about. The answer fills the gap from memory and loses a different detail each time (R478: market surveillance support, then 5 of 5; now gender balance). `REGENOLD_GROUNDING_REF_CHARS` can deliver the full text without a code change. |
+| 58 | "Fair gender/geographical representation" | **CORRECTED in R480: not (only) missing text.** Live, this sentence is in the dispatched message; the statement that follows describes the offline capture. Original note: the verbatim Article 68 excerpt in the prompt drops paragraphs 2 and 3 (members, tasks), the two the question asks about. The answer fills the gap from memory and loses a different detail each time (R478: market surveillance support, then 5 of 5; now gender balance). `REGENOLD_GROUNDING_REF_CHARS` can deliver the full text without a code change. |
 | 65 | "Includes conformity/compliance info" | **Evidence defect**: the prompt names Annex VIII but holds none of its items, so the answer cites the Sections without their content. Three gates in `_expand_delegated_annexes` block it (the pattern wants "in Annex", Article 71 says "listed in Sections A and B of Annex VIII"; the 1,500-character cap; three shared subject words), so raising the cap alone does nothing. An R475 probe had already failed this row. |
 | 108 | "AI system is high-risk" | Variation plus a phrasing gap: 4 of 6 recorded draws pass, and only those that use the words "high-risk". |
 

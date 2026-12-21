@@ -1,0 +1,80 @@
+[
+  {
+    "question": "Under the EU AI Act, what is the EU database for high-risk AI systems, what categories of information must it contain, and who is the controller of that database?",
+    "ground_truth_answer": "The EU database for high-risk AI systems is an EU-level public database established to register and provide information on (i) high-risk AI systems referred to in Annex III and (ii) AI systems listed in Annex III for which the provider has concluded (under the Act’s rules) that the system is not high-risk. It must contain, in particular, information submitted by providers (or, where applicable, authorised representatives) about the provider and the AI system (including its intended purpose and description) and relevant conformity/compliance documentation (e.g., EU declaration of conformity and related certificates), with the detailed set of fields specified in Annex VIII (Sections A and B). It must also include information on deployers that are, or act on behalf of, public authorities/agencies/bodies when they use high-risk AI systems. The database must be publicly accessible in a way that is easily navigable and machine-readable, subject to limited exceptions (notably for certain law-enforcement and migration/asylum/border-management uses). The Commission is the controller of the EU database, and the database may contain only personal data necessary for the purposes of collecting and processing the required information under the Act.",
+    "criteria": [
+      "Covers Annex III high-risk systems and Annex III non-high-risk determinations",
+      "Includes provider and AI system info",
+      "Includes conformity/compliance info",
+      "Includes deployer info for public authorities/agencies/bodies",
+      "Commission is the database controller"
+    ],
+    "candidate_reasoning": "",
+    "candidate_answer": "The EU database is created by Article 71. The Commission sets it up and maintains it with the Member States, and under Article 71(6) the Commission is its controller. It registers high-risk AI systems and systems that their providers assessed as not high-risk. Under Annex VIII, providers enter their own and any authorised representative's contact details, the system's trade name, intended purpose, components and functions, data and operating logic, status, notified-body certificate, the Member States concerned, the EU declaration of conformity and the instructions for use. Registrations of systems assessed as not high-risk add the grounds for that assessment. Deployers enter their contact details, the provider's database entry and summaries of their fundamental rights and data protection impact assessments.",
+    "candidate_references": [
+      "Article 71.6",
+      "Annex VIII"
+    ],
+    "answer_conciseness_score": 0.6467391304347826,
+    "judgements_correctness": [
+      {
+        "criteria": [
+          {
+            "criterion": "Covers Annex III high-risk systems and Annex III non-high-risk determinations",
+            "consideration": "The answer says the database registers high-risk AI systems and systems that providers assessed as not high-risk, and mentions the grounds for that assessment. It never refers to Annex III. In substance it covers both categories, since Article 49 registration applies to Annex III systems and to Article 6(3) non-high-risk determinations. The answer's wording is somewhat general but captures the substance.",
+            "passed": true
+          },
+          {
+            "criterion": "Includes provider and AI system info",
+            "consideration": "The answer lists the provider's and authorised representative's contact details, plus the system's trade name, intended purpose, components and functions, data and operating logic, and status.",
+            "passed": true
+          },
+          {
+            "criterion": "Includes conformity/compliance info",
+            "consideration": "The answer mentions the notified-body certificate, the EU declaration of conformity, and the instructions for use. These cover conformity and compliance information.",
+            "passed": true
+          },
+          {
+            "criterion": "Includes deployer info for public authorities/agencies/bodies",
+            "consideration": "The answer says deployers enter their contact details, the provider's database entry, and summaries of their fundamental rights and data protection impact assessments. It does not say this applies to deployers that are public authorities, agencies or bodies. This is the key qualifier in the criterion, and the answer implies all deployers must register. The deployer information itself is covered, but the public-authority scope is missing and the answer is arguably inaccurate on it.",
+            "passed": false
+          },
+          {
+            "criterion": "Commission is the database controller",
+            "consideration": "The answer states that under Article 71(6) the Commission is the controller of the database. This matches the criterion.",
+            "passed": true
+          }
+        ]
+      }
+    ],
+    "judgement_discrepancies_correctness": [],
+    "judgements_tone": [
+      {
+        "consideration": "The answer uses professional, formal, neutral language suitable for a regulatory context. It cites specific articles and annexes, avoids colloquialisms, and maintains an objective register. The statements are direct and unambiguous, with a logical flow: who creates and controls the database, what is registered, and what each party enters. There is no hedging or evasiveness. The final list in the second-to-last sentence is long and dense, but it is still clearly structured and understandable.",
+        "appropriateness_passed": true,
+        "clarity_passed": true
+      }
+    ],
+    "judgement_discrepancies_tone": [],
+    "references": "Article 71",
+    "latency_seconds": 23.093972999995458,
+    "response_speed_score": 76.90602700000454,
+    "loose_found_pct": 1.0,
+    "loose_extra_pct": 1.0,
+    "strict_found_pct": 1.0,
+    "strict_extra_pct": 1.0,
+    "row_index": 65,
+    "run_config": {
+      "judge_model": "wrapper/claude-sonnet-5-5",
+      "no_judgements": 1,
+      "judge_temperature": 0.0,
+      "simulate_history": false,
+      "simulate_pushback": false,
+      "dataset_sha256": "c15167e6dcdcb8fac6eb6d934a02a6c851b8aa366a54fa467c63d29a0824345b",
+      "method": "regenold_adapter:answer",
+      "rejudged_from": "annex.5.deferred.json",
+      "judge_temperature_applied": false,
+      "judge_output_enforcement": "JSON instruction appended to system prompt"
+    }
+  }
+]

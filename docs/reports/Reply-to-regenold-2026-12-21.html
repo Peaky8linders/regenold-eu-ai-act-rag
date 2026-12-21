@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Reply to regenold: EU AI Act Q&amp;A Benchmark</title>
+<style>
+  :root{
+    --bg:#fbfaf9; --fg:#1c1a18; --muted:#6b645d; --line:#e2ddd7; --card:#ffffff;
+    --ok:#1a7f52; --ok-bg:#eaf6f0; --ok-line:#b6e0cb;
+    --bad:#a8341f; --bad-bg:#fbeeea; --bad-line:#f0cec4;
+    --note:#7a5c12; --note-bg:#fdf6e3; --note-line:#ecd9a3;
+    --accent:#2b5c8a; --accent-bg:#eef4fa; --accent-line:#c2d8ea;
+    --mono:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,monospace;
+  }
+  @media (prefers-color-scheme:dark){
+    :root:not([data-theme="light"]){
+      --bg:#16151a; --fg:#eceaf0; --muted:#a09aa8; --line:#33303a; --card:#1e1d23;
+      --ok:#5fd39b; --ok-bg:#12261d; --ok-line:#2a5a42;
+      --bad:#f0907a; --bad-bg:#2a1714; --bad-line:#5e2f26;
+      --note:#e0bd6a; --note-bg:#282010; --note-line:#5a4a24;
+      --accent:#8ab6de; --accent-bg:#152230; --accent-line:#2e4a63;
+    }
+  }
+  :root[data-theme="dark"]{
+    --bg:#16151a; --fg:#eceaf0; --muted:#a09aa8; --line:#33303a; --card:#1e1d23;
+    --ok:#5fd39b; --ok-bg:#12261d; --ok-line:#2a5a42;
+    --bad:#f0907a; --bad-bg:#2a1714; --bad-line:#5e2f26;
+    --note:#e0bd6a; --note-bg:#282010; --note-line:#5a4a24;
+    --accent:#8ab6de; --accent-bg:#152230; --accent-line:#2e4a63;
+  }
+  *{box-sizing:border-box}
+  body{background:var(--bg);color:var(--fg);margin:0;
+    font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    font-size:15px;line-height:1.6;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:none;margin:0;padding:2.5rem 2rem 5rem}
+  h1{font-size:1.75rem;line-height:1.25;margin:.2rem 0 .5rem;letter-spacing:-.02em}
+  h2{font-size:1.15rem;margin:2.75rem 0 .75rem;letter-spacing:-.01em}
+  h3{font-size:1rem;margin:0}
+  h3.sub{margin:1.2rem 0 .2rem}
+  p{margin:.6rem 0}
+  .lede{color:var(--muted);font-size:1rem;margin:.35rem 0 0}
+  header{border-bottom:1px solid var(--line);padding-bottom:1.25rem;margin-bottom:1.25rem}
+  .scores{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:1.1rem}
+  .score{flex:1 1 9rem;border:1px solid var(--line);border-radius:.7rem;padding:.75rem .9rem;background:var(--card)}
+  .score .lab{font-size:.68rem;text-transform:uppercase;letter-spacing:.07em;color:var(--muted);font-weight:700}
+  .score .val{font-size:1.3rem;font-weight:700;margin-top:.15rem;font-variant-numeric:tabular-nums}
+  .score .sub2{font-size:.78rem;color:var(--muted);margin-top:.1rem}
+  .val.ok{color:var(--ok)}
+  table{width:100%;border-collapse:collapse;font-size:.85rem;margin:.5rem 0 0}
+  th,td{text-align:left;padding:.5rem .6rem;border-bottom:1px solid var(--line);vertical-align:top}
+  th{font-size:.7rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);font-weight:700}
+  td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+  td.num .hand{color:var(--muted)}
+  tr.legend td{font-size:.7rem;color:var(--muted);padding-top:.2rem;padding-bottom:.2rem}
+  td.ok{color:var(--ok);font-weight:700;white-space:nowrap}
+  td.nw{white-space:nowrap}
+  .scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+  ol.steps,ul.steps{margin:.5rem 0 0;padding-left:1.3rem} ol.steps li,ul.steps li{margin:.4rem 0}
+  .part{font-size:1.05rem;margin:1.6rem 0 .9rem;color:var(--accent);text-transform:uppercase;letter-spacing:.05em}
+  .case{border:1px solid var(--line);border-radius:.9rem;background:var(--card);padding:1.4rem;margin:1.1rem 0}
+  .case-head{display:flex;flex-wrap:wrap;gap:.6rem;align-items:baseline;justify-content:space-between;
+    border-bottom:1px solid var(--line);padding-bottom:.8rem;margin-bottom:1rem}
+  .tag{font-family:var(--mono);font-size:.7rem;font-weight:700;padding:.15rem .5rem;border-radius:.35rem;
+    border:1px solid var(--accent-line);background:var(--accent-bg);color:var(--accent)}
+  .pill{font-size:.75rem;font-weight:700;padding:.2rem .6rem;border-radius:999px;white-space:nowrap}
+  .pill.ok{color:var(--ok);background:var(--ok-bg);border:1px solid var(--ok-line)}
+  .pill.bad{color:var(--bad);background:var(--bad-bg);border:1px solid var(--bad-line)}
+  .pill.warn{color:var(--note);background:var(--note-bg);border:1px solid var(--note-line)}
+  .pills{display:flex;flex-wrap:wrap;gap:.4rem;align-items:center}
+  .q{font-weight:600;margin:0 0 .9rem}
+  .cols{display:grid;grid-template-columns:1fr;gap:.9rem}
+  @media(min-width:48rem){.cols{grid-template-columns:1fr 1fr}}
+  .panel{border-radius:.6rem;padding:.85rem 1rem;font-size:.83rem}
+  .panel.before{border:1px solid var(--bad-line);background:var(--bad-bg)}
+  .panel.after{border:1px solid var(--ok-line);background:var(--ok-bg)}
+  .panel .hd{font-weight:700;font-size:.75rem;text-transform:uppercase;letter-spacing:.06em;margin-bottom:.5rem}
+  .panel.before .hd{color:var(--bad)} .panel.after .hd{color:var(--ok)}
+  .answer{border:1px solid var(--line);border-radius:.6rem;background:var(--card);
+    padding:.9rem 1rem;font-size:.82rem;line-height:1.62;margin:.35rem 0 0}
+  .meta{font-family:var(--mono);font-size:.72rem;color:var(--muted);margin-top:.45rem;
+    display:flex;flex-wrap:wrap;gap:.3rem .8rem;align-items:baseline;padding-top:.35rem;border-top:1px dashed var(--line)}
+  .meta strong{font-family:inherit;font-weight:700;color:var(--fg);text-transform:uppercase;font-size:.65rem;letter-spacing:.04em;margin-right:.2rem}
+  .refs{font-family:var(--mono);font-size:.72rem;color:var(--fg)}
+  .req{font-family:var(--mono);font-size:.72rem;color:var(--accent)}
+  .pt{margin:.5rem 0;line-height:1.5}
+  .pt b{font-weight:600}
+  .tg{display:inline-block;font-family:var(--mono);font-size:.58rem;font-weight:700;letter-spacing:.03em;
+    padding:.05rem .32rem;border-radius:.25rem;margin-right:.35rem;vertical-align:.08em}
+  .tg.def{color:var(--bad);border:1px solid var(--bad-line);background:var(--card)}
+  .tg.prc{color:var(--note);border:1px solid var(--note-line);background:var(--card)}
+  .tg.part{color:var(--note);border:1px solid var(--note-line);background:var(--card)}
+  .tg.met{color:var(--ok);border:1px solid var(--ok-line);background:var(--card)}
+  .tg.fix{color:var(--ok);border:1px solid var(--ok-line);background:var(--card)}
+  .tg.rem{color:var(--ok);border:1px dashed var(--ok);background:var(--card)}
+  ul.steps ul{margin:.3rem 0 .2rem;padding-left:1.1rem;list-style:circle} ul.steps ul li{margin:.25rem 0}
+  .remark{color:var(--muted);font-style:italic;font-size:.8rem;display:block;margin-top:.15rem}
+  .remark.quote{font-style:normal;color:var(--fg)}
+  .note{font-size:.8rem;color:var(--muted);margin:.8rem 0 0;padding-top:.6rem;border-top:1px dashed var(--line)}
+  .note strong{color:var(--fg)}
+  .update{border:1px solid var(--accent-line);background:var(--accent-bg);border-radius:.9rem;padding:1.1rem 1.25rem;margin:1.3rem 0}
+  .update h2{margin:0 0 .6rem}
+  .update table{background:var(--card);border-radius:.5rem}
+  .update h3.sub{margin:1.1rem 0 .2rem}
+  @page{size:A4;margin:13mm 12mm 15mm;
+    @bottom-left{content:"Antifragile AI \00B7  EU AI Act Q&A Benchmark \00B7  reply \00B7  21 December 2026";font:7.5pt "Segoe UI",Arial,sans-serif;color:#6b645d}
+    @bottom-right{content:"Page " counter(page) " of " counter(pages);font:7.5pt "Segoe UI",Arial,sans-serif;color:#6b645d}}
+  @media print{
+    html{font-size:11.5px;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+    body{font-size:11.5px;background:#fff}
+    .wrap{padding:0}
+    header{padding-bottom:.9rem;margin-bottom:.9rem}
+    .cols{grid-template-columns:1fr 1fr;gap:.6rem}
+    thead{display:table-header-group}
+    tr,.panel,.case-head,.score{break-inside:avoid}
+    h2,h3,.case-head,.q,.part{break-after:avoid}
+    .case{break-before:page;break-inside:auto;-webkit-box-decoration-break:clone;box-decoration-break:clone;padding:1rem;margin:0}
+    .part + .case{break-before:auto}
+    .update{break-inside:auto;padding:.8rem 1rem;margin:.9rem 0}
+    h2.sec-method,h2.sec-open{break-before:page;margin-top:0!important}
+    h2.sec-cards + .part{margin-top:.4rem}
+    #part-4b{break-before:page;margin-top:0!important}
+    .panel{padding:.6rem .75rem}
+    .answer{padding:.55rem .7rem;line-height:1.5}
+    .pt{margin:.35rem 0}
+    h2{margin-top:1.6rem}
+    th,td{padding:.32rem .5rem}
+  }
+
+  table.obs th:nth-child(1){width:3%} table.obs th:nth-child(2){width:37%} table.obs th:nth-child(3){width:30%}
+  .panel.src{border:1px solid var(--accent-line);background:var(--accent-bg)} .panel.src .hd{color:var(--accent)}
+  code{font-family:ui-monospace,Consolas,monospace;font-size:.92em}
+  @media print{.case{break-before:auto;break-inside:auto;margin:.5rem 0;padding:.7rem .8rem} .panel,.pt,ul.steps li,tr{break-inside:avoid} h2{margin-top:1rem} ul.steps li{margin:.2rem 0} h2.sec-answers{break-before:page;margin-top:0}}
+
+  table.mis td:nth-child(1){width:14%;font-weight:600} table.mis td{vertical-align:top}
+
+  .wrap{max-width:46rem} header p{margin:.35rem 0} h2{margin-top:1.5rem} li{margin:.3rem 0}
+  table.pt td:nth-child(1){font-weight:600;width:27%} table.pt td:nth-child(3){width:9%;white-space:nowrap} table.pt td{vertical-align:top}
+  @media print{h2{margin-top:.9rem!important} li{margin:.16rem 0}}
+</style></head>
+<body><div class="wrap">
+<header>
+  <h1>Your EU AI Act Q&amp;A Benchmark: our findings and updated results</h1>
+  <p>Antifragile AI to regenold GmbH, 21 December 2026</p>
+</header>
+<p>Dear regenold team,</p>
+<p>Thank you for releasing the benchmark's code, data and paper. We ran your released tests (all 46 pass), checked the data and the paper against the code and the Act, and ran our current system through your runner. Apart from the two points on criteria below, the scoring code computes the eight metrics as the README defines them. We also found 20 points to raise. The main ones are below; the attached notes give the evidence for each, and a way to reproduce it. The numbers in brackets refer to those notes, and rows are counted from 0, as in <code>row_index</code> and <code>--specific_rows</code>.</p>
+
+<h2>The repository</h2>
+<div class="scroll"><table class="pt"><thead><tr><th>Where</th><th>What we found, and what we suggest</th><th>Note</th></tr></thead><tbody>
+<tr><td>Expected references, rows 14, 68, 107</td><td>Row 14 expects Article 50(4) as well as 50(1), but its reference answer and criteria follow 50(1). Row 68 asks about distributors, then importers, but expects only Article 23 (importers); the distributor duties it asks about are in Article 24, so an answer citing Article 24(3) alone scores 0 on reference correctness. Row 107 does not accept Article 49(1), which supports its answer (registration concerns Annex III systems) as well as the expected Article 71(1) does. We suggest revising the three and recomputing the reference scores.</td><td>[2, 13, 14]</td></tr>
+<tr><td>Criterion parser</td><td>It splits on every number in brackets, so "Art 79(1)" cuts a criterion of row 61 in two: 288 criteria are scored where 287 were written. Splitting only at the start of the text or after a space fixes it.</td><td>[1]</td></tr>
+<tr><td>Judge reply</td><td>The number of verdicts is not checked. One verdict too few stops the run; one too many changes the score.</td><td>[4]</td></tr>
+<tr><td>Legal version</td><td>The scope date (1 May 2026) is in the README and the paper, but in none of the prompts. Systems are not told which text applies, so one that answers on the amended Act is marked against criteria written on the earlier text.</td><td>[3]</td></tr>
+<tr><td>Reference answers</td><td>Row 106 stops mid-sentence, row 109 breaks off after "it does not apply to", and row 44 reads "serious incident" into Article 79(1). Eleven have 12 words or fewer, which makes them a hard yardstick for conciseness.</td><td>[6, 15, 16]</td></tr>
+<tr><td>Run record and README</td><td>The record lacks the code and prompt version, and if either of two exempted models is chosen as judge, it stores a temperature that was not sent. In one place the README gives the wrong folder for the workbook.</td><td>[12, 18]</td></tr>
+</tbody></table></div>
+
+<h2>The paper</h2>
+<ul>
+<li><strong>Example questions.</strong> Section 4 says "No benchmark items were provided", but the three examples in Appendix D are scored items: rows 0 and 88 word for word, and row 73 with a lead-in and a second sentence added. [5]</li>
+<li><strong>Judge prompt.</strong> Appendix A prints a different wording from the released code ("aspect" where the code says "criterion"), so it is unclear which one produced the scores. [8]</li>
+<li><strong>Text against tables.</strong> Section 5 ranks us fourth in easy mode; Figure 3, like the geometric mean of our Table 3 row, puts us fifth. The text before Tables 6 and 7 counts 42 and 14 judgements where the tables count 48 and 16. [9]</li>
+<li><strong>Our reference scores.</strong> They differ between the report you sent us in August and Table 3 (for example 68.3 and 70.8 on strict reference correctness, easy mode), while our other five metrics are identical. The paper does not mention a revision. [10]</li>
+<li><strong>Uncertainty.</strong> Each system gives one answer per question, and the published ranges cover the judge only. On 110 questions, gaps of one to three points may be chance: a 95 % interval for a strict score of 89.1 runs from 82 to 94. Per-question results would allow a fairer comparison. [20]</li>
+</ul>
+
+<h2>What we had wrong</h2>
+<p>Before the release we had reconstructed the scoring and the answer key, partly wrongly. We had read answer conciseness as a judgement of unasked content, when it is a word count against the reference answer. Our key was longer and more detailed than yours, and our hard-mode history shared none of your 18 messages. So the figures we computed between September and November were not benchmark figures, and one improvement to our citations that we reported to you does not count under your scorer. The notes list each point.</p>
+
+<h2>Our results now</h2>
+<p>On 19 December we ran your runner in easy mode on 70 of the 110 questions, with Claude Sonnet 5.5 as a stand-in judge (your prompts plus a request to answer in JSON, at its default temperature; our answers are also written by a Claude model) and one judgement per answer. Our service ran on our own machine, so response speed leaves out a public network path, and one search setting was off that is on in our live service.</p>
+<div class="scroll"><table><thead><tr><th>Metric</th><th class="num">Score</th><th>Metric</th><th class="num">Score</th></tr></thead><tbody>
+<tr><td>Answer correctness (loose)</td><td class="num">98.4</td><td>Reference correctness (strict)</td><td class="num">98.4</td></tr><tr><td>Answer correctness (strict)</td><td class="num">95.7</td><td>Reference conciseness</td><td class="num">85.9</td></tr><tr><td>Answer conciseness</td><td class="num">83.0</td><td>Regulatory tone</td><td class="num">100.0</td></tr><tr><td>Reference correctness (loose)</td><td class="num">98.4</td><td>Response speed</td><td class="num">82.6</td></tr>
+<tr><td><strong>Overall</strong></td><td class="num"><strong>92.5</strong></td><td>95 % interval over questions</td><td class="num">90.9 to 93.9</td></tr>
+</tbody></table></div>
+<p>67 of the 70 answers pass every criterion. Since this run we have answered the first two failures again, alternating our old version with changed ones. Row 58 (the scientific panel) passed every criterion in all twelve answers, so its failure above was most likely chance. Row 65 (the EU database) passed in 0 of 6 answers with the old version and in 5 of 6 once a question about the database's contents is given the text of Annex VIII, a difference larger than chance would explain.</p>
+<p><strong>These figures are not comparable with the paper's results</strong> (our easy-mode overall there: 75.8, Figure 3). The judge is different, the questions are now public, and we have tuned on them: 29 of the 110 have answers we prepared in advance. At most they show how our current system does on questions it has been tuned on, under a stand-in judge, not how it would do on new questions.</p>
+
+<h2>Questions for you</h2>
+<ol>
+<li>Which wording of the correctness prompt produced the published scores?</li>
+<li>Were the reference scoring or the expected references revised between the August reports and the paper?</li>
+<li>Will rows 14, 68 and 107 be revised, and the published reference scores recomputed?</li>
+<li>Is another round planned, with new questions? We would like to take part.</li>
+</ol>
+<p>If it helps, we can open the repository points as issues on GitHub, or send a pull request for the parser and the verdict check.</p>
+<p>Kind regards,<br>Antifragile AI</p>
+<p class="fine">Attached: EU AI Act Q&amp;A Benchmark: reproduction notes (21 December 2026).</p>
+</div></body></html>

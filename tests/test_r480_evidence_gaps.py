@@ -106,11 +106,11 @@ def _verbatim(message: str, ref: str) -> str:
 
 def test_the_panel_question_gets_article_68_in_full(dispatched) -> None:
     body = " ".join(str(get_provision_text("Article 68")).split())
-    assert body in _verbatim(dispatched(PANEL), "Art. 68")
+    assert body in _verbatim(dispatched(PANEL, **{LEAD: "1"}), "Art. 68")
 
 
 def test_the_database_question_gets_the_controller_paragraph(dispatched) -> None:
-    assert CONTROLLER in _verbatim(dispatched(DATABASE), "Art. 71")
+    assert CONTROLLER in _verbatim(dispatched(DATABASE, **{LEAD: "1"}), "Art. 71")
 
 
 def test_the_lead_switch_restores_the_excerpt(dispatched) -> None:
@@ -119,7 +119,7 @@ def test_the_lead_switch_restores_the_excerpt(dispatched) -> None:
 
 
 def test_only_the_first_provision_is_quoted_in_full(dispatched) -> None:
-    on, off = dispatched(PANEL), dispatched(PANEL, **{LEAD: "0"})
+    on, off = dispatched(PANEL, **{LEAD: "1"}), dispatched(PANEL, **{LEAD: "0"})
     assert _verbatim(on, "Art. 67") == _verbatim(off, "Art. 67")
     grown = len(" ".join(str(get_provision_text("Article 68")).split()))
     assert 0 < len(on) - len(off) < grown
@@ -134,7 +134,7 @@ def test_only_the_first_provision_is_quoted_in_full(dispatched) -> None:
     "Which elements must the quality management system of Article 17 cover, and who must put it in place?",
 ])
 def test_other_questions_keep_the_excerpt(dispatched, question) -> None:
-    assert dispatched(question) == dispatched(question, **{LEAD: "0"})
+    assert dispatched(question, **{LEAD: "1"}) == dispatched(question, **{LEAD: "0"})
 
 
 @pytest.mark.parametrize(("question", "whole"), [
@@ -146,9 +146,10 @@ def test_other_questions_keep_the_excerpt(dispatched, question) -> None:
     # a pushback that is itself a question; the route repeats the original one after it
     (f"Latest question:\nAre you sure?\n\nTarget inquiry to answer:\n{DATABASE}", True),
 ])
-def test_an_opening_and_is_not_a_second_ask(question, whole) -> None:
+def test_an_opening_and_is_not_a_second_ask(question, whole, monkeypatch) -> None:
     from app.engines import _graph_rag_impl as impl
 
+    monkeypatch.setenv(LEAD, "1")
     assert impl._quote_lead_in_full(question) is whole
 
 
@@ -372,10 +373,22 @@ def test_the_switches_are_in_the_cache_key(monkeypatch, flag) -> None:
 
 
 @pytest.mark.parametrize("blank", ["", "yes", "on", "1"])
-def test_a_blank_or_unexpected_value_keeps_the_switches_on(monkeypatch, blank) -> None:
+def test_a_blank_or_unexpected_value_keeps_the_annex_switch_on(monkeypatch, blank) -> None:
+    monkeypatch.setenv(ANNEX, blank)
+    assert annex_content.long_annex_enabled()
+
+
+def test_the_lead_switch_is_off_unless_set(dispatched, monkeypatch) -> None:
+    """Live, 21 December: row 58 passed every criterion 6 of 6 without it and 6 of 6 with it, so under
+    the rule written before the draws it ships off (``docs/measurements/r480/live_pairs.py``)."""
     from app.engines._graph_rag_impl import _lead_provision_full_enabled
 
-    monkeypatch.setenv(ANNEX, blank)
-    monkeypatch.setenv(LEAD, blank)
-    assert annex_content.long_annex_enabled()
+    for value in (None, "", "0", "off", "maybe"):
+        if value is None:
+            monkeypatch.delenv(LEAD, raising=False)
+        else:
+            monkeypatch.setenv(LEAD, value)
+        assert not _lead_provision_full_enabled(), value
+    monkeypatch.setenv(LEAD, "1")
     assert _lead_provision_full_enabled()
+    assert dispatched(DATABASE) == dispatched(DATABASE, **{LEAD: "0"})

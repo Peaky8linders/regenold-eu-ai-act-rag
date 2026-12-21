@@ -1,6 +1,7 @@
 """R480 live check: the questions whose message changes, answered with the switches off and on.
 
     python live_pairs.py answers [DRAWS]      answers through the running wrapper (no judge)
+    python live_pairs.py annex [DRAWS]        row 65 with only the annex switch on (added 21 December)
     python live_pairs.py summary              after run_judge.sh
 
 Off the five rows below the Stage-2 message is byte-identical (``blast_radius.json``), so only they
@@ -8,6 +9,17 @@ are drawn. Both arms run in one process (same code, retrieval, classifier state)
 answer cache cleared before every call; arms alternate and swap order on every draw. Rows 58 and 65
 get every draw, the others the first three. One call at a time. Each (arm, draw) is written in the
 released runner's deferred format so its own ``evaluate_row`` judges it. Resumable.
+
+Decision rule, written before the first answer was drawn:
+* a switch stays ON only if its target row passes every criterion more often with it on (annex:
+  row 65; lead: row 58), and rows 36, 48 and 94 fail no more criteria with it on than off;
+* a target row that is level or worse turns its switch OFF; a loss on 36, 48 or 94 is read answer by
+  answer before anything ships;
+* n is 6 pairs on two rows chosen for failing, so this decides a default, not a score.
+
+Result (21 December): row 58 passed every criterion 6 of 6 with both switches off and 6 of 6 with both
+on, so the lead switch goes OFF under the rule above. Row 65 went 0 of 6 to 5 of 6 with BOTH on; the
+``annex`` arm (lead off, annex on, six more draws of row 65) says whether the annex switch alone holds it.
 """
 from __future__ import annotations
 
@@ -23,12 +35,12 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 import capture_prompts as capture  # noqa: E402
 
-ARMS = {"off": "0", "on": "1"}
+ARMS = {"off": ("0", "0"), "on": ("1", "1"), "annex": ("0", "1")}  # (lead, annex)
 EVERY_DRAW, FIRST_THREE = (58, 65), (36, 48, 94)
 OUT = HERE / "live_pairs"
 
 
-def answers(draws: int) -> None:
+def answers(draws: int, arms: tuple[str, ...] = ("off", "on"), only: tuple[int, ...] = ()) -> None:
     template = {e["row_index"]: e for e in json.loads(
         (HERE.parent / "r479/live.deferred.json").read_text(encoding="utf-8"))}
     capture._environment(True, [])
@@ -45,15 +57,14 @@ def answers(draws: int) -> None:
     OUT.mkdir(exist_ok=True)
     with TestClient(app, headers={"X-Regenold-Api-Key": capture.KEY}) as client:
         for draw in range(1, draws + 1):
-            rows = EVERY_DRAW + (FIRST_THREE if draw <= 3 else ())
+            rows = only or EVERY_DRAW + (FIRST_THREE if draw <= 3 else ())
             for row in rows:
-                for arm in (list(ARMS) if draw % 2 else list(ARMS)[::-1]):
+                for arm in (list(arms) if draw % 2 else list(arms)[::-1]):
                     path = OUT / f"{arm}.{draw}.deferred.json"
                     saved = json.loads(path.read_text(encoding="utf-8")) if path.exists() else []
                     if any(e["row_index"] == row for e in saved):
                         continue
-                    os.environ["REGENOLD_LEAD_PROVISION_FULL"] = ARMS[arm]
-                    os.environ["REGENOLD_LONG_ANNEX_TEXT"] = ARMS[arm]
+                    os.environ["REGENOLD_LEAD_PROVISION_FULL"], os.environ["REGENOLD_LONG_ANNEX_TEXT"] = ARMS[arm]
                     route._ENGINE_CACHE.clear()
                     before = stage2_policy.transport_stats()
                     started = time.perf_counter()
@@ -80,6 +91,8 @@ def summary() -> None:
     for row in sorted({r for r, _ in by}):
         for arm in ARMS:
             es = by[(row, arm)]
+            if not es:
+                continue
             crits = [[c["passed"] for j in e["judgements_correctness"] for c in j["criteria"]] for e in es]
             tone = sum(all(t["appropriateness_passed"] and t["clarity_passed"] for t in e["judgements_tone"]) for e in es)
             print(f"row {row} {arm:3s} n={len(es)}  all criteria {sum(all(c) for c in crits)}/{len(es)}"
@@ -97,5 +110,7 @@ def summary() -> None:
 if __name__ == "__main__":
     if sys.argv[1:2] == ["summary"]:
         summary()
+    elif sys.argv[1:2] == ["annex"]:
+        answers(int(sys.argv[2]) if len(sys.argv) > 2 else 6, arms=("annex",), only=(65,))
     else:
         answers(int(sys.argv[2]) if len(sys.argv) > 2 else 6)

@@ -16,6 +16,7 @@ import argparse
 import json
 import os
 import socket
+import subprocess
 import sys
 from pathlib import Path
 from unittest.mock import patch
@@ -30,6 +31,16 @@ _NETWORK_KEYS = (
 )
 
 
+def _dotenv() -> Path:
+    """The checkout's ``.env``; a git worktree has none, so the main checkout's there."""
+    own = REPO / ".env"
+    if own.exists():
+        return own
+    common = subprocess.run(["git", "-C", str(REPO), "rev-parse", "--path-format=absolute", "--git-common-dir"],
+                            capture_output=True, text=True, check=True).stdout.strip()
+    return Path(common).parent / ".env"
+
+
 def _environment(live: bool, flags: list[str]) -> None:
     os.environ.update({
         "REGENOLD_SKIP_DOTENV": "1", "NEO4J_AUTO_SEED": "0", "OPENAI_API_KEY": "dummy",
@@ -41,10 +52,13 @@ def _environment(live: bool, flags: list[str]) -> None:
         from dotenv import dotenv_values
         from launch_local_service import CREDENTIALS, _auto_ca_bundle
 
-        values = dotenv_values(REPO / ".env")
+        values = dotenv_values(_dotenv())
         for name in CREDENTIALS:
             if values.get(name):
                 os.environ[name] = values[name]
+        missing = [n for n in ("NEO4J_URI", "COHERE_API_KEY", "GROQ_API_KEY") if not os.environ.get(n)]
+        if missing:
+            raise SystemExit(f"--live needs {missing}: without them this is not the benchmark's retrieval")
         bundle = _auto_ca_bundle()
         if bundle:
             os.environ.pop("SSLKEYLOGFILE", None)
@@ -95,8 +109,8 @@ def main() -> None:
         for row in rows:
             calls: list[dict] = []
 
-            def intercept(*_args, **kwargs):
-                calls.append(kwargs)
+            def intercept(*_args, _calls=calls, **kwargs):
+                _calls.append(kwargs)
                 return CANNED
 
             with patch("app.engines.graph_rag._openai_wrapper_complete_for_graph_rag", side_effect=intercept):

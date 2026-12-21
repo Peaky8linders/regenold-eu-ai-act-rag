@@ -1,0 +1,77 @@
+[
+ {
+  "question": "Under the EU AI Act, what is the EU database for high-risk AI systems, what categories of information must it contain, and who is the controller of that database?",
+  "ground_truth_answer": "The EU database for high-risk AI systems is an EU-level public database established to register and provide information on (i) high-risk AI systems referred to in Annex III and (ii) AI systems listed in Annex III for which the provider has concluded (under the Act’s rules) that the system is not high-risk. It must contain, in particular, information submitted by providers (or, where applicable, authorised representatives) about the provider and the AI system (including its intended purpose and description) and relevant conformity/compliance documentation (e.g., EU declaration of conformity and related certificates), with the detailed set of fields specified in Annex VIII (Sections A and B). It must also include information on deployers that are, or act on behalf of, public authorities/agencies/bodies when they use high-risk AI systems. The database must be publicly accessible in a way that is easily navigable and machine-readable, subject to limited exceptions (notably for certain law-enforcement and migration/asylum/border-management uses). The Commission is the controller of the EU database, and the database may contain only personal data necessary for the purposes of collecting and processing the required information under the Act.",
+  "criteria": [
+   "Covers Annex III high-risk systems and Annex III non-high-risk determinations",
+   "Includes provider and AI system info",
+   "Includes conformity/compliance info",
+   "Includes deployer info for public authorities/agencies/bodies",
+   "Commission is the database controller"
+  ],
+  "candidate_reasoning": "",
+  "candidate_answer": "The EU database under Article 71 is set up and maintained by the Commission, together with the Member States. It records high-risk AI systems, systems their providers consider not high-risk, and testing in real world conditions. Under Annex VIII, it holds the contact details of providers, authorised representatives and deployers. It also holds the system's trade name, intended purpose, operating logic, status, certificates, the Member States concerned, the declaration of conformity and the instructions for use. It further holds the grounds for any not-high-risk assessment and summaries of the fundamental rights and data protection impact assessments. The Commission is the controller of the database.",
+  "candidate_references": [
+   "Article 71.1",
+   "Annex VIII"
+  ],
+  "answer_conciseness_score": 0.5869565217391305,
+  "judgements_correctness": [
+   {
+    "criteria": [
+     {
+      "criterion": "Covers Annex III high-risk systems and Annex III non-high-risk determinations",
+      "consideration": "JUDGE DEFERRED",
+      "passed": false
+     },
+     {
+      "criterion": "Includes provider and AI system info",
+      "consideration": "JUDGE DEFERRED",
+      "passed": false
+     },
+     {
+      "criterion": "Includes conformity/compliance info",
+      "consideration": "JUDGE DEFERRED",
+      "passed": false
+     },
+     {
+      "criterion": "Includes deployer info for public authorities/agencies/bodies",
+      "consideration": "JUDGE DEFERRED",
+      "passed": false
+     },
+     {
+      "criterion": "Commission is the database controller",
+      "consideration": "JUDGE DEFERRED",
+      "passed": false
+     }
+    ]
+   }
+  ],
+  "judgement_discrepancies_correctness": [],
+  "judgements_tone": [
+   {
+    "consideration": "JUDGE DEFERRED",
+    "appropriateness_passed": false,
+    "clarity_passed": false
+   }
+  ],
+  "judgement_discrepancies_tone": [],
+  "references": "Article 71",
+  "latency_seconds": 16.960849700000836,
+  "response_speed_score": 83.03915029999916,
+  "loose_found_pct": 1.0,
+  "loose_extra_pct": 3.0,
+  "strict_found_pct": 1.0,
+  "strict_extra_pct": 3.0,
+  "row_index": 65,
+  "run_config": {
+   "judge_model": "deferred/none",
+   "no_judgements": 1,
+   "judge_temperature": 0.0,
+   "simulate_history": false,
+   "simulate_pushback": false,
+   "dataset_sha256": "c15167e6dcdcb8fac6eb6d934a02a6c851b8aa366a54fa467c63d29a0824345b",
+   "method": "regenold_adapter:answer"
+  }
+ }
+]

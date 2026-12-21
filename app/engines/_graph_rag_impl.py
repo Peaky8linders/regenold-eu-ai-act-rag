@@ -9363,10 +9363,12 @@ _OPENING_AND_RE = re.compile(r"(^|[.?!:]\s+)and\s+", re.IGNORECASE)
 
 
 def _lead_provision_full_enabled() -> bool:
-    """R480 — see :func:`_quote_lead_in_full`. Default ON, deny-list; cache-keyed in the route."""
-    return os.getenv("REGENOLD_LEAD_PROVISION_FULL", "1").strip().lower() not in (
-        "0", "false", "no", "off",
-    )
+    """R480 — see :func:`_quote_lead_in_full`. Default OFF, allow-list; cache-keyed in the route.
+
+    Live (21 December), released row 58 passed every criterion in 6 of 6 answers without it and 6 of 6
+    with it, so under the decision rule written before the draws it does not ship on.
+    """
+    return os.getenv("REGENOLD_LEAD_PROVISION_FULL", "").strip().lower() in ("1", "true", "yes", "on")
 
 
 def _quote_lead_in_full(question: str) -> bool:

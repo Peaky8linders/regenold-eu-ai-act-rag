@@ -1,0 +1,159 @@
+{
+ "summary_70": {
+  "rows": 70,
+  "judge_runs": 1,
+  "metrics": {
+   "Answer correctness (loose)": {
+    "mean": 98.36065573770492,
+    "min": 98.36065573770492,
+    "max": 98.36065573770492
+   },
+   "Answer correctness (strict)": {
+    "mean": 95.71428571428571,
+    "min": 95.71428571428571,
+    "max": 95.71428571428571
+   },
+   "Answer conciseness": {
+    "mean": 83.0476618889054,
+    "min": 83.0476618889054,
+    "max": 83.0476618889054
+   },
+   "Reference correctness (loose)": {
+    "mean": 98.38308457711443,
+    "min": 98.38308457711443,
+    "max": 98.38308457711443
+   },
+   "Reference correctness (strict)": {
+    "mean": 98.38308457711443,
+    "min": 98.38308457711443,
+    "max": 98.38308457711443
+   },
+   "Reference conciseness": {
+    "mean": 85.94527363184079,
+    "min": 85.94527363184079,
+    "max": 85.94527363184079
+   },
+   "Regulatory tone": {
+    "mean": 100.0,
+    "min": 100.0,
+    "max": 100.0
+   },
+   "Response speed": {
+    "mean": 82.63836953714288,
+    "min": 82.63836953714288,
+    "max": 82.63836953714288
+   }
+  },
+  "overall": {
+   "mean": 92.53292157120472,
+   "min": 92.53292157120472,
+   "max": 92.53292157120472
+  }
+ },
+ "interval_95": {
+  "Answer correctness (loose)": [
+   96.4,
+   100.0
+  ],
+  "Answer correctness (strict)": [
+   90.0,
+   100.0
+  ],
+  "Answer conciseness": [
+   77.8,
+   88.0
+  ],
+  "Reference correctness (loose)": [
+   96.2,
+   100.0
+  ],
+  "Reference correctness (strict)": [
+   96.2,
+   100.0
+  ],
+  "Reference conciseness": [
+   80.2,
+   91.5
+  ],
+  "Regulatory tone": [
+   100.0,
+   100.0
+  ],
+  "Response speed": [
+   79.5,
+   85.6
+  ],
+  "Overall": [
+   90.9,
+   93.9
+  ]
+ },
+ "failing_70": {
+  "58": [
+   "Fair gender/geographical representation"
+  ],
+  "65": [
+   "Includes conformity/compliance info"
+  ],
+  "108": [
+   "AI system is high-risk"
+  ]
+ },
+ "all_criteria_70": [
+  67,
+  70,
+  88.1,
+  98.5
+ ],
+ "wilson_98_of_110": [
+  81.9,
+  93.6
+ ],
+ "median_latency_70": 17.6,
+ "draws": {
+  "36.off": [
+   3,
+   3
+  ],
+  "36.on": [
+   3,
+   3
+  ],
+  "48.off": [
+   3,
+   3
+  ],
+  "48.on": [
+   3,
+   3
+  ],
+  "58.off": [
+   6,
+   6
+  ],
+  "58.on": [
+   6,
+   6
+  ],
+  "65.annex": [
+   5,
+   6
+  ],
+  "65.off": [
+   0,
+   6
+  ],
+  "65.on": [
+   5,
+   6
+  ],
+  "94.off": [
+   3,
+   3
+  ],
+  "94.on": [
+   3,
+   3
+  ]
+ }
+}

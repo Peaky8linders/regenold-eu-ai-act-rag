@@ -57,36 +57,40 @@
  },
  "pool": {
   "asked": 400,
-  "generated": 255,
+  "generated": 265,
   "changed": {
    "lead": {
-    "p151": {
-     "question": "And what does that article require of deployers?",
-     "chars": 519
+    "p117": {
+     "question": "What must importers do? What about distributors of high-risk AI?",
+     "chars": 1638
+    },
+    "p351": {
+     "question": "Under the EU AI Act, what is the EU database for high-risk AI systems, what categories of information must it contain, and who is the controller?",
+     "chars": 1043
+    },
+    "p386": {
+     "question": "We are a bank using AI credit scoring. What information must we give to customers, and do we need to register in the EU database?",
+     "chars": 1043
     }
    },
    "annex": {
-    "p248": {
-     "question": "Which information belongs in Annex VIII Section B?",
-     "chars": 3041
-    },
-    "p383": {
-     "question": "What must the technical documentation of a general-purpose AI model contain?",
-     "chars": 3343
+    "p351": {
+     "question": "Under the EU AI Act, what is the EU database for high-risk AI systems, what categories of information must it contain, and who is the controller?",
+     "chars": 4623
     }
    },
    "both": {
-    "p151": {
-     "question": "And what does that article require of deployers?",
-     "chars": 519
+    "p117": {
+     "question": "What must importers do? What about distributors of high-risk AI?",
+     "chars": 1638
     },
-    "p248": {
-     "question": "Which information belongs in Annex VIII Section B?",
-     "chars": 3041
+    "p351": {
+     "question": "Under the EU AI Act, what is the EU database for high-risk AI systems, what categories of information must it contain, and who is the controller?",
+     "chars": 5666
     },
-    "p383": {
-     "question": "What must the technical documentation of a general-purpose AI model contain?",
-     "chars": 3343
+    "p386": {
+     "question": "We are a bank using AI credit scoring. What information must we give to customers, and do we need to register in the EU database?",
+     "chars": 1043
     }
    }
   }
