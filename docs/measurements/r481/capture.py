@@ -2,6 +2,7 @@
 
     python capture.py released RELEASED_ROWS.json OUT.json [--rows 0,1,...] [--set KEY=VALUE ...]
     python capture.py pool SEED N OUT.json [--set KEY=VALUE ...]
+    python capture.py probe OUT.json [--set KEY=VALUE ...]
 
 Runs the route in-process with every network call refused (Neo4j, Cohere, Groq off; the
 graph blocks come from the local fallbacks). The Stage-2 call is intercepted and returns a
@@ -67,6 +68,14 @@ def pool_sample(seed: int, n: int) -> list[tuple[str, str]]:
     return [(f"p{i}", q) for i, q in enumerate(questions[:n])]
 
 
+def probe_stratum() -> list[tuple[str, str]]:
+    """The pool's probe-corpus stratum: its 95 single-turn questions, keyed by probe id (they carry gold)."""
+    sys.path.insert(0, str(REPO))
+    from evals.harness.probe_set import load_probe_set  # noqa: PLC0415
+
+    return [(r.id, r.messages[-1]["content"].strip()) for r in load_probe_set(multiturn=False)]
+
+
 def capture(questions: list[tuple[str, str]]) -> dict:
     sys.path.insert(0, str(REPO))
     os.chdir(REPO)
@@ -117,6 +126,9 @@ def main() -> None:
     poo.add_argument("n", type=int)
     poo.add_argument("out", type=Path)
     poo.add_argument("--set", dest="flags", action="append", default=[])
+    pro = sub.add_parser("probe")
+    pro.add_argument("out", type=Path)
+    pro.add_argument("--set", dest="flags", action="append", default=[])
     args = parser.parse_args()
     out_path = args.out.resolve()
     if args.mode == "released":
@@ -126,6 +138,8 @@ def main() -> None:
     environment(args.flags)
     if args.mode == "pool":
         questions = pool_sample(args.seed, args.n)
+    if args.mode == "probe":
+        questions = probe_stratum()
     result = capture(questions)
     out_path.write_text(json.dumps(result, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
 

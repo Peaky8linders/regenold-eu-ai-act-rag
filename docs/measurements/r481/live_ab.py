@@ -1,6 +1,7 @@
 """R481 live paired A/B on a seeded sample of pool questions (one wrapper job at a time).
 
-    python live_ab.py sample POOL_CAPTURE.json REACH.json N OUT_SAMPLE.json
+    python live_ab.py sample CAPTURE.json REACH.json N OUT_SAMPLE.json   (N = 0: the whole frame)
+    python live_ab.py run SAMPLE.json OUT_ANSWERS.jsonl OUT_JUDGE.jsonl [--env-file PATH]
     python live_ab.py answers SAMPLE.json OUT_ANSWERS.jsonl [--env-file PATH]
     python live_ab.py judge SAMPLE.json OUT_ANSWERS.jsonl OUT_JUDGE.jsonl [--axes correctness refs]
     python live_ab.py report SAMPLE.json OUT_ANSWERS.jsonl OUT_JUDGE.jsonl OUT_REPORT.json
@@ -8,6 +9,10 @@
 ``sample``: the pool questions whose offline dispatched message changes with both R481
 switches on (``reach.py``), shuffled with seed 20261221, the first N. A pool question that
 is a probe-corpus row carries that row's gold references.
+
+``run``: ``answers`` and ``judge`` in one sequential wrapper job: a row's two answers, then
+that row's judge calls, then the next row, printing running tallies. Stopping early leaves a
+complete, judged prefix of the seeded order.
 
 ``answers``: each question is asked once per arm through the in-process route, Stage-2
 live over the local wrapper (``OPENAI_API_BASE``, default ``127.0.0.1:8000``), with the
@@ -72,13 +77,15 @@ def _sign_test(wins: int, losses: int) -> float:
 def cmd_sample(args: argparse.Namespace) -> None:
     capture = json.loads(Path(args.capture).read_text(encoding="utf-8"))
     reach = json.loads(Path(args.reach).read_text(encoding="utf-8"))
-    keys = sorted(reach["both"]["changed_keys"], key=lambda k: int(k.lstrip("p")))
+    keys = sorted(reach["both"]["changed_keys"],
+                  key=lambda k: (0, int(k[1:])) if k[:1] == "p" and k[1:].isdigit() else (1, k))
     random.Random(SEED).shuffle(keys)
+    n = args.n or len(keys)
     from evals.harness.probe_set import load_probe_set
 
     gold = {r.live_question.strip(): r for r in load_probe_set(multiturn=False)}
     rows = []
-    for key in keys[: args.n]:
+    for key in keys[:n]:
         question = capture[key]["question"]
         probe = gold.get(question.strip())
         rows.append({
@@ -89,7 +96,7 @@ def cmd_sample(args: argparse.Namespace) -> None:
         })
     Path(args.out).write_text(json.dumps({"seed": SEED, "frame": len(keys), "rows": rows}, indent=1) + "\n",
                               encoding="utf-8")
-    print(f"sampled {len(rows)} of {len(keys)} changed pool questions; {sum(1 for r in rows if r['probe_id'])} carry probe gold")
+    print(f"sampled {len(rows)} of {len(keys)} changed questions; {sum(1 for r in rows if r['probe_id'])} carry probe gold")
 
 
 # --- answers -----------------------------------------------------------------------------
@@ -184,35 +191,109 @@ def cmd_answers(args: argparse.Namespace) -> None:
 # --- judge -------------------------------------------------------------------------------
 
 
-def cmd_judge(args: argparse.Namespace) -> None:
+def _judge_setup(model: str, timeout: float):
     os.environ.setdefault("OPENAI_API_BASE", "http://127.0.0.1:8000/v1")
     os.environ.setdefault("OPENAI_API_KEY", "dummy")
-    from evals.harness.ab_judge import ArmAnswer, _pairwise_verdict_outcome
     from evals.judge.runner import _load_article_summaries, _resolve_caller, set_judge_model
 
-    set_judge_model(args.model)
-    caller = _resolve_caller("wrapper", timeout_s=args.timeout)
-    summaries = _load_article_summaries()
+    set_judge_model(model)
+    return _resolve_caller("wrapper", timeout_s=timeout), _load_article_summaries()
+
+
+def _judge_row(rec: dict, row: dict, axes: list[str], caller, summaries, done: set, out: Path) -> list[dict]:
+    """Position-swapped verdicts for one answered row; nothing for a row an arm did not serve from primary."""
+    from evals.harness.ab_judge import ArmAnswer, _pairwise_verdict_outcome
+
+    if (rec["A"]["served"], rec["B"]["served"]) != ("primary", "primary"):
+        return []
+    rd = {"question": row["question"], "expected_keywords": row["expected_keywords"],
+          "expected_refs": row["expected_refs"]}
+    arms = {a: ArmAnswer(answer=rec[a]["answer"], refs=rec[a]["refs"], latency_ms=rec[a]["latency_ms"],
+                         http_status=rec[a]["status"]) for a in ("A", "B")}
+    verdicts = []
+    for axis in axes:
+        if (rec["key"], axis) in done:
+            continue
+        verdict, agreed, outcome = _pairwise_verdict_outcome(rd, axis, arms["A"], arms["B"], caller, summaries)
+        v = {"key": rec["key"], "axis": axis, "verdict": verdict, "agreed": agreed, "outcome": outcome}
+        _append(out, v)
+        verdicts.append(v)
+    return verdicts
+
+
+def cmd_judge(args: argparse.Namespace) -> None:
+    caller, summaries = _judge_setup(args.model, args.timeout)
     sample = {r["key"]: r for r in json.loads(Path(args.sample).read_text(encoding="utf-8"))["rows"]}
     out = Path(args.out)
     done = {(r["key"], r["axis"]) for r in _jsonl(out)}
     for rec in _jsonl(Path(args.answers)):
-        if (rec["A"]["served"], rec["B"]["served"]) != ("primary", "primary"):
-            continue
-        row = sample[rec["key"]]
-        rd = {"question": row["question"], "expected_keywords": row["expected_keywords"],
-              "expected_refs": row["expected_refs"]}
-        arms = {a: ArmAnswer(answer=rec[a]["answer"], refs=rec[a]["refs"], latency_ms=rec[a]["latency_ms"],
-                             http_status=rec[a]["status"]) for a in ("A", "B")}
-        for axis in args.axes:
-            if (rec["key"], axis) in done:
-                continue
-            verdict, agreed, outcome = _pairwise_verdict_outcome(rd, axis, arms["A"], arms["B"], caller, summaries)
-            _append(out, {"key": rec["key"], "axis": axis, "verdict": verdict, "agreed": agreed, "outcome": outcome})
-            print(rec["key"], axis, outcome, flush=True)
+        for v in _judge_row(rec, sample[rec["key"]], args.axes, caller, summaries, done, out):
+            print(rec["key"], v["axis"], v["outcome"], flush=True)
+
+
+def cmd_run(args: argparse.Namespace) -> None:
+    """Answers and judge for one row at a time, in seeded order, as one sequential wrapper job."""
+    _live_environment(Path(args.env_file))
+    from evals.harness.ab_judge import _wrapper_up
+    from evals.regenold.runner_v2 import _ensure_local_auth
+
+    if not _wrapper_up(8.0):
+        raise SystemExit(f"wrapper down at {os.environ['OPENAI_API_BASE']}; nothing spent")
+    caller, summaries = _judge_setup(args.model, args.judge_timeout)
+    sample = json.loads(Path(args.sample).read_text(encoding="utf-8"))["rows"]
+    out, jout = Path(args.out), Path(args.judge_out)
+    answered = {r["key"]: r for r in _jsonl(out)}
+    done = {(r["key"], r["axis"]) for r in _jsonl(jout)}
+    tally: dict[str, dict[str, int]] = {}
+    for v in _jsonl(jout):
+        tally.setdefault(v["axis"], {}).setdefault(v["outcome"], 0)
+        tally[v["axis"]][v["outcome"]] += 1
+    key = _ensure_local_auth()
+    misses = 0
+    started = time.time()
+    for i, row in enumerate(sample):
+        rec = answered.get(row["key"])
+        if rec is None:
+            order = ("A", "B") if i % 2 == 0 else ("B", "A")
+            rec = {"key": row["key"], "order": "".join(order)}
+            for arm in order:
+                rec[arm] = _ask(arm, row["question"], key, args.timeout)
+            _append(out, rec)
+        served = (rec["A"]["served"], rec["B"]["served"])
+        for v in _judge_row(rec, row, args.axes, caller, summaries, done, jout):
+            tally.setdefault(v["axis"], {}).setdefault(v["outcome"], 0)
+            tally[v["axis"]][v["outcome"]] += 1
+        summary = "; ".join(
+            f"{axis} B {c.get('B', 0)} A {c.get('A', 0)} tie {c.get('tie', 0) + c.get('position_disagreement', 0)}"
+            f" invalid {c.get('invalid', 0)}" for axis, c in tally.items())
+        print(f"{i + 1}/{len(sample)} {row['key']} served {served} words A {len(rec['A']['answer'].split())}"
+              f" B {len(rec['B']['answer'].split())} | {summary} | {(time.time() - started) / 60:.1f} min", flush=True)
+        misses = 0 if served == ("primary", "primary") else misses + 1
+        if misses >= 3:
+            raise SystemExit("3 consecutive rows not served by the primary leg on both arms; stopped")
 
 
 # --- report ------------------------------------------------------------------------------
+
+
+def _paired(pairs: list[tuple[float, float]]) -> dict:
+    """Per-row paired comparison: means, rows where B is higher / lower, two-sided sign test."""
+    higher = sum(1 for a, b in pairs if b > a)
+    lower = sum(1 for a, b in pairs if b < a)
+    return {"mean_A": round(st.mean(a for a, _ in pairs), 4) if pairs else 0,
+            "mean_B": round(st.mean(b for _, b in pairs), 4) if pairs else 0,
+            "B_higher": higher, "B_lower": lower, "p_two_sided": _sign_test(higher, lower)}
+
+
+def _mechanism(answer: str, refs: list[str]) -> dict:
+    """What the two switches act on: coordinates the prose names, and the grain on the wire."""
+    from app.data.provision_coordinates import coordinate_exists
+    from app.routes.regenold import _prose_named_subpoints
+
+    named = sorted({leaf for leaves in _prose_named_subpoints(answer).values() for leaf in leaves})
+    return {"prose_coords": len(named), "prose_coords_invalid": sum(1 for c in named if not coordinate_exists(c)),
+            "invalid": [c for c in named if not coordinate_exists(c)],
+            "wire_subparagraph": sum(1 for r in refs if "." in r), "wire_refs": len(refs)}
 
 
 def _heads(refs: list[str]) -> set[str]:
@@ -279,16 +360,38 @@ def cmd_report(args: argparse.Namespace) -> None:
     if gold_rows:
         report["gold_rows"] = {
             "n": len(gold_rows),
-            **{f"{axis}_{arm}": round(st.mean(x[axis] for x in scored[arm]), 4)
-               for axis in ("ref_loose", "ref_strict", "ref_conc", "kw_recall") for arm in ("A", "B")},
-            "gold_dropped_head_A": int(sum(x["gold_dropped_head"] for x in scored["A"])),
-            "gold_dropped_head_B": int(sum(x["gold_dropped_head"] for x in scored["B"])),
+            **{axis: _paired([(a[axis], b[axis]) for a, b in zip(scored["A"], scored["B"], strict=True)])
+               for axis in ("ref_loose", "ref_strict", "ref_conc", "kw_recall")},
+            "gold_dropped_head": {
+                "sum_A": int(sum(x["gold_dropped_head"] for x in scored["A"])),
+                "sum_B": int(sum(x["gold_dropped_head"] for x in scored["B"])),
+                **{k: v for k, v in _paired([(a["gold_dropped_head"], b["gold_dropped_head"])
+                                              for a, b in zip(scored["A"], scored["B"], strict=True)]).items()
+                   if k in ("B_higher", "B_lower", "p_two_sided")},
+            },
             "dropped_by_B_only": [
                 {"key": r["key"], "refs": sorted(set(b["gold_dropped_head_refs"]) - set(a["gold_dropped_head_refs"]))}
                 for r, a, b in zip(gold_rows, scored["A"], scored["B"], strict=True)
                 if set(b["gold_dropped_head_refs"]) - set(a["gold_dropped_head_refs"])
             ],
+            "dropped_by_A_only": [
+                {"key": r["key"], "refs": sorted(set(a["gold_dropped_head_refs"]) - set(b["gold_dropped_head_refs"]))}
+                for r, a, b in zip(gold_rows, scored["A"], scored["B"], strict=True)
+                if set(a["gold_dropped_head_refs"]) - set(b["gold_dropped_head_refs"])
+            ],
         }
+    mech = {arm: [_mechanism(r[arm]["answer"], r[arm]["refs"]) for r in valid] for arm in ("A", "B")}
+    report["mechanism"] = {
+        "prose_coords_invalid": {"sum_A": sum(m["prose_coords_invalid"] for m in mech["A"]),
+                                 "sum_B": sum(m["prose_coords_invalid"] for m in mech["B"]),
+                                 **_paired([(a["prose_coords_invalid"], b["prose_coords_invalid"])
+                                            for a, b in zip(mech["A"], mech["B"], strict=True)]),
+                                 "examples_A": sorted({c for m in mech["A"] for c in m["invalid"]})[:20],
+                                 "examples_B": sorted({c for m in mech["B"] for c in m["invalid"]})[:20]},
+        "prose_coords": _paired([(a["prose_coords"], b["prose_coords"]) for a, b in zip(mech["A"], mech["B"], strict=True)]),
+        "wire_subparagraph": _paired([(a["wire_subparagraph"], b["wire_subparagraph"])
+                                      for a, b in zip(mech["A"], mech["B"], strict=True)]),
+    }
     budget_fired = sum(1 for r in valid if any(b["trimmed"] for b in r["B"]["budgets"]))
     report["live_reach"] = {
         "B_budget_trimmed_rows": budget_fired,
@@ -314,6 +417,15 @@ def main() -> None:
     a.add_argument("out")
     a.add_argument("--env-file", default=str(MAIN_ENV))
     a.add_argument("--timeout", type=float, default=240.0)
+    rr = sub.add_parser("run")
+    rr.add_argument("sample")
+    rr.add_argument("out")
+    rr.add_argument("judge_out")
+    rr.add_argument("--env-file", default=str(MAIN_ENV))
+    rr.add_argument("--timeout", type=float, default=240.0)
+    rr.add_argument("--axes", nargs="+", default=["correctness"])
+    rr.add_argument("--model", default="claude-sonnet-5-5")
+    rr.add_argument("--judge-timeout", type=float, default=180.0)
     j = sub.add_parser("judge")
     j.add_argument("sample")
     j.add_argument("answers")
@@ -327,7 +439,8 @@ def main() -> None:
     r.add_argument("judge")
     r.add_argument("out")
     args = parser.parse_args()
-    {"sample": cmd_sample, "answers": cmd_answers, "judge": cmd_judge, "report": cmd_report}[args.cmd](args)
+    {"sample": cmd_sample, "answers": cmd_answers, "run": cmd_run, "judge": cmd_judge,
+     "report": cmd_report}[args.cmd](args)
 
 
 if __name__ == "__main__":

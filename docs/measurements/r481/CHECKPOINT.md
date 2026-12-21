@@ -87,6 +87,10 @@ the shipped behaviour. Means are over the messages that change.
 | ... heads added to the line, mean | +3.1 | +4.9 |
 | both: messages changed | 118 | 75 |
 
+The pool's probe-corpus stratum (95 single-turn questions, all with expected references and keywords; the frame
+of section 4): 91 reach Stage-2; the budget fix changes 69 (restores PROVISION STRUCTURE on 67 and
+CROSS-REGULATORY MAPPINGS on 10), the coordinate fix 70 (listed provisions missing 389 -> 0 of 818), both 86.
+
 With the budget fix alone the old coordinate line gets slightly worse (listed missing 325 -> 336, 346 -> 363):
 the restored structure text names more provisions in prose, and the old line takes the first ten prose heads in
 text order. The two fixes belong together. The released counts are a reach check only; the measurement is the
@@ -97,6 +101,28 @@ all along and was lost by the reordering step, not cut by the budget. R476 measu
 in input size; the live A/B reports latency.
 
 ## 4. Live paired A/B
+
+Design, written down before the first draw:
+
+* **Frame and sample.** The pool's probe-corpus stratum (`capture.py probe`): the only pool questions with expected
+  references, so invariant #5 can be scored against gold on every row. The 86 questions whose offline Stage-2
+  message changes with both switches, all of them, in an order shuffled with seed 20261221
+  (`sample_probe.json`). A row is answered and judged before the next, so any prefix is a seeded random sample.
+* **Arms.** A: `REGENOLD_KG_BUDGET_TRIM=0 REGENOLD_COORD_MAP_LISTED=0`; B: code defaults. Everything else is code
+  default (`REGENOLD_SKIP_DOTENV=1`; production's `REGENOLD_GRAPH_VECTOR_RECALL=1` is therefore off in both arms).
+  In-process route, Stage-2 live over the local wrapper (`claude-opus-5-5`), with the Neo4j, Cohere and Groq
+  credentials the benchmark launcher loads. Each row is asked once per arm, first position alternating, engine
+  cache cleared before every ask. A row counts only when both arms were served by the primary leg.
+* **References (invariant #5), no judge:** `easyhard_ab._score_row` per answer against the row's gold:
+  `gold_dropped_head` (summed; hard rule #8 is that B drops none more), reference loose, strict and conciseness,
+  keyword recall, each as a paired per-row sign test; reference counts and head sets added or removed.
+* **Answers:** position-swapped pairwise correctness judge (`ab_judge._pairwise_verdict_outcome`,
+  `claude-sonnet-5-5` over the wrapper, same job, after the row's two answers), two-sided sign test over decisive
+  pairs; answer length paired.
+* **Mechanism:** prose-named coordinates the Regulation does not have (`coordinate_exists`), prose-named
+  coordinates, sub-paragraph references on the wire; graph chars delivered; latency.
+* **Power.** The judge resolves only large effects at this size: with about half the pairs tied, 43 decisive pairs
+  need 29 wins for p < 0.05. The reference measures are scored on every row and carry most of the power.
 
 LIVE_RESULTS
 
