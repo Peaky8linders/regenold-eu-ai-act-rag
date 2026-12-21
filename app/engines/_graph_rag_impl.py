@@ -505,6 +505,38 @@ def _coord_map_prompt_enabled() -> bool:
     )
 
 
+def _coord_map_listed_enabled() -> bool:
+    """``REGENOLD_COORD_MAP_LISTED`` — DEFAULT ON (R481), deny-list.
+
+    ON: :func:`_valid_coordinate_line` also reads the provisions the reference
+    block LISTS (its ``- [kb-...-Art. N]`` item labels), every one of them, before
+    the prose mentions it read before. ``=0`` restores the prose-only line.
+    """
+    return os.getenv("REGENOLD_COORD_MAP_LISTED", "1").strip().lower() not in (
+        "0", "false", "no", "off",
+    )
+
+
+#: R481 — an item label of the reference block ("- [kb-conformity-Art. 42] ...").
+_LISTED_ITEM_LABEL_RE = re.compile(r"^\s*-\s*\[([^\]]+)\]", re.MULTILINE)
+#: R481 — the provision a label names: the abbreviated form the block writes,
+#: or the full word; an annex by its Roman numeral. A recital label has neither.
+_LABEL_PROVISION_RE = re.compile(r"\b(?:Art\.|Article)\s*(\d{1,3})\b|\bAnnex\s+([IVX]{1,5})\b")
+
+
+def _listed_provision_heads(context_text: str) -> list[str]:
+    """The heads the reference block lists as items, in block order (R481)."""
+    heads: list[str] = []
+    for label in _LISTED_ITEM_LABEL_RE.findall(context_text):
+        match = _LABEL_PROVISION_RE.search(label)
+        if not match:
+            continue
+        head = f"Article {match.group(1)}" if match.group(1) else f"Annex {match.group(2)}"
+        if head not in heads:
+            heads.append(head)
+    return heads
+
+
 def _valid_coordinate_line(context_text: str, limit: int = 10) -> str:
     """One compact line giving the real paragraph range of each cited head.
 
@@ -525,6 +557,17 @@ def _valid_coordinate_line(context_text: str, limit: int = 10) -> str:
     fat, so this is one line, capped at ``limit`` heads, and adds ~20 chars per
     head rather than a block. Returns "" when the flag is off or nothing in the
     context resolves — never a dangling label.
+
+    R481 (``REGENOLD_COORD_MAP_LISTED``, default ON): the heads above came only
+    from prose written "Article N", while the reference block lists each
+    provision as "[kb-...-Art. N]", so a listed provision whose summary never
+    spelled out its own name got no range. Measured offline on the dispatched
+    message: the first listed provision was missing on 18 of 78 released
+    Stage-2 messages, and 346 of the 712 listed provisions that have ranges.
+    Every listed provision now comes first, in block order and uncapped (at
+    most 21 per message on the released set), followed by the prose heads the
+    old line named; the new line is a superset of the old one. A provision with
+    no numbered paragraph (Article 16, Annex II) still gets no range.
     """
     if not _coord_map_prompt_enabled() or not context_text:
         return ""
@@ -540,9 +583,13 @@ def _valid_coordinate_line(context_text: str, limit: int = 10) -> str:
         head = f"Article {match.group(1)}" if match.group(1) else f"Annex {match.group(2)}"
         if head not in heads:
             heads.append(head)
+    heads = heads[:limit]
+    if _coord_map_listed_enabled():
+        listed = _listed_provision_heads(context_text)
+        heads = listed + [h for h in heads if h not in listed]
 
     parts: list[str] = []
-    for head in heads[:limit]:
+    for head in heads:
         nums = sorted(
             int(c.rsplit(".", 1)[1])
             for c in PROVISION_COORDINATES

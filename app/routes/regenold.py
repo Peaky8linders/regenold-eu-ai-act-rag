@@ -1514,6 +1514,9 @@ def _engine_cache_key(
             # Stage-2 user message. Prompt-side, so it changes the answer and
             # (invariant #5) the wire references derived from it.
             "REGENOLD_COORD_MAP_PROMPT",
+            # R481 — the coordinate line also lists every provision the
+            # reference block lists, not only those its prose names in full.
+            "REGENOLD_COORD_MAP_LISTED",
             # R418 — selects the Bedrock model for the Stage-0 de-noiser's
             # fallback leg. A different model writes a different standalone
             # rewrite, and the rewrite IS the retrieval query for multi-turn
@@ -1682,6 +1685,9 @@ def _engine_cache_key(
             "REGENOLD_KG_MAX_RECITALS",
             "REGENOLD_VECTOR_MIN_SIM",
             "REGENOLD_KG_SEMANTIC_MAX_CHARS",
+            # R481 — the graph-context budget trims an over-budget block by
+            # whole lines instead of dropping it (changes the Stage-2 evidence).
+            "REGENOLD_KG_BUDGET_TRIM",
             # R324 — R323 added this ceiling and did not key it, while all five
             # of its R315 siblings above are keyed. It bounds how much graph
             # context reaches Stage-2, so it flips the answer and its citations.

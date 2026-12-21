@@ -1,0 +1,334 @@
+"""R481 live paired A/B on a seeded sample of pool questions (one wrapper job at a time).
+
+    python live_ab.py sample POOL_CAPTURE.json REACH.json N OUT_SAMPLE.json
+    python live_ab.py answers SAMPLE.json OUT_ANSWERS.jsonl [--env-file PATH]
+    python live_ab.py judge SAMPLE.json OUT_ANSWERS.jsonl OUT_JUDGE.jsonl [--axes correctness refs]
+    python live_ab.py report SAMPLE.json OUT_ANSWERS.jsonl OUT_JUDGE.jsonl OUT_REPORT.json
+
+``sample``: the pool questions whose offline dispatched message changes with both R481
+switches on (``reach.py``), shuffled with seed 20261221, the first N. A pool question that
+is a probe-corpus row carries that row's gold references.
+
+``answers``: each question is asked once per arm through the in-process route, Stage-2
+live over the local wrapper (``OPENAI_API_BASE``, default ``127.0.0.1:8000``), with the
+credentials the benchmark launcher loads (Neo4j, Cohere, Groq) and code-default flags.
+Arm A sets ``REGENOLD_KG_BUDGET_TRIM=0 REGENOLD_COORD_MAP_LISTED=0``; arm B leaves both at
+their defaults (ON). The arms alternate first position row by row so wrapper drift and the
+classifier's state hit both. Each row records the leg that served Stage-2 (transport
+counters) and the graph budget's output. Resumable; writes after every row.
+
+``judge``: position-swapped pairwise judge (``evals.harness.ab_judge``), judge
+``claude-sonnet-5-5`` over the wrapper, after ``answers`` has finished (never both at once).
+
+``report``: per judged axis, wins/losses/ties and a two-sided sign test; answer length and
+reference counts paired with sign tests; reference lists changed; and, on probe-corpus rows,
+the easyhard_ab reference scores and ``gold_dropped_head`` (invariant #5). Rows where either
+arm was not served by the primary leg are excluded from both arms.
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import os
+import random
+import statistics as st
+import sys
+import time
+from pathlib import Path
+from unittest.mock import patch
+
+REPO = Path(__file__).resolve().parents[3]
+LAUNCHER = REPO / "docs/measurements/paper_2611_04546/sample_run_2026-11-23"
+MAIN_ENV = Path("D:/Claude Projects/regenold-eu-ai-act-rag/.env")
+SEED = 20261221
+ARM_ENV = {
+    "A": {"REGENOLD_KG_BUDGET_TRIM": "0", "REGENOLD_COORD_MAP_LISTED": "0"},
+    "B": {},
+}
+FLAGS = ("REGENOLD_KG_BUDGET_TRIM", "REGENOLD_COORD_MAP_LISTED")
+sys.path.insert(0, str(REPO))
+
+
+def _jsonl(path: Path) -> list[dict]:
+    if not path.exists():
+        return []
+    return [json.loads(line) for line in path.read_text(encoding="utf-8").splitlines() if line.strip()]
+
+
+def _append(path: Path, row: dict) -> None:
+    with path.open("a", encoding="utf-8") as fh:
+        fh.write(json.dumps(row, ensure_ascii=False) + "\n")
+
+
+def _sign_test(wins: int, losses: int) -> float:
+    from evals.harness.ab_judge import _sign_test_two_sided
+
+    return _sign_test_two_sided(wins, losses)
+
+
+# --- sample ------------------------------------------------------------------------------
+
+
+def cmd_sample(args: argparse.Namespace) -> None:
+    capture = json.loads(Path(args.capture).read_text(encoding="utf-8"))
+    reach = json.loads(Path(args.reach).read_text(encoding="utf-8"))
+    keys = sorted(reach["both"]["changed_keys"], key=lambda k: int(k.lstrip("p")))
+    random.Random(SEED).shuffle(keys)
+    from evals.harness.probe_set import load_probe_set
+
+    gold = {r.live_question.strip(): r for r in load_probe_set(multiturn=False)}
+    rows = []
+    for key in keys[: args.n]:
+        question = capture[key]["question"]
+        probe = gold.get(question.strip())
+        rows.append({
+            "key": key, "question": question,
+            "probe_id": probe.id if probe else None,
+            "expected_refs": list(probe.expected_refs) if probe else [],
+            "expected_keywords": list(probe.expected_keywords) if probe else [],
+        })
+    Path(args.out).write_text(json.dumps({"seed": SEED, "frame": len(keys), "rows": rows}, indent=1) + "\n",
+                              encoding="utf-8")
+    print(f"sampled {len(rows)} of {len(keys)} changed pool questions; {sum(1 for r in rows if r['probe_id'])} carry probe gold")
+
+
+# --- answers -----------------------------------------------------------------------------
+
+
+def _live_environment(env_file: Path) -> None:
+    os.environ.update({
+        "REGENOLD_SKIP_DOTENV": "1", "NEO4J_AUTO_SEED": "0", "OPENAI_API_KEY": "dummy",
+        "P2P_GRAPH_RAG_PROVIDER": "openai_wrapper", "P2P_GRAPH_RAG_ENABLE_STAGE2": "1",
+        "OPENAI_API_BASE": os.environ.get("OPENAI_API_BASE", "http://127.0.0.1:8000/v1"),
+    })
+    sys.path.insert(0, str(LAUNCHER))
+    from dotenv import dotenv_values
+    from launch_local_service import CREDENTIALS, _auto_ca_bundle
+
+    values = dotenv_values(env_file)
+    for name in CREDENTIALS:
+        if values.get(name):
+            os.environ[name] = values[name]
+    bundle = _auto_ca_bundle()
+    if bundle:
+        os.environ.pop("SSLKEYLOGFILE", None)
+        for name in ("SSL_CERT_FILE", "REQUESTS_CA_BUNDLE", "AWS_CA_BUNDLE"):
+            os.environ[name] = bundle
+    for name in FLAGS:
+        os.environ.pop(name, None)
+
+
+def _ask(arm: str, question: str, key: str, timeout: float) -> dict:
+    import app.engines.kg_context as kg
+    from app.llm import stage2_policy
+    from evals.harness.ab_judge import _clear_engine_cache
+    from evals.regenold.runner_v2 import _post_local
+
+    for name in FLAGS:
+        os.environ.pop(name, None)
+    os.environ.update(ARM_ENV[arm])
+    _clear_engine_cache()
+    budgets: list[dict] = []
+    real = kg._budget_context_parts
+
+    def record(parts, total_limit):
+        kept, trimmed = real(parts, total_limit)
+        budgets.append({"in": len(parts), "out": len(kept), "out_chars": sum(map(len, kept)), "trimmed": trimmed})
+        return kept, trimmed
+
+    before = dict(stage2_policy.transport_stats())
+    with patch.object(kg, "_budget_context_parts", side_effect=record):
+        body, latency, status, err, _att, _retried = _post_local(
+            "x://local?include_reasoning=true", key, [{"role": "user", "content": question}], timeout,
+        )
+    after = dict(stage2_policy.transport_stats())
+    delta = {k: after.get(k, 0) - before.get(k, 0) for k in after if isinstance(after.get(k), int)}
+    served = "primary" if delta.get("primary_ok", 0) > 0 else ("fallback" if delta.get("fallback_ok", 0) > 0 else "none")
+    for name in FLAGS:
+        os.environ.pop(name, None)
+    return {"answer": str(body.get("answer") or ""), "refs": list(body.get("references") or []),
+            "latency_ms": float(latency), "status": int(status), "error": err, "served": served,
+            "transport": {k: v for k, v in delta.items() if v}, "budgets": budgets}
+
+
+def cmd_answers(args: argparse.Namespace) -> None:
+    _live_environment(Path(args.env_file))
+    from evals.harness.ab_judge import _wrapper_up
+    from evals.regenold.runner_v2 import _ensure_local_auth
+
+    if not _wrapper_up(8.0):
+        raise SystemExit(f"wrapper down at {os.environ['OPENAI_API_BASE']}; nothing spent")
+    sample = json.loads(Path(args.sample).read_text(encoding="utf-8"))["rows"]
+    out = Path(args.out)
+    done = {r["key"] for r in _jsonl(out)}
+    key = _ensure_local_auth()
+    misses = 0
+    for i, row in enumerate(sample):
+        if row["key"] in done:
+            continue
+        order = ("A", "B") if i % 2 == 0 else ("B", "A")
+        record = {"key": row["key"], "order": "".join(order)}
+        for arm in order:
+            record[arm] = _ask(arm, row["question"], key, args.timeout)
+        _append(out, record)
+        served = (record["A"]["served"], record["B"]["served"])
+        print(f"{i + 1}/{len(sample)} {row['key']} served {served}"
+              f" words A {len(record['A']['answer'].split())} B {len(record['B']['answer'].split())}"
+              f" refs A {len(record['A']['refs'])} B {len(record['B']['refs'])}", flush=True)
+        misses = 0 if served == ("primary", "primary") else misses + 1
+        if misses >= 3:
+            raise SystemExit("3 consecutive rows not served by the primary leg on both arms; stopped")
+        time.sleep(0.5)
+
+
+# --- judge -------------------------------------------------------------------------------
+
+
+def cmd_judge(args: argparse.Namespace) -> None:
+    os.environ.setdefault("OPENAI_API_BASE", "http://127.0.0.1:8000/v1")
+    os.environ.setdefault("OPENAI_API_KEY", "dummy")
+    from evals.harness.ab_judge import ArmAnswer, _pairwise_verdict_outcome
+    from evals.judge.runner import _load_article_summaries, _resolve_caller, set_judge_model
+
+    set_judge_model(args.model)
+    caller = _resolve_caller("wrapper", timeout_s=args.timeout)
+    summaries = _load_article_summaries()
+    sample = {r["key"]: r for r in json.loads(Path(args.sample).read_text(encoding="utf-8"))["rows"]}
+    out = Path(args.out)
+    done = {(r["key"], r["axis"]) for r in _jsonl(out)}
+    for rec in _jsonl(Path(args.answers)):
+        if (rec["A"]["served"], rec["B"]["served"]) != ("primary", "primary"):
+            continue
+        row = sample[rec["key"]]
+        rd = {"question": row["question"], "expected_keywords": row["expected_keywords"],
+              "expected_refs": row["expected_refs"]}
+        arms = {a: ArmAnswer(answer=rec[a]["answer"], refs=rec[a]["refs"], latency_ms=rec[a]["latency_ms"],
+                             http_status=rec[a]["status"]) for a in ("A", "B")}
+        for axis in args.axes:
+            if (rec["key"], axis) in done:
+                continue
+            verdict, agreed, outcome = _pairwise_verdict_outcome(rd, axis, arms["A"], arms["B"], caller, summaries)
+            _append(out, {"key": rec["key"], "axis": axis, "verdict": verdict, "agreed": agreed, "outcome": outcome})
+            print(rec["key"], axis, outcome, flush=True)
+
+
+# --- report ------------------------------------------------------------------------------
+
+
+def _heads(refs: list[str]) -> set[str]:
+    from evals.bench.metrics import article_heads
+
+    return set(article_heads(refs))
+
+
+def cmd_report(args: argparse.Namespace) -> None:
+    from evals.harness.easyhard_ab import _score_row
+    from evals.harness.probe_set import ProbeRow
+
+    sample = {r["key"]: r for r in json.loads(Path(args.sample).read_text(encoding="utf-8"))["rows"]}
+    answers = _jsonl(Path(args.answers))
+    valid = [r for r in answers if (r["A"]["served"], r["B"]["served"]) == ("primary", "primary")
+             and r["A"]["status"] == 200 and r["B"]["status"] == 200]
+    report: dict = {"asked": len(answers), "valid": len(valid),
+                    "excluded": [r["key"] for r in answers if r not in valid]}
+    judged = _jsonl(Path(args.judge)) if args.judge and Path(args.judge).exists() else []
+    axes: dict[str, dict] = {}
+    for j in judged:
+        a = axes.setdefault(j["axis"], {"B": 0, "A": 0, "tie": 0, "position_disagreement": 0, "invalid": 0})
+        a[j["outcome"]] = a.get(j["outcome"], 0) + 1
+    for a in axes.values():
+        a["p_two_sided"] = _sign_test(a["B"], a["A"])
+    report["judge"] = axes
+
+    words = [(len(r["A"]["answer"].split()), len(r["B"]["answer"].split())) for r in valid]
+    shorter = sum(1 for a, b in words if b < a)
+    longer = sum(1 for a, b in words if b > a)
+    report["answer_words"] = {
+        "mean_A": round(st.mean(a for a, _ in words), 1) if words else 0,
+        "mean_B": round(st.mean(b for _, b in words), 1) if words else 0,
+        "B_shorter": shorter, "B_longer": longer, "p_two_sided": _sign_test(shorter, longer),
+    }
+    counts = [(len(r["A"]["refs"]), len(r["B"]["refs"])) for r in valid]
+    fewer = sum(1 for a, b in counts if b < a)
+    more = sum(1 for a, b in counts if b > a)
+    added: dict[str, int] = {}
+    removed: dict[str, int] = {}
+    for r in valid:
+        for h in _heads(r["B"]["refs"]) - _heads(r["A"]["refs"]):
+            added[h] = added.get(h, 0) + 1
+        for h in _heads(r["A"]["refs"]) - _heads(r["B"]["refs"]):
+            removed[h] = removed.get(h, 0) + 1
+    report["references"] = {
+        "lists_changed": sum(1 for r in valid if r["A"]["refs"] != r["B"]["refs"]),
+        "head_sets_changed": sum(1 for r in valid if _heads(r["A"]["refs"]) != _heads(r["B"]["refs"])),
+        "mean_A": round(st.mean(a for a, _ in counts), 2) if counts else 0,
+        "mean_B": round(st.mean(b for _, b in counts), 2) if counts else 0,
+        "B_fewer": fewer, "B_more": more, "p_two_sided": _sign_test(fewer, more),
+        "heads_added_by_B": dict(sorted(added.items(), key=lambda x: -x[1])),
+        "heads_removed_by_B": dict(sorted(removed.items(), key=lambda x: -x[1])),
+    }
+    gold_rows = [r for r in valid if sample[r["key"]]["expected_refs"]]
+    scored = {"A": [], "B": []}
+    for r in gold_rows:
+        s = sample[r["key"]]
+        probe = ProbeRow(id=s["probe_id"], source="probe", category="", is_multiturn=False,
+                         messages=({"role": "user", "content": s["question"]},),
+                         expected_refs=tuple(s["expected_refs"]), expected_keywords=tuple(s["expected_keywords"]))
+        for arm in ("A", "B"):
+            scored[arm].append(_score_row(probe, r[arm]["answer"], r[arm]["refs"]))
+    if gold_rows:
+        report["gold_rows"] = {
+            "n": len(gold_rows),
+            **{f"{axis}_{arm}": round(st.mean(x[axis] for x in scored[arm]), 4)
+               for axis in ("ref_loose", "ref_strict", "ref_conc", "kw_recall") for arm in ("A", "B")},
+            "gold_dropped_head_A": int(sum(x["gold_dropped_head"] for x in scored["A"])),
+            "gold_dropped_head_B": int(sum(x["gold_dropped_head"] for x in scored["B"])),
+            "dropped_by_B_only": [
+                {"key": r["key"], "refs": sorted(set(b["gold_dropped_head_refs"]) - set(a["gold_dropped_head_refs"]))}
+                for r, a, b in zip(gold_rows, scored["A"], scored["B"], strict=True)
+                if set(b["gold_dropped_head_refs"]) - set(a["gold_dropped_head_refs"])
+            ],
+        }
+    budget_fired = sum(1 for r in valid if any(b["trimmed"] for b in r["B"]["budgets"]))
+    report["live_reach"] = {
+        "B_budget_trimmed_rows": budget_fired,
+        "graph_chars_mean_A": round(st.mean(sum(b["out_chars"] for b in r["A"]["budgets"]) for r in valid), 0) if valid else 0,
+        "graph_chars_mean_B": round(st.mean(sum(b["out_chars"] for b in r["B"]["budgets"]) for r in valid), 0) if valid else 0,
+        "latency_ms_median_A": st.median(r["A"]["latency_ms"] for r in valid) if valid else 0,
+        "latency_ms_median_B": st.median(r["B"]["latency_ms"] for r in valid) if valid else 0,
+    }
+    Path(args.out).write_text(json.dumps(report, indent=1) + "\n", encoding="utf-8")
+    print(json.dumps(report, indent=1))
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser()
+    sub = parser.add_subparsers(dest="cmd", required=True)
+    s = sub.add_parser("sample")
+    s.add_argument("capture")
+    s.add_argument("reach")
+    s.add_argument("n", type=int)
+    s.add_argument("out")
+    a = sub.add_parser("answers")
+    a.add_argument("sample")
+    a.add_argument("out")
+    a.add_argument("--env-file", default=str(MAIN_ENV))
+    a.add_argument("--timeout", type=float, default=240.0)
+    j = sub.add_parser("judge")
+    j.add_argument("sample")
+    j.add_argument("answers")
+    j.add_argument("out")
+    j.add_argument("--axes", nargs="+", default=["correctness"])
+    j.add_argument("--model", default="claude-sonnet-5-5")
+    j.add_argument("--timeout", type=float, default=180.0)
+    r = sub.add_parser("report")
+    r.add_argument("sample")
+    r.add_argument("answers")
+    r.add_argument("judge")
+    r.add_argument("out")
+    args = parser.parse_args()
+    {"sample": cmd_sample, "answers": cmd_answers, "judge": cmd_judge, "report": cmd_report}[args.cmd](args)
+
+
+if __name__ == "__main__":
+    main()

@@ -1,0 +1,108 @@
+# R481 — the graph-context budget trims instead of dropping; VALID COORDINATES lists every provision
+
+21 December 2026. Branch `fix/r481-context-budget`, off `main` at `c21c951a` (independent of PR #526; R480
+does not touch `kg_context.py` or `_valid_coordinate_line`). The two defects R480 recorded as open in its
+section 6.
+
+## 1. Reproduction (offline, on the dispatched Stage-2 user message)
+
+Instruments: `capture.py` (R480's `capture_prompts.py`, offline branch, plus a recorder on
+`kg_context._budget_context_parts` that keeps the blocks it was given and the blocks it returned) and
+`analyse.py` (reads the counts off the dispatched message: a block whose header is not in the message was
+dropped). The Stage-2 call is intercepted, so nothing is generated.
+
+| | released (110 asked, 78 reach Stage-2) | pool (seed 20261221, 200 drawn, 135 reach Stage-2) |
+| :--- | ---: | ---: |
+| messages with a graph block dropped | **65** | **83** |
+| ... PROVISION STRUCTURE dropped | 65 | 83 |
+| ... CROSS-REGULATORY MAPPINGS dropped | **9** | 6 |
+| messages with a block delivered trimmed | **0** | 0 |
+| first listed provision missing from VALID COORDINATES | **18** (14 with a paragraph range) | 16 (with a range) |
+| messages missing any listed provision that has a range | 46 | 46 |
+| listed provisions (with a range) missing from the line | 346 of 712 | 325 of 839 |
+
+R480's counts (65, 9, 18) reproduce exactly, on `main` and on R480's tip (`447d4a3b`, `CAPTURE_REPO`).
+
+**Budget, the cause.** `_fit_complete_lines` returns a trimmed block `.strip()`-ed, and the step that
+restores the original order matches each output to its input with `p.startswith(candidate[:40])`. Every
+block `render_kg_context` builds starts with "\n", so a trimmed block never matches and is lost; an untrimmed
+one matches. On every over-budget request the block that had to be trimmed (PROVISION STRUCTURE, 16k to 30k
+chars before the 16k budget) disappeared, and with it the budget it had been given: released row 35 sent
+5,000 chars of graph text out of a 16,000 budget. The first over-budget block in a pool also took the whole
+pool, so a small block after it got nothing (CROSS-REGULATORY MAPPINGS), and the reserved floor of 4,000
+exceeded the total limit below 4,000 (at a 1,200 or 2,000 limit the old function returned 3,938 chars). The
+reordering step came in with the R328 port (`a6598496`, 12 August 2026), the same port that left
+`REGENOLD_PARENT_COLLAPSE` dead until R366.
+
+**Coordinates, the cause.** `_valid_coordinate_line` took its heads from prose written "Article N" (first 10
+in text order). The reference block lists every provision as `- [kb-...-Art. N]` and its summaries often do
+not spell their own name out, so a listed provision got a range only when some summary happened to name it in
+full. It is not only the first provision: on released row 57 five of the seven listed provisions were missing
+while the line named Articles 9, 72 and 73, which the block does not list. Of R480's 18 first-provision
+misses, 4 are provisions with no numbered paragraph (Annex II, Articles 16, 32, 85): the line states paragraph
+ranges only, and stating "no numbered paragraph" would be a new instruction whose effect is unmeasured and
+whose negative the coordinate table does not verify (655 coordinates against the graph's 658 Paragraph
+nodes). They stay absent.
+
+## 2. What changed (both deny-list, default ON, both in `_engine_cache_key`)
+
+* `REGENOLD_KG_BUDGET_TRIM` (`kg_context._budget_context_parts_trimmed`): a block is trimmed to a whole-line
+  prefix and kept with its leading separator; a trailing sub-heading left with nothing under it is removed,
+  and a block that cannot keep one item is dropped rather than sent as a bare header. Within a pool the budget
+  is shared max-min fairly (smallest block first, each gets the lesser of its size and an equal share of what
+  is left), so a small block is never starved and line-rounding slack flows on. The R326 reserved/other split
+  is kept (reserved `max(4000, limit // 2)`, now capped at the limit; what either pool leaves goes to the
+  other). Order is kept by index, not by prefix matching. Input that fits the limit is returned unchanged.
+  `=0` runs the pre-R481 function, unchanged (`_budget_context_parts_r323`).
+* `REGENOLD_COORD_MAP_LISTED` (`_graph_rag_impl._valid_coordinate_line`): every provision the block lists as
+  an item comes first, in block order and uncapped (at most 21 per message on the released set), followed by
+  the prose heads the old line named (old cap of 10). The new line is a superset of the old one.
+  `REGENOLD_COORD_MAP_PROMPT=0` still removes the line.
+
+Tests: `tests/test_r481_context_budget.py` (written first; 21 of them failed on `main` for the intended
+reasons, including both dispatched-message tests). One existing test's non-vacuity witness depended on the
+defect: `test_r460_evidence_bundle_wired.py::test_coordinate_map_still_reads_the_unminified_block` checks that
+the coordinate map, built from the minified block, WOULD differ on its question, and either fix makes it
+identical there (the restored graph text and the item labels are untouched by minification). Its assertions
+are unchanged; `tests/conftest.py` declares the pre-R481 regime for that one test, and
+`test_the_coordinate_map_reads_the_engine_block` checks the same property under the new defaults with a
+witness that does not depend on the question (mutation-checked: it fails when the call site reads the
+minified copy).
+
+## 3. Offline reach (paired by construction: same question, switches off and on)
+
+`capture.py` in four arms (both switches off, budget only, coordinates only, both), `reach.py` over them. The
+off arm reproduces `main` byte for byte (pool 200 of 200, released 110 of 110), so the switches' OFF state is
+the shipped behaviour. Means are over the messages that change.
+
+| | pool, 135 reach Stage-2 | released, 78 reach Stage-2 |
+| :--- | ---: | ---: |
+| budget only: messages changed | 83 | 65 |
+| ... blocks restored (PROVISION STRUCTURE / CROSS-REGULATORY) | 83 / 6 | 65 / 9 |
+| ... blocks dropped after / delivered trimmed after | 0 / 83 | 0 / 65 |
+| ... user message growth, mean (max) | +9,565 chars (+12,849) | +9,818 (+14,360) |
+| coordinates only: messages changed | 105 | 70 |
+| ... listed provisions missing from the line, before -> after | 325 -> 0 of 839 | 346 -> 0 of 712 |
+| ... first listed provision missing, before -> after | 16 -> 0 | 15 -> 0 |
+| ... heads added to the line, mean | +3.1 | +4.9 |
+| both: messages changed | 118 | 75 |
+
+With the budget fix alone the old coordinate line gets slightly worse (listed missing 325 -> 336, 346 -> 363):
+the restored structure text names more provisions in prose, and the old line takes the first ten prose heads in
+text order. The two fixes belong together. The released counts are a reach check only; the measurement is the
+pool sample in section 4.
+
+The message grows by about 9.6k chars where the structure block comes back. That text was inside the 16k budget
+all along and was lost by the reordering step, not cut by the budget. R476 measured Stage-2 time as nearly flat
+in input size; the live A/B reports latency.
+
+## 4. Live paired A/B
+
+LIVE_RESULTS
+
+## 5. Suite
+
+Two shards, 10,620 tests: 10,593 passed, 29 skipped, 27 failed. All 27 failures were the davidath corpus loader
+trying to re-download: this worktree had checked the corpus out with CRLF, so its pinned SHA did not match
+(the case AGENTS.md section 1b describes). After `git -c core.autocrlf=false checkout` of the two files (no
+change in `git status`) the 14 affected modules pass, 302 of 302. 0 failures from this change.

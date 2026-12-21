@@ -1260,3 +1260,25 @@ def _r477_shape_table(request, monkeypatch):
             "REGENOLD_CITATION_FOCUS_QUESTION_LIST",
         ):
             monkeypatch.setenv(flag, "0")
+
+
+#: R481 ``REGENOLD_KG_BUDGET_TRIM`` and ``REGENOLD_COORD_MAP_LISTED`` (both default ON).
+#: This R460 test's non-vacuity witness ("fed the minified block, the coordinate map
+#: WOULD change") holds only while the graph budget drops the PROVISION STRUCTURE block
+#: and the map reads prose mentions alone: either R481 fix makes the map identical on
+#: its question (the restored graph text and the block's item labels are both untouched
+#: by minification). Its assertions are unchanged; this declares the regime it was
+#: written for. The property it guards, under the R481 defaults, is
+#: ``tests/test_r481_context_budget.py::test_the_coordinate_map_reads_the_engine_block``.
+_R481_PRE_BUDGET_TESTS = frozenset({
+    ("test_r460_evidence_bundle_wired", "test_coordinate_map_still_reads_the_unminified_block"),
+})
+
+
+@pytest.fixture(autouse=True)
+def _r481_pre_budget_regime(request, monkeypatch):
+    module = getattr(request, "module", None)
+    name = getattr(module, "__name__", "").rsplit(".", 1)[-1]
+    if (name, getattr(request.node, "originalname", request.node.name)) in _R481_PRE_BUDGET_TESTS:
+        monkeypatch.setenv("REGENOLD_KG_BUDGET_TRIM", "0")
+        monkeypatch.setenv("REGENOLD_COORD_MAP_LISTED", "0")
