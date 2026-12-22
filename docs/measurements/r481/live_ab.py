@@ -19,7 +19,7 @@ complete, judged prefix of the seeded order.
 live over the local wrapper (``OPENAI_API_BASE``, default ``127.0.0.1:8000``), with the
 credentials the benchmark launcher loads (Neo4j, Cohere, Groq) and code-default flags.
 Arm A sets ``REGENOLD_KG_BUDGET_TRIM=0 REGENOLD_COORD_MAP_LISTED=0``; arm B has both
-ON (the trim was ON by default until section 5 of the CHECKPOINT; it is set explicitly since). The arms alternate first position row by row so wrapper drift and the
+ON (they were ON by default when the runs were drawn; section 5 of the CHECKPOINT turned both OFF). The arms alternate first position row by row so wrapper drift and the
 classifier's state hit both. Each row records the leg that served Stage-2 (transport
 counters) and the graph budget's output. Resumable; writes after every row.
 
@@ -49,8 +49,8 @@ MAIN_ENV = Path("D:/Claude Projects/regenold-eu-ai-act-rag/.env")
 SEED = 20261221
 ARM_ENV = {
     "A": {"REGENOLD_KG_BUDGET_TRIM": "0", "REGENOLD_COORD_MAP_LISTED": "0"},
-    "B": {"REGENOLD_KG_BUDGET_TRIM": "1"},
-    "C": {"REGENOLD_KG_BUDGET_TRIM": "0"},
+    "B": {"REGENOLD_KG_BUDGET_TRIM": "1", "REGENOLD_COORD_MAP_LISTED": "1"},
+    "C": {"REGENOLD_KG_BUDGET_TRIM": "0", "REGENOLD_COORD_MAP_LISTED": "1"},
 }
 FLAGS = ("REGENOLD_KG_BUDGET_TRIM", "REGENOLD_COORD_MAP_LISTED")
 sys.path.insert(0, str(REPO))

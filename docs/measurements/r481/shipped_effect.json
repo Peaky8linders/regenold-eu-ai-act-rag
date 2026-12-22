@@ -1,0 +1,186 @@
+{
+ "answers": 143,
+ "scores": {
+  "n": 143,
+  "gold_dropped_head": {
+   "base": 55.0,
+   "new": 54.0,
+   "rows_up": 0,
+   "rows_down": 1,
+   "p": 1.0
+  },
+  "ref_loose": {
+   "base": 0.7984,
+   "new": 0.8019,
+   "rows_up": 1,
+   "rows_down": 0,
+   "p": 1.0
+  },
+  "ref_strict": {
+   "base": 0.7732,
+   "new": 0.7779,
+   "rows_up": 1,
+   "rows_down": 0,
+   "p": 1.0
+  },
+  "ref_conc": {
+   "base": 0.6447,
+   "new": 0.6447,
+   "rows_up": 0,
+   "rows_down": 0,
+   "p": 1.0
+  }
+ },
+ "changed": [
+  {
+   "key": "paper_st_v4:st_v4_018",
+   "main": [
+    "Article 5.1",
+    "Article 6",
+    "Article 50",
+    "Annex III.7",
+    "Annex I"
+   ],
+   "branch": [
+    "Article 5",
+    "Article 6",
+    "Article 50",
+    "Annex III.7",
+    "Annex I"
+   ],
+   "gold": [
+    "Article 5",
+    "Article 6"
+   ]
+  },
+  {
+   "key": "lower_risk_v149:lr_inventory_tool",
+   "main": [
+    "Article 6.2",
+    "Annex III.7"
+   ],
+   "branch": [
+    "Article 6",
+    "Annex III"
+   ],
+   "gold": [
+    "Article 6",
+    "Annex III",
+    "Article 50"
+   ]
+  },
+  {
+   "key": "paper_tricky_v4:tp_v4_007",
+   "main": [
+    "Article 6.4",
+    "Article 50.2"
+   ],
+   "branch": [
+    "Article 6",
+    "Article 50.2"
+   ],
+   "gold": [
+    "Article 5",
+    "Article 6"
+   ]
+  },
+  {
+   "key": "lower_risk_v149:lr_image_generator",
+   "main": [
+    "Article 6.2",
+    "Article 50.2"
+   ],
+   "branch": [
+    "Article 6",
+    "Article 50.2"
+   ],
+   "gold": [
+    "Article 6",
+    "Annex III",
+    "Article 50"
+   ]
+  },
+  {
+   "key": "paper_st_v4:st_v4_018",
+   "main": [
+    "Article 5.1",
+    "Article 6",
+    "Article 50",
+    "Annex III.7",
+    "Annex I"
+   ],
+   "branch": [
+    "Article 5",
+    "Article 6",
+    "Article 50",
+    "Annex III.7",
+    "Annex I"
+   ],
+   "gold": [
+    "Article 5",
+    "Article 6"
+   ]
+  },
+  {
+   "key": "paper_st_v4:st_v4_019",
+   "main": [
+    "Article 101.1"
+   ],
+   "branch": [
+    "Article 5"
+   ],
+   "gold": [
+    "Article 5",
+    "Article 6"
+   ]
+  },
+  {
+   "key": "lower_risk_v149:lr_inventory_tool",
+   "main": [
+    "Article 6.1",
+    "Annex III.7"
+   ],
+   "branch": [
+    "Article 6.1",
+    "Annex III"
+   ],
+   "gold": [
+    "Article 6",
+    "Annex III",
+    "Article 50"
+   ]
+  },
+  {
+   "key": "lower_risk_v149:lr_chatbot",
+   "main": [
+    "Article 6.2",
+    "Article 50.1"
+   ],
+   "branch": [
+    "Article 6",
+    "Article 50.1"
+   ],
+   "gold": [
+    "Article 6",
+    "Annex III",
+    "Article 50"
+   ]
+  },
+  {
+   "key": "lower_risk_v149:lr_image_generator",
+   "main": [
+    "Article 6.2",
+    "Article 50.2"
+   ],
+   "branch": [
+    "Article 6",
+    "Article 50.2"
+   ],
+   "gold": [
+    "Article 6",
+    "Annex III",
+    "Article 50"
+   ]
+  }
+ ]
+}

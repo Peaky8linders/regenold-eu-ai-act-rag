@@ -514,14 +514,18 @@ def _coord_map_prompt_enabled() -> bool:
 
 
 def _coord_map_listed_enabled() -> bool:
-    """``REGENOLD_COORD_MAP_LISTED`` — DEFAULT ON (R481), deny-list.
+    """``REGENOLD_COORD_MAP_LISTED`` — DEFAULT OFF (R481), an opt-in.
 
-    ON: :func:`_valid_coordinate_line` also reads the provisions the reference
-    block LISTS (its ``- [kb-...-Art. N]`` item labels), every one of them, before
-    the prose mentions it read before. ``=0`` restores the prose-only line.
+    ON: the VALID COORDINATES line names every provision the reference block lists
+    as an item, then the prose heads it named before. OFF: prose heads only, which
+    leaves out 393 of 819 listed provisions. The fuller line showed nothing to gain
+    (one coordinate the Act does not have in 84 answers, with or without it) and did
+    not clear the rule fixed before the live repeat: gold references dropped 25 -> 27
+    over 59 rows (4 worse, 2 better, p = 0.69).
+    ``docs/measurements/r481/CHECKPOINT.md`` section 5.
     """
-    return os.getenv("REGENOLD_COORD_MAP_LISTED", "1").strip().lower() not in (
-        "0", "false", "no", "off",
+    return os.getenv("REGENOLD_COORD_MAP_LISTED", "0").strip().lower() in (
+        "1", "true", "yes", "on",
     )
 
 

@@ -17,9 +17,9 @@ Two defects R480 recorded as open, reproduced on the dispatched Stage-2 user mes
   provision was missing from the line on 18 of 78 released messages (14 of them have
   paragraph ranges); 346 of 712 listed provisions with ranges were missing.
 
-``REGENOLD_COORD_MAP_LISTED`` (deny-list) is ON by default. ``REGENOLD_KG_BUDGET_TRIM`` is an
-opt-in: the live A/B measured it costing gold references (CHECKPOINT section 5). Both are in
-``_engine_cache_key``; off restores the old behaviour exactly.
+``REGENOLD_KG_BUDGET_TRIM`` and ``REGENOLD_COORD_MAP_LISTED`` are opt-ins: the live A/B measured the
+first costing gold references, and the second did not clear its rule (CHECKPOINT section 5). Both are
+in ``_engine_cache_key``; off is the old behaviour exactly.
 """
 from __future__ import annotations
 
@@ -281,7 +281,7 @@ _LISTED_BLOCK = """APPLICABLE OBLIGATIONS (3):
 
 
 def test_every_listed_provision_gets_its_range(monkeypatch: pytest.MonkeyPatch) -> None:
-    monkeypatch.delenv(COORDS, raising=False)
+    monkeypatch.setenv(COORDS, "1")
     monkeypatch.delenv("REGENOLD_COORD_MAP_PROMPT", raising=False)
     line = impl._valid_coordinate_line(_LISTED_BLOCK)
     assert "Article 42 -> .1-.2" in line
@@ -291,21 +291,21 @@ def test_every_listed_provision_gets_its_range(monkeypatch: pytest.MonkeyPatch) 
 
 def test_a_listed_annex_past_the_prose_cap_is_still_named(monkeypatch: pytest.MonkeyPatch) -> None:
     """The prose heads stop at ten, so only the item label can put this annex on the line."""
-    monkeypatch.delenv(COORDS, raising=False)
+    monkeypatch.setenv(COORDS, "1")
     prose = " ".join(f"See Article {n}." for n in (5, 6, 9, 10, 11, 12, 13, 14, 15, 26, 27))
     line = impl._valid_coordinate_line(f"- [kb-a-Art. 50] {prose}\n- [kb-xref-x-Annex III] Eight areas.\n")
     assert "Annex III -> .1-.8" in line
 
 
 def test_the_listed_provisions_come_first_in_block_order(monkeypatch: pytest.MonkeyPatch) -> None:
-    monkeypatch.delenv(COORDS, raising=False)
+    monkeypatch.setenv(COORDS, "1")
     line = impl._valid_coordinate_line(_LISTED_BLOCK)
     assert line.index("Article 42 ->") < line.index("Article 50 ->") < line.index("Annex III ->")
     assert line.index("Annex III ->") < line.index("Article 9 ->")
 
 
 def test_a_prose_mention_the_old_line_listed_is_still_listed(monkeypatch: pytest.MonkeyPatch) -> None:
-    monkeypatch.delenv(COORDS, raising=False)
+    monkeypatch.setenv(COORDS, "1")
     assert "Article 9 -> .1-.10" in impl._valid_coordinate_line(_LISTED_BLOCK)
 
 
@@ -313,14 +313,14 @@ def test_a_recital_or_a_provision_without_numbered_paragraphs_gets_no_range(
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
     """Article 16 has points (a) to (l) and no numbered paragraph; the line states ranges only."""
-    monkeypatch.delenv(COORDS, raising=False)
+    monkeypatch.setenv(COORDS, "1")
     line = impl._valid_coordinate_line(_LISTED_BLOCK)
     assert "Recital" not in line.split(":", 1)[1]
     assert "Article 16 ->" not in line
 
 
 def test_more_than_ten_listed_provisions_are_all_listed(monkeypatch: pytest.MonkeyPatch) -> None:
-    monkeypatch.delenv(COORDS, raising=False)
+    monkeypatch.setenv(COORDS, "1")
     heads = [9, 10, 11, 12, 13, 14, 15, 17, 18, 19, 20, 26, 27, 50]
     block = "\n".join(f"- [kb-x-Art. {n}] Summary. (Article: Art. {n})" for n in heads)
     line = impl._valid_coordinate_line(block)
@@ -329,7 +329,7 @@ def test_more_than_ten_listed_provisions_are_all_listed(monkeypatch: pytest.Monk
 
 
 def test_the_prose_cap_still_holds_for_prose_only_text(monkeypatch: pytest.MonkeyPatch) -> None:
-    monkeypatch.delenv(COORDS, raising=False)
+    monkeypatch.setenv(COORDS, "1")
     line = impl._valid_coordinate_line(" ".join(f"Article {n}" for n in range(1, 60)))
     assert line.count("->") <= 10
 
@@ -337,7 +337,7 @@ def test_the_prose_cap_still_holds_for_prose_only_text(monkeypatch: pytest.Monke
 def test_the_new_line_is_a_superset_of_the_old_one(monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.setenv(COORDS, "0")
     old = impl._valid_coordinate_line(_LISTED_BLOCK)
-    monkeypatch.delenv(COORDS, raising=False)
+    monkeypatch.setenv(COORDS, "1")
     new = impl._valid_coordinate_line(_LISTED_BLOCK)
     old_parts = old.split(": ", 1)[1].strip().rstrip(".").split("; ")
     new_parts = new.split(": ", 1)[1].strip().rstrip(".").split("; ")
@@ -352,14 +352,27 @@ def test_the_switch_restores_the_prose_only_line(monkeypatch: pytest.MonkeyPatch
     assert "Article 50 ->" not in line
 
 
-@pytest.mark.parametrize("value", ["", "garbage", "on"])
-def test_a_blank_or_unexpected_value_keeps_the_listed_line(monkeypatch: pytest.MonkeyPatch, value: str) -> None:
+@pytest.mark.parametrize("value", [None, "", "garbage", "0", "off"])
+def test_the_listed_line_is_an_opt_in(monkeypatch: pytest.MonkeyPatch, value: str | None) -> None:
+    """The live repeat did not clear the rule fixed in advance (gold heads dropped 25 -> 27, p = 0.69)."""
+    monkeypatch.setenv(COORDS, "0")
+    old = impl._valid_coordinate_line(_LISTED_BLOCK)
+    if value is None:
+        monkeypatch.delenv(COORDS, raising=False)
+    else:
+        monkeypatch.setenv(COORDS, value)
+    assert impl._valid_coordinate_line(_LISTED_BLOCK) == old
+    assert "Article 42 ->" not in old
+
+
+@pytest.mark.parametrize("value", ["1", "true", "YES", "on"])
+def test_the_listed_line_can_be_turned_on(monkeypatch: pytest.MonkeyPatch, value: str) -> None:
     monkeypatch.setenv(COORDS, value)
     assert "Article 42 ->" in impl._valid_coordinate_line(_LISTED_BLOCK)
 
 
 def test_the_coordinate_master_switch_still_turns_the_line_off(monkeypatch: pytest.MonkeyPatch) -> None:
-    monkeypatch.delenv(COORDS, raising=False)
+    monkeypatch.setenv(COORDS, "1")
     monkeypatch.setenv("REGENOLD_COORD_MAP_PROMPT", "0")
     assert impl._valid_coordinate_line(_LISTED_BLOCK) == ""
 
@@ -451,14 +464,14 @@ def test_the_coordinate_map_reads_the_engine_block(_client, monkeypatch) -> None
     stub = "MINIFIED EVIDENCE"
     assert impl._valid_coordinate_line(stub) == ""
     monkeypatch.setattr(evidence_bundle, "minify_evidence_block", lambda _block: stub)
-    message = _dispatched(_client, monkeypatch, **{COORDS: None, BUDGET: "1"})
+    message = _dispatched(_client, monkeypatch, **{COORDS: "1", BUDGET: "1"})
     assert f"EU AI ACT REFERENCES:\n{stub}\n\n" in message
     line = message[message.index("VALID COORDINATES"):].split("\n", 1)[0]
     assert line.count("->") >= 3
 
 
 def test_the_dispatched_coordinate_line_names_every_listed_provision(_client, monkeypatch) -> None:
-    on = _dispatched(_client, monkeypatch, **{COORDS: None})
+    on = _dispatched(_client, monkeypatch, **{COORDS: "1"})
     listed = _listed_heads_with_ranges(on)
     assert listed
     line = on[on.index("VALID COORDINATES"):].split("\n", 1)[0]

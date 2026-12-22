@@ -1,8 +1,20 @@
-# R481 — the graph-context budget trims instead of dropping; VALID COORDINATES lists every provision
+# R481 — the graph-context budget, the VALID COORDINATES line, and what a live run showed about both
 
-21 December 2026. Branch `fix/r481-context-budget`, off `main` at `c21c951a` (independent of PR #526; R480
-does not touch `kg_context.py` or `_valid_coordinate_line`). The two defects R480 recorded as open in its
-section 6.
+21 and 22 December 2026. Branch `fix/r481-context-budget`, PR #527, with `main` at `1eae8362` (R480) merged in.
+Two defects R480 recorded as open in its section 6.
+
+**Result.** Both defects are reproduced and repaired, and **neither repair is on by default**, because the live A/B
+did not support them:
+
+* `REGENOLD_KG_BUDGET_TRIM` (graph blocks trimmed, not lost) made references worse: gold references dropped on 7 of
+  113 pairs, recovered on none (p = 0.016), with correctness level (21 to 21).
+* `REGENOLD_COORD_MAP_LISTED` (VALID COORDINATES names every listed provision) showed no effect (25 -> 27 heads
+  dropped over 59 rows, 4 worse, 2 better, p = 0.69), nothing gained, and so did not meet the rule fixed beforehand.
+
+What ships on by default is three repairs of defects the live run exposed (section 6). On the 143 live answers drawn
+with today's prompt they change 9 reference lists: one gold reference recovered, none lost, no axis lower
+(`shipped_effect.py`). The message sent to the model is byte-identical to `main` (95 of 95 probe questions, 52 of 52
+pool questions).
 
 ## 1. Reproduction (offline, on the dispatched Stage-2 user message)
 
@@ -44,17 +56,18 @@ ranges only, and stating "no numbered paragraph" would be a new instruction whos
 whose negative the coordinate table does not verify (655 coordinates against the graph's 658 Paragraph
 nodes). They stay absent.
 
-## 2. What changed (both deny-list, default ON, both in `_engine_cache_key`)
+## 2. What changed (both in `_engine_cache_key`)
 
-* `REGENOLD_KG_BUDGET_TRIM` (`kg_context._budget_context_parts_trimmed`): a block is trimmed to a whole-line
+* `REGENOLD_KG_BUDGET_TRIM` (`kg_context._budget_context_parts_trimmed`; **default OFF since section 5**): a block is trimmed to a whole-line
   prefix and kept with its leading separator; a trailing sub-heading left with nothing under it is removed,
   and a block that cannot keep one item is dropped rather than sent as a bare header. Within a pool the budget
   is shared max-min fairly (smallest block first, each gets the lesser of its size and an equal share of what
   is left), so a small block is never starved and line-rounding slack flows on. The R326 reserved/other split
   is kept (reserved `max(4000, limit // 2)`, now capped at the limit; what either pool leaves goes to the
   other). Order is kept by index, not by prefix matching. Input that fits the limit is returned unchanged.
-  `=0` runs the pre-R481 function, unchanged (`_budget_context_parts_r323`).
-* `REGENOLD_COORD_MAP_LISTED` (`_graph_rag_impl._valid_coordinate_line`): every provision the block lists as
+  OFF runs the pre-R481 function, unchanged (`_budget_context_parts_r323`). ON, the trace note reads
+  `over_budget trimmed=N dropped=M`.
+* `REGENOLD_COORD_MAP_LISTED` (`_graph_rag_impl._valid_coordinate_line`; **default OFF since section 5**): every provision the block lists as
   an item comes first, in block order and uncapped (at most 21 per message on the released set), followed by
   the prose heads the old line named (old cap of 10). The new line is a superset of the old one.
   `REGENOLD_COORD_MAP_PROMPT=0` still removes the line.
@@ -203,7 +216,37 @@ reference passes, so the arms differ only in what the model wrote.
 * `REGENOLD_KG_BUDGET_TRIM` stays ON by default only if B drops no more gold heads than A over the two runs pooled.
 * `REGENOLD_COORD_MAP_LISTED` stays ON by default only if C drops no more gold heads than A in the repeat.
 
-REPEAT_RESULTS
+Drawn 22 December, 09:56 to 11:07 and 11:13 onwards. The first part stopped itself at row 32: two other projects
+had the machine at 100 % CPU, a one-word wrapper call took 27 to 34 s and answers ran into the 150 s limit. The three
+rows it hit are set aside (`live/repeat_timed_out.jsonl`) and redrawn on every arm. By then B was 0 / 3 against A in
+the repeat and 0 / 7 pooled, which 30 more rows could not turn into "no more than A", so the rest was drawn for A
+and C only. Data: `live/repeat_answers.jsonl`; `repeat_report.py`, `repeat_report.json`.
+
+| repeat, gold heads dropped | rows | base | new | rows worse / better | p |
+| :--- | ---: | ---: | ---: | ---: | ---: |
+| both fixes (B) against the old behaviour (A) | 29 | 16 | 19 | 3 / 0 | 0.25 |
+| **both draws pooled, B against A** | **113** | **45** | **52** | **7 / 0** | **0.016** |
+| coordinate line (C) against the old behaviour (A) | 59 | 25 | 27 | 4 / 2 | 0.69 |
+
+Reference loose, pooled B against A: 0.802 -> 0.760 (0 better, 7 worse, p = 0.016); strict 0.781 -> 0.748 (5 / 12,
+p = 0.14); conciseness 0.640 -> 0.660 (7 / 5). C against A: loose 0.771 -> 0.768, strict 0.754 -> 0.738 (4 / 7,
+p = 0.55), conciseness 0.620 -> 0.619. All texts re-scored through the same final passes.
+
+## 5. Decision
+
+* **Trimming is OFF by default.** Two independent draws, 113 pairs: 7 rows lose a gold reference and none gains one
+  (p = 0.016); reference loose 0.802 -> 0.760. `tr_v2_028` fails the same way in both draws: with the outline in the
+  message the answer moves from the provider's Article 73(9) to the deployer's Article 26(5). Nothing measured got
+  better. The old code loses the block by accident, and leaving it out is still the better behaviour. A budget that
+  leaves the outline out on purpose and trims only the question-specific blocks (they were lost on 5 to 13 of the 91
+  messages) is the version worth measuring next; it is not built.
+* **The coordinate line is OFF by default.** The rule was "no more than A"; 27 is more than 25. The difference is
+  noise by any test, and the first draw's 25 coordinate-only rows moved nothing, but there is nothing on the other
+  side: each arm named one coordinate the Act does not have in 84 answers, so the line has almost no error to
+  prevent. An opt-in for whoever wants the line to be complete.
+
+Limits: probe-corpus questions, one turn each; no hard-mode row; gold is article-level, so the coordinate line's
+effect on sub-point precision is not measured.
 
 ## 6. Defects the live run exposed, fixed here
 
@@ -230,9 +273,30 @@ variance is zero.
    head now stays whole. 168 texts: 8 wires changed, no axis lower. Released key: 0 of 9 such points are in it, the
    whole provision is in 6 of 9.
 
-## 7. Suite
+## 7. Review and suite
 
-Two shards, 10,620 tests: 10,593 passed, 29 skipped, 27 failed. All 27 failures were the davidath corpus loader
-trying to re-download: this worktree had checked the corpus out with CRLF, so its pinned SHA did not match
-(the case AGENTS.md section 1b describes). After `git -c core.autocrlf=false checkout` of the two files (no
-change in `git status`) the 14 affected modules pass, 302 of 302. 0 failures from this change.
+An independent review of the code (executed probes, 19 mutations) found four defects in the section 6 passes and
+three minor ones, all fixed: the ruled-out rule read "not permitted under Article 5" as ruling Article 5 out; the
+restore pass put a ruled-out Article 5 beside the provision the answer relies on; an answer that could not be
+completed lost its warning and could be cached; an unusual reasoning tag or an upstream error text could have been
+recovered as an answer. It also found the tests blind to nine deliberate breaks; 15 of 15 are caught now. At the
+reviewed commit (`e4de9092`), with every switch off, 300 recorded questions matched `origin/main` on messages,
+answers and references. One change since has no switch: a salvaged answer no longer ends on "Art.".
+
+Full suite on the final code, with `main` merged in: 10,800 passed, 27 skipped, 0 failed.
+
+
+The 27 failures of the first run on 21 December were the davidath corpus checked out with CRLF in this worktree
+(AGENTS.md section 1b), not this change.
+
+## 8. Seen on the way, not changed here
+
+* `pool.py` collects question-like strings from the test files, so a seeded pool sample is reproducible only at the
+  same commit (the section 3 sample: `c7b132a4`). Compare two commits on `capture.py probe`.
+* **When the account's 5-hour limit is hit, the wrapper has no working fallback.** It calls `gemini-1.5-pro`, which
+  answers 404, and it double-escapes its own stream lines, so the result is an HTTP 500 and the service turns to
+  Bedrock. The local Bedrock key is dead (403 on every model); production's has not been used since its last restart,
+  so its state is unknown. Without Bedrock, answers are deterministic drafts until the limit resets.
+* The wrapper's log records that call's URL with the Gemini API key in it.
+* Production uses this same wrapper, so heavy jobs on this machine reach it too: my calls passed 150 s on 22 December,
+  10:57 to 11:07, at 100 % CPU.
