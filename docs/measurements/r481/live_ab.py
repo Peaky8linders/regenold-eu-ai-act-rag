@@ -125,6 +125,14 @@ def _live_environment(env_file: Path) -> None:
         os.environ.pop(name, None)
 
 
+def _require_graph() -> None:
+    """Refuse to spend wrapper time without the graph: production has it, and its blocks and budget differ."""
+    from app.graph.client import get_graph_client
+
+    if not get_graph_client().enabled:
+        raise SystemExit("graph client not enabled (is this the project .venv, with the neo4j driver?); nothing spent")
+
+
 def _ask(arm: str, question: str, key: str, timeout: float) -> dict:
     import app.engines.kg_context as kg
     from app.llm import stage2_policy
@@ -163,6 +171,7 @@ def cmd_answers(args: argparse.Namespace) -> None:
     from evals.harness.ab_judge import _wrapper_up
     from evals.regenold.runner_v2 import _ensure_local_auth
 
+    _require_graph()
     if not _wrapper_up(60.0):  # one real completion; a cold CLI start takes 7 to 18 s (R476)
         raise SystemExit(f"wrapper down at {os.environ['OPENAI_API_BASE']}; nothing spent")
     sample = json.loads(Path(args.sample).read_text(encoding="utf-8"))["rows"]
@@ -237,6 +246,7 @@ def cmd_run(args: argparse.Namespace) -> None:
     from evals.harness.ab_judge import _wrapper_up
     from evals.regenold.runner_v2 import _ensure_local_auth
 
+    _require_graph()
     if not _wrapper_up(60.0):  # one real completion; a cold CLI start takes 7 to 18 s (R476)
         raise SystemExit(f"wrapper down at {os.environ['OPENAI_API_BASE']}; nothing spent")
     caller, summaries = _judge_setup(args.model, args.judge_timeout)
@@ -313,6 +323,8 @@ def cmd_report(args: argparse.Namespace) -> None:
     report: dict = {"asked": len(answers), "valid": len(valid),
                     "excluded": [r["key"] for r in answers if r not in valid]}
     judged = _jsonl(Path(args.judge)) if args.judge and Path(args.judge).exists() else []
+    kept = {r["key"] for r in valid}
+    judged = [j for j in judged if j["key"] in kept]
     axes: dict[str, dict] = {}
     for j in judged:
         a = axes.setdefault(j["axis"], {"B": 0, "A": 0, "tie": 0, "position_disagreement": 0, "invalid": 0})
