@@ -1109,7 +1109,7 @@ def main(argv: list[str] | None = None) -> int:
         # R330 — the deterministic probe must not read the repo ``.env``.
         # ``app/config.py::_load_dotenv_once()`` runs at import time, and ``.env``
         # carries provider CREDENTIALS; with them present the scope classifier
-        # can reach the R267.1 Groq->Gemini->Mistral fallback and make live
+        # can reach the R267.1 Groq->Mistral fallback and make live
         # third-party calls on a nominally deterministic run. Measured on this
         # very suite (n=51, ``--local``): 0 scope leaks at code defaults, 3 with
         # ``.env`` credentials only, 15 (29.4%) with the full ``.env``.

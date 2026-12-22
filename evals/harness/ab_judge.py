@@ -818,7 +818,7 @@ def main(argv: list[str] | None = None) -> int:
     # is "No Parallel Wrapper Jobs". Judging on Bedrock keeps the subscription
     # for answering, which is what it is reserved for.
     p.add_argument("--judge-provider", default="wrapper",
-                   choices=["wrapper", "anthropic", "groq", "gemini", "bedrock"])
+                   choices=["wrapper", "anthropic", "groq", "bedrock"])
     p.add_argument(
         "--judge-model",
         default=os.environ.get("REGENOLD_AB_JUDGE_MODEL", "claude-sonnet-4-6"),

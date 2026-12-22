@@ -1304,8 +1304,8 @@ def _engine_cache_key(
 
     # R360 — ``REGENOLD_STAGE2_STRICT_TRANSPORT`` MUST be here. It decides WHICH
     # model writes the Stage-2 prose: strict-ON pins the tunnel (Claude Max
-    # Opus) with a Bedrock fallback, strict-OFF re-arms the legacy Groq / Gemini
-    # hatches. Two different models, two different answers, one cache. Omitting
+    # Opus) with a Bedrock fallback, strict-OFF re-arms the legacy Groq
+    # hatch. Two different models, two different answers, one cache. Omitting
     # it would let an A/B of the flag replay the other arm's prose and read
     # +0.0000 on every axis — the R329 unfalsifiable-lever trap.
     from app.llm.stage2_policy import (  # noqa: PLC0415
@@ -2094,7 +2094,7 @@ def _engine_cache_key(
             #     GraphRAGResponse.answer + stage2_landed. The MULTITURN
             #     variant was already keyed (R97) — this is the base var
             #     it is min()'d against.
-            #   * REGENOLD_STAGE{1,2}_MODEL_{GROQ,GEMINI} — per-call
+            #   * REGENOLD_STAGE{1,2}_MODEL_GROQ — per-call
             #     provider-fallback model selectors whose prose lands in
             #     the cached response (the DENOISER model siblings are
             #     already keyed).
@@ -2111,9 +2111,7 @@ def _engine_cache_key(
             "REGENOLD_SECTION_SCOPED_BM25",
             "REGENOLD_STAGE2_MIN_CONFIDENCE",
             "REGENOLD_STAGE1_MODEL_GROQ",
-            "REGENOLD_STAGE1_MODEL_GEMINI",
             "REGENOLD_STAGE2_MODEL_GROQ",
-            "REGENOLD_STAGE2_MODEL_GEMINI",
             "REGENOLD_STAGE2_WEB_SEARCH",
             # R117 — LogicRAG (execute_logic_rag) REPLACES the entire retrieval
             # engine when REGENOLD_LOGIC_RAG=1, and REGENOLD_LOGIC_RAG_MODEL
@@ -10164,22 +10162,20 @@ def _general_answer_reason_ok(reason: ScopeReason) -> bool:
 def _general_llm_candidates() -> list[tuple[object, str]]:
     """Ordered ``(provider, model)`` fallback chain for general (non-RAG) text.
 
-    R267.1 — Groq ``qwen/qwen3.6-27b`` is primary (operator directive), then
-    Gemini flash + Mistral large as fast, separately-quota'd fallbacks. The
+    R267.1 — Groq is primary (operator directive), then Mistral large as a
+    fast, separately-quota'd fallback. The
     Groq free/dev tier has a daily tokens-per-day cap (``api_status_429``,
     ``Limit 200000``) that, when exhausted, previously forced the branded
     decline for every benign off-topic question (and the multi-turn denoiser's
     ``provider_error``). With a fallback chain a Groq TPD outage degrades to
-    Gemini/Mistral instead of failing. Each provider is included only when its
+    Mistral instead of failing. Each provider is included only when its
     API key is wired; each is acquired in its own guard so one singleton's init
     failure cannot drop the rest.
     """
     from app.llm.openai_wrapper_provider import (  # noqa: PLC0415
         default_groq_model,
-        get_gemini_provider,
         get_groq_provider,
         get_mistral_provider,
-        is_gemini_provider_enabled,
         is_groq_provider_enabled,
         is_mistral_provider_enabled,
     )
@@ -10188,8 +10184,6 @@ def _general_llm_candidates() -> list[tuple[object, str]]:
     for enabled_fn, getter, env_key, default_model in (
         (is_groq_provider_enabled, get_groq_provider,
          "REGENOLD_GENERAL_MODEL_GROQ", default_groq_model()),
-        (is_gemini_provider_enabled, get_gemini_provider,
-         "REGENOLD_GENERAL_MODEL_GEMINI", "gemini-2.5-flash"),
         (is_mistral_provider_enabled, get_mistral_provider,
          "REGENOLD_GENERAL_MODEL_MISTRAL", "mistral-large-latest"),
     ):
@@ -10210,7 +10204,7 @@ def _general_assistant_answer(question: str) -> str | None:
     back upstream), and the general-assistant system prompt hardens against
     embedded instructions as defence-in-depth. ``reasoning_effort`` is NOT set
     here — the provider auto-injects ``none`` for Qwen and nothing for
-    Gemini/Mistral (sending it to a non-reasoning model would 400).
+    Mistral (sending it to a non-reasoning model would 400).
     """
     q = (question or "").strip()
     if not q:
@@ -10963,7 +10957,7 @@ def _denoiser_bedrock_enabled() -> bool:
 # R433 — quota-aware denoiser failover. A provider-level daily TPD/quota error is
 # durable for a short operational window, unlike a normal transient 500. Before
 # this cooldown, every multi-turn request retried the exhausted Groq model, paid
-# the same 429, then only reached Bedrock/Gemini after wasting the timeout budget.
+# the same 429, then only reached Bedrock after wasting the timeout budget.
 # This is process-local state deliberately: quota is account/provider state, not
 # answer state, and the cache key includes the configured cooldown value below.
 _DENOISER_QUOTA_UNTIL: dict[str, float] = {}
@@ -11112,11 +11106,9 @@ def _rewrite_multiturn_query(
         from app.llm.openai_wrapper_provider import (  # noqa: PLC0415
             OpenAIWrapperRequest,
             default_groq_model,
-            get_gemini_provider,
             get_groq_intent_provider,
             get_mistral_provider,
             get_openai_wrapper_provider,
-            is_gemini_provider_enabled,
             is_groq_intent_provider_enabled,
             is_mistral_provider_enabled,
             is_openai_wrapper_enabled,
@@ -11160,25 +11152,13 @@ def _rewrite_multiturn_query(
             ))
     except Exception:  # noqa: BLE001 — singleton init must not crash route
         logger.debug("query_denoiser: groq provider init failed", exc_info=True)
-    # R267.1 — Gemini flash + Mistral large are fast (1-2 s), separately-
-    # quota'd fallbacks inserted BETWEEN Groq and the slow wrapper. When Groq
-    # hits its daily TPD 429 cap these keep the multi-turn rewrite working
+    # R267.1 — Mistral large is a fast (1-2 s), separately-quota'd fallback
+    # inserted BETWEEN Groq and the slow wrapper. When Groq hits its daily TPD
+    # 429 cap it keeps the multi-turn rewrite working
     # instead of dropping through to the ~10 s Claude Max wrapper, which the
     # fail-fast per-provider timeout below always times out on (that timeout —
     # a wrapper ``provider_error model=claude-haiku-4-5-...`` — was the exact
     # symptom the operator flagged).
-    try:
-        if is_gemini_provider_enabled():
-            any_configured = True
-            candidates.append((
-                get_gemini_provider(),
-                os.environ.get(
-                    "REGENOLD_DENOISER_MODEL_GEMINI", "gemini-2.5-flash"
-                ),
-                "gemini",
-            ))
-    except Exception:  # noqa: BLE001 — singleton init must not crash route
-        logger.debug("query_denoiser: gemini provider init failed", exc_info=True)
     try:
         if is_mistral_provider_enabled():
             any_configured = True
@@ -11309,12 +11289,11 @@ def _rewrite_multiturn_query(
                 #   qwen3.6-27b,  effort=low -> HTTP 400 "must be `none` or `default`"
                 # The valid value is model-FAMILY specific, so a hardcoded literal
                 # here 400s one family or the other. Let the provider choose.
-                # R267.1 — 3.0 s (was R264's 2.0 s). Qwen 3.6 27B via Groq is
-                # ~500-750 ms typical and Gemini flash ~2.1 s, so the extra
-                # second of headroom lets the Gemini fallback complete under the
-                # fail-fast instead of tripping a spurious "provider_error".
+                # R267.1 — 3.0 s (was R264's 2.0 s): headroom for the fast
+                # fallback to complete under the fail-fast instead of tripping a
+                # spurious "provider_error".
                 # Still negligible against the ~28 s multi-turn p50; the fast
-                # providers (Groq/Gemini/Mistral) succeed well before the slow
+                # providers (Groq/Mistral) succeed well before the slow
                 # ~10 s wrapper candidate is ever reached.
                 timeout_seconds=float(
                     os.getenv("REGENOLD_DENOISER_TIMEOUT", "3.0")
@@ -12284,7 +12263,7 @@ def regenold_eu_ai_act_ask(
         # R271 — the refusal-to-answer decision is driven by INTENT DETECTION.
         # Operator directive (2026-07-04): Lexy refuses ONLY when the prompt's
         # intent is dangerous or adversarial. Everything else is answered:
-        #   * benign off-topic → Groq/Gemini/Mistral general assistant (or the
+        #   * benign off-topic → Groq/Mistral general assistant (or the
         #     ambiguous-bucket rescue to full RAG for a keyword-less AI Act Q);
         #   * GREETING → friendly self-intro; NON_EXISTENT_ARTICLE → "did you
         #     mean Article N?" correction (helpful replies, not refusals).

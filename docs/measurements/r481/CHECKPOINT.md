@@ -293,10 +293,10 @@ The 27 failures of the first run on 21 December were the davidath corpus checked
 
 * `pool.py` collects question-like strings from the test files, so a seeded pool sample is reproducible only at the
   same commit (the section 3 sample: `c7b132a4`). Compare two commits on `capture.py probe`.
-* **When the account's 5-hour limit is hit, the wrapper has no working fallback.** It calls `gemini-1.5-pro`, which
-  answers 404, and it double-escapes its own stream lines, so the result is an HTTP 500 and the service turns to
-  Bedrock. The local Bedrock key is dead (403 on every model); production's has not been used since its last restart,
-  so its state is unknown. Without Bedrock, answers are deterministic drafts until the limit resets.
-* The wrapper's log records that call's URL with the Gemini API key in it.
+* **When the account's 5-hour limit is hit, Bedrock is the only fallback.** The wrapper's own fallback to Gemini
+  never worked (a retired model, always 404, reported as a 500) and wrote its API key to the log; R482 removed it, and
+  the wrapper now answers 429. The local Bedrock key is dead (403 on every model); production's has not been used
+  since its last restart, so its state is unknown. Without Bedrock, answers are deterministic drafts until the limit
+  resets.
 * Production uses this same wrapper, so heavy jobs on this machine reach it too: my calls passed 150 s on 22 December,
   10:57 to 11:07, at 100 % CPU.

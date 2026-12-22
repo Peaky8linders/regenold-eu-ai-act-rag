@@ -513,7 +513,7 @@ def _install_stage2_transport_guard(
         raise RuntimeError("--require-stage2-transport needs the openai_wrapper provider")
 
     transport = _ConsecutiveTransportFailures(int(max_consecutive), label="primary")
-    #: R423.1 — auxiliary legs (the Groq denoiser / intent classifier, Gemini,
+    #: R423.1 — auxiliary legs (the Groq denoiser / intent classifier,
     #: Mistral) go through the SAME provider class, so patching the class counts
     #: their failures as Stage-2 transport failures. MEASURED consequence: the
     #: R423.1 gate aborted after four rows because Groq's free-tier cap answered

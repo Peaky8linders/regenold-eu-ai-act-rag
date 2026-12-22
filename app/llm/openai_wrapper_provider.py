@@ -143,7 +143,7 @@ def _model_alias_enabled() -> bool:
 #: while the transport changes — which is what makes such a draw readable.
 #:
 #: Applied only to ``claude*`` names. This provider class is reused verbatim for
-#: Groq / Gemini / Mistral (see the singletons below), so a blanket prefix would
+#: Groq / Mistral (see the singletons below), so a blanket prefix would
 #: rewrite ``llama-3.3-70b-versatile`` into a nonsense id on a mixed deployment.
 _WRAPPER_MODEL_PREFIX_ENV = "REGENOLD_WRAPPER_MODEL_PREFIX"
 
@@ -323,10 +323,9 @@ def _env_default_timeout() -> float:
 # ``CF-Access-Client-Id`` / ``CF-Access-Client-Secret`` header pair.
 #
 # SCOPING IS SECURITY-CRITICAL. This provider class is reused verbatim for
-# Groq / Gemini / Mistral (see the singletons below), which point at
+# Groq / Mistral (see the singletons below), which point at
 # third-party hosts. Attaching the token unconditionally would transmit a
-# Cloudflare service-token SECRET to api.groq.com, api.mistral.ai and
-# generativelanguage.googleapis.com. So the headers are attached only when
+# Cloudflare service-token SECRET to api.groq.com and api.mistral.ai. So the headers are attached only when
 # the instance's base_url host matches the Access-protected host.
 #
 # ⚠ R365 — that scoping was SELF-REFERENTIAL and did not hold. With
@@ -662,7 +661,7 @@ class _OpenAIWrapperProvider:
         self._api_key = api_key or os.getenv("OPENAI_API_KEY", "dummy")
         # R277 — resolved once per instance (env is read at construction, as
         # for every other setting here). Empty for the local wrapper and for
-        # the Groq / Gemini / Mistral instances; see _resolve_cf_access_headers.
+        # the Groq / Mistral instances; see _resolve_cf_access_headers.
         self._cf_access_headers = _resolve_cf_access_headers(self._base_url)
         if self._cf_access_headers:
             logger.info(
@@ -1147,55 +1146,6 @@ def _reset_groq_singleton_for_tests() -> None:
             except Exception:  # noqa: BLE001
                 pass
         _GROQ_SINGLETON = None
-
-
-# ── Gemini provider (OpenAI-compatible) ──────────────────────────────────────
-
-_GEMINI_DEFAULT_BASE = "https://generativelanguage.googleapis.com/v1beta/openai/"
-_GEMINI_SINGLETON: _OpenAIWrapperProvider | None = None
-_GEMINI_SINGLETON_LOCK = threading.Lock()
-
-
-def is_gemini_provider_enabled() -> bool:
-    """True iff Gemini provider is enabled.
-
-    Requires GEMINI_API_KEY.
-    """
-    return bool(os.getenv("GEMINI_API_KEY", "").strip())
-
-
-def get_gemini_provider() -> _OpenAIWrapperProvider:
-    """Return the process-wide pooled Gemini provider.
-
-    Same double-checked-locking shape as the default singleton. Reads
-    ``GEMINI_API_BASE`` (default ``https://generativelanguage.googleapis.com/v1beta/openai/``) and
-    ``GEMINI_API_KEY`` at first construction.
-    """
-    global _GEMINI_SINGLETON
-    if _GEMINI_SINGLETON is None:
-        with _GEMINI_SINGLETON_LOCK:
-            if _GEMINI_SINGLETON is None:
-                _GEMINI_SINGLETON = _OpenAIWrapperProvider(
-                    base_url=(
-                        os.getenv("GEMINI_API_BASE", "").strip()
-                        or _GEMINI_DEFAULT_BASE
-                    ),
-                    api_key=os.getenv("GEMINI_API_KEY", ""),
-                    timeout=float(os.getenv("GEMINI_TIMEOUT_SECONDS", "60")),
-                )
-    return _GEMINI_SINGLETON
-
-
-def _reset_gemini_singleton_for_tests() -> None:
-    """Reset the Gemini singleton. Test-only — not part of the public API."""
-    global _GEMINI_SINGLETON
-    with _GEMINI_SINGLETON_LOCK:
-        if _GEMINI_SINGLETON is not None:
-            try:
-                _GEMINI_SINGLETON._close()  # noqa: SLF001 — test hook
-            except Exception:  # noqa: BLE001
-                pass
-        _GEMINI_SINGLETON = None
 
 
 # ── Mistral provider (OpenAI-compatible) ─────────────────────────────────────

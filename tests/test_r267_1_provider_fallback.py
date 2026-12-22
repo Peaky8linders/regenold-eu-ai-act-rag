@@ -6,7 +6,8 @@ Root cause fixed: Groq ``qwen/qwen3.6-27b`` has a daily tokens-per-day cap
 general assistant returned ``None`` (branded decline for every benign
 off-topic question) and the de-noiser's Groq->wrapper chain fell to the
 ~10 s Claude Max wrapper, which the fail-fast timeout always tripped into a
-``provider_error``. Both now fall through to Gemini flash / Mistral large.
+``provider_error``. Both now fall through to Mistral large. (Gemini was the middle
+leg until R482 removed the provider.)
 
 These tests mock the providers so they run in the no-API-key test env.
 """
@@ -42,14 +43,11 @@ class _Prov:
         return self._resp
 
 
-def _wire(monkeypatch, *, groq=None, gemini=None, mistral=None) -> None:
+def _wire(monkeypatch, *, groq=None, mistral=None) -> None:
     """Enable/disable each general-assistant provider on the owp module."""
     monkeypatch.setattr(owp, "is_groq_provider_enabled", lambda: groq is not None)
     if groq is not None:
         monkeypatch.setattr(owp, "get_groq_provider", lambda: groq)
-    monkeypatch.setattr(owp, "is_gemini_provider_enabled", lambda: gemini is not None)
-    if gemini is not None:
-        monkeypatch.setattr(owp, "get_gemini_provider", lambda: gemini)
     monkeypatch.setattr(owp, "is_mistral_provider_enabled", lambda: mistral is not None)
     if mistral is not None:
         monkeypatch.setattr(owp, "get_mistral_provider", lambda: mistral)
@@ -57,41 +55,30 @@ def _wire(monkeypatch, *, groq=None, gemini=None, mistral=None) -> None:
 
 # ── general assistant ────────────────────────────────────────────────────────
 
-def test_groq_tpd_429_falls_through_to_gemini(monkeypatch: pytest.MonkeyPatch) -> None:
+def test_groq_tpd_429_falls_through_to_mistral(monkeypatch: pytest.MonkeyPatch) -> None:
     groq = _Prov(error="api_status_429: tokens per day (TPD): Limit 200000")
-    gemini = _Prov(text="Try Da Enzo al 29 in Trastevere for classic Roman food.")
-    _wire(monkeypatch, groq=groq, gemini=gemini)
+    mistral = _Prov(text="Try Da Enzo al 29 in Trastevere for classic Roman food.")
+    _wire(monkeypatch, groq=groq, mistral=mistral)
     out = route._general_assistant_answer("recommend a restaurant in Rome")
     assert out is not None and "Trastevere" in out
     assert len(groq.calls) == 1  # Groq tried first
-    assert len(gemini.calls) == 1  # then fell through to Gemini
-
-
-def test_groq_and_gemini_fail_falls_through_to_mistral(monkeypatch: pytest.MonkeyPatch) -> None:
-    groq = _Prov(error="api_status_429")
-    gemini = _Prov(error="api_status_500")
-    mistral = _Prov(text="The capital of France is Paris.")
-    _wire(monkeypatch, groq=groq, gemini=gemini, mistral=mistral)
-    out = route._general_assistant_answer("what is the capital of France?")
-    assert out is not None and "Paris" in out
-    assert len(groq.calls) == len(gemini.calls) == len(mistral.calls) == 1
+    assert len(mistral.calls) == 1  # then fell through to Mistral
 
 
 def test_first_success_short_circuits_the_chain(monkeypatch: pytest.MonkeyPatch) -> None:
     groq = _Prov(text="Paris.")
-    gemini = _Prov(text="SHOULD NOT BE CALLED")
-    _wire(monkeypatch, groq=groq, gemini=gemini)
+    mistral = _Prov(text="SHOULD NOT BE CALLED")
+    _wire(monkeypatch, groq=groq, mistral=mistral)
     out = route._general_assistant_answer("capital of France?")
     assert out is not None and "Paris" in out
     assert len(groq.calls) == 1
-    assert gemini.calls == []  # Groq succeeded → Gemini never reached
+    assert mistral.calls == []  # Groq succeeded → Mistral never reached
 
 
 def test_all_providers_fail_returns_none(monkeypatch: pytest.MonkeyPatch) -> None:
     groq = _Prov(error="api_status_429")
-    gemini = _Prov(error="api_status_500")
     mistral = _Prov(error="timeout")
-    _wire(monkeypatch, groq=groq, gemini=gemini, mistral=mistral)
+    _wire(monkeypatch, groq=groq, mistral=mistral)
     assert route._general_assistant_answer("recommend a restaurant in Rome") is None
 
 
@@ -100,7 +87,7 @@ def test_no_provider_wired_returns_none(monkeypatch: pytest.MonkeyPatch) -> None
     assert route._general_assistant_answer("hello there general") is None
 
 
-def test_candidate_order_is_groq_then_gemini_then_mistral(monkeypatch: pytest.MonkeyPatch) -> None:
+def test_candidate_order_is_groq_then_mistral(monkeypatch: pytest.MonkeyPatch) -> None:
     """R289 re-pin — the Groq slot reads ``default_groq_model()``, not a literal.
 
     This assertion used to hard-code ``"qwen/qwen3.6-27b"``. R289
@@ -115,22 +102,22 @@ def test_candidate_order_is_groq_then_gemini_then_mistral(monkeypatch: pytest.Mo
 
     The re-pin is strictly stronger than the literal it replaces: it pins the
     provider ORDER as well as the model ids (the old assertion could not tell
-    Groq-first from Gemini-first), and it pins the R289 contract itself by
+    Groq-first from Mistral-first), and it pins the R289 contract itself by
     moving ``default_groq_model()`` and asserting the Groq slot follows — a
     re-introduced hard-coded literal in ``_general_llm_candidates`` now fails
     here, which the old string comparison could never detect.
     """
     from app.llm.openai_wrapper_provider import default_groq_model
 
-    g, ge, mi = _Prov(), _Prov(), _Prov()
-    _wire(monkeypatch, groq=g, gemini=ge, mistral=mi)
+    g, mi = _Prov(), _Prov()
+    _wire(monkeypatch, groq=g, mistral=mi)
     monkeypatch.delenv("REGENOLD_GENERAL_MODEL_GROQ", raising=False)
     monkeypatch.delenv("REGENOLD_GROQ_DEFAULT_MODEL", raising=False)
 
     cands = route._general_llm_candidates()
-    assert [p for p, _ in cands] == [g, ge, mi]  # Groq -> Gemini -> Mistral
+    assert [p for p, _ in cands] == [g, mi]  # Groq -> Mistral
     models = [m for _, m in cands]
-    assert models == [default_groq_model(), "gemini-2.5-flash", "mistral-large-latest"]
+    assert models == [default_groq_model(), "mistral-large-latest"]
     assert models[0] == "openai/gpt-oss-120b"  # the live-validated default
 
     # R289: the Groq slot must TRACK the single source of truth, not copy it.
@@ -154,14 +141,10 @@ class _Msg:
         self.content = content
 
 
-def _wire_denoiser(monkeypatch, *, groq=None, gemini=None, mistral=None,
-                   wrapper=None) -> None:
+def _wire_denoiser(monkeypatch, *, groq=None, mistral=None, wrapper=None) -> None:
     monkeypatch.setattr(owp, "is_groq_intent_provider_enabled", lambda: groq is not None)
     if groq is not None:
         monkeypatch.setattr(owp, "get_groq_intent_provider", lambda: groq)
-    monkeypatch.setattr(owp, "is_gemini_provider_enabled", lambda: gemini is not None)
-    if gemini is not None:
-        monkeypatch.setattr(owp, "get_gemini_provider", lambda: gemini)
     monkeypatch.setattr(owp, "is_mistral_provider_enabled", lambda: mistral is not None)
     if mistral is not None:
         monkeypatch.setattr(owp, "get_mistral_provider", lambda: mistral)
@@ -170,12 +153,12 @@ def _wire_denoiser(monkeypatch, *, groq=None, gemini=None, mistral=None,
         monkeypatch.setattr(owp, "get_openai_wrapper_provider", lambda: wrapper)
 
 
-def test_denoiser_groq_429_falls_through_to_gemini(monkeypatch: pytest.MonkeyPatch) -> None:
+def test_denoiser_groq_429_falls_through_to_mistral(monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.setenv("REGENOLD_QUERY_DENOISER", "1")
     groq = _Prov(error="api_status_429: tokens per day (TPD)")
-    gemini = _Prov(text="What are the transparency obligations for high-risk AI deployers?")
+    mistral = _Prov(text="What are the transparency obligations for high-risk AI deployers?")
     wrapper = _Prov(text="SHOULD NOT BE REACHED")
-    _wire_denoiser(monkeypatch, groq=groq, gemini=gemini, wrapper=wrapper)
+    _wire_denoiser(monkeypatch, groq=groq, mistral=mistral, wrapper=wrapper)
     history = [
         _Msg("user", "Tell me about high-risk AI transparency."),
         _Msg("assistant", "Article 13 governs transparency for high-risk AI systems."),
@@ -183,20 +166,21 @@ def test_denoiser_groq_429_falls_through_to_gemini(monkeypatch: pytest.MonkeyPat
     out = route._rewrite_multiturn_query("And what about the deployers of those?", history)
     assert out is not None and "deployers" in out.lower()
     assert len(groq.calls) == 1  # Groq tried first (429)
-    assert len(gemini.calls) == 1  # Gemini rewrote it
+    assert len(mistral.calls) == 1  # Mistral rewrote it
     assert wrapper.calls == []  # the slow wrapper was never reached
 
 
-def test_denoiser_gemini_and_mistral_are_in_the_chain(monkeypatch: pytest.MonkeyPatch) -> None:
+def test_denoiser_walks_the_whole_chain_to_the_wrapper(monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.setenv("REGENOLD_QUERY_DENOISER", "1")
+    monkeypatch.setattr(route, "_denoiser_bedrock_enabled", lambda: False)
     groq = _Prov(error="api_status_429")
-    gemini = _Prov(error="api_status_500")
-    mistral = _Prov(text="What incident-reporting duties apply to high-risk AI providers?")
-    _wire_denoiser(monkeypatch, groq=groq, gemini=gemini, mistral=mistral)
+    mistral = _Prov(error="api_status_500")
+    wrapper = _Prov(text="What incident-reporting duties apply to high-risk AI providers?")
+    _wire_denoiser(monkeypatch, groq=groq, mistral=mistral, wrapper=wrapper)
     history = [
         _Msg("user", "What are the post-market monitoring duties?"),
         _Msg("assistant", "Article 72 sets out post-market monitoring for providers."),
     ]
     out = route._rewrite_multiturn_query("And the reporting duties for those providers?", history)
     assert out is not None
-    assert len(groq.calls) == len(gemini.calls) == len(mistral.calls) == 1  # full chain walked
+    assert len(groq.calls) == len(mistral.calls) == len(wrapper.calls) == 1  # full chain walked

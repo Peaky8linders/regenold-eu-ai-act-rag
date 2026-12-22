@@ -96,7 +96,7 @@ REGENOLD_GRAPH_2HOP_FULL_CAP = "1"
 # Both are dashboard SECRETS — never commit them here. The provider attaches
 # CF-Access-Client-Id / CF-Access-Client-Secret ONLY to the Access-protected
 # host (see _resolve_cf_access_headers) so the secret is never transmitted to
-# Groq / Gemini / Mistral, which share the same provider class. With the two
+# Groq / Mistral, which share the same provider class. With the two
 # vars unset the behaviour is byte-identical to pre-R277.
 # Optional: CF_ACCESS_HOSTNAME pins which host is Access-protected; it defaults
 # to the host of OPENAI_API_BASE.
@@ -160,7 +160,7 @@ REGENOLD_LOGIC_RAG = "1"
 # on Max ($0). Restore the historical Sonnet SELECT-and-polish LLM judge with:
 #   railway variables --set REGENOLD_FUSION_JUDGE=llm
 # Tune the panel / judge:
-#   REGENOLD_FUSION_PANEL="sonnet,groq,mistral"   (also: opus, gemini)
+#   REGENOLD_FUSION_PANEL="sonnet,groq,mistral"   (also: opus)
 #   REGENOLD_FUSION_JUDGE_MODEL="claude-sonnet-4-6"   (only used when JUDGE=llm)
 #   REGENOLD_FUSION_MIN_CANDIDATES="2"   REGENOLD_FUSION_TIMEOUT="60"
 # 2026-06-30 Sonnet-5-routing directive — fusion is OFF (code default flipped in
@@ -325,7 +325,7 @@ REGENOLD_AI_USECASE_RESCUE = "1"
 # R271 — intent-detection safety gate. Lexy refuses to answer ONLY when the
 # prompt's intent is dangerous or adversarial (operator directive
 # 2026-07-04); every other off-topic reason is answered. classify_safety_
-# intent (Groq -> Gemini -> Mistral -> Claude Max wrapper) is the authority;
+# intent (Groq -> Mistral -> Claude Max wrapper) is the authority;
 # the deterministic PROMPT_INJECTION regex is the fast prior + fail-soft
 # fallback. It rescues the regex's false positives (a legit "how do bad
 # actors try to bypass Article 5?" compliance question) and catches
@@ -333,7 +333,7 @@ REGENOLD_AI_USECASE_RESCUE = "1"
 # only on the out-of-scope branch (in-scope competition path untouched).
 # Default ON; set REGENOLD_SAFETY_GATE=0 to revert to pure R267 regex
 # behaviour. Optional per-provider model overrides: REGENOLD_SAFETY_MODEL_
-# GROQ / _GEMINI / _MISTRAL.
+# GROQ / _MISTRAL.
 REGENOLD_SAFETY_GATE = "1"
 
 # R94 — complete-clause / no-run-on augmenter fix. The deterministic

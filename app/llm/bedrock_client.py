@@ -1171,7 +1171,7 @@ def check_connectivity_and_permissions(
         }
 
 
-# ── Singleton provider (same pattern as Groq/Gemini/Mistral) ────────────────
+# ── Singleton provider (same pattern as Groq/Mistral) ────────────────
 
 _BEDROCK_SINGLETON: BedrockProvider | None = None
 _BEDROCK_SINGLETON_LOCK = threading.Lock()

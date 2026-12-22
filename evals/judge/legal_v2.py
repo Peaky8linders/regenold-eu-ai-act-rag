@@ -1911,7 +1911,7 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--model", default=_default_judge_model())
     p.add_argument(
         "--provider",
-        choices=("wrapper", "anthropic", "groq", "gemini", "bedrock", "openrouter"),
+        choices=("wrapper", "anthropic", "groq", "bedrock", "openrouter"),
         default="wrapper",
     )
     p.add_argument("--timeout", type=float, default=90.0)

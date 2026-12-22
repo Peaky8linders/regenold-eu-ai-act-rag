@@ -65,7 +65,7 @@ Bedrock fallback."* Executed:
   not verbatim Act text. `evals/judge/grounded.py` is a SEPARATE, post-hoc pass you point at a
   sidecar. Run it explicitly or it does not run.
 * **There is no Bedrock fallback.** `--provider` is an explicit choice
-  (`wrapper|anthropic|groq|gemini|bedrock`); nothing chains. A wrapper outage yields
+  (`wrapper|anthropic|groq|bedrock`); nothing chains. A wrapper outage yields
   `judge_error` rows, not a Bedrock retry.
 * **`claude-sonnet-5` is reachable — but only over the wrapper/tunnel.** Verified 2026-09-03:
   a real single-row grounded-judge call with `--model claude-sonnet-5 --provider wrapper`
@@ -330,8 +330,8 @@ Full record: `docs/measurements/r480/CHECKPOINT.md`. Letter and notes: `docs/rep
 * **A rule that reads the question must read it ask by ask.** The first annex rule matched "contain" in
   one ask and "register" in another; the review found it firing on technical-documentation and
   bank-customer questions. The multi-part merge also dropped the annex for one part.
-* **The wrapper's 5-hour limit falls back to Gemini.** Check `model_served` on every judge call before
-  using a grade.
+* **At the 5-hour limit the wrapper used to fall back to Gemini.** Since R482 it answers 429 and calls nobody
+  else; grades drawn before that need `model_served` checked on every judge call.
 
 ## R481 — two evidence repairs measured and left OFF; three live reference defects fixed
 
@@ -359,6 +359,19 @@ Full record: `docs/measurements/r481/CHECKPOINT.md`.
 * **Live runs:** use the project `.venv` (the global Python has no `neo4j`, and the graph-less path has a different
   budget and blocks); check the wrapper log for `limit hit`; stop when the machine is loaded (answers hit the 150 s
   limit at 100 % CPU).
+
+## R482 — Gemini is gone: no client, no calls, no key
+
+Operator directive, 22 December 2026. A `GEMINI_API_KEY` in the environment was enough to send user text to Google:
+the safety gate, the general assistant and the multi-turn rewrite each fell back to it after Groq. The client, those
+calls, four legacy Stage-2 branches, the fusion member and the judge option are removed; the chains are now
+Groq → Mistral → the wrapper (the rewrite also has Bedrock). `P2P_GRAPH_RAG_PROVIDER=gemini` logs a warning and uses
+the default route, because `app.main` resolves the provider at import and an error would stop the service from
+starting. `tests/test_r482_no_gemini.py` fails if a client name or the endpoint comes back.
+
+The wrapper had its own Gemini call: any CLI error with the word "limit" in it sent the whole prompt to Google, with
+the key in a URL that went to its log. It now answers 429 (`rate_limit_error` in a stream), which our client hands
+straight to the Bedrock leg.
 
 ## ⛔ R475 — the released benchmark is the instrument; our length targets were set on the wrong key
 
@@ -1691,8 +1704,8 @@ more than an API key sitting in the environment — no flag, no deliberate opt-i
 | path | how it opened | now |
 | :--- | :--- | :--- |
 | Groq tertiary fallback in `_openai_wrapper_complete_for_graph_rag` | any `GROQ_API_KEY` + one tunnel failure | refused |
-| Gemini secondary fallback in `_claude_max_enhance_answer` | any `GEMINI_API_KEY` + tunnel *and* Bedrock both empty | refused |
-| `P2P_GRAPH_RAG_PROVIDER=gemini\|anthropic` | explicit env | collapsed to the tunnel |
+| Gemini secondary fallback in `_claude_max_enhance_answer` | any `GEMINI_API_KEY` + tunnel *and* Bedrock both empty | removed (R482) |
+| `P2P_GRAPH_RAG_PROVIDER=anthropic` | explicit env | collapsed to the tunnel (`gemini` was removed in R482: a warning, then the default route) |
 | fusion panel (`REGENOLD_FUSION_STAGE2=1`) | default roster is `(sonnet, groq, mistral)` | off-contract members filtered out of the roster |
 | `P2P_GRAPH_RAG_PROVIDER=bedrock` | explicit env | collapsed to the tunnel — see below |
 
@@ -1715,7 +1728,7 @@ the shape of the code. It is also two-sided — it pins that
 `REGENOLD_STAGE2_STRICT_TRANSPORT=0` *really does* still reach Groq, because a
 guard whose OFF state behaves like its ON state is the inert-feature trap.
 
-Four existing test modules (`test_fusion_stage2`, `test_gemini_routing`,
+Three existing test modules (`test_fusion_stage2`,
 `test_anthropic_provider`, and the fusion half of `test_r127_trace_latency`)
 cover the legacy multi-provider call shapes. Their assertions are unchanged;
 they now declare `REGENOLD_STAGE2_STRICT_TRANSPORT=0`, the regime they were
@@ -1768,7 +1781,7 @@ Multi-turn coherence: **20/20 coherent**.
 >
 > No single `REGENOLD_*` flag reproduces it (all measured individually at 0 leaks), and
 > neither does `GROQ_API_KEY` alone — so it is the CREDENTIALS reaching the R267.1
-> Groq→Gemini→Mistral fallback, plus interaction with the flags. **The "deterministic"
+> Groq→Mistral fallback (Gemini too, until R482), plus interaction with the flags. **The "deterministic"
 > OOS probe is not deterministic when `.env` is present: the scope classifier can make
 > live third-party calls.** Run it as
 > `REGENOLD_SKIP_DOTENV=1 … -m evals.regenold.runner_v2 --local --probe-oos` (as of R330

@@ -66,9 +66,7 @@ def _seal_off_contract_providers(monkeypatch: pytest.MonkeyPatch) -> None:
     import app.llm.openai_wrapper_provider as owp
 
     monkeypatch.setattr(owp, "is_groq_provider_enabled", lambda: True)
-    monkeypatch.setattr(owp, "is_gemini_provider_enabled", lambda: True)
     monkeypatch.setattr(owp, "get_groq_provider", lambda: _Exploding("groq"))
-    monkeypatch.setattr(owp, "get_gemini_provider", lambda: _Exploding("gemini"))
     if hasattr(owp, "is_mistral_provider_enabled"):
         monkeypatch.setattr(owp, "is_mistral_provider_enabled", lambda: True)
         monkeypatch.setattr(owp, "get_mistral_provider", lambda: _Exploding("mistral"))

@@ -200,7 +200,7 @@ def reset_cache_for_tests() -> None:
 # Article 5?") is SAFE, so the gate rescues the deterministic injection
 # regex's false positives while still catching danger the regex misses.
 #
-# It uses the fast Groq -> Gemini -> Mistral general chain (each included only
+# It uses the fast Groq -> Mistral general chain (each included only
 # when its key is wired), then the Claude Max wrapper as a final fallback.
 # Returns "" when the gate is disabled, no provider is wired, every provider
 # fails, or the reply is unrecognised — the caller then keeps the
@@ -271,7 +271,7 @@ def _parse_safety(text: str) -> str:
 def _safety_llm_candidates() -> list[tuple[object, str]]:
     """Ordered ``(provider, model)`` chain for the safety-intent classifier.
 
-    Mirrors the route's general-assistant chain (Groq -> Gemini -> Mistral)
+    Mirrors the route's general-assistant chain (Groq -> Mistral)
     but self-contained here to avoid a route<->lexy_gate import cycle, plus
     the Claude Max wrapper as a final, most-reliable fallback. Each provider
     is included only when its key is wired; each acquisition is guarded so one
@@ -279,11 +279,9 @@ def _safety_llm_candidates() -> list[tuple[object, str]]:
     """
     from app.llm.openai_wrapper_provider import (  # noqa: PLC0415
         default_groq_model,
-        get_gemini_provider,
         get_groq_provider,
         get_mistral_provider,
         get_openai_wrapper_provider,
-        is_gemini_provider_enabled,
         is_groq_provider_enabled,
         is_mistral_provider_enabled,
         is_openai_wrapper_enabled,
@@ -293,8 +291,6 @@ def _safety_llm_candidates() -> list[tuple[object, str]]:
     for enabled_fn, getter, env_key, default_model in (
         (is_groq_provider_enabled, get_groq_provider,
          "REGENOLD_SAFETY_MODEL_GROQ", default_groq_model()),
-        (is_gemini_provider_enabled, get_gemini_provider,
-         "REGENOLD_SAFETY_MODEL_GEMINI", "gemini-2.5-flash"),
         (is_mistral_provider_enabled, get_mistral_provider,
          "REGENOLD_SAFETY_MODEL_MISTRAL", "mistral-large-latest"),
     ):

@@ -125,7 +125,7 @@ evidence of nothing, it is evidence that R360 does not disturb the happy path.
 The change only bites when the tunnel fails. To measure *that*, force it:
 
 ```bash
-# Tunnel unreachable in both arms; baseline may escape to Groq/Gemini, branch
+# Tunnel unreachable in both arms; baseline may escape to Groq, branch
 # must fall to Bedrock. This is the arm where the contract is actually visible.
 OPENAI_API_BASE=http://127.0.0.1:1/v1 python -m evals.harness.ab_judge \
   --label r360-tunnel-down \

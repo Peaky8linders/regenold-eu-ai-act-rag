@@ -175,7 +175,7 @@ _NON_RETRYABLE_ERROR_SUBSTRINGS: tuple[str, ...] = (
 #: aggregator counts the axis 'unknown' — a silently thinned sample rather than
 #: a visible failure. 1600 matches the Bedrock judge path, which already read
 #: ``REGENOLD_BEDROCK_JUDGE_MAX_TOKENS`` with that default while the wrapper,
-#: Anthropic, Groq and Gemini paths were pinned at 400/400/800/1000.
+#: Anthropic and Groq paths were pinned at 400/400/800.
 _JUDGE_MAX_TOKENS_DEFAULT = 1600
 
 
@@ -188,7 +188,7 @@ def judge_max_tokens(default: int = _JUDGE_MAX_TOKENS_DEFAULT) -> int:
 
     ⚠ On the Claude Max tunnel it is close to inert either way — R102 records
     the wrapper ignoring ``max_tokens`` outright (``max_tokens=24`` returned
-    1742 completion tokens). It is load-bearing on the Anthropic, Groq, Gemini
+    1742 completion tokens). It is load-bearing on the Anthropic, Groq
     and Bedrock paths, which honour it.
     """
     raw = os.getenv("REGENOLD_JUDGE_MAX_TOKENS", "").strip()
@@ -376,65 +376,6 @@ def _call_judge_groq(prompt: str, timeout_s: float = 30.0) -> dict[str, Any]:
         return {"judge_error": "groq_returned_none"}
     if resp.error:
         return {"judge_error": f"groq_error: {resp.error[:160]}"}
-    return _parse_judge_json(resp.text or "")
-
-
-_gemini_lock = threading.Lock()
-_gemini_last_call_time = 0.0
-
-def _rate_limit_gemini() -> None:
-    global _gemini_last_call_time
-    with _gemini_lock:
-        now = time.monotonic()
-        elapsed = now - _gemini_last_call_time
-        delay = 0.5 - elapsed
-        if delay > 0:
-            time.sleep(delay)
-        _gemini_last_call_time = time.monotonic()
-
-
-def _call_judge_gemini(prompt: str, timeout_s: float = 30.0) -> dict[str, Any]:
-    """Send the judge prompt through Google Gemini 2.5 Flash via Open AI compatibility endpoint."""
-    try:
-        from app.llm.openai_wrapper_provider import (  # noqa: PLC0415
-            OpenAIWrapperRequest,
-            _OpenAIWrapperProvider,
-        )
-    except Exception as exc:  # noqa: BLE001
-        return {"judge_error": f"wrapper_unavailable: {exc}"}
-
-    gemini_api_key = os.getenv("GEMINI_API_KEY", "").strip()
-    if not gemini_api_key:
-        return {"judge_error": "no_api_key: GEMINI_API_KEY environment variable is not set."}
-
-    _rate_limit_gemini()
-
-    try:
-        provider = _OpenAIWrapperProvider(
-            base_url="https://generativelanguage.googleapis.com/v1beta/openai/",
-            api_key=gemini_api_key,
-            timeout=timeout_s,
-        )
-    except Exception as exc:  # noqa: BLE001
-        return {"judge_error": f"gemini_init_failed: {exc}"}
-
-    model = os.environ.get("GEMINI_JUDGE_MODEL", "gemini-2.5-flash")
-    req = OpenAIWrapperRequest(
-        system=_JUDGE_SYSTEM,
-        user=prompt,
-        model=model,
-        max_tokens=judge_max_tokens(),
-        temperature=0.0,
-        timeout_seconds=timeout_s,
-    )
-    try:
-        resp = provider.complete(req)
-    except Exception as exc:  # noqa: BLE001
-        return {"judge_error": f"call_failed: {exc}"}
-    if resp is None:
-        return {"judge_error": "gemini_returned_none"}
-    if resp.error:
-        return {"judge_error": f"gemini_error: {resp.error[:160]}"}
     return _parse_judge_json(resp.text or "")
 
 
@@ -742,7 +683,7 @@ def _resolve_caller(provider: str, timeout_s: float = 30.0) -> Callable[[str], d
         and os.getenv("P2P_GRAPH_RAG_PROVIDER", "").strip().lower() == "bedrock"
     )
     if rejects_sampling_parameters(_JUDGE_MODEL) and (
-        provider in {"anthropic", "groq", "gemini"} or uses_bedrock
+        provider in {"anthropic", "groq"} or uses_bedrock
     ):
         raise ValueError(
             "claude-sonnet-5-5 is supported only with the wrapper/tunnel judge provider"
@@ -751,8 +692,8 @@ def _resolve_caller(provider: str, timeout_s: float = 30.0) -> Callable[[str], d
         return lambda p: _call_judge_anthropic(p, timeout_s=timeout_s)
     if provider == "groq":
         return lambda p: _call_judge_groq(p, timeout_s=timeout_s)
-    if provider == "gemini":
-        return lambda p: _call_judge_gemini(p, timeout_s=timeout_s)
+    if provider == "gemini":  # not the wrapper: verdicts must not carry the wrong judge's name
+        raise ValueError("the gemini judge provider was removed (R482)")
     # R360.8 — the env clause used to apply for ANY ``provider`` value, so
     # ``P2P_GRAPH_RAG_PROVIDER=bedrock`` silently overrode an explicit
     # ``--provider wrapper`` on the command line. That env var configures the
@@ -1116,7 +1057,7 @@ def main(argv: list[str] | None = None) -> int:
     # or ``ANTHROPIC_API_KEY`` to be set.
     parser.add_argument(
         "--provider",
-        choices=("wrapper", "anthropic", "groq", "gemini", "bedrock"),
+        choices=("wrapper", "anthropic", "groq", "bedrock"),
         default="wrapper",
         help=(
             "Provider for the judge LLM. "
