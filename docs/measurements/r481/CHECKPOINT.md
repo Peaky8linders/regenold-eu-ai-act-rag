@@ -154,7 +154,43 @@ Design, written down before the first draw:
 * **Power.** The judge resolves only large effects at this size: with about half the pairs tied, 43 decisive pairs
   need 29 wins for p < 0.05. The reference measures are scored on every row and carry most of the power.
 
-LIVE_RESULTS
+### 4.1 First run: correctness level, references worse
+
+85 rows (drawn in two sessions, 21 December 16:50 to 17:37 and 23:31 to 22 December 00:52), 84 valid: on
+`paper_st_v4:st_v4_014` arm A's primary answer was cut mid-sentence and the draft shipped (section 6.2). First
+position 43 / 42. The wrapper hit the account's 5-hour limit once, at 17:38:05, on a row that had not been written
+(row 29 was saved at 17:37:22); no recorded answer or verdict comes from its fallback. Data: `live/`, report
+`live_report.json`.
+
+| both fixes (B) against the old behaviour (A), n = 84 | A | B | B better / worse | p |
+| :--- | ---: | ---: | ---: | ---: |
+| correctness, pairwise judge | | | **21 / 21** (41 undecided, 1 invalid) | 1.0 |
+| win share of B over decisive pairs, 95 % CI | | 50 % | 34 % to 66 % | |
+| **gold heads dropped (82 rows with gold)** | **30** | **35** | **0 / 5** | 0.06 |
+| reference loose | 0.837 | 0.803 | 0 / 5 | 0.06 |
+| reference strict | 0.811 | 0.786 | 4 / 7 | 0.55 |
+| reference conciseness | 0.679 | 0.693 | 4 / 3 | 1.0 |
+| keyword recall | 0.690 | 0.685 | 12 / 12 | 1.0 |
+| answer words, mean | 43.1 | 44.9 | 31 shorter / 43 longer | 0.20 |
+| prose coordinates the Act does not have | 1 | 1 | 0 / 0 | 1.0 |
+| graph text in the message, mean chars | 12,407 | 23,166 | | |
+| latency, median | 27.5 s | 27.2 s | | |
+
+**B drops five more gold heads than A, so it breaks the reference rule fixed in advance.** Every one of those rows
+is a row where the old budget lost a block (59 of 84); on the 25 rows where only the coordinate line changed, no
+gold head moved and no reference axis moved. Correctness on the 59 rows is 15 / 13, on the 25 it is 6 / 8.
+
+Two of the rows are content the answer lost: `tr_v2_028` (incident reporting beside NIS2: Article 73(9) replaced by
+the deployer's Article 26(5)) and `tr_v2_020` (credit scoring: Annex III point 5(b) no longer stated). The others are
+reference passes reacting to a different wording; section 6 repairs two of those passes. Re-scored through the
+repaired passes the first run reads 29 -> 33 heads dropped, 0 / 4.
+
+What the budget fix restores is one block: PROVISION STRUCTURE, 27,700 chars before the budget and 14,500 after it,
+on all 59 rows. The question-specific blocks were mostly delivered already (question-focused sub-provisions lost on
+5 rows, recital anchors on 13, cross-regulatory mappings on 5). The old defect worked as a rule nobody wrote: leave
+the long general outline out.
+
+The coordinate line has little to prevent: each arm named one coordinate the Act does not have in 84 answers.
 
 ### 4.2 Repeat, written down before its first draw
 
@@ -169,7 +205,32 @@ reference passes, so the arms differ only in what the model wrote.
 
 REPEAT_RESULTS
 
-## 5. Suite
+## 6. Defects the live run exposed, fixed here
+
+Each is behind its own deny-list switch, default ON, in `_engine_cache_key`, with its tests written first. Each was
+measured by putting the same recorded answer text through the route with the switch off and on, so generation
+variance is zero.
+
+1. **A wrong provision as the only reference** (`REGENOLD_RESTORE_NAMED_ANCHORS`,
+   `tests/test_r481_restore_named_anchor.py`, `restore_replay.py`). "Outside the Article 5 prohibited practices"
+   shipped `Article 101.1` (fines on GPAI providers): the question-side suppressor had dropped Article 5, and the
+   prose pass skips a mention it reads as contrasted away. An anchor the suppressor dropped now returns when the
+   landed answer names it and nothing on the wire is named by the answer or the question; never another law's
+   article. 172 texts: 1 wire changed, 1 gold head recovered, 0 lost. A broader rule (replace any unnamed reference)
+   was rejected: it would drop a correct `Article 6` on `tp_v4_006`. Over 3,459 distinct recorded answers the shape
+   is rare (`unnamed_wire_scan.py`: 17, most of them quotes or drafts).
+2. **A cut answer thrown away** (`REGENOLD_STAGE2_CUT_RECOVERY`, `tests/test_r481_cut_stream_recovery.py`). A
+   primary completion ending mid-sentence was discarded before the ladder that repairs cut sentences (R413, R476),
+   so with no working Bedrock key the draft shipped. The text now goes to that ladder when no other leg answered. An
+   undelivered verdict or an open reasoning channel is still discarded. One occurrence in 170 live answers; not
+   measured on answers, because the discarded text was never recorded.
+3. **An invented point of a provision the answer rules out** (`REGENOLD_GRAIN_RULED_OUT_HEAD`,
+   `tests/test_r481_ruled_out_head_grain.py`, `ruled_out_replay.py`). "Not a use case listed in Annex III" shipped
+   `Annex III.6.d` (law enforcement) on a photo gallery; an inventory tool cited `Annex III.7` (migration). Such a
+   head now stays whole. 168 texts: 8 wires changed, no axis lower. Released key: 0 of 9 such points are in it, the
+   whole provision is in 6 of 9.
+
+## 7. Suite
 
 Two shards, 10,620 tests: 10,593 passed, 29 skipped, 27 failed. All 27 failures were the davidath corpus loader
 trying to re-download: this worktree had checked the corpus out with CRLF, so its pinned SHA did not match
