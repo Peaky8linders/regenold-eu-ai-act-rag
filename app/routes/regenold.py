@@ -1522,6 +1522,8 @@ def _engine_cache_key(
             "REGENOLD_COORD_MAP_LISTED",
             # R481 — a suppressed anchor the answer names returns to the wire.
             "REGENOLD_RESTORE_NAMED_ANCHORS",
+            # R481 — a provision the answer only rules out is cited whole.
+            "REGENOLD_GRAIN_RULED_OUT_HEAD",
             # R418 — selects the Bedrock model for the Stage-0 de-noiser's
             # fallback leg. A different model writes a different standalone
             # rewrite, and the rewrite IS the retrieval query for multi-turn
@@ -5874,6 +5876,55 @@ def _deepen_one_ref(ref: str, question: str, answer: str) -> str:
         return ref
 
 
+#: R481 — a negator that governs the provision it precedes: same clause, no contrast or reason
+#: in between ("not prohibited, but Article 26", "not high-risk because Article 6").
+_RULED_OUT_BEHIND_RE = re.compile(
+    r"\b(?:not(?!\s+(?:only|just|merely))|no|nor|neither|none|outside|unlike|rather\s+than|instead\s+of)\b"
+    r"(?:(?!\b(?:but|because|so|unless|except|if|where|when|while|although|since)\b)[^.;:,]){0,60}$",
+    re.IGNORECASE,
+)
+
+
+def _ruled_out_head_enabled() -> bool:
+    """``REGENOLD_GRAIN_RULED_OUT_HEAD`` (default ON, deny-list)."""
+    return os.getenv("REGENOLD_GRAIN_RULED_OUT_HEAD", "1").strip().lower() not in (
+        "0", "false", "no", "off",
+    )
+
+
+def _head_only_ruled_out(head: str, prose: str) -> bool:
+    """R481 — every mention of ``head`` in ``prose`` rules it out, and none names a point of it.
+
+    There is then no point to choose: "not a use case listed in Annex III" is about the whole
+    Annex. The deepener's pick was a law-enforcement or asylum point for a photo gallery or a logs
+    question. Over 279 recorded answers to released questions, 0 of 10 such picks are in the key.
+    """
+    base = _canonical_reference_base(head)
+    if not base or not prose:
+        return False
+    if any(_canonical_reference_base(leaf) == base
+           for leaves in _prose_named_subpoints(prose).values() for leaf in leaves):
+        return False
+    mentions = 0
+    for m in _PROSE_CITATION_RE.finditer(prose):
+        if m.group(2) is not None:
+            named = f"Article {int(m.group(2))}"
+        else:
+            annex = (m.group(3) or "").upper()
+            named = f"Annex {_ARABIC_ANNEX_TO_ROMAN.get(annex, annex)}"
+        if named != base or _prose_mention_is_foreign(prose, m.start(), m.end()):
+            continue
+        mentions += 1
+        before = prose[max(0, m.start() - 90) : m.start()]
+        # Not ``_prose_mention_is_real_citation``: it reads "not only Article 9" as ruled out.
+        if not _RULED_OUT_BEHIND_RE.search(before) and not (
+            _NEGATION_AHEAD_RE.search(_ahead_window(prose, m.end()))
+            and not _NEGATION_OBJECT_BEHIND_RE.search(before[-40:])
+        ):
+            return False
+    return mentions > 0
+
+
 def _deepen_ref_grain(
     references: list[str],
     question: str,
@@ -5927,7 +5978,11 @@ def _deepen_ref_grain(
         for r in references:
             deep = (
                 r
-                if (r.strip() in pinned or r.strip() in exempt)
+                if (
+                    r.strip() in pinned
+                    or r.strip() in exempt
+                    or (_ruled_out_head_enabled() and _head_only_ruled_out(r, answer))
+                )
                 else _deepen_one_ref(r, question, answer)
             )
             if (
