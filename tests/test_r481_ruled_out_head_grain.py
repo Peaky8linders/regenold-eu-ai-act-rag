@@ -48,6 +48,10 @@ def test_the_switch_restores_the_invented_point(monkeypatch: pytest.MonkeyPatch)
         ("The new use falls under neither Annex I nor Annex III.", "Annex I"),
         ("University teaching is none of the eight prohibited practices in Article 5.", "Article 5"),
         ("Article 50 does not apply to it.", "Article 50"),
+        ("An inventory tool matches no Annex III use case.", "Annex III"),
+        ("It is minimal risk, not high-risk under Article 6.", "Article 6"),
+        ("It is not among the practices prohibited under Article 5.", "Article 5"),
+        ("Spell checking does not trigger Article 50.", "Article 50"),
     ],
 )
 def test_a_ruled_out_mention_is_recognised(prose: str, head: str) -> None:
@@ -68,6 +72,29 @@ def test_a_ruled_out_mention_is_recognised(prose: str, head: str) -> None:
         # Another law's article is not a mention of ours.
         ("No duty arises under Article 5 GDPR.", "Article 5"),
         ("Nothing is said about it here.", "Annex III"),
+        # The rule is stated in the negative: the answer relies on the provision.
+        ("Untargeted scraping of facial images is not permitted under Article 5.", "Article 5"),
+        ("Predicting crime based solely on profiling is not allowed under Article 5.", "Article 5"),
+        ("A system that exploits elderly people is not lawful under Article 5.", "Article 5"),
+        ("Such categorisation may not be placed on the market under Article 5.", "Article 5"),
+        ("Deployers may not publish a deep fake without the disclosure required by Article 50.", "Article 50"),
+        ("Users must be told they are not talking to a human under Article 50.", "Article 50"),
+        ("The provider keeps it for no less than ten years under Article 18.", "Article 18"),
+        ("The report is due no later than 15 days after awareness under Article 73.", "Article 73"),
+        ("A small provider is not exempt from Article 11.", "Article 11"),
+        ("Its duties are not limited to Article 26.", "Article 26"),
+        ("The data set does not comply with Article 10.", "Article 10"),
+        ("A provider established outside the Union appoints a representative under Article 22.", "Article 22"),
+        ("The duty binds whether or not the system is high-risk under Article 6.", "Article 6"),
+        ("A system that is not high-risk may still trigger Article 50.", "Article 50"),
+        ("The system is not covered by the exemption in Article 2.", "Article 2"),
+        ("The buyer is not a provider within the meaning of Article 3.", "Article 3"),
+        ("Deployers must not engage in the practices listed in Article 5.", "Article 5"),
+        ("No provider may use the practices prohibited by Article 5.", "Article 5"),
+        # Relied on in the plural, ruled out in the singular.
+        ("Articles 9 and 10 bind the provider. The use falls outside Article 9 for the deployer.", "Article 9"),
+        # The negation is about something listed in the provision, not the provision.
+        ("The exception in Article 5 does not apply.", "Article 5"),
     ],
 )
 def test_a_provision_the_answer_relies_on_is_not_ruled_out(prose: str, head: str) -> None:

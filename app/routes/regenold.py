@@ -5876,13 +5876,44 @@ def _deepen_one_ref(ref: str, question: str, answer: str) -> str:
         return ref
 
 
-#: R481 — a negator that governs the provision it precedes: same clause, no contrast or reason
-#: in between ("not prohibited, but Article 26", "not high-risk because Article 6").
-_RULED_OUT_BEHIND_RE = re.compile(
-    r"\b(?:not(?!\s+(?:only|just|merely))|no|nor|neither|none|outside|unlike|rather\s+than|instead\s+of)\b"
-    r"(?:(?!\b(?:but|because|so|unless|except|if|where|when|while|although|since)\b)[^.;:,]){0,60}$",
+#: R481 — a negator before a provision, with the words between them in the same clause.
+_RULED_OUT_NEGATOR_RE = re.compile(
+    r"\b(?:not|no|nor|neither|none|outside|unlike|rather\s+than|instead\s+of)\b", re.IGNORECASE
+)
+#: "No Annex III use case", "outside the Article 5 practices": nothing but determiners between.
+_RULED_OUT_BARE_GAP_RE = re.compile(
+    r"(?:\s+(?:an?|the|any|one|of|in|under|by|itself|listed|eight))*\s*", re.IGNORECASE
+)
+#: The words between carry a classification verdict: "not high-risk under", "not a use case listed in".
+_RULED_OUT_VERDICT_RE = re.compile(
+    r"\b(?:prohibit\w*|banned|high[- ]risk|among|listed|use\s+cases?|practices?|safety\s+component|"
+    r"fall\w*|trigger\w*|engag\w*|match\w*|subject\s+to|caught|covered)\b",
     re.IGNORECASE,
 )
+#: ... and none of these, which turn the clause into a rule, a reason, a contrast or an exception.
+_RULED_OUT_STOP_RE = re.compile(
+    r"\b(?:only|just|merely|but|because|so|unless|except\w*|if|where|when|while|although|since|still|"
+    r"must|may|shall|permitted|allowed|lawful|legal|placed|exempt\w*|derogat\w*|meaning|limited)\b",
+    re.IGNORECASE,
+)
+#: "must not engage in the practices listed in Article 5" and "whether or not" rule nothing out.
+_RULED_OUT_NOT_A_VERDICT_RE = re.compile(
+    r"\b(?:must|may|shall|should|can|could|or)\s+$", re.IGNORECASE
+)
+_PLURAL_ARTICLES_RE = re.compile(r"\bArt(?:icle)?s\.?\s+\d", re.IGNORECASE)
+
+
+def _ruled_out_before(before: str) -> bool:
+    """True when the text up to a mention says the provision does not apply to the case."""
+    for m in _RULED_OUT_NEGATOR_RE.finditer(before):
+        gap = before[m.end():]
+        if len(gap) > 70 or re.search(r"[.;:,]", gap):
+            continue
+        if _RULED_OUT_NOT_A_VERDICT_RE.search(before[: m.start()]) or _RULED_OUT_STOP_RE.search(gap):
+            continue
+        if _RULED_OUT_BARE_GAP_RE.fullmatch(gap) or _RULED_OUT_VERDICT_RE.search(gap):
+            return True
+    return False
 
 
 def _ruled_out_head_enabled() -> bool:
@@ -5897,10 +5928,17 @@ def _head_only_ruled_out(head: str, prose: str) -> bool:
 
     There is then no point to choose: "not a use case listed in Annex III" is about the whole
     Annex. The deepener's pick was a law-enforcement or asylum point for a photo gallery or a logs
-    question. Over 279 recorded answers to released questions, 0 of 10 such picks are in the key.
+    question. A rule stated in the negative ("not permitted under Article 5") rules nothing out:
+    :func:`_ruled_out_before` asks for a classification verdict, not for any negation.
     """
     base = _canonical_reference_base(head)
     if not base or not prose:
+        return False
+    # "Articles 9 and 10 bind the provider": the singular pattern below does not see a list.
+    if base.startswith("Article ") and _PLURAL_ARTICLES_RE.search(prose) and any(
+        base[len("Article "):] in re.findall(r"\d+", m.group(1)) for m in _CLAMP_Q_ARTICLE_RE.finditer(prose)
+        if len(re.findall(r"\d+", m.group(1))) > 1
+    ):
         return False
     if any(_canonical_reference_base(leaf) == base
            for leaves in _prose_named_subpoints(prose).values() for leaf in leaves):
@@ -5917,7 +5955,7 @@ def _head_only_ruled_out(head: str, prose: str) -> bool:
         mentions += 1
         before = prose[max(0, m.start() - 90) : m.start()]
         # Not ``_prose_mention_is_real_citation``: it reads "not only Article 9" as ruled out.
-        if not _RULED_OUT_BEHIND_RE.search(before) and not (
+        if not _ruled_out_before(before) and not (
             _NEGATION_AHEAD_RE.search(_ahead_window(prose, m.end()))
             and not _NEGATION_OBJECT_BEHIND_RE.search(before[-40:])
         ):
@@ -8827,9 +8865,10 @@ def _restore_named_anchors(
     The R95 suppressor reads the question only. ``_add_prose_named_refs`` normally repairs a wrong
     drop, but it skips a mention the prose contrasts away, so "outside the Article 5 prohibited
     practices" left a spell-checker question with ``Article 101.1`` (fines on GPAI providers) as its
-    only reference. Fires only when neither the prose nor the question names anything on the list,
-    and adds only what retrieval found AND the answer names, one reference per article, never a
-    provision of another instrument. It drops nothing: the reconcile pass that follows removes the
+    only reference. Fires only when neither the prose nor the question names anything on the list
+    and the prose relies on no provision a later pass would add; adds only what retrieval found AND
+    the answer names, one reference per article, never a provision of another instrument. It drops
+    nothing: the reconcile pass that follows removes the
     unnamed leftover, as it does when the same answer says "Article 5 does not prohibit it".
     """
     if not (references and suppressed and prose) or not _restore_named_anchors_enabled():
@@ -8838,12 +8877,13 @@ def _restore_named_anchors(
         if any(
             _reference_described_in_prose(ref, prose) or _reference_described_in_prose(ref, question)
             for ref in references
-        ):
+        ) or _prose_citation_bases(prose):
             return references
         named = {
-            f"Article {int(m.group(2))}"
-            for m in _PROSE_CITATION_RE.finditer(prose)
-            if m.group(2) is not None and not _prose_mention_is_foreign(prose, m.start(), m.end())
+            f"Article {int(number)}"
+            for m in _CLAMP_Q_ARTICLE_RE.finditer(prose)  # "Article 5" and "Articles 5 and 6"
+            if not _prose_mention_is_foreign(prose, m.start(), m.end())
+            for number in re.findall(r"\d+", m.group(1))
         }
         restored: dict[str, str] = {}
         for ref in suppressed:

@@ -1,6 +1,6 @@
 {
  "texts": 172,
- "off_equals_live_wire": 159,
+ "off_equals_live_wire": 154,
  "changed": [
   {
    "key": "paper_st_v4:st_v4_019",
@@ -9,7 +9,7 @@
     "Article 101.1"
    ],
    "on": [
-    "Article 5.1"
+    "Article 5"
    ],
    "gold": [
     "Article 5",

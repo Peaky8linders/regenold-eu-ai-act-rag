@@ -52,7 +52,8 @@ def _ask(monkeypatch: pytest.MonkeyPatch, first: str, repair: str = "", bedrock:
             patch.object(engine, "_bedrock_complete_for_graph_rag", return_value=bedrock):
         context = engine._retrieve_from_kb(engine._deterministic_parse(QUESTION))
         text, used = engine._two_stage_generate(QUESTION, context)
-    return {"text": text, "stage2": used, "served_by": context.stage2_served_by, "calls": len(calls)}
+    return {"text": text, "stage2": used, "served_by": context.stage2_served_by, "calls": len(calls),
+            "degraded": bool(context.stage2_call_failed)}
 
 
 def test_a_cut_answer_is_repaired_and_ships(monkeypatch: pytest.MonkeyPatch) -> None:
@@ -60,6 +61,7 @@ def test_a_cut_answer_is_repaired_and_ships(monkeypatch: pytest.MonkeyPatch) -> 
     got = _ask(monkeypatch, CUT, TAIL)
     assert got["stage2"] is True
     assert got["text"] == CUT + "cial services law."
+    assert got["degraded"] is False
     assert got["served_by"] == "primary"
 
 
@@ -68,6 +70,7 @@ def test_the_complete_sentences_ship_when_the_repair_fails(monkeypatch: pytest.M
     got = _ask(monkeypatch, CUT, "")
     assert got["stage2"] is True
     assert got["text"] == FIRST
+    assert got["degraded"] is True, "a shortened answer must not be cached as the normal one (R417)"
 
 
 def test_the_switch_restores_the_draft(monkeypatch: pytest.MonkeyPatch) -> None:
@@ -82,6 +85,7 @@ def test_the_switch_restores_the_draft(monkeypatch: pytest.MonkeyPatch) -> None:
 def test_a_fragment_with_no_complete_sentence_still_ships_the_draft(monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.delenv(SWITCH, raising=False)
     got = _ask(monkeypatch, "Under Article 26(6), a deployer must keep the lo", "")
+    assert got["degraded"] is True, "the reply must still carry the degraded-mode warning"
     assert got["stage2"] is False
     assert got["served_by"] == "deterministic"
 
@@ -98,6 +102,45 @@ def test_an_open_reasoning_channel_is_never_recovered(monkeypatch: pytest.Monkey
     got = _ask(monkeypatch, "<reasoning_scratchpad>" + CUT, "")
     assert got["stage2"] is False
     assert "scratchpad" not in got["text"]
+
+
+@pytest.mark.parametrize("tag", ["<scratchpad>", "<Reasoning_Scratchpad>", "<reasoning>", "<thinking>", "< scratchpad >"])
+def test_any_open_reasoning_tag_is_discarded(monkeypatch: pytest.MonkeyPatch, tag: str) -> None:
+    monkeypatch.delenv(SWITCH, raising=False)
+    leak = f"{tag}The user asks about logs. Let me think about Article 26(6) before I answer them properly here. The ret"
+    got = _ask(monkeypatch, leak, "")
+    assert got["stage2"] is False
+    assert "Let me think" not in got["text"]
+
+
+@pytest.mark.parametrize(
+    "error",
+    [
+        'API Error: 529 {"type":"error","error":{"message":"Overloaded"},"request_id":"req_1"}',
+        "\n\n[Gemini Fallback Error: 404 models/gemini-1.5-pro is not found. Article 26(6) of the prompt",
+        "[Error: Claude Max exhausted and no GEMINI_API_KEY found",
+    ],
+)
+def test_an_upstream_error_returned_as_text_never_ships(monkeypatch: pytest.MonkeyPatch, error: str) -> None:
+    monkeypatch.delenv(SWITCH, raising=False)
+    got = _ask(monkeypatch, error, "GAP:and the logs are kept for six months under Article 26(6).")
+    assert got["stage2"] is False
+    assert "rror" not in got["text"][:40]
+
+
+def test_nothing_is_recovered_when_the_repair_ladder_is_off(monkeypatch: pytest.MonkeyPatch) -> None:
+    """Without the ladder a recovered fragment would ship as it is."""
+    monkeypatch.delenv(SWITCH, raising=False)
+    monkeypatch.setenv("REGENOLD_STAGE2_TRUNCATION_GUARD", "0")
+    got = _ask(monkeypatch, CUT, TAIL)
+    assert got["stage2"] is False
+    assert not got["text"].endswith("finan")
+
+
+def test_a_salvaged_answer_never_ends_on_an_abbreviation(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.delenv(SWITCH, raising=False)
+    got = _ask(monkeypatch, FIRST + " The provider separately keeps its own logs under Art. 19", "")
+    assert got["text"] == FIRST
 
 
 def test_a_working_fallback_leg_still_wins(monkeypatch: pytest.MonkeyPatch) -> None:

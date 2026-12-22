@@ -75,6 +75,42 @@ def test_nothing_is_added_when_the_question_names_a_reference() -> None:
     assert route._restore_named_anchors(["Article 6"], ["Article 5"], RULED_OUT, question) == ["Article 6"]
 
 
+@pytest.mark.parametrize(
+    ("answer", "expected"),
+    [
+        ("Only AI literacy under Article 4 applies. The checker is minimal risk, outside the Article 5 "
+         "prohibited practices.", {"Article 4"}),
+        ("The checker is minimal risk, not among the Article 5 prohibitions, and the voluntary codes of "
+         "Article 95 are open to it.", {"Article 95"}),
+    ],
+)
+def test_nothing_is_restored_when_the_answer_names_a_provision_it_relies_on(
+    monkeypatch: pytest.MonkeyPatch, answer: str, expected: set[str]
+) -> None:
+    """A later pass adds that provision; the ruled-out article beside it would only be an extra."""
+    monkeypatch.delenv(SWITCH, raising=False)
+    assert _heads(_wire(monkeypatch, answer)) == expected
+
+
+def test_a_plural_mention_is_restored_too() -> None:
+    prose = "Minimal risk, outside Articles 5 and 6, so no mandatory obligations apply."
+    assert route._restore_named_anchors(["Article 101"], ["Article 5"], prose, QUESTION) == ["Article 101", "Article 5"]
+
+
+def test_a_deterministic_answer_is_not_touched(monkeypatch: pytest.MonkeyPatch) -> None:
+    """The pass repairs a landed Stage-2 answer; the draft's references are the engine's own."""
+    monkeypatch.delenv(SWITCH, raising=False)
+    with patch.object(route, "_restore_named_anchors", side_effect=AssertionError("must not run")):
+        assert _wire(monkeypatch, "")
+
+
+def test_a_scenario_question_is_not_touched(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.delenv(SWITCH, raising=False)
+    with patch.object(route, "_looks_like_scenario_shape", return_value=True), \
+            patch.object(route, "_restore_named_anchors", side_effect=AssertionError("must not run")):
+        assert _wire(monkeypatch, RULED_OUT)
+
+
 def test_a_suppressed_anchor_the_answer_never_names_stays_out() -> None:
     """Live row paper_tricky_v4:tp_v4_006: ``Article 6`` is the gold there and must survive."""
     prose = "Minimal risk. Tagging photos is not an Annex III use case and triggers no Article 50 duty."

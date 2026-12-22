@@ -12483,7 +12483,11 @@ def _salvage_truncated_polish(enhanced: str, kg_answer: str) -> str | None:
     # Cut at the end of the last COMPLETE sentence. ``_last_sentence_of`` plus
     # the incomplete-detector already classify the tail; here we split on
     # terminal punctuation and keep only fully terminated sentences.
-    matches = list(re.finditer(r"[.!?](?=\s|$)", text))
+    # A full stop that ends an abbreviation ("under Art. 19") ends no sentence (R481).
+    matches = [
+        m for m in re.finditer(r"[.!?](?=\s|$)", text)
+        if not re.search(r"\b(?:Arts?|e\.g|i\.e|cf|No|para|paras|pt)$", text[: m.start()], re.IGNORECASE)
+    ]
     if not matches:
         return None
     # A polish whose final sentence is already complete never reaches this
@@ -12559,6 +12563,16 @@ _STAGE2_LEG2_SERVED: ContextVar[bool] = ContextVar(
 #: answered. Set by the dispatcher, reset at entry to ``_claude_max_enhance_answer``, read
 #: once by ``_recover_cut_stage2_text``.
 _STAGE2_CUT_TEXT: ContextVar[str] = ContextVar("_STAGE2_CUT_TEXT", default="")
+#: Length of the cut text handed to the repair ladder; 0 when nothing was recovered.
+_STAGE2_CUT_LEN: ContextVar[int] = ContextVar("_STAGE2_CUT_LEN", default=0)
+#: Never an answer: a reasoning tag left open by the cut, or an upstream error sent as text (the
+#: wrapper writes "[Gemini Fallback Error: ...]" and "[Error: Claude Max exhausted ...]").
+_CUT_TEXT_REASONING_RE = re.compile(
+    r"<\s*/?\s*(?:answer|reasoning\w*|scratchpad|think\w*)\b", re.IGNORECASE
+)
+_CUT_TEXT_ERROR_RE = re.compile(
+    r"\s*(?:API\s+Error\b|\[(?:Error|Gemini\s+Fallback)\b|\{\s*\"(?:error|type)\")", re.IGNORECASE
+)
 
 
 def _recover_cut_stage2_text() -> str | None:
@@ -12567,8 +12581,8 @@ def _recover_cut_stage2_text() -> str | None:
     The dispatcher discards a completion that ends mid-sentence, so the ladder written for that
     shape (tail repair, salvage of the complete sentences, prior answer, draft) never saw one and
     the deterministic draft shipped. ``None`` when ``REGENOLD_STAGE2_CUT_RECOVERY=0`` (deny-list,
-    default ON), when the ladder itself is off, or when an unclosed reasoning channel is left in
-    the text: a scratchpad must never reach the wire.
+    default ON), when the ladder itself is off, or when the text is not an answer: a reasoning tag
+    is left in it, or it is an upstream error.
     """
     cut = _STAGE2_CUT_TEXT.get()
     _STAGE2_CUT_TEXT.set("")
@@ -12579,15 +12593,13 @@ def _recover_cut_stage2_text() -> str | None:
     ):
         return None
     try:
-        from app.security.prompt_guard import (  # noqa: PLC0415
-            extract_xml_channels,
-            validate_llm_output,
-        )
+        from app.security.prompt_guard import validate_llm_output  # noqa: PLC0415
 
-        text = validate_llm_output(extract_xml_channels(cut.strip())[0])
-        if not text or not text.strip() or re.search(r"</?(?:reasoning_scratchpad|answer)\b", cut):
+        if _CUT_TEXT_REASONING_RE.search(cut) or _CUT_TEXT_ERROR_RE.match(cut):
             return None
-        return text.strip()
+        text = validate_llm_output(cut.strip()).strip()
+        _STAGE2_CUT_LEN.set(len(text))
+        return text or None
     except Exception:  # noqa: BLE001 — recovery must never break Stage-2
         return None
 
@@ -12867,8 +12879,9 @@ def _two_stage_generate(
     token = (
         _kg_turn.set_render_turn_count(history_turn_count) if _kg_turn else None
     )
+    _STAGE2_CUT_LEN.set(0)
     try:
-        return _two_stage_generate_inner(
+        text, stage2_used = _two_stage_generate_inner(
             question,
             context,
             query,
@@ -12877,6 +12890,11 @@ def _two_stage_generate(
             resolved_question,
             guard_question,
         )
+        # R481 — a cut answer that could not be completed is a degraded serve on every exit
+        # below (its first sentences, or the draft): keep the warning, never cache it (R417).
+        if (cut_len := _STAGE2_CUT_LEN.get()) and (not stage2_used or len(text) < cut_len):
+            context.stage2_call_failed = True
+        return text, stage2_used
     finally:
         if _kg_turn is not None and token is not None:
             _kg_turn.reset_render_turn_count(token)

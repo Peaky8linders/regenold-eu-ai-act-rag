@@ -183,6 +183,34 @@ def test_render_kg_context_keeps_the_mapping_beside_a_long_structure(monkeypatch
     assert "GDPR Art. 35" in rendered
 
 
+def test_a_sub_heading_with_nothing_under_it_is_not_sent() -> None:
+    block = "\nKNOWLEDGE-GRAPH X (non-citable):\n- Article 9 (Risk):\n  1. " + "a" * 40 + "\n- Article 10 (Data):\n  1. " + "b" * 400
+    out = kg._fit_whole_lines(block, 130)
+    assert out.endswith("a" * 40)
+    assert "Article 10" not in out
+
+
+def test_a_header_is_never_sent_without_an_item() -> None:
+    block = "\nKNOWLEDGE-GRAPH X (non-citable):\n- " + "a" * 400
+    assert kg._fit_whole_lines(block, 200) == ""
+
+
+def test_what_the_reserved_blocks_leave_goes_to_the_others(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.delenv(BUDGET, raising=False)
+    recitals, structure = _block(RECITALS, 4), _block(STRUCTURE, 400)
+    out, _ = kg._budget_context_parts([structure, recitals], 16000)
+    assert recitals in out
+    assert sum(map(len, out)) > 15500, "the 8,000-char reserve must not stay unused"
+
+
+def test_what_the_others_leave_goes_to_the_reserved_blocks(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.delenv(BUDGET, raising=False)
+    cross_reg, recitals = _block(CROSS_REG, 2, width=60), _block(RECITALS, 400)
+    out, _ = kg._budget_context_parts([cross_reg, recitals], 16000)
+    assert cross_reg in out
+    assert sum(map(len, out)) > 15500, "the half the others did not need must not stay unused"
+
+
 def _trace_notes_for_a_long_structure(monkeypatch: pytest.MonkeyPatch) -> list[str]:
     """The kg_context trace note for a 14-article structure block beside a short mapping."""
     from app.integrations.regenold import reasoning_trace as rt
@@ -245,6 +273,14 @@ def test_every_listed_provision_gets_its_range(monkeypatch: pytest.MonkeyPatch) 
     line = impl._valid_coordinate_line(_LISTED_BLOCK)
     assert "Article 42 -> .1-.2" in line
     assert "Article 50 -> .1-.7" in line
+    assert "Annex III -> .1-.8" in line
+
+
+def test_a_listed_annex_past_the_prose_cap_is_still_named(monkeypatch: pytest.MonkeyPatch) -> None:
+    """The prose heads stop at ten, so only the item label can put this annex on the line."""
+    monkeypatch.delenv(COORDS, raising=False)
+    prose = " ".join(f"See Article {n}." for n in (5, 6, 9, 10, 11, 12, 13, 14, 15, 26, 27))
+    line = impl._valid_coordinate_line(f"- [kb-a-Art. 50] {prose}\n- [kb-xref-x-Annex III] Eight areas.\n")
     assert "Annex III -> .1-.8" in line
 
 
