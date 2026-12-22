@@ -2,6 +2,7 @@
 
     python live_ab.py sample CAPTURE.json REACH.json N OUT_SAMPLE.json   (N = 0: the whole frame)
     python live_ab.py run SAMPLE.json OUT_ANSWERS.jsonl OUT_JUDGE.jsonl [--env-file PATH]
+    python live_ab.py repeat SAMPLE.json FIRST_ANSWERS.jsonl OUT.jsonl    (arms A, B, C; no judge)
     python live_ab.py answers SAMPLE.json OUT_ANSWERS.jsonl [--env-file PATH]
     python live_ab.py judge SAMPLE.json OUT_ANSWERS.jsonl OUT_JUDGE.jsonl [--axes correctness refs]
     python live_ab.py report SAMPLE.json OUT_ANSWERS.jsonl OUT_JUDGE.jsonl OUT_REPORT.json
@@ -49,6 +50,7 @@ SEED = 20261221
 ARM_ENV = {
     "A": {"REGENOLD_KG_BUDGET_TRIM": "0", "REGENOLD_COORD_MAP_LISTED": "0"},
     "B": {},
+    "C": {"REGENOLD_KG_BUDGET_TRIM": "0"},
 }
 FLAGS = ("REGENOLD_KG_BUDGET_TRIM", "REGENOLD_COORD_MAP_LISTED")
 sys.path.insert(0, str(REPO))
@@ -228,6 +230,42 @@ def _judge_row(rec: dict, row: dict, axes: list[str], caller, summaries, done: s
         _append(out, v)
         verdicts.append(v)
     return verdicts
+
+
+def cmd_repeat(args: argparse.Namespace) -> None:
+    """Three arms, answers only, on the rows where the old budget lost a block in the first run.
+
+    A old behaviour, B both fixes, C the coordinate line only. The rows are chosen by the budget
+    record of arm A, not by any outcome. Scored on gold references only (``repeat_report.py``).
+    """
+    _live_environment(Path(args.env_file))
+    from evals.harness.ab_judge import _wrapper_up
+    from evals.regenold.runner_v2 import _ensure_local_auth
+
+    _require_graph()
+    if not _wrapper_up(60.0):
+        raise SystemExit(f"wrapper down at {os.environ['OPENAI_API_BASE']}; nothing spent")
+    first = {r["key"]: r for r in _jsonl(Path(args.first))}
+    rows = [r for r in json.loads(Path(args.sample).read_text(encoding="utf-8"))["rows"]
+            if any(b["out"] < b["in"] for b in first[r["key"]]["A"]["budgets"])]
+    out = Path(args.out)
+    done = {r["key"] for r in _jsonl(out)}
+    key = _ensure_local_auth()
+    misses, started = 0, time.time()
+    orders = ("ABC", "BCA", "CAB")
+    for i, row in enumerate(rows):
+        if row["key"] in done:
+            continue
+        rec = {"key": row["key"], "order": orders[i % 3]}
+        for arm in orders[i % 3]:
+            rec[arm] = _ask(arm, row["question"], key, args.timeout)
+        _append(out, rec)
+        served = [rec[a]["served"] for a in "ABC"]
+        print(f"{i + 1}/{len(rows)} {row['key']} served {served} refs " + " | ".join(f"{a} {rec[a]['refs']}" for a in "ABC")
+              + f" | {(time.time() - started) / 60:.1f} min", flush=True)
+        misses = 0 if served == ["primary"] * 3 else misses + 1
+        if misses >= 3:
+            raise SystemExit("3 consecutive rows not served by the primary leg on every arm; stopped")
 
 
 def cmd_judge(args: argparse.Namespace) -> None:
@@ -438,6 +476,12 @@ def main() -> None:
     rr.add_argument("--axes", nargs="+", default=["correctness"])
     rr.add_argument("--model", default="claude-sonnet-5-5")
     rr.add_argument("--judge-timeout", type=float, default=180.0)
+    rp = sub.add_parser("repeat")
+    rp.add_argument("sample")
+    rp.add_argument("first")
+    rp.add_argument("out")
+    rp.add_argument("--env-file", default=str(MAIN_ENV))
+    rp.add_argument("--timeout", type=float, default=240.0)
     j = sub.add_parser("judge")
     j.add_argument("sample")
     j.add_argument("answers")
@@ -451,7 +495,7 @@ def main() -> None:
     r.add_argument("judge")
     r.add_argument("out")
     args = parser.parse_args()
-    {"sample": cmd_sample, "answers": cmd_answers, "run": cmd_run, "judge": cmd_judge,
+    {"sample": cmd_sample, "answers": cmd_answers, "run": cmd_run, "repeat": cmd_repeat, "judge": cmd_judge,
      "report": cmd_report}[args.cmd](args)
 
 

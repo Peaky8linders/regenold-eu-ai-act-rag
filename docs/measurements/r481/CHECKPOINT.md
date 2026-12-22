@@ -156,6 +156,19 @@ Design, written down before the first draw:
 
 LIVE_RESULTS
 
+### 4.2 Repeat, written down before its first draw
+
+The first run breaks the pre-registered reference rule (section 4.1), and every row that lost a gold head is one
+where the old budget loses a block. A repeat on exactly those rows (59, chosen by arm A's budget record, not by an
+outcome), on the merged code, answers only: A old behaviour, B both fixes, C the coordinate line only
+(`REGENOLD_KG_BUDGET_TRIM=0`). First position rotates. Every recorded text is re-scored through the same
+reference passes, so the arms differ only in what the model wrote.
+
+* `REGENOLD_KG_BUDGET_TRIM` stays ON by default only if B drops no more gold heads than A over the two runs pooled.
+* `REGENOLD_COORD_MAP_LISTED` stays ON by default only if C drops no more gold heads than A in the repeat.
+
+REPEAT_RESULTS
+
 ## 5. Suite
 
 Two shards, 10,620 tests: 10,593 passed, 29 skipped, 27 failed. All 27 failures were the davidath corpus loader
