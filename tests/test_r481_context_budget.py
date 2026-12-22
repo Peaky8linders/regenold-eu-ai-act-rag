@@ -17,8 +17,9 @@ Two defects R480 recorded as open, reproduced on the dispatched Stage-2 user mes
   provision was missing from the line on 18 of 78 released messages (14 of them have
   paragraph ranges); 346 of 712 listed provisions with ranges were missing.
 
-``REGENOLD_KG_BUDGET_TRIM`` and ``REGENOLD_COORD_MAP_LISTED`` (deny-list, default ON, both
-in ``_engine_cache_key``) switch the fixes; ``=0`` restores the old behaviour exactly.
+``REGENOLD_COORD_MAP_LISTED`` (deny-list) is ON by default. ``REGENOLD_KG_BUDGET_TRIM`` is an
+opt-in: the live A/B measured it costing gold references (CHECKPOINT section 5). Both are in
+``_engine_cache_key``; off restores the old behaviour exactly.
 """
 from __future__ import annotations
 
@@ -64,7 +65,7 @@ def _content_lines(block: str) -> list[str]:
 
 def test_an_over_budget_block_is_trimmed_not_dropped(monkeypatch: pytest.MonkeyPatch) -> None:
     """Released row 35's shape: a 30k structure block, a 5k sub-point block, a mapping."""
-    monkeypatch.delenv(BUDGET, raising=False)
+    monkeypatch.setenv(BUDGET, "1")
     structure = _block(STRUCTURE, 230)
     subpoints = _block(SUBPOINTS, 38)
     cross_reg = _block(CROSS_REG, 2, width=60)
@@ -82,7 +83,7 @@ def test_an_over_budget_block_is_trimmed_not_dropped(monkeypatch: pytest.MonkeyP
 
 
 def test_a_small_block_after_a_large_one_is_kept_whole(monkeypatch: pytest.MonkeyPatch) -> None:
-    monkeypatch.delenv(BUDGET, raising=False)
+    monkeypatch.setenv(BUDGET, "1")
     structure = _block(STRUCTURE, 230)
     cross_reg = _block(CROSS_REG, 2, width=60)
     out, _ = kg._budget_context_parts([structure, _block(SUBPOINTS, 38), cross_reg], 16000)
@@ -91,7 +92,7 @@ def test_a_small_block_after_a_large_one_is_kept_whole(monkeypatch: pytest.Monke
 
 def test_a_trimmed_block_keeps_its_leading_separator(monkeypatch: pytest.MonkeyPatch) -> None:
     """Every block the renderer builds starts with a newline; the joined evidence relies on it."""
-    monkeypatch.delenv(BUDGET, raising=False)
+    monkeypatch.setenv(BUDGET, "1")
     out, _ = kg._budget_context_parts([_block(STRUCTURE, 230), _block(SUBPOINTS, 38)], 16000)
     assert all(b.startswith("\n") for b in out)
 
@@ -99,7 +100,7 @@ def test_a_trimmed_block_keeps_its_leading_separator(monkeypatch: pytest.MonkeyP
 def test_reserved_blocks_share_their_budget_instead_of_the_first_taking_it(
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
-    monkeypatch.delenv(BUDGET, raising=False)
+    monkeypatch.setenv(BUDGET, "1")
     big = _block(SUBPOINTS, 200)
     small = _block(RECITALS, 3, width=80)
     out, _ = kg._budget_context_parts([big, small], 8000)
@@ -109,7 +110,7 @@ def test_reserved_blocks_share_their_budget_instead_of_the_first_taking_it(
 
 @pytest.mark.parametrize("limit", [1200, 2000, 4000, 8000, 16000, 26000])
 def test_the_budget_holds_and_the_order_is_kept(monkeypatch: pytest.MonkeyPatch, limit: int) -> None:
-    monkeypatch.delenv(BUDGET, raising=False)
+    monkeypatch.setenv(BUDGET, "1")
     parts = [
         _block(STRUCTURE, 230),
         _block(SUBPOINTS, 38),
@@ -129,7 +130,7 @@ def test_under_budget_input_is_returned_unchanged(monkeypatch: pytest.MonkeyPatc
     parts = [_block(STRUCTURE, 10), _block(SUBPOINTS, 5), _block(CROSS_REG, 2, width=60)]
     for value in (None, "0"):
         if value is None:
-            monkeypatch.delenv(BUDGET, raising=False)
+            monkeypatch.setenv(BUDGET, "1")
         else:
             monkeypatch.setenv(BUDGET, value)
         assert kg._budget_context_parts(parts, 16000) == (parts, False)
@@ -146,16 +147,28 @@ def test_the_switch_restores_the_dropping_budget(monkeypatch: pytest.MonkeyPatch
     assert _header(cross_reg) not in headers
 
 
-@pytest.mark.parametrize("value", ["", "garbage", "yes", "1"])
-def test_a_blank_or_unexpected_value_keeps_the_trim(monkeypatch: pytest.MonkeyPatch, value: str) -> None:
+@pytest.mark.parametrize("value", [None, "", "garbage", "0", "off"])
+def test_the_trim_is_an_opt_in(monkeypatch: pytest.MonkeyPatch, value: str | None) -> None:
+    """The live A/B measured the trimmed structure block costing gold references (7 rows to 0, p = 0.016)."""
+    if value is None:
+        monkeypatch.delenv(BUDGET, raising=False)
+    else:
+        monkeypatch.setenv(BUDGET, value)
+    parts = [_block(STRUCTURE, 300), _block(SUBPOINTS, 38), _block(RECITALS, 10), _block(CROSS_REG, 2, width=60)]
+    out, trimmed = kg._budget_context_parts(parts, 16000)
+    assert (out, trimmed) == kg._budget_context_parts_r323(parts, 16000)
+    assert STRUCTURE not in "".join(out)
+
+
+@pytest.mark.parametrize("value", ["1", "true", "YES", "on"])
+def test_the_trim_can_be_turned_on(monkeypatch: pytest.MonkeyPatch, value: str) -> None:
     monkeypatch.setenv(BUDGET, value)
-    structure = _block(STRUCTURE, 230)
-    out, _ = kg._budget_context_parts([structure, _block(SUBPOINTS, 38)], 16000)
-    assert _header(structure) in [_header(b) for b in out]
+    out, _ = kg._budget_context_parts([_block(STRUCTURE, 300), _block(CROSS_REG, 2, width=60)], 16000)
+    assert STRUCTURE in "".join(out)
 
 
 def test_render_kg_context_keeps_the_mapping_beside_a_long_structure(monkeypatch: pytest.MonkeyPatch) -> None:
-    monkeypatch.delenv(BUDGET, raising=False)
+    monkeypatch.setenv(BUDGET, "1")
     monkeypatch.setattr(
         kg,
         "fetch_provision_hierarchy",
@@ -196,7 +209,7 @@ def test_a_header_is_never_sent_without_an_item() -> None:
 
 
 def test_what_the_reserved_blocks_leave_goes_to_the_others(monkeypatch: pytest.MonkeyPatch) -> None:
-    monkeypatch.delenv(BUDGET, raising=False)
+    monkeypatch.setenv(BUDGET, "1")
     recitals, structure = _block(RECITALS, 4), _block(STRUCTURE, 400)
     out, _ = kg._budget_context_parts([structure, recitals], 16000)
     assert recitals in out
@@ -204,7 +217,7 @@ def test_what_the_reserved_blocks_leave_goes_to_the_others(monkeypatch: pytest.M
 
 
 def test_what_the_others_leave_goes_to_the_reserved_blocks(monkeypatch: pytest.MonkeyPatch) -> None:
-    monkeypatch.delenv(BUDGET, raising=False)
+    monkeypatch.setenv(BUDGET, "1")
     cross_reg, recitals = _block(CROSS_REG, 2, width=60), _block(RECITALS, 400)
     out, _ = kg._budget_context_parts([cross_reg, recitals], 16000)
     assert cross_reg in out
@@ -242,7 +255,7 @@ def _trace_notes_for_a_long_structure(monkeypatch: pytest.MonkeyPatch) -> list[s
 
 def test_the_trace_says_a_block_was_trimmed_not_dropped(monkeypatch: pytest.MonkeyPatch) -> None:
     """The note read ``dropped_over_budget=True`` whenever the budget cut anything; now nothing is dropped."""
-    monkeypatch.delenv(BUDGET, raising=False)
+    monkeypatch.setenv(BUDGET, "1")
     notes = _trace_notes_for_a_long_structure(monkeypatch)
     assert len(notes) == 1
     assert "dropped_over_budget" not in notes[0]
@@ -408,7 +421,7 @@ def _dispatched(client: TestClient, monkeypatch: pytest.MonkeyPatch, **flags: st
 
 
 def test_the_dispatched_message_carries_every_graph_block(_client, monkeypatch) -> None:
-    on = _dispatched(_client, monkeypatch, **{BUDGET: None})
+    on = _dispatched(_client, monkeypatch, **{BUDGET: "1"})
     off = _dispatched(_client, monkeypatch, **{BUDGET: "0"})
     assert STRUCTURE not in off, "the defect this round fixes; if this fails, re-measure the reach"
     assert STRUCTURE in on
@@ -438,7 +451,7 @@ def test_the_coordinate_map_reads_the_engine_block(_client, monkeypatch) -> None
     stub = "MINIFIED EVIDENCE"
     assert impl._valid_coordinate_line(stub) == ""
     monkeypatch.setattr(evidence_bundle, "minify_evidence_block", lambda _block: stub)
-    message = _dispatched(_client, monkeypatch, **{COORDS: None, BUDGET: None})
+    message = _dispatched(_client, monkeypatch, **{COORDS: None, BUDGET: "1"})
     assert f"EU AI ACT REFERENCES:\n{stub}\n\n" in message
     line = message[message.index("VALID COORDINATES"):].split("\n", 1)[0]
     assert line.count("->") >= 3

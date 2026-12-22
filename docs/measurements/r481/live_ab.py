@@ -18,8 +18,8 @@ complete, judged prefix of the seeded order.
 ``answers``: each question is asked once per arm through the in-process route, Stage-2
 live over the local wrapper (``OPENAI_API_BASE``, default ``127.0.0.1:8000``), with the
 credentials the benchmark launcher loads (Neo4j, Cohere, Groq) and code-default flags.
-Arm A sets ``REGENOLD_KG_BUDGET_TRIM=0 REGENOLD_COORD_MAP_LISTED=0``; arm B leaves both at
-their defaults (ON). The arms alternate first position row by row so wrapper drift and the
+Arm A sets ``REGENOLD_KG_BUDGET_TRIM=0 REGENOLD_COORD_MAP_LISTED=0``; arm B has both
+ON (the trim was ON by default until section 5 of the CHECKPOINT; it is set explicitly since). The arms alternate first position row by row so wrapper drift and the
 classifier's state hit both. Each row records the leg that served Stage-2 (transport
 counters) and the graph budget's output. Resumable; writes after every row.
 
@@ -49,7 +49,7 @@ MAIN_ENV = Path("D:/Claude Projects/regenold-eu-ai-act-rag/.env")
 SEED = 20261221
 ARM_ENV = {
     "A": {"REGENOLD_KG_BUDGET_TRIM": "0", "REGENOLD_COORD_MAP_LISTED": "0"},
-    "B": {},
+    "B": {"REGENOLD_KG_BUDGET_TRIM": "1"},
     "C": {"REGENOLD_KG_BUDGET_TRIM": "0"},
 }
 FLAGS = ("REGENOLD_KG_BUDGET_TRIM", "REGENOLD_COORD_MAP_LISTED")
@@ -235,7 +235,7 @@ def _judge_row(rec: dict, row: dict, axes: list[str], caller, summaries, done: s
 def cmd_repeat(args: argparse.Namespace) -> None:
     """Three arms, answers only, on the rows where the old budget lost a block in the first run.
 
-    A old behaviour, B both fixes, C the coordinate line only. The rows are chosen by the budget
+    A old behaviour, B both fixes, C the coordinate line only (``--arms`` picks a subset). The rows are chosen by the budget
     record of arm A, not by any outcome. Scored on gold references only (``repeat_report.py``).
     """
     _live_environment(Path(args.env_file))
@@ -252,18 +252,18 @@ def cmd_repeat(args: argparse.Namespace) -> None:
     done = {r["key"] for r in _jsonl(out)}
     key = _ensure_local_auth()
     misses, started = 0, time.time()
-    orders = ("ABC", "BCA", "CAB")
+    orders = [args.arms[k:] + args.arms[:k] for k in range(len(args.arms))]
     for i, row in enumerate(rows):
         if row["key"] in done:
             continue
-        rec = {"key": row["key"], "order": orders[i % 3]}
-        for arm in orders[i % 3]:
+        rec = {"key": row["key"], "order": orders[i % len(orders)]}
+        for arm in rec["order"]:
             rec[arm] = _ask(arm, row["question"], key, args.timeout)
         _append(out, rec)
-        served = [rec[a]["served"] for a in "ABC"]
-        print(f"{i + 1}/{len(rows)} {row['key']} served {served} refs " + " | ".join(f"{a} {rec[a]['refs']}" for a in "ABC")
+        served = [rec[a]["served"] for a in args.arms]
+        print(f"{i + 1}/{len(rows)} {row['key']} served {served} refs " + " | ".join(f"{a} {rec[a]['refs']}" for a in args.arms)
               + f" | {(time.time() - started) / 60:.1f} min", flush=True)
-        misses = 0 if served == ["primary"] * 3 else misses + 1
+        misses = 0 if served == ["primary"] * len(args.arms) else misses + 1
         if misses >= 3:
             raise SystemExit("3 consecutive rows not served by the primary leg on every arm; stopped")
 
@@ -480,6 +480,7 @@ def main() -> None:
     rp.add_argument("sample")
     rp.add_argument("first")
     rp.add_argument("out")
+    rp.add_argument("--arms", default="ABC", choices=("ABC", "AC", "AB"))
     rp.add_argument("--env-file", default=str(MAIN_ENV))
     rp.add_argument("--timeout", type=float, default=240.0)
     j = sub.add_parser("judge")

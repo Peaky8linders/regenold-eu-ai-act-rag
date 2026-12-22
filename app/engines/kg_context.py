@@ -1199,13 +1199,18 @@ def _fit_complete_lines(block: str, budget: int) -> tuple[str, bool]:
 
 
 def _kg_budget_trim_enabled() -> bool:
-    """``REGENOLD_KG_BUDGET_TRIM`` — DEFAULT ON (R481), deny-list.
+    """``REGENOLD_KG_BUDGET_TRIM`` — DEFAULT OFF (R481), an opt-in.
 
-    ON: an over-budget graph block is trimmed by whole lines and kept; ``=0``
-    restores the pre-R481 budget byte for byte (:func:`_budget_context_parts_r323`).
+    ON: an over-budget graph block is trimmed by whole lines and kept. OFF: the
+    pre-R481 budget (:func:`_budget_context_parts_r323`), which loses a block it
+    has to trim. The loss is a defect of the code, and repairing it made the
+    answers worse: what comes back is almost only the PROVISION STRUCTURE outline
+    (about 14,500 characters), and over 113 live pairs it dropped gold references
+    on 7 rows and recovered none (p = 0.016), with correctness level at 21 to 21.
+    ``docs/measurements/r481/CHECKPOINT.md`` section 5.
     """
-    return os.getenv("REGENOLD_KG_BUDGET_TRIM", "1").strip().lower() not in (
-        "0", "false", "no", "off",
+    return os.getenv("REGENOLD_KG_BUDGET_TRIM", "0").strip().lower() in (
+        "1", "true", "yes", "on",
     )
 
 

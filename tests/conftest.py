@@ -1262,7 +1262,7 @@ def _r477_shape_table(request, monkeypatch):
             monkeypatch.setenv(flag, "0")
 
 
-#: R481 ``REGENOLD_KG_BUDGET_TRIM`` and ``REGENOLD_COORD_MAP_LISTED`` (both default ON).
+#: R481 ``REGENOLD_COORD_MAP_LISTED`` (default ON) and ``REGENOLD_KG_BUDGET_TRIM`` (opt-in).
 #: This R460 test's non-vacuity witness ("fed the minified block, the coordinate map
 #: WOULD change") holds only while the graph budget drops the PROVISION STRUCTURE block
 #: and the map reads prose mentions alone: either R481 fix makes the map identical on
