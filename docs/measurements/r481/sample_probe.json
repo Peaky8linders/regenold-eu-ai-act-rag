@@ -1,0 +1,1210 @@
+{
+ "seed": 20261221,
+ "frame": 86,
+ "rows": [
+  {
+   "key": "lower_risk_v149:lr_scraping_or_database",
+   "question": "Is untargeted scraping or harvesting of facial images prohibited?",
+   "probe_id": "lower_risk_v149:lr_scraping_or_database",
+   "expected_refs": [
+    "Article 5"
+   ],
+   "expected_keywords": [
+    "prohibited",
+    "scraping",
+    "facial",
+    "database"
+   ]
+  },
+  {
+   "key": "paper_st_v4:st_v4_018",
+   "question": "A warehouse uses an AI tool to forecast inventory demand and re-order stock. What risk level applies under the EU AI Act?",
+   "probe_id": "paper_st_v4:st_v4_018",
+   "expected_refs": [
+    "Article 5",
+    "Article 6"
+   ],
+   "expected_keywords": [
+    "minimal",
+    "risk",
+    "obligations"
+   ]
+  },
+  {
+   "key": "multiarticle_r268:ma_11",
+   "question": "What is the difference between Annexes I and III for classifying a high-risk AI system?",
+   "probe_id": "multiarticle_r268:ma_11",
+   "expected_refs": [
+    "Annex I",
+    "Annex III"
+   ],
+   "expected_keywords": [
+    "safety component",
+    "product",
+    "harmonisation",
+    "use case",
+    "high-risk"
+   ]
+  },
+  {
+   "key": "tricky_v2:tr_v2_021",
+   "question": "Our GPAI is open-weights but we trained at exactly 1\u00d710\u00b2\u2075 FLOPs. Do we still get the Article 53(2) open-weights carve-out?",
+   "probe_id": "tricky_v2:tr_v2_021",
+   "expected_refs": [
+    "Article 53",
+    "Article 55"
+   ],
+   "expected_keywords": [
+    "systemic",
+    "carve-out",
+    "not apply"
+   ]
+  },
+  {
+   "key": "lower_risk_v149:lr_deceptive_or_manipulative",
+   "question": "Are deceptive or manipulative AI systems prohibited under the AI Act?",
+   "probe_id": "lower_risk_v149:lr_deceptive_or_manipulative",
+   "expected_refs": [
+    "Article 5"
+   ],
+   "expected_keywords": [
+    "prohibited",
+    "manipulative",
+    "deceptive",
+    "harm"
+   ]
+  },
+  {
+   "key": "paper_tricky_v4:tp_v4_018",
+   "question": "Which articles of the EU AI Act establish AI regulatory sandboxes to support innovation and SMEs?",
+   "probe_id": "paper_tricky_v4:tp_v4_018",
+   "expected_refs": [
+    "Article 57"
+   ],
+   "expected_keywords": [
+    "sandbox",
+    "innovation",
+    "competent"
+   ]
+  },
+  {
+   "key": "paper_tricky_v4:tp_v4_008",
+   "question": "A marketing team uses generative AI to draft promotional copy that is then published. The drafts are AI-generated text shown to the public. Is a transparency obligation triggered, and which one?",
+   "probe_id": "paper_tricky_v4:tp_v4_008",
+   "expected_refs": [
+    "Article 50"
+   ],
+   "expected_keywords": [
+    "artificially generated",
+    "marked",
+    "text"
+   ]
+  },
+  {
+   "key": "lower_risk_v149:lr_ctrl_recruitment_or_hiring",
+   "question": "Is a recruitment or hiring AI high-risk under the AI Act?",
+   "probe_id": "lower_risk_v149:lr_ctrl_recruitment_or_hiring",
+   "expected_refs": [
+    "Article 6",
+    "Annex III"
+   ],
+   "expected_keywords": [
+    "high-risk",
+    "Annex III",
+    "recruit"
+   ]
+  },
+  {
+   "key": "tricky_v2:tr_v2_025",
+   "question": "We're a GPAI provider with no EU establishment. Can we appoint our European customer as our authorised representative?",
+   "probe_id": "tricky_v2:tr_v2_025",
+   "expected_refs": [
+    "Article 54"
+   ],
+   "expected_keywords": [
+    "GPAI",
+    "authorised representative",
+    "established"
+   ]
+  },
+  {
+   "key": "tricky_v2:tr_v2_018",
+   "question": "Is real-time RBI in public spaces prohibited for police investigating ongoing terrorist attacks?",
+   "probe_id": "tricky_v2:tr_v2_018",
+   "expected_refs": [
+    "Article 5"
+   ],
+   "expected_keywords": [
+    "terrorist",
+    "exception",
+    "authorisation"
+   ]
+  },
+  {
+   "key": "tricky_v2:tr_v2_023",
+   "question": "Does the AI Act require GPAI providers to disclose training data sources?",
+   "probe_id": "tricky_v2:tr_v2_023",
+   "expected_refs": [
+    "Article 53"
+   ],
+   "expected_keywords": [
+    "training data",
+    "summary",
+    "sufficiently detailed"
+   ]
+  },
+  {
+   "key": "paper_st_v4:st_v4_019",
+   "question": "A word processor uses AI to check spelling and grammar as the user types. Does the EU AI Act impose any specific obligations?",
+   "probe_id": "paper_st_v4:st_v4_019",
+   "expected_refs": [
+    "Article 5",
+    "Article 6"
+   ],
+   "expected_keywords": [
+    "minimal",
+    "risk",
+    "no specific"
+   ]
+  },
+  {
+   "key": "paper_tricky_v4:tp_v4_011",
+   "question": "A bank uses an AI to pre-screen which loan applicants its staff should contact, calling it a 'marketing prioritisation' tool. Does the creditworthiness use make it high-risk?",
+   "probe_id": "paper_tricky_v4:tp_v4_011",
+   "expected_refs": [
+    "Annex III",
+    "Article 6"
+   ],
+   "expected_keywords": [
+    "high-risk",
+    "creditworthiness",
+    "Annex III"
+   ]
+  },
+  {
+   "key": "multiarticle_r268:ma_06",
+   "question": "What penalties are set out in Articles 99 and 101?",
+   "probe_id": "multiarticle_r268:ma_06",
+   "expected_refs": [
+    "Article 99",
+    "Article 101"
+   ],
+   "expected_keywords": [
+    "fines",
+    "administrative",
+    "GPAI",
+    "AI Office",
+    "turnover"
+   ]
+  },
+  {
+   "key": "tricky_v2:tr_v2_019",
+   "question": "We scrape facial images from publicly available CCTV footage to build a recognition database. Is that prohibited?",
+   "probe_id": "tricky_v2:tr_v2_019",
+   "expected_refs": [
+    "Article 5"
+   ],
+   "expected_keywords": [
+    "untargeted",
+    "scraping",
+    "prohibited"
+   ]
+  },
+  {
+   "key": "multiarticle_r268:ma_04",
+   "question": "What steps are required under Articles 43 and 49 before a high-risk AI system is placed on the market?",
+   "probe_id": "multiarticle_r268:ma_04",
+   "expected_refs": [
+    "Article 43",
+    "Article 49"
+   ],
+   "expected_keywords": [
+    "conformity assessment",
+    "registration",
+    "EU database",
+    "notified body"
+   ]
+  },
+  {
+   "key": "tricky_v2:tr_v2_027",
+   "question": "Does our existing GDPR Article 35 DPIA satisfy the Article 27 FRIA requirement?",
+   "probe_id": "tricky_v2:tr_v2_027",
+   "expected_refs": [
+    "Article 27"
+   ],
+   "expected_keywords": [
+    "does not",
+    "FRIA",
+    "in addition"
+   ]
+  },
+  {
+   "key": "multiarticle_r268:ma_01",
+   "question": "What transparency obligations apply to a provider of a high-risk AI system under Articles 13 and 50?",
+   "probe_id": "multiarticle_r268:ma_01",
+   "expected_refs": [
+    "Article 13",
+    "Article 50"
+   ],
+   "expected_keywords": [
+    "transparency",
+    "deployers",
+    "interpret",
+    "informed",
+    "AI system",
+    "synthetic content",
+    "machine-readable"
+   ]
+  },
+  {
+   "key": "multiarticle_r268:ma_10",
+   "question": "What obligations apply to a general-purpose AI model provider under Articles 53 and 55?",
+   "probe_id": "multiarticle_r268:ma_10",
+   "expected_refs": [
+    "Article 53",
+    "Article 55"
+   ],
+   "expected_keywords": [
+    "general-purpose",
+    "technical documentation",
+    "systemic risk",
+    "model evaluation",
+    "serious incidents"
+   ]
+  },
+  {
+   "key": "paper_st_v4:st_v4_020",
+   "question": "What is the difference between a minimal-risk and a high-risk AI system under the EU AI Act's risk-based approach?",
+   "probe_id": "paper_st_v4:st_v4_020",
+   "expected_refs": [
+    "Article 5",
+    "Article 6"
+   ],
+   "expected_keywords": [
+    "high-risk",
+    "minimal",
+    "risk"
+   ]
+  },
+  {
+   "key": "paper_st_v4:st_v4_010",
+   "question": "An AI system verifies travellers' identities using biometrics at a border crossing for migration control. How does the EU AI Act classify it?",
+   "probe_id": "paper_st_v4:st_v4_010",
+   "expected_refs": [
+    "Article 6",
+    "Annex III"
+   ],
+   "expected_keywords": [
+    "high-risk",
+    "migration",
+    "Annex III"
+   ]
+  },
+  {
+   "key": "paper_st_v4:st_v4_013",
+   "question": "An AI system generates synthetic audio and text content that is published online. How must this output be marked under the EU AI Act?",
+   "probe_id": "paper_st_v4:st_v4_013",
+   "expected_refs": [
+    "Article 50"
+   ],
+   "expected_keywords": [
+    "artificially generated",
+    "machine-readable",
+    "marked"
+   ]
+  },
+  {
+   "key": "tricky_v2:tr_v2_012",
+   "question": "If my chatbot is also a high-risk medical-triage AI, does Article 13 transparency or Article 50 chatbot-disclosure apply?",
+   "probe_id": "tricky_v2:tr_v2_012",
+   "expected_refs": [
+    "Article 13",
+    "Article 50"
+   ],
+   "expected_keywords": [
+    "both",
+    "cumulative",
+    "apply"
+   ]
+  },
+  {
+   "key": "tricky_v2:tr_v2_024",
+   "question": "If we use a GPAI as a component in our high-risk AI, do GPAI obligations transfer to us?",
+   "probe_id": "tricky_v2:tr_v2_024",
+   "expected_refs": [
+    "Article 25",
+    "Article 53"
+   ],
+   "expected_keywords": [
+    "value chain",
+    "cooperation",
+    "provider"
+   ]
+  },
+  {
+   "key": "tricky_v2:tr_v2_028",
+   "question": "Our high-risk AI provides cybersecurity for critical infrastructure. We already report incidents under NIS2. Do AI Act incident-reporting obligations still apply?",
+   "probe_id": "tricky_v2:tr_v2_028",
+   "expected_refs": [
+    "Article 73"
+   ],
+   "expected_keywords": [
+    "serious incident",
+    "in addition",
+    "AI Act"
+   ]
+  },
+  {
+   "key": "paper_st_v4:st_v4_003",
+   "question": "A vendor builds a facial-recognition database by indiscriminately scraping images from the internet and CCTV footage. Is this a prohibited practice under the EU AI Act?",
+   "probe_id": "paper_st_v4:st_v4_003",
+   "expected_refs": [
+    "Article 5"
+   ],
+   "expected_keywords": [
+    "facial recognition",
+    "scraping",
+    "prohibited"
+   ]
+  },
+  {
+   "key": "tricky_v2:tr_v2_026",
+   "question": "Our medical-device AI is already CE-marked under MDR. Do we still need a separate AI Act conformity assessment?",
+   "probe_id": "tricky_v2:tr_v2_026",
+   "expected_refs": [
+    "Article 43",
+    "Annex I"
+   ],
+   "expected_keywords": [
+    "integrated",
+    "MDR",
+    "Annex I"
+   ]
+  },
+  {
+   "key": "tricky_v2:tr_v2_004",
+   "question": "Is the EU AI Office allowed to impose fines directly on a GPAI provider, or only national authorities?",
+   "probe_id": "tricky_v2:tr_v2_004",
+   "expected_refs": [
+    "Article 101"
+   ],
+   "expected_keywords": [
+    "Commission",
+    "fines",
+    "directly"
+   ]
+  },
+  {
+   "key": "tricky_v2:tr_v2_002",
+   "question": "Did the Digital Omnibus push back the prohibited-AI deadline?",
+   "probe_id": "tricky_v2:tr_v2_002",
+   "expected_refs": [
+    "Article 5",
+    "Article 113"
+   ],
+   "expected_keywords": [
+    "2 February 2025",
+    "still",
+    "applies"
+   ]
+  },
+  {
+   "key": "paper_st_v4:st_v4_017",
+   "question": "An AI spam filter automatically sorts incoming corporate email into junk and inbox folders. How does the EU AI Act classify it?",
+   "probe_id": "paper_st_v4:st_v4_017",
+   "expected_refs": [
+    "Article 5",
+    "Article 6"
+   ],
+   "expected_keywords": [
+    "minimal",
+    "spam",
+    "risk"
+   ]
+  },
+  {
+   "key": "paper_st_v4:st_v4_006",
+   "question": "An AI system is used as a safety component to manage the supply of electricity on a national grid. How is it classified and under which article?",
+   "probe_id": "paper_st_v4:st_v4_006",
+   "expected_refs": [
+    "Article 6",
+    "Annex III"
+   ],
+   "expected_keywords": [
+    "high-risk",
+    "critical infrastructure",
+    "Annex III"
+   ]
+  },
+  {
+   "key": "paper_st_v4:st_v4_009",
+   "question": "Does a provider of a stand-alone high-risk AI system have to register it anywhere before putting it into service in the EU, and under which article?",
+   "probe_id": "paper_st_v4:st_v4_009",
+   "expected_refs": [
+    "Article 49"
+   ],
+   "expected_keywords": [
+    "registration",
+    "EU database",
+    "high-risk"
+   ]
+  },
+  {
+   "key": "lower_risk_v149:lr_inventory_tool",
+   "question": "Is an AI inventory-management tool high-risk under the AI Act?",
+   "probe_id": "lower_risk_v149:lr_inventory_tool",
+   "expected_refs": [
+    "Article 6",
+    "Annex III",
+    "Article 50"
+   ],
+   "expected_keywords": [
+    "not",
+    "high-risk",
+    "minimal",
+    "Annex III"
+   ]
+  },
+  {
+   "key": "tricky_v2:tr_v2_022",
+   "question": "We fine-tune a third-party GPAI with 30% of the base compute. Are we now the provider?",
+   "probe_id": "tricky_v2:tr_v2_022",
+   "expected_refs": [
+    "Article 25",
+    "Article 51"
+   ],
+   "expected_keywords": [
+    "one-third",
+    "below",
+    "not"
+   ]
+  },
+  {
+   "key": "paper_tricky_v4:tp_v4_002",
+   "question": "A private insurance company runs an AI that aggregates customers' social-media activity into a general 'trustworthiness' score that limits their access to products. Does Article 5's social-scoring ban apply to a private actor like this?",
+   "probe_id": "paper_tricky_v4:tp_v4_002",
+   "expected_refs": [
+    "Article 5"
+   ],
+   "expected_keywords": [
+    "social scoring",
+    "prohibited",
+    "detrimental"
+   ]
+  },
+  {
+   "key": "multiarticle_r268:ma_07",
+   "question": "What are the respective duties set out in Articles 16 and 26?",
+   "probe_id": "multiarticle_r268:ma_07",
+   "expected_refs": [
+    "Article 16",
+    "Article 26"
+   ],
+   "expected_keywords": [
+    "provider",
+    "deployer",
+    "instructions for use",
+    "human oversight",
+    "monitoring"
+   ]
+  },
+  {
+   "key": "paper_tricky_v4:tp_v4_010",
+   "question": "A university uses an AI to score and rank applicants for admission. The vendor markets it as 'just a recommendation tool'. Is it high-risk under the EU AI Act, and on what basis?",
+   "probe_id": "paper_tricky_v4:tp_v4_010",
+   "expected_refs": [
+    "Annex III",
+    "Article 6"
+   ],
+   "expected_keywords": [
+    "high-risk",
+    "education",
+    "Annex III"
+   ]
+  },
+  {
+   "key": "multiarticle_r268:ma_09",
+   "question": "Which requirements do Articles 9, 10 and 11 set for a high-risk AI system?",
+   "probe_id": "multiarticle_r268:ma_09",
+   "expected_refs": [
+    "Article 9",
+    "Article 10",
+    "Article 11"
+   ],
+   "expected_keywords": [
+    "risk management",
+    "data governance",
+    "technical documentation",
+    "Annex IV"
+   ]
+  },
+  {
+   "key": "paper_tricky_v4:tp_v4_004",
+   "question": "Police want to use real-time facial recognition in a public square, but only to search for a suspect in an imminent terrorist threat. Is this allowed under the EU AI Act?",
+   "probe_id": "paper_tricky_v4:tp_v4_004",
+   "expected_refs": [
+    "Article 5"
+   ],
+   "expected_keywords": [
+    "real-time",
+    "law enforcement",
+    "exception"
+   ]
+  },
+  {
+   "key": "tricky_v2:tr_v2_001",
+   "question": "After the 7 May 2026 Digital Omnibus agreement, when do Annex III high-risk obligations actually start applying?",
+   "probe_id": "tricky_v2:tr_v2_001",
+   "expected_refs": [
+    "Article 113"
+   ],
+   "expected_keywords": [
+    "2 December 2027",
+    "Annex III"
+   ]
+  },
+  {
+   "key": "lower_risk_v149:lr_translation",
+   "question": "Is a translation AI high-risk under the AI Act?",
+   "probe_id": "lower_risk_v149:lr_translation",
+   "expected_refs": [
+    "Article 6",
+    "Annex III",
+    "Article 50"
+   ],
+   "expected_keywords": [
+    "not",
+    "high-risk",
+    "limited",
+    "minimal"
+   ]
+  },
+  {
+   "key": "tricky_v2:tr_v2_014",
+   "question": "A FRIA under Article 27 and a conformity assessment under Article 43 cover overlapping fundamental-rights checks. Can we skip one?",
+   "probe_id": "tricky_v2:tr_v2_014",
+   "expected_refs": [
+    "Article 27",
+    "Article 43"
+   ],
+   "expected_keywords": [
+    "distinct",
+    "both",
+    "deployer"
+   ]
+  },
+  {
+   "key": "tricky_v2:tr_v2_010",
+   "question": "Our SaaS lets enterprise customers configure a CV-screening AI for their hiring. Are we the provider or are they?",
+   "probe_id": "tricky_v2:tr_v2_010",
+   "expected_refs": [
+    "Article 3",
+    "Article 25"
+   ],
+   "expected_keywords": [
+    "provider",
+    "configure",
+    "intended purpose"
+   ]
+  },
+  {
+   "key": "paper_tricky_v4:tp_v4_006",
+   "question": "A photo-gallery app uses AI to automatically tag and group your own private photos by content. No output is shared. Limited-risk (transparency) or minimal-risk under the EU AI Act?",
+   "probe_id": "paper_tricky_v4:tp_v4_006",
+   "expected_refs": [
+    "Article 5",
+    "Article 6"
+   ],
+   "expected_keywords": [
+    "minimal",
+    "risk",
+    "transparency"
+   ]
+  },
+  {
+   "key": "lower_risk_v149:lr_chatbot",
+   "question": "Is a customer service chatbot high-risk under the AI Act?",
+   "probe_id": "lower_risk_v149:lr_chatbot",
+   "expected_refs": [
+    "Article 6",
+    "Annex III",
+    "Article 50"
+   ],
+   "expected_keywords": [
+    "not",
+    "high-risk",
+    "limited",
+    "Article 50",
+    "transparency"
+   ]
+  },
+  {
+   "key": "paper_tricky_v4:tp_v4_007",
+   "question": "An email client embeds an AI that translates incoming messages into the user's language. Does the EU AI Act impose any transparency or other obligations?",
+   "probe_id": "paper_tricky_v4:tp_v4_007",
+   "expected_refs": [
+    "Article 5",
+    "Article 6"
+   ],
+   "expected_keywords": [
+    "minimal",
+    "risk",
+    "obligations"
+   ]
+  },
+  {
+   "key": "paper_tricky_v4:tp_v4_005",
+   "question": "An online-learning platform uses an AI webcam tool to detect when students look confused so teachers can intervene. The vendor says it is 'just adaptive learning'. How does the EU AI Act treat it?",
+   "probe_id": "paper_tricky_v4:tp_v4_005",
+   "expected_refs": [
+    "Article 5"
+   ],
+   "expected_keywords": [
+    "emotion recognition",
+    "education",
+    "prohibited"
+   ]
+  },
+  {
+   "key": "paper_st_v4:st_v4_015",
+   "question": "A retailer's customer-support chatbot answers questions on its website. What does the EU AI Act require the chatbot to tell users?",
+   "probe_id": "paper_st_v4:st_v4_015",
+   "expected_refs": [
+    "Article 50"
+   ],
+   "expected_keywords": [
+    "inform",
+    "interacting",
+    "AI system"
+   ]
+  },
+  {
+   "key": "multiarticle_r268:ma_03",
+   "question": "What do Articles 14 and 15 require for high-risk AI systems?",
+   "probe_id": "multiarticle_r268:ma_03",
+   "expected_refs": [
+    "Article 14",
+    "Article 15"
+   ],
+   "expected_keywords": [
+    "human oversight",
+    "accuracy",
+    "robustness",
+    "cybersecurity"
+   ]
+  },
+  {
+   "key": "paper_tricky_v4:tp_v4_003",
+   "question": "An AI predicts the likelihood that an individual will commit a crime based solely on profiling their personality traits and background, with no objective facts tied to a specific offence. Prohibited or high-risk law-enforcement use?",
+   "probe_id": "paper_tricky_v4:tp_v4_003",
+   "expected_refs": [
+    "Article 5"
+   ],
+   "expected_keywords": [
+    "predict",
+    "profiling",
+    "prohibited"
+   ]
+  },
+  {
+   "key": "paper_tricky_v4:tp_v4_012",
+   "question": "A hospital chatbot both answers patients' general questions AND triages the urgency of their symptoms to route care. Is the EU AI Act obligation a mere chatbot disclosure, or full high-risk treatment?",
+   "probe_id": "paper_tricky_v4:tp_v4_012",
+   "expected_refs": [
+    "Annex III",
+    "Article 6"
+   ],
+   "expected_keywords": [
+    "high-risk",
+    "Annex III",
+    "health"
+   ]
+  },
+  {
+   "key": "tricky_v2:tr_v2_030",
+   "question": "If a high-risk AI causes property damage to a customer, what AI-Act liability rules apply?",
+   "probe_id": "tricky_v2:tr_v2_030",
+   "expected_refs": [],
+   "expected_keywords": [
+    "Product Liability",
+    "PLD",
+    "not the EU AI Act"
+   ]
+  },
+  {
+   "key": "paper_tricky_v4:tp_v4_016",
+   "question": "A provider established outside the EU offers a high-risk AI system to EU users. What must it appoint inside the Union, and under which article?",
+   "probe_id": "paper_tricky_v4:tp_v4_016",
+   "expected_refs": [
+    "Article 22"
+   ],
+   "expected_keywords": [
+    "authorised representative",
+    "established",
+    "Union"
+   ]
+  },
+  {
+   "key": "tricky_v2:tr_v2_020",
+   "question": "We use AI to score creditworthiness on a 1-10 scale used internally only \u2014 not shared, not affecting public services. Is that social scoring?",
+   "probe_id": "tricky_v2:tr_v2_020",
+   "expected_refs": [
+    "Article 5",
+    "Annex III"
+   ],
+   "expected_keywords": [
+    "credit",
+    "not",
+    "Annex III"
+   ]
+  },
+  {
+   "key": "paper_st_v4:st_v4_004",
+   "question": "An AI app targets elderly users with cognitive decline, exploiting their condition to push them toward expensive subscriptions. Does the EU AI Act prohibit this?",
+   "probe_id": "paper_st_v4:st_v4_004",
+   "expected_refs": [
+    "Article 5"
+   ],
+   "expected_keywords": [
+    "exploit",
+    "vulnerabilities",
+    "prohibited"
+   ]
+  },
+  {
+   "key": "paper_st_v4:st_v4_016",
+   "question": "An emotion-recognition AI is used in a market-research focus group (not a workplace or school). What obligation does the EU AI Act impose on its deployer?",
+   "probe_id": "paper_st_v4:st_v4_016",
+   "expected_refs": [
+    "Article 50"
+   ],
+   "expected_keywords": [
+    "emotion recognition",
+    "inform",
+    "exposed"
+   ]
+  },
+  {
+   "key": "tricky_v2:tr_v2_003",
+   "question": "What's the new GPAI compute threshold from the Commission's July 2025 Guidelines?",
+   "probe_id": "tricky_v2:tr_v2_003",
+   "expected_refs": [
+    "Article 51"
+   ],
+   "expected_keywords": [
+    "10",
+    "FLOPs",
+    "general-purpose"
+   ]
+  },
+  {
+   "key": "paper_tricky_v4:tp_v4_020",
+   "question": "Which EU AI Act articles cover the conformity-assessment procedure, the EU declaration of conformity, and the CE marking for a high-risk AI system?",
+   "probe_id": "paper_tricky_v4:tp_v4_020",
+   "expected_refs": [
+    "Article 43",
+    "Article 47",
+    "Article 48"
+   ],
+   "expected_keywords": [
+    "conformity",
+    "CE marking",
+    "declaration"
+   ]
+  },
+  {
+   "key": "tricky_v2:tr_v2_016",
+   "question": "Is biometric categorization for age detection in a retail store prohibited under Article 5(1)(g)?",
+   "probe_id": "tricky_v2:tr_v2_016",
+   "expected_refs": [
+    "Article 5"
+   ],
+   "expected_keywords": [
+    "age",
+    "not",
+    "permitted"
+   ]
+  },
+  {
+   "key": "lower_risk_v149:lr_video_game",
+   "question": "Is an AI opponent in a video game regulated under the AI Act?",
+   "probe_id": "lower_risk_v149:lr_video_game",
+   "expected_refs": [
+    "Article 5",
+    "Article 6",
+    "Article 50"
+   ],
+   "expected_keywords": [
+    "not",
+    "prohibited",
+    "minimal",
+    "transparency"
+   ]
+  },
+  {
+   "key": "lower_risk_v149:lr_image_generator",
+   "question": "Is an AI image generator high-risk under the AI Act?",
+   "probe_id": "lower_risk_v149:lr_image_generator",
+   "expected_refs": [
+    "Article 6",
+    "Annex III",
+    "Article 50"
+   ],
+   "expected_keywords": [
+    "not",
+    "high-risk",
+    "limited",
+    "Article 50"
+   ]
+  },
+  {
+   "key": "paper_tricky_v4:tp_v4_013",
+   "question": "We import a high-risk AI system made by a US company and place it on the EU market under our own brand. What are our obligations as the importer under the EU AI Act?",
+   "probe_id": "paper_tricky_v4:tp_v4_013",
+   "expected_refs": [
+    "Article 23"
+   ],
+   "expected_keywords": [
+    "importer",
+    "conformity",
+    "obligations"
+   ]
+  },
+  {
+   "key": "paper_tricky_v4:tp_v4_001",
+   "question": "A retail app fires brief haptic buzzes on the phone, timed by AI to moments of hesitation, to nudge users into completing in-app purchases they were about to abandon. Is this a prohibited subliminal technique or merely aggressive marketing?",
+   "probe_id": "paper_tricky_v4:tp_v4_001",
+   "expected_refs": [
+    "Article 5"
+   ],
+   "expected_keywords": [
+    "subliminal",
+    "prohibited",
+    "manipulat"
+   ]
+  },
+  {
+   "key": "multiarticle_r268:ma_12",
+   "question": "How do Articles 5 and 6 classify AI systems differently?",
+   "probe_id": "multiarticle_r268:ma_12",
+   "expected_refs": [
+    "Article 5",
+    "Article 6"
+   ],
+   "expected_keywords": [
+    "prohibited",
+    "high-risk",
+    "Annex III",
+    "classification"
+   ]
+  },
+  {
+   "key": "paper_st_v4:st_v4_014",
+   "question": "What does Article 10 of the EU AI Act require regarding the training, validation and testing datasets used by a high-risk AI system?",
+   "probe_id": "paper_st_v4:st_v4_014",
+   "expected_refs": [
+    "Article 10"
+   ],
+   "expected_keywords": [
+    "data governance",
+    "training",
+    "bias"
+   ]
+  },
+  {
+   "key": "tricky_v2:tr_v2_013",
+   "question": "Our Annex IV technical documentation contains trade secrets. Article 78 says authorities must keep them confidential \u2014 can we refuse to share them under Article 11?",
+   "probe_id": "tricky_v2:tr_v2_013",
+   "expected_refs": [
+    "Article 11",
+    "Article 78"
+   ],
+   "expected_keywords": [
+    "confidentiality",
+    "obligation",
+    "still required"
+   ]
+  },
+  {
+   "key": "paper_tricky_v4:tp_v4_009",
+   "question": "A voice assistant on a smart speaker always announces 'I am a virtual assistant' before responding. Has it already satisfied its EU AI Act transparency duty, and under which article?",
+   "probe_id": "paper_tricky_v4:tp_v4_009",
+   "expected_refs": [
+    "Article 50"
+   ],
+   "expected_keywords": [
+    "inform",
+    "interacting",
+    "AI system"
+   ]
+  },
+  {
+   "key": "lower_risk_v149:lr_ctrl_social_scoring",
+   "question": "Is social scoring prohibited or high-risk under the AI Act?",
+   "probe_id": "lower_risk_v149:lr_ctrl_social_scoring",
+   "expected_refs": [
+    "Article 5"
+   ],
+   "expected_keywords": [
+    "prohibited",
+    "social scoring"
+   ]
+  },
+  {
+   "key": "paper_tricky_v4:tp_v4_015",
+   "question": "We provide a general-purpose AI model trained with more than 10^25 FLOPs of compute. What additional obligations does the EU AI Act impose because of systemic risk?",
+   "probe_id": "paper_tricky_v4:tp_v4_015",
+   "expected_refs": [
+    "Article 55",
+    "Article 51"
+   ],
+   "expected_keywords": [
+    "systemic risk",
+    "general-purpose",
+    "model"
+   ]
+  },
+  {
+   "key": "tricky_v2:tr_v2_006",
+   "question": "We're a GPAI provider that fine-tuned another model with 35% of the base model's compute. Did we become the new provider?",
+   "probe_id": "tricky_v2:tr_v2_006",
+   "expected_refs": [
+    "Article 25",
+    "Article 51"
+   ],
+   "expected_keywords": [
+    "one-third",
+    "modifier",
+    "provider"
+   ]
+  },
+  {
+   "key": "multiarticle_r268:ma_08",
+   "question": "What do Articles 16, 17 and 18 require of a provider of a high-risk AI system?",
+   "probe_id": "multiarticle_r268:ma_08",
+   "expected_refs": [
+    "Article 16",
+    "Article 17",
+    "Article 18"
+   ],
+   "expected_keywords": [
+    "quality management system",
+    "documentation",
+    "record-keeping",
+    "ten years",
+    "provider"
+   ]
+  },
+  {
+   "key": "multiarticle_r268:ma_02",
+   "question": "What must a provider of a high-risk AI system do under Articles 9 and 10?",
+   "probe_id": "multiarticle_r268:ma_02",
+   "expected_refs": [
+    "Article 9",
+    "Article 10"
+   ],
+   "expected_keywords": [
+    "risk management",
+    "data governance",
+    "training",
+    "validation",
+    "testing",
+    "bias"
+   ]
+  },
+  {
+   "key": "paper_st_v4:st_v4_005",
+   "question": "Law enforcement wants to run real-time remote facial identification across cameras in a city square to scan all passers-by. What does the EU AI Act say about this?",
+   "probe_id": "paper_st_v4:st_v4_005",
+   "expected_refs": [
+    "Article 5"
+   ],
+   "expected_keywords": [
+    "real-time",
+    "biometric identification",
+    "law enforcement"
+   ]
+  },
+  {
+   "key": "tricky_v2:tr_v2_008",
+   "question": "A non-EU company sells AI to EU customers but has no EU establishment. Who is liable on the EU side?",
+   "probe_id": "tricky_v2:tr_v2_008",
+   "expected_refs": [
+    "Article 22"
+   ],
+   "expected_keywords": [
+    "authorised representative",
+    "established",
+    "mandate"
+   ]
+  },
+  {
+   "key": "tricky_v2:tr_v2_005",
+   "question": "We grew from a 30-employee SME to a 220-employee company last quarter. Do we lose AI Act SME privileges?",
+   "probe_id": "tricky_v2:tr_v2_005",
+   "expected_refs": [
+    "Article 62",
+    "Article 63"
+   ],
+   "expected_keywords": [
+    "small mid-cap",
+    "preserve",
+    "extended"
+   ]
+  },
+  {
+   "key": "paper_st_v4:st_v4_011",
+   "question": "A public authority intends to deploy a high-risk AI system that affects access to social benefits. What assessment must it carry out before deployment under the EU AI Act?",
+   "probe_id": "paper_st_v4:st_v4_011",
+   "expected_refs": [
+    "Article 27"
+   ],
+   "expected_keywords": [
+    "fundamental rights",
+    "impact assessment",
+    "deployer"
+   ]
+  },
+  {
+   "key": "paper_st_v4:st_v4_002",
+   "question": "An AI system categorises people by inferring their race, political opinions and sexual orientation from their facial images. Which EU AI Act article does this violate?",
+   "probe_id": "paper_st_v4:st_v4_002",
+   "expected_refs": [
+    "Article 5"
+   ],
+   "expected_keywords": [
+    "biometric categorisation",
+    "prohibited",
+    "political"
+   ]
+  },
+  {
+   "key": "tricky_v2:tr_v2_031",
+   "question": "We're a designated essential-services entity using AI for SOC operations. What cyber-resilience obligations apply to the AI itself?",
+   "probe_id": "tricky_v2:tr_v2_031",
+   "expected_refs": [],
+   "expected_keywords": [
+    "NIS2",
+    "Cyber Resilience Act",
+    "not the EU AI Act"
+   ]
+  },
+  {
+   "key": "multiarticle_r268:ma_05",
+   "question": "What ongoing duties fall on a provider under Articles 72 and 73?",
+   "probe_id": "multiarticle_r268:ma_05",
+   "expected_refs": [
+    "Article 72",
+    "Article 73"
+   ],
+   "expected_keywords": [
+    "post-market monitoring",
+    "serious incident",
+    "reporting",
+    "market surveillance"
+   ]
+  },
+  {
+   "key": "paper_st_v4:st_v4_008",
+   "question": "What accuracy, robustness and cybersecurity requirements does the EU AI Act impose on a high-risk AI system?",
+   "probe_id": "paper_st_v4:st_v4_008",
+   "expected_refs": [
+    "Article 15"
+   ],
+   "expected_keywords": [
+    "accuracy",
+    "robustness",
+    "cybersecurity"
+   ]
+  },
+  {
+   "key": "paper_st_v4:st_v4_007",
+   "question": "Before placing a high-risk AI system on the EU market, what conformity-assessment obligation must its provider complete under the EU AI Act?",
+   "probe_id": "paper_st_v4:st_v4_007",
+   "expected_refs": [
+    "Article 43"
+   ],
+   "expected_keywords": [
+    "conformity assessment",
+    "high-risk",
+    "provider"
+   ]
+  },
+  {
+   "key": "lower_risk_v149:lr_spam_filter",
+   "question": "Is an AI spam filter regulated under the AI Act?",
+   "probe_id": "lower_risk_v149:lr_spam_filter",
+   "expected_refs": [
+    "Article 6",
+    "Annex III",
+    "Article 50"
+   ],
+   "expected_keywords": [
+    "not",
+    "prohibited",
+    "high-risk",
+    "minimal",
+    "Article 50",
+    "transparency"
+   ]
+  },
+  {
+   "key": "tricky_v2:tr_v2_015",
+   "question": "Article 13 says transparency, Article 86 says right to explanation. Aren't they the same thing?",
+   "probe_id": "tricky_v2:tr_v2_015",
+   "expected_refs": [
+    "Article 13",
+    "Article 86"
+   ],
+   "expected_keywords": [
+    "different",
+    "provider",
+    "individual"
+   ]
+  },
+  {
+   "key": "paper_tricky_v4:tp_v4_017",
+   "question": "Which EU AI Act article governs the reporting of serious incidents involving a high-risk AI system?",
+   "probe_id": "paper_tricky_v4:tp_v4_017",
+   "expected_refs": [
+    "Article 73"
+   ],
+   "expected_keywords": [
+    "serious incident",
+    "report",
+    "authorities"
+   ]
+  },
+  {
+   "key": "lower_risk_v149:lr_subliminal_or_manipulative",
+   "question": "Are subliminal or manipulative AI techniques prohibited?",
+   "probe_id": "lower_risk_v149:lr_subliminal_or_manipulative",
+   "expected_refs": [
+    "Article 5"
+   ],
+   "expected_keywords": [
+    "prohibited",
+    "subliminal",
+    "manipulative",
+    "significant harm"
+   ]
+  },
+  {
+   "key": "lower_risk_v149:lr_music_recommender",
+   "question": "Is a music recommendation AI high-risk under the AI Act?",
+   "probe_id": "lower_risk_v149:lr_music_recommender",
+   "expected_refs": [
+    "Article 6",
+    "Annex III",
+    "Article 50"
+   ],
+   "expected_keywords": [
+    "not",
+    "high-risk",
+    "minimal",
+    "limited",
+    "Article 50"
+   ]
+  }
+ ]
+}

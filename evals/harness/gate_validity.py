@@ -156,7 +156,7 @@ class ArmProvenance:
     calls: int = 0
     #: R423 — provider ids the transport policy refused, with a count each.
     #: ``refused`` counts the events; this names them, which is what tells an
-    #: operator whether a Groq/Gemini escape hatch was reached (a failure path)
+    #: operator whether a Groq escape hatch was reached (a failure path)
     #: or the wrapper's own base URL was misconfigured (every call).
     refused_by_provider: dict[str, int] = field(default_factory=dict)
     #: R423 — dials per leg as the PAYLOAD RECORDER saw them (``primary`` /

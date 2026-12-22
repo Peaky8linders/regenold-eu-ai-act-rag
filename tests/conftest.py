@@ -473,13 +473,12 @@ def _reset_request_intent_cache():
 
 
 # R105 — reset the pooled LLM provider singletons + the lazy Anthropic
-# client cache between tests. The provider module memoises FOUR
+# client cache between tests. The provider module memoises THREE
 # process-wide objects that bind to env at FIRST construction and never
 # rebuild:
 #
 #   * ``openai_wrapper_provider._SINGLETON``  — bound to ``OPENAI_API_BASE``
 #   * ``openai_wrapper_provider._GROQ_SINGLETON``   — bound to ``GROQ_API_KEY``
-#   * ``openai_wrapper_provider._GEMINI_SINGLETON``  — bound to ``GEMINI_API_KEY``
 #   * ``graph_rag._get_anthropic_client`` — ``lru_cache(maxsize=1)`` keyed
 #     on NO args, holding a client built from ``settings.graph_rag.api_key``.
 #
@@ -517,9 +516,9 @@ except ImportError:  # pragma: no cover — tested env always has this
 def _reset_llm_provider_singletons():
     """Drop the pooled LLM provider singletons + Anthropic client cache (R105)."""
     if _llm_provider is not None:
-        # Groq + Gemini have dedicated reset helpers (close the pooled
-        # httpx.Client + null the module global).
-        for _helper in ("_reset_groq_singleton_for_tests", "_reset_gemini_singleton_for_tests"):
+        # Groq has a dedicated reset helper (closes the pooled httpx.Client
+        # and nulls the module global).
+        for _helper in ("_reset_groq_singleton_for_tests",):
             fn = getattr(_llm_provider, _helper, None)
             if fn is not None:
                 try:

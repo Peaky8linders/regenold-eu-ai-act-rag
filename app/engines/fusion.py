@@ -39,7 +39,7 @@ parallel; parallel subprocesses even for the cloudflare tunnel"):
   Set ``REGENOLD_FUSION_GATE=all`` to restore R123 fuse-everything.
 * **Per-transport timeout** (:func:`_fast_timeout_seconds`,
   ``REGENOLD_FUSION_FAST_TIMEOUT``, default 25 s): the non-wrapper members
-  (Groq / Mistral / Gemini) are fast (500+ tok/s), so a tighter budget stops a
+  (Groq / Mistral) are fast (500+ tok/s), so a tighter budget stops a
   single hung serverless call from holding the panel barrier for the full
   wrapper timeout.
 
@@ -88,11 +88,11 @@ Env:
                                   (default ``sonnet,groq,mistral``; on a complex
                                   question the wrapper member is SWAPPED
                                   sonnet→``opus`` — one wrapper member, not two;
-                                  available: sonnet, opus, groq, mistral, gemini)
+                                  available: sonnet, opus, groq, mistral)
   REGENOLD_FUSION_TIMEOUT         per-call timeout seconds for the wrapper
                                   member + judge (default 60)
   REGENOLD_FUSION_FAST_TIMEOUT    per-call timeout for the non-wrapper members
-                                  Groq / Mistral / Gemini (default 25)
+                                  Groq / Mistral (default 25)
   REGENOLD_FUSION_MIN_CANDIDATES  min panel drafts required to run the judge
                                   (default 2 — below this we fall through to
                                   the trusted single-Sonnet path)
@@ -148,7 +148,6 @@ def _panel_registry() -> dict[str, tuple[str, str]]:
             "groq",
         ),
         "mistral": ("mistral-large-latest", "mistral"),
-        "gemini": ("gemini-2.5-flash", "gemini"),
     }
 
 _DEFAULT_PANEL = ("sonnet", "groq", "mistral")
@@ -160,7 +159,7 @@ _DEFAULT_JUDGE_MODEL = "claude-opus-4-8"
 # slow Claude-Max wrapper). They answer in genuine parallel and finish fast, so
 # they get a tighter per-call timeout: a hung serverless call can't hold the
 # panel barrier for the full wrapper budget.
-_FAST_TRANSPORTS = frozenset({"groq", "mistral", "gemini"})
+_FAST_TRANSPORTS = frozenset({"groq", "mistral"})
 
 # R124 — when the fusion panel fires.
 _FUSION_GATE_VALUES = ("complex", "all", "off")
@@ -215,8 +214,8 @@ def fusion_gate() -> str:
 
 
 def _fast_timeout_seconds() -> float:
-    """Per-call timeout for the non-wrapper panel members (Groq / Mistral /
-    Gemini). Tighter than the wrapper budget so a hung serverless call fails
+    """Per-call timeout for the non-wrapper panel members (Groq /
+    Mistral). Tighter than the wrapper budget so a hung serverless call fails
     fast instead of holding the panel barrier."""
     try:
         return float(os.getenv("REGENOLD_FUSION_FAST_TIMEOUT", "25").strip())
@@ -248,7 +247,6 @@ _TRANSPORT_PROVIDER_IDS = {
     "wrapper": "openai_wrapper",
     "groq": "groq",
     "mistral": "mistral",
-    "gemini": "gemini",
 }
 
 
@@ -277,8 +275,6 @@ def _transport_available(transport: str) -> bool:
         return _p.is_groq_provider_enabled()
     if transport == "mistral":
         return _p.is_mistral_provider_enabled()
-    if transport == "gemini":
-        return _p.is_gemini_provider_enabled()
     return False
 
 
@@ -291,8 +287,6 @@ def _provider_for(transport: str):
         return _p.get_groq_provider()
     if transport == "mistral":
         return _p.get_mistral_provider()
-    if transport == "gemini":
-        return _p.get_gemini_provider()
     return None
 
 

@@ -21,7 +21,7 @@ The service implements a hybrid, additive neuro-symbolic retrieval and generatio
                   │ • Prompt-injection  │  • safety-intent gate
                   │ • Topic filter      │    (dangerous / adversarial)
                   │   (branded replies) │  • LLM ambiguous-OOS gate
-                  │ • Coref rescue      │    Groq→Gemini→Mistral→wrapper
+                  │ • Coref rescue      │    Groq→Mistral→wrapper
                   └──────────┬──────────┘
                              │
                   ┌──────────▼──────────┐
@@ -111,7 +111,7 @@ The service implements a hybrid, additive neuro-symbolic retrieval and generatio
 
 ### Core Pipeline Stages
 
-1. **Lexy Scope Gate (`app/integrations/regenold/scope.py`, `lexy_gate.py`)**: Blocks prompt injections and genuinely dangerous / adversarial prompts (safety-intent gate), filters out-of-regulation questions with branded Lexy replies (topic filter, default ON), and rescues coreferent multi-turn follow-ups from prior-turn anchors. An LLM ambiguous-OOS gate (Groq → Gemini → Mistral → Claude Max wrapper, fail-soft) rescues genuine keyword-less AI-Act questions the deterministic classifier cannot resolve.
+1. **Lexy Scope Gate (`app/integrations/regenold/scope.py`, `lexy_gate.py`)**: Blocks prompt injections and genuinely dangerous / adversarial prompts (safety-intent gate), filters out-of-regulation questions with branded Lexy replies (topic filter, default ON), and rescues coreferent multi-turn follow-ups from prior-turn anchors. An LLM ambiguous-OOS gate (the Claude Max wrapper, fail-soft) rescues genuine keyword-less AI-Act questions the deterministic classifier cannot resolve.
 2. **Query De-Noiser (`app/routes/regenold.py`)**: Rewrites multi-turn conversation logs into a dense standalone search query, keeping term-frequency metrics sharp. Runs through a provider chain (Groq → wrapper) with deterministic self-contained-turn salvage on any failure.
 3. **Intent + qtype Classifiers (`app/llm/intent_classifier.py`, `app/engines/sentence_index.py`)**: A 57-way intent taxonomy (Groq Stage-0, request-cached, fail-soft) plus an 8-way deterministic question shape (DEFINITION / BOOLEAN / SCENARIO / …) drive length budgets and response templates. Anchors below the confidence floor only re-rank; they never delete a deterministic winner.
 4. **Additive Retrieval (`app/data/kb_search.py`)**: A **KB-primary** BM25 pass over the ~347-doc EUR-Lex corpus with typed-entity NER boosts (8 roles × 24 concepts), layered additively with SVD-128 dense TF-IDF recall, Neo4j 2-hop / PPR / PathRAG cross-reference expansion (additive-only, with empty-graph → KB fallback), a deterministic deployer 1-hop map, multi-article entity extraction, and a bounded FRAMES-style Sufficient-Context multi-hop that logs every sub-query.

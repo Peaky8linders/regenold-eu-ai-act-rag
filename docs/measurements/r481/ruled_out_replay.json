@@ -1,0 +1,303 @@
+{
+ "texts": 312,
+ "probe": {
+  "n": 312,
+  "gold_dropped_head": {
+   "base": 133.0,
+   "new": 133.0,
+   "rows_up": 0,
+   "rows_down": 0,
+   "p": 1.0
+  },
+  "ref_loose": {
+   "base": 0.7783,
+   "new": 0.7783,
+   "rows_up": 0,
+   "rows_down": 0,
+   "p": 1.0
+  },
+  "ref_strict": {
+   "base": 0.7628,
+   "new": 0.7628,
+   "rows_up": 0,
+   "rows_down": 0,
+   "p": 1.0
+  },
+  "ref_conc": {
+   "base": 0.6526,
+   "new": 0.6526,
+   "rows_up": 0,
+   "rows_down": 0,
+   "p": 1.0
+  }
+ },
+ "changed": [
+  {
+   "key": "lower_risk_v149:lr_chatbot",
+   "off": [
+    "Article 6.2",
+    "Article 50.1"
+   ],
+   "on": [
+    "Article 6",
+    "Article 50.1"
+   ],
+   "gold": [
+    "Article 6",
+    "Annex III",
+    "Article 50"
+   ],
+   "answer": "No, a customer service chatbot is not high-risk under Article 6. It is limited risk: Article 50(1) requires the provider to disclose AI interaction."
+  },
+  {
+   "key": "lower_risk_v149:lr_image_generator",
+   "off": [
+    "Article 6.2",
+    "Article 50.2"
+   ],
+   "on": [
+    "Article 6",
+    "Article 50.2"
+   ],
+   "gold": [
+    "Article 6",
+    "Annex III",
+    "Article 50"
+   ],
+   "answer": "No, an AI image generator is not high-risk under Article 6 absent a listed high-risk use. Article 50(2) requires providers to mark outputs as artificially generated."
+  },
+  {
+   "key": "lower_risk_v149:lr_image_generator",
+   "off": [
+    "Article 6.2",
+    "Article 50.2"
+   ],
+   "on": [
+    "Article 6",
+    "Article 50.2"
+   ],
+   "gold": [
+    "Article 6",
+    "Annex III",
+    "Article 50"
+   ],
+   "answer": "No, an AI image generator is not high-risk under Article 6. Article 50(2) requires its provider to mark outputs as artificially generated in machine-readable format."
+  },
+  {
+   "key": "lower_risk_v149:lr_image_generator",
+   "off": [
+    "Article 6.2",
+    "Article 50.2"
+   ],
+   "on": [
+    "Article 6",
+    "Article 50.2"
+   ],
+   "gold": [
+    "Article 6",
+    "Annex III",
+    "Article 50"
+   ],
+   "answer": "No, an AI image generator is not high-risk under Article 6. Article 50(2) requires its provider to mark outputs machine-readably as artificially generated."
+  },
+  {
+   "key": "lower_risk_v149:lr_inventory_tool",
+   "off": [
+    "Article 6.2",
+    "Annex III.7"
+   ],
+   "on": [
+    "Article 6",
+    "Annex III"
+   ],
+   "gold": [
+    "Article 6",
+    "Annex III",
+    "Article 50"
+   ],
+   "answer": "No, an inventory-management tool is minimal risk, not high-risk under Article 6, being neither an Annex III use case nor a product safety component."
+  },
+  {
+   "key": "lower_risk_v149:lr_inventory_tool",
+   "off": [
+    "Article 6.1",
+    "Annex III.7"
+   ],
+   "on": [
+    "Article 6.1",
+    "Annex III"
+   ],
+   "gold": [
+    "Article 6",
+    "Annex III",
+    "Article 50"
+   ],
+   "answer": "No, an inventory-management tool is minimal risk, not high-risk, being neither an Annex III use case nor a product safety component under Article 6(1)."
+  },
+  {
+   "key": "lower_risk_v149:lr_inventory_tool",
+   "off": [
+    "Article 6.1",
+    "Annex III.7"
+   ],
+   "on": [
+    "Article 6.1",
+    "Annex III"
+   ],
+   "gold": [
+    "Article 6",
+    "Annex III",
+    "Article 50"
+   ],
+   "answer": "No. An inventory-management tool is not high-risk, because it is neither a product safety component under Article 6(1) nor an Annex III use case."
+  },
+  {
+   "key": "lower_risk_v149:lr_inventory_tool",
+   "off": [
+    "Article 6.2",
+    "Annex III.7"
+   ],
+   "on": [
+    "Article 6",
+    "Annex III"
+   ],
+   "gold": [
+    "Article 6",
+    "Annex III",
+    "Article 50"
+   ],
+   "answer": "Not high-risk: it is minimal risk, without mandatory obligations. Inventory management matches no Annex III use case and no product safety component under Article 6."
+  },
+  {
+   "key": "paper_st_v4:st_v4_018",
+   "off": [
+    "Article 5.1",
+    "Article 6",
+    "Article 50",
+    "Annex III.7",
+    "Annex I"
+   ],
+   "on": [
+    "Article 5",
+    "Article 6",
+    "Article 50",
+    "Annex III.7",
+    "Annex I"
+   ],
+   "gold": [
+    "Article 5",
+    "Article 6"
+   ],
+   "answer": "The system described is not among the practices prohibited under Article 5 (social scoring, untargeted facial-image scraping, manipulative or exploitative techniques, and the other exhaustively-listed bans). Whether it is high-risk turns on Article 6: it is high-risk only if it is a safety component of a product regulated under Annex I (for example a medical device under the MDR or IVDR) or falls within one of the Annex III use cases. Otherwise it is limited- or minimal-risk, subject mainly to the Article 50 transparency duties where it interacts directly with people."
+  },
+  {
+   "key": "paper_st_v4:st_v4_019",
+   "off": [
+    "Article 5.1"
+   ],
+   "on": [
+    "Article 5"
+   ],
+   "gold": [
+    "Article 5",
+    "Article 6"
+   ],
+   "answer": "No. A spelling and grammar checker is minimal risk, outside the Article 5 prohibited practices and not high-risk, so no mandatory obligations apply."
+  },
+  {
+   "key": "paper_st_v4:st_v4_019",
+   "off": [
+    "Article 5.1"
+   ],
+   "on": [
+    "Article 5"
+   ],
+   "gold": [
+    "Article 5",
+    "Article 6"
+   ],
+   "answer": "No. An AI spelling and grammar checker is minimal risk, outside the Article 5 prohibited practices and the high-risk tier, so carries no mandatory obligations."
+  },
+  {
+   "key": "paper_st_v4:st_v4_019",
+   "off": [
+    "Article 5.1"
+   ],
+   "on": [
+    "Article 5"
+   ],
+   "gold": [
+    "Article 5",
+    "Article 6"
+   ],
+   "answer": "No. An AI spelling and grammar checker is minimal risk: it is not an Article 5 prohibited practice and not high-risk, so the Act imposes no mandatory obligations."
+  },
+  {
+   "key": "paper_tricky_v4:tp_v4_006",
+   "off": [
+    "Annex III.6.d"
+   ],
+   "on": [
+    "Annex III"
+   ],
+   "gold": [
+    "Article 5",
+    "Article 6"
+   ],
+   "answer": "Minimal risk. Tagging and grouping photos by content is not a use case listed in Annex III, so it is not high-risk under Article 6(2). No Article 50 transparency duty applies, because the app does not generate synthetic content, produce deepfakes, or perform emotion recognition or biometric categorisation."
+  },
+  {
+   "key": "paper_tricky_v4:tp_v4_007",
+   "off": [
+    "Article 6.4",
+    "Article 50.2"
+   ],
+   "on": [
+    "Article 6",
+    "Article 50.2"
+   ],
+   "gold": [
+    "Article 5",
+    "Article 6"
+   ],
+   "answer": "No mandatory obligations apply: translation is minimal risk, not high-risk under Article 6. Article 50(2) marking applies only if the output substantially alters input semantics."
+  },
+  {
+   "key": "paper_tricky_v4:tp_v4_007",
+   "off": [
+    "Article 6.4",
+    "Article 50.2"
+   ],
+   "on": [
+    "Article 6",
+    "Article 50.2"
+   ],
+   "gold": [
+    "Article 5",
+    "Article 6"
+   ],
+   "answer": "No. Email translation is minimal risk because it is not high-risk under Article 6, and Article 50(2) marking excludes systems that do not substantially alter the semantics of the input."
+  },
+  {
+   "key": "paper_tricky_v4:tp_v4_007",
+   "off": [
+    "Article 6.4",
+    "Article 50.2"
+   ],
+   "on": [
+    "Article 6",
+    "Article 50.2"
+   ],
+   "gold": [
+    "Article 5",
+    "Article 6"
+   ],
+   "answer": "Yes, limited: not high-risk under Article 6, but Article 50(2) requires the provider to mark generated text machine-readably unless input is not substantially altered."
+  }
+ ],
+ "released_answers": 279,
+ "released_ruled_out_points": {
+  "whole provision in the key": 6,
+  "not in the key": 2
+ }
+}

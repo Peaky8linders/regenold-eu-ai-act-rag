@@ -1,0 +1,171 @@
+{
+ "asked": 85,
+ "valid": 84,
+ "excluded": [
+  "paper_st_v4:st_v4_014"
+ ],
+ "judge": {
+  "correctness": {
+   "B": 21,
+   "A": 21,
+   "tie": 14,
+   "position_disagreement": 27,
+   "invalid": 1,
+   "p_two_sided": 1.0
+  }
+ },
+ "answer_words": {
+  "mean_A": 43.1,
+  "mean_B": 44.9,
+  "B_shorter": 31,
+  "B_longer": 43,
+  "p_two_sided": 0.2007
+ },
+ "references": {
+  "lists_changed": 24,
+  "head_sets_changed": 13,
+  "mean_A": 1.67,
+  "mean_B": 1.58,
+  "B_fewer": 7,
+  "B_more": 2,
+  "p_two_sided": 0.1797,
+  "heads_added_by_B": {
+   "Annex III": 5,
+   "Article 101": 1,
+   "Article 26": 1
+  },
+  "heads_removed_by_B": {
+   "Annex III": 3,
+   "Article 5": 2,
+   "Article 6": 2,
+   "Article 73": 1,
+   "Annex I": 1,
+   "Annex IV": 1,
+   "Article 50": 1,
+   "Article 16": 1,
+   "Annex II": 1
+  }
+ },
+ "gold_rows": {
+  "n": 82,
+  "ref_loose": {
+   "mean_A": 0.8374,
+   "mean_B": 0.8028,
+   "B_higher": 0,
+   "B_lower": 5,
+   "p_two_sided": 0.0625
+  },
+  "ref_strict": {
+   "mean_A": 0.8113,
+   "mean_B": 0.7858,
+   "B_higher": 4,
+   "B_lower": 7,
+   "p_two_sided": 0.5488
+  },
+  "ref_conc": {
+   "mean_A": 0.6793,
+   "mean_B": 0.6931,
+   "B_higher": 4,
+   "B_lower": 3,
+   "p_two_sided": 1.0
+  },
+  "kw_recall": {
+   "mean_A": 0.6895,
+   "mean_B": 0.6848,
+   "B_higher": 12,
+   "B_lower": 12,
+   "p_two_sided": 1.0
+  },
+  "gold_dropped_head": {
+   "sum_A": 30,
+   "sum_B": 35,
+   "B_higher": 5,
+   "B_lower": 0,
+   "p_two_sided": 0.0625
+  },
+  "dropped_by_B_only": [
+   {
+    "key": "paper_st_v4:st_v4_019",
+    "refs": [
+     "Article 5"
+    ]
+   },
+   {
+    "key": "tricky_v2:tr_v2_028",
+    "refs": [
+     "Article 73"
+    ]
+   },
+   {
+    "key": "paper_tricky_v4:tp_v4_006",
+    "refs": [
+     "Article 6"
+    ]
+   },
+   {
+    "key": "tricky_v2:tr_v2_020",
+    "refs": [
+     "Annex III"
+    ]
+   },
+   {
+    "key": "lower_risk_v149:lr_video_game",
+    "refs": [
+     "Article 5"
+    ]
+   },
+   {
+    "key": "lower_risk_v149:lr_image_generator",
+    "refs": [
+     "Article 6"
+    ]
+   }
+  ],
+  "dropped_by_A_only": [
+   {
+    "key": "lower_risk_v149:lr_image_generator",
+    "refs": [
+     "Annex III"
+    ]
+   }
+  ]
+ },
+ "mechanism": {
+  "prose_coords_invalid": {
+   "sum_A": 1,
+   "sum_B": 1,
+   "mean_A": 0.0119,
+   "mean_B": 0.0119,
+   "B_higher": 0,
+   "B_lower": 0,
+   "p_two_sided": 1.0,
+   "examples_A": [
+    "Article 16.f"
+   ],
+   "examples_B": [
+    "Article 16.1.f"
+   ]
+  },
+  "prose_coords": {
+   "mean_A": 1.119,
+   "mean_B": 1.2143,
+   "B_higher": 14,
+   "B_lower": 7,
+   "p_two_sided": 0.1892
+  },
+  "wire_subparagraph": {
+   "mean_A": 1.1429,
+   "mean_B": 1.0833,
+   "B_higher": 6,
+   "B_lower": 9,
+   "p_two_sided": 0.6072
+  }
+ },
+ "live_reach": {
+  "B_budget_trimmed_rows": 60,
+  "graph_chars_mean_A": 12407.0,
+  "graph_chars_mean_B": 23166.0,
+  "latency_ms_median_A": 27491.775050002616,
+  "latency_ms_median_B": 27234.603249999054
+ }
+}

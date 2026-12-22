@@ -30,7 +30,7 @@ from pathlib import Path
 REPO = Path(__file__).resolve().parents[4]
 CREDENTIALS = (
     "NEO4J_URI", "NEO4J_USERNAME", "NEO4J_PASSWORD",
-    "COHERE_API_KEY", "GROQ_API_KEY", "GEMINI_API_KEY", "MISTRAL_API_KEY",
+    "COHERE_API_KEY", "GROQ_API_KEY", "MISTRAL_API_KEY",
     "AWS_BEARER_TOKEN_BEDROCK", "BEDROCK_REGION",
 )
 AVAST_ROOT = Path(r"C:\ProgramData\Avast Software\Avast\wscert.pem")

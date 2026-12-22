@@ -3787,8 +3787,9 @@ class TestR273NearOosGrounded:
             return ga_return
 
         monkeypatch.setattr(route, "_general_assistant_answer", _fake_ga)
-        # Deterministic safety gate (no live LLM): treat as non-adversarial.
-        monkeypatch.setattr(route, "classify_safety_intent", lambda q: "")
+        # Deterministic safety gate (no live LLM): treat as non-adversarial. R482: "safe", since
+        # an empty verdict now means the check failed and gets the branded decline.
+        monkeypatch.setattr(route, "classify_safety_intent", lambda q: "safe")
         monkeypatch.delenv("REGENOLD_GENERAL_ANSWER", raising=False)
         monkeypatch.delenv("REGENOLD_TOPIC_FILTER", raising=False)
         return calls

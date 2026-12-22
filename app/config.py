@@ -96,7 +96,7 @@ def _load_dotenv_once() -> None:
 
     # NEVER under pytest. ``tests/conftest.py`` deliberately neutralises the
     # integration-activating vars before the first ``app`` import, but its list
-    # is only nine names — GEMINI_API_KEY, MISTRAL_API_KEY, OPENROUTER_API_KEY,
+    # is only nine names — MISTRAL_API_KEY, OPENROUTER_API_KEY,
     # AWS_BEARER_TOKEN_BEDROCK and the CF_ACCESS_* pair are NOT among them.
     # Loading ``.env`` here therefore leaked live provider keys into the suite
     # and flipped provider-fallback behaviour: measured 9 tests changed to

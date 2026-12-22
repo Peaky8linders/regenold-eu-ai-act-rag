@@ -103,7 +103,7 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--label", required=True)
     p.add_argument("--baseline-sidecar", required=True, help="A arm (e.g. sysprompt OFF)")
     p.add_argument("--branch-sidecar", required=True, help="B arm (e.g. sysprompt ON)")
-    p.add_argument("--judge-provider", default="wrapper", choices=["wrapper", "anthropic", "groq", "gemini", "bedrock"])
+    p.add_argument("--judge-provider", default="wrapper", choices=["wrapper", "anthropic", "groq", "bedrock"])
     p.add_argument("--judge-model", default="claude-sonnet-4-6")
     p.add_argument(
         "--enforce-gate",

@@ -18,9 +18,9 @@ escape hatches could silently serve a Stage-2 answer from somewhere else:
   ``_openai_wrapper_complete_for_graph_rag`` — armed by nothing more than a
   ``GROQ_API_KEY`` being present in the environment, so a Railway deploy that
   carries the key would answer from Groq the moment the tunnel hiccuped;
-* the **Gemini** secondary fallback in ``_claude_max_enhance_answer``, armed
-  the same way by ``GEMINI_API_KEY``;
-* the ``P2P_GRAPH_RAG_PROVIDER=gemini|anthropic|groq`` primary branches in
+* a secondary fallback to Google's API in ``_claude_max_enhance_answer``,
+  armed the same way by its key (the provider was removed in R482);
+* the ``P2P_GRAPH_RAG_PROVIDER=anthropic|groq`` primary branches in
   ``_claude_max_enhance_answer`` and ``_stage2_complete``;
 * the **fusion panel** (``app/engines/fusion.py``), whose default roster is
   ``("sonnet", "groq", "mistral")`` — so turning ``REGENOLD_FUSION_STAGE2`` on
@@ -178,7 +178,11 @@ def resolve_stage2_provider(env_provider: str | None) -> str:
     is not a transport at all (it is the deterministic no-LLM path); callers
     gate on ``_stage2_provider_enabled`` before ever asking this.
     """
+    from app.llm import _REMOVED_PROVIDERS  # noqa: PLC0415
+
     raw = (env_provider or "").strip().lower()
+    if raw in _REMOVED_PROVIDERS:  # as if unset: there is no such route to refuse or to restore
+        return STAGE2_PRIMARY
     if not strict_transport_enabled():
         return raw
     if raw and raw not in STAGE2_CHAIN and raw not in ("", "auto", "cli"):

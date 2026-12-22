@@ -1,0 +1,49 @@
+{
+ "texts": 172,
+ "off_equals_live_wire": 154,
+ "changed": [
+  {
+   "key": "paper_st_v4:st_v4_019",
+   "arm": "B",
+   "off": [
+    "Article 101.1"
+   ],
+   "on": [
+    "Article 5"
+   ],
+   "gold": [
+    "Article 5",
+    "Article 6"
+   ],
+   "answer": "No. A spelling and grammar checker is minimal risk, outside the Article 5 prohibited practices and not high-risk, so no mandatory obligations apply."
+  }
+ ],
+ "ref_loose": {
+  "off": 0.811,
+  "on": 0.814,
+  "up": 1,
+  "down": 0,
+  "p_two_sided": 1.0
+ },
+ "ref_strict": {
+  "off": 0.7874,
+  "on": 0.7913,
+  "up": 1,
+  "down": 0,
+  "p_two_sided": 1.0
+ },
+ "ref_conc": {
+  "off": 0.6765,
+  "on": 0.6765,
+  "up": 0,
+  "down": 0,
+  "p_two_sided": 1.0
+ },
+ "gold_dropped_head": {
+  "off": 0.3663,
+  "on": 0.3605,
+  "up": 0,
+  "down": 1,
+  "p_two_sided": 1.0
+ }
+}

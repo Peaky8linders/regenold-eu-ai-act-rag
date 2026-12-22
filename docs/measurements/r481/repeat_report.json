@@ -1,0 +1,584 @@
+{
+ "texts": 316,
+ "first: both fixes vs old, all rows": {
+  "n": 84,
+  "gold_dropped_head": {
+   "base": 29.0,
+   "new": 33.0,
+   "rows_up": 4,
+   "rows_down": 0,
+   "p": 0.125
+  },
+  "ref_loose": {
+   "base": 0.8234,
+   "new": 0.7956,
+   "rows_up": 0,
+   "rows_down": 4,
+   "p": 0.125
+  },
+  "ref_strict": {
+   "base": 0.7948,
+   "new": 0.7778,
+   "rows_up": 4,
+   "rows_down": 6,
+   "p": 0.7539
+  },
+  "ref_conc": {
+   "base": 0.662,
+   "new": 0.6755,
+   "rows_up": 4,
+   "rows_down": 3,
+   "p": 1.0
+  }
+ },
+ "first: both fixes vs old, rows that lost a block": {
+  "n": 59,
+  "gold_dropped_head": {
+   "base": 25.0,
+   "new": 29.0,
+   "rows_up": 4,
+   "rows_down": 0,
+   "p": 0.125
+  },
+  "ref_loose": {
+   "base": 0.7825,
+   "new": 0.7429,
+   "rows_up": 0,
+   "rows_down": 4,
+   "p": 0.125
+  },
+  "ref_strict": {
+   "base": 0.7446,
+   "new": 0.7204,
+   "rows_up": 4,
+   "rows_down": 6,
+   "p": 0.7539
+  },
+  "ref_conc": {
+   "base": 0.5824,
+   "new": 0.6016,
+   "rows_up": 4,
+   "rows_down": 3,
+   "p": 1.0
+  }
+ },
+ "first: coordinate line only (no block lost)": {
+  "n": 25,
+  "gold_dropped_head": {
+   "base": 4.0,
+   "new": 4.0,
+   "rows_up": 0,
+   "rows_down": 0,
+   "p": 1.0
+  },
+  "ref_loose": {
+   "base": 0.92,
+   "new": 0.92,
+   "rows_up": 0,
+   "rows_down": 0,
+   "p": 1.0
+  },
+  "ref_strict": {
+   "base": 0.9133,
+   "new": 0.9133,
+   "rows_up": 0,
+   "rows_down": 0,
+   "p": 1.0
+  },
+  "ref_conc": {
+   "base": 0.85,
+   "new": 0.85,
+   "rows_up": 0,
+   "rows_down": 0,
+   "p": 1.0
+  }
+ },
+ "repeat: both fixes vs old": {
+  "n": 29,
+  "gold_dropped_head": {
+   "base": 16.0,
+   "new": 19.0,
+   "rows_up": 3,
+   "rows_down": 0,
+   "p": 0.25
+  },
+  "ref_loose": {
+   "base": 0.7414,
+   "new": 0.6552,
+   "rows_up": 0,
+   "rows_down": 3,
+   "p": 0.25
+  },
+  "ref_strict": {
+   "base": 0.7404,
+   "new": 0.6608,
+   "rows_up": 1,
+   "rows_down": 6,
+   "p": 0.125
+  },
+  "ref_conc": {
+   "base": 0.5774,
+   "new": 0.614,
+   "rows_up": 3,
+   "rows_down": 2,
+   "p": 1.0
+  }
+ },
+ "repeat: coordinate line vs old": {
+  "n": 59,
+  "gold_dropped_head": {
+   "base": 25.0,
+   "new": 27.0,
+   "rows_up": 4,
+   "rows_down": 2,
+   "p": 0.6875
+  },
+  "ref_loose": {
+   "base": 0.7712,
+   "new": 0.7684,
+   "rows_up": 2,
+   "rows_down": 4,
+   "p": 0.6875
+  },
+  "ref_strict": {
+   "base": 0.7538,
+   "new": 0.7379,
+   "rows_up": 4,
+   "rows_down": 7,
+   "p": 0.5488
+  },
+  "ref_conc": {
+   "base": 0.6199,
+   "new": 0.619,
+   "rows_up": 4,
+   "rows_down": 5,
+   "p": 1.0
+  }
+ },
+ "repeat: both fixes vs coordinate line": {
+  "n": 29,
+  "gold_dropped_head": {
+   "base": 16.0,
+   "new": 19.0,
+   "rows_up": 4,
+   "rows_down": 1,
+   "p": 0.375
+  },
+  "ref_loose": {
+   "base": 0.7471,
+   "new": 0.6552,
+   "rows_up": 1,
+   "rows_down": 4,
+   "p": 0.375
+  },
+  "ref_strict": {
+   "base": 0.7415,
+   "new": 0.6608,
+   "rows_up": 2,
+   "rows_down": 6,
+   "p": 0.2891
+  },
+  "ref_conc": {
+   "base": 0.6176,
+   "new": 0.614,
+   "rows_up": 3,
+   "rows_down": 3,
+   "p": 1.0
+  }
+ },
+ "pooled: both fixes vs old": {
+  "n": 113,
+  "gold_dropped_head": {
+   "base": 45.0,
+   "new": 52.0,
+   "rows_up": 7,
+   "rows_down": 0,
+   "p": 0.0156
+  },
+  "ref_loose": {
+   "base": 0.8024,
+   "new": 0.7596,
+   "rows_up": 0,
+   "rows_down": 7,
+   "p": 0.0156
+  },
+  "ref_strict": {
+   "base": 0.7808,
+   "new": 0.7478,
+   "rows_up": 5,
+   "rows_down": 12,
+   "p": 0.1435
+  },
+  "ref_conc": {
+   "base": 0.6403,
+   "new": 0.6597,
+   "rows_up": 7,
+   "rows_down": 5,
+   "p": 0.7744
+  }
+ },
+ "gold drops that differ": [
+  {
+   "run": "first",
+   "key": "tricky_v2:tr_v2_028",
+   "A": {
+    "refs": [
+     "Annex III",
+     "Article 73.9"
+    ],
+    "dropped": []
+   },
+   "B": {
+    "refs": [
+     "Annex III.2",
+     "Article 26.5"
+    ],
+    "dropped": [
+     "Article 73"
+    ]
+   }
+  },
+  {
+   "run": "first",
+   "key": "paper_tricky_v4:tp_v4_006",
+   "A": {
+    "refs": [
+     "Article 6"
+    ],
+    "dropped": [
+     "Article 5"
+    ]
+   },
+   "B": {
+    "refs": [
+     "Annex III"
+    ],
+    "dropped": [
+     "Article 5",
+     "Article 6"
+    ]
+   }
+  },
+  {
+   "run": "first",
+   "key": "tricky_v2:tr_v2_020",
+   "A": {
+    "refs": [
+     "Article 5.1.c",
+     "Annex III.5.b"
+    ],
+    "dropped": []
+   },
+   "B": {
+    "refs": [
+     "Article 5.1.c"
+    ],
+    "dropped": [
+     "Annex III"
+    ]
+   }
+  },
+  {
+   "run": "first",
+   "key": "lower_risk_v149:lr_video_game",
+   "A": {
+    "refs": [
+     "Article 5.1.a"
+    ],
+    "dropped": [
+     "Article 50",
+     "Article 6"
+    ]
+   },
+   "B": {
+    "refs": [
+     "Annex III"
+    ],
+    "dropped": [
+     "Article 5",
+     "Article 50",
+     "Article 6"
+    ]
+   }
+  },
+  {
+   "run": "first",
+   "key": "lower_risk_v149:lr_image_generator",
+   "A": {
+    "refs": [
+     "Article 6",
+     "Article 50.2"
+    ],
+    "dropped": [
+     "Annex III"
+    ]
+   },
+   "B": {
+    "refs": [
+     "Annex III",
+     "Article 50.2"
+    ],
+    "dropped": [
+     "Article 6"
+    ]
+   }
+  },
+  {
+   "run": "repeat",
+   "key": "tricky_v2:tr_v2_025",
+   "A": {
+    "refs": [
+     "Article 22.1",
+     "Article 54.1"
+    ],
+    "dropped": []
+   },
+   "B": {
+    "refs": [
+     "Article 22.1"
+    ],
+    "dropped": [
+     "Article 54"
+    ]
+   },
+   "C": {
+    "refs": [
+     "Article 22.1",
+     "Article 54.1"
+    ],
+    "dropped": []
+   }
+  },
+  {
+   "run": "repeat",
+   "key": "paper_st_v4:st_v4_019",
+   "A": {
+    "refs": [
+     "Article 5"
+    ],
+    "dropped": [
+     "Article 6"
+    ]
+   },
+   "B": {
+    "refs": [
+     "Article 50.2"
+    ],
+    "dropped": [
+     "Article 5",
+     "Article 6"
+    ]
+   },
+   "C": {
+    "refs": [
+     "Article 5"
+    ],
+    "dropped": [
+     "Article 6"
+    ]
+   }
+  },
+  {
+   "run": "repeat",
+   "key": "tricky_v2:tr_v2_028",
+   "A": {
+    "refs": [
+     "Annex III.2",
+     "Article 73.9"
+    ],
+    "dropped": []
+   },
+   "B": {
+    "refs": [
+     "Annex III.2",
+     "Article 26.5"
+    ],
+    "dropped": [
+     "Article 73"
+    ]
+   },
+   "C": {
+    "refs": [
+     "Annex III.2",
+     "Article 73.9"
+    ],
+    "dropped": []
+   }
+  },
+  {
+   "run": "repeat",
+   "key": "lower_risk_v149:lr_translation",
+   "A": {
+    "refs": [
+     "Article 6.1",
+     "Annex III"
+    ],
+    "dropped": [
+     "Article 50"
+    ]
+   },
+   "B": {
+    "refs": [
+     "Article 6.2",
+     "Annex III"
+    ],
+    "dropped": [
+     "Article 50"
+    ]
+   },
+   "C": {
+    "refs": [
+     "Annex III"
+    ],
+    "dropped": [
+     "Article 50",
+     "Article 6"
+    ]
+   }
+  },
+  {
+   "run": "repeat",
+   "key": "lower_risk_v149:lr_chatbot",
+   "A": {
+    "refs": [
+     "Article 6",
+     "Article 50.1"
+    ],
+    "dropped": [
+     "Annex III"
+    ]
+   },
+   "B": {
+    "refs": [
+     "Annex III",
+     "Article 50.1"
+    ],
+    "dropped": [
+     "Article 6"
+    ]
+   },
+   "C": {
+    "refs": [
+     "Annex III",
+     "Article 50.1"
+    ],
+    "dropped": [
+     "Article 6"
+    ]
+   }
+  },
+  {
+   "run": "repeat",
+   "key": "paper_tricky_v4:tp_v4_007",
+   "A": {
+    "refs": [
+     "Article 50.2"
+    ],
+    "dropped": [
+     "Article 5",
+     "Article 6"
+    ]
+   },
+   "B": {
+    "refs": [
+     "Article 50.2"
+    ],
+    "dropped": [
+     "Article 5",
+     "Article 6"
+    ]
+   },
+   "C": {
+    "refs": [
+     "Article 6",
+     "Article 50.2"
+    ],
+    "dropped": [
+     "Article 5"
+    ]
+   }
+  },
+  {
+   "run": "repeat",
+   "key": "tricky_v2:tr_v2_020",
+   "A": {
+    "refs": [
+     "Article 5.1.c",
+     "Annex III.5.b"
+    ],
+    "dropped": []
+   },
+   "C": {
+    "refs": [
+     "Article 5.1.c",
+     "Article 27.1"
+    ],
+    "dropped": [
+     "Annex III"
+    ]
+   }
+  },
+  {
+   "run": "repeat",
+   "key": "lower_risk_v149:lr_video_game",
+   "A": {
+    "refs": [
+     "Article 6",
+     "Article 5.1.a"
+    ],
+    "dropped": [
+     "Article 50"
+    ]
+   },
+   "C": {
+    "refs": [
+     "Article 5.1.a"
+    ],
+    "dropped": [
+     "Article 50",
+     "Article 6"
+    ]
+   }
+  },
+  {
+   "run": "repeat",
+   "key": "tricky_v2:tr_v2_006",
+   "A": {
+    "refs": [
+     "Article 25.4"
+    ],
+    "dropped": [
+     "Article 51"
+    ]
+   },
+   "C": {
+    "refs": [
+     "Article 53"
+    ],
+    "dropped": [
+     "Article 25",
+     "Article 51"
+    ]
+   }
+  },
+  {
+   "run": "repeat",
+   "key": "paper_st_v4:st_v4_007",
+   "A": {
+    "refs": [
+     "Article 16"
+    ],
+    "dropped": [
+     "Article 43"
+    ]
+   },
+   "C": {
+    "refs": [
+     "Article 16",
+     "Article 43"
+    ],
+    "dropped": []
+   }
+  }
+ ]
+}

@@ -513,6 +513,42 @@ def _coord_map_prompt_enabled() -> bool:
     )
 
 
+def _coord_map_listed_enabled() -> bool:
+    """``REGENOLD_COORD_MAP_LISTED`` — DEFAULT OFF (R481), an opt-in.
+
+    ON: the VALID COORDINATES line names every provision the reference block lists
+    as an item, then the prose heads it named before. OFF: prose heads only, which
+    leaves out 393 of 819 listed provisions. The fuller line showed nothing to gain
+    (one coordinate the Act does not have in 84 answers, with or without it) and did
+    not clear the rule fixed before the live repeat: gold references dropped 25 -> 27
+    over 59 rows (4 worse, 2 better, p = 0.69).
+    ``docs/measurements/r481/CHECKPOINT.md`` section 5.
+    """
+    return os.getenv("REGENOLD_COORD_MAP_LISTED", "0").strip().lower() in (
+        "1", "true", "yes", "on",
+    )
+
+
+#: R481 — an item label of the reference block ("- [kb-conformity-Art. 42] ...").
+_LISTED_ITEM_LABEL_RE = re.compile(r"^\s*-\s*\[([^\]]+)\]", re.MULTILINE)
+#: R481 — the provision a label names: the abbreviated form the block writes,
+#: or the full word; an annex by its Roman numeral. A recital label has neither.
+_LABEL_PROVISION_RE = re.compile(r"\b(?:Art\.|Article)\s*(\d{1,3})\b|\bAnnex\s+([IVX]{1,5})\b")
+
+
+def _listed_provision_heads(context_text: str) -> list[str]:
+    """The heads the reference block lists as items, in block order (R481)."""
+    heads: list[str] = []
+    for label in _LISTED_ITEM_LABEL_RE.findall(context_text):
+        match = _LABEL_PROVISION_RE.search(label)
+        if not match:
+            continue
+        head = f"Article {match.group(1)}" if match.group(1) else f"Annex {match.group(2)}"
+        if head not in heads:
+            heads.append(head)
+    return heads
+
+
 def _valid_coordinate_line(context_text: str, limit: int = 10) -> str:
     """One compact line giving the real paragraph range of each cited head.
 
@@ -533,6 +569,17 @@ def _valid_coordinate_line(context_text: str, limit: int = 10) -> str:
     fat, so this is one line, capped at ``limit`` heads, and adds ~20 chars per
     head rather than a block. Returns "" when the flag is off or nothing in the
     context resolves — never a dangling label.
+
+    R481 (``REGENOLD_COORD_MAP_LISTED``, an opt-in): the heads above came only
+    from prose written "Article N", while the reference block lists each
+    provision as "[kb-...-Art. N]", so a listed provision whose summary never
+    spelled out its own name got no range. Measured offline on the dispatched
+    message: the first listed provision was missing on 18 of 78 released
+    Stage-2 messages, and 346 of the 712 listed provisions that have ranges.
+    With the switch on, every listed provision comes first, in block order and uncapped (at
+    most 21 per message on the released set), followed by the prose heads the
+    old line named; the new line is a superset of the old one. A provision with
+    no numbered paragraph (Article 16, Annex II) still gets no range.
     """
     if not _coord_map_prompt_enabled() or not context_text:
         return ""
@@ -548,9 +595,13 @@ def _valid_coordinate_line(context_text: str, limit: int = 10) -> str:
         head = f"Article {match.group(1)}" if match.group(1) else f"Annex {match.group(2)}"
         if head not in heads:
             heads.append(head)
+    heads = heads[:limit]
+    if _coord_map_listed_enabled():
+        listed = _listed_provision_heads(context_text)
+        heads = listed + [h for h in heads if h not in listed]
 
     parts: list[str] = []
-    for head in heads[:limit]:
+    for head in heads:
         nums = sorted(
             int(c.rsplit(".", 1)[1])
             for c in PROVISION_COORDINATES
@@ -1480,7 +1531,7 @@ def _openai_wrapper_complete_for_graph_rag(
         # count the failure, offer leg 2, and — when there is genuinely no
         # fallback — re-raise the ORIGINAL exception so the caller degrades to
         # the deterministic Stage-1 answer exactly as it did before. No third
-        # leg is added; the Groq/Gemini hatches stay closed per R360.
+        # leg is added; the Groq hatch stays closed per R360.
         _s2pol.record_result(_s2pol.STAGE2_PRIMARY, ok=False)
         logger.warning(
             "graph_rag.openai_wrapper_call_raised %s: %s — treating as a primary "
@@ -1848,6 +1899,10 @@ def _openai_wrapper_complete_for_graph_rag(
         bedrock_answer = _try_bedrock_fallback(f"structural truncation model={response.model}")
         if bedrock_answer is not None:
             return bedrock_answer
+        # R481 — keep the cut text for the repair ladder. Only a cut sentence: an
+        # undelivered verdict ends in a full stop, and the ladder would pass it as complete.
+        if stage_name == "Stage 2 (Polishing)" and _looks_structurally_truncated(response.text):
+            _STAGE2_CUT_TEXT.set(str(response.text))
         raise RuntimeError(f"OpenAI wrapper structurally truncated (model={response.model})")
         
     if getattr(response, "thinking", None):
@@ -1897,8 +1952,8 @@ def _stage2_complete(
     than duplicating the branch or dragging the answer machinery along.
 
     Provider precedence mirrors the answer path exactly: explicit
-    ``P2P_GRAPH_RAG_PROVIDER=anthropic`` (with a key) uses the SDK, ``=gemini``
-    uses Gemini, everything else uses the Claude Max wrapper.
+    ``P2P_GRAPH_RAG_PROVIDER=anthropic`` (with a key) uses the SDK, everything
+    else uses the Claude Max wrapper.
 
     Returns ``None`` on ANY failure so the caller keeps whatever it already had.
     """
@@ -1931,26 +1986,6 @@ def _stage2_complete(
                     )
             except Exception:  # noqa: BLE001
                 return None
-        if env_provider == "gemini":
-            from app.llm.openai_wrapper_provider import (  # noqa: PLC0415
-                OpenAIWrapperRequest,
-                get_gemini_provider,
-                is_gemini_provider_enabled,
-            )
-            if is_gemini_provider_enabled():
-                resp = get_gemini_provider().complete(
-                    OpenAIWrapperRequest(
-                        system=system, user=user,
-                        model=os.getenv(
-                            "REGENOLD_STAGE2_MODEL_GEMINI", "gemini-2.5-flash"
-                        ),
-                        max_tokens=max_tokens, temperature=temperature,
-                    )
-                )
-                if resp.error or getattr(resp, "finish_reason", None) == "length":
-                    return None
-                return resp.text
-            return None
         if env_provider == "bedrock":
             return _bedrock_complete_for_graph_rag(
                 system=system, user=user, max_tokens=max_tokens,
@@ -2189,7 +2224,7 @@ def _stage2_provider_enabled() -> bool:
     # R360 — under the strict transport contract the gate must describe the
     # chain that will ACTUALLY run, not the env var's stated preference.
     # Two ways the old gate was wrong once dispatch is pinned to tunnel→Bedrock:
-    #   * ``=groq`` / ``=gemini`` + that provider's key opened the gate, then
+    #   * ``=groq`` + that provider's key opened the gate, then
     #     dispatch collapsed to the tunnel — so Stage-2 was declared live on the
     #     strength of a key belonging to a provider it can no longer reach;
     #   * a deploy with the tunnel down but Bedrock configured had Stage-2 gated
@@ -2213,11 +2248,6 @@ def _stage2_provider_enabled() -> bool:
         from app.llm.openai_wrapper_provider import is_groq_provider_enabled
         result = is_groq_provider_enabled()
         logger.debug("Stage2 groq provider enabled: %s", result)
-        return result
-    if env_value == "gemini":
-        from app.llm.openai_wrapper_provider import is_gemini_provider_enabled
-        result = is_gemini_provider_enabled()
-        logger.debug("Stage2 gemini provider enabled: %s", result)
         return result
     if env_value == "bedrock":
         try:
@@ -2420,20 +2450,6 @@ def _llm_parse_query(question: str) -> GraphQuery:
                 except Exception:
                     pass
             text = (resp.text or "").strip()
-        elif provider == "gemini":
-            from app.llm.openai_wrapper_provider import OpenAIWrapperRequest, get_gemini_provider
-            resp = get_gemini_provider().complete(
-                OpenAIWrapperRequest(
-                    system=system_prompt,
-                    user=sanitized_question,
-                    model=os.getenv("REGENOLD_STAGE1_MODEL_GEMINI", "gemini-2.5-flash"),
-                    max_tokens=2048,
-                    temperature=0.0,
-                )
-            )
-            if resp.error:
-                return _deterministic_parse(question)
-            text = (resp.text or "").strip()
         else:
             client = _get_anthropic_client()
             if client is None:
@@ -2635,21 +2651,6 @@ def _llm_generate_answer(
                     record_llm_thinking("Standard fast-path generation used (no extended thinking returned).", stage="Stage 2 (Synthesis)")
                 except Exception:
                     pass
-            return validate_llm_output((resp.text or "").strip())
-        elif provider == "gemini":
-            from app.llm.openai_wrapper_provider import OpenAIWrapperRequest, get_gemini_provider
-            resp = get_gemini_provider().complete(
-                OpenAIWrapperRequest(
-                    system=full_system,
-                    user=user_message,
-                    model=os.getenv("REGENOLD_STAGE2_MODEL_GEMINI", "gemini-2.5-flash"),
-                    max_tokens=settings.graph_rag.max_tokens,
-                    temperature=settings.graph_rag.temperature,
-                )
-            )
-            if resp.error:
-                logger.warning("graph_rag.gemini_call_failed: %s", resp.error[:200])
-                return _deterministic_answer(question, context)
             return validate_llm_output((resp.text or "").strip())
 
         client = _get_anthropic_client()
@@ -9218,7 +9219,7 @@ def _grounding_text_enabled() -> bool:
     are computed on EVERY request (``_populate_semantic_statements`` /
     ``_expand_referenced_annexes_and_recitals``) but were rendered ONLY by
     :func:`_llm_generate_answer`, which has **no production caller** (its only
-    caller anywhere is ``tests/test_gemini_routing.py``) — so the verbatim
+    callers were the routing tests of a provider removed in R482) — so the verbatim
     regulation text they carry never reached the model that writes the answer.
     Measured on the real 110-row regenold easy batch: 215/322 (67%) of actually
     cited refs have no paragraph-level text in the block at all, while prompt
@@ -10791,6 +10792,7 @@ def _claude_max_enhance_answer(
     # request (the completeness repair and the tail repair both reach the
     # provider through this module).
     _STAGE2_LEG2_SERVED.set(False)
+    _STAGE2_CUT_TEXT.set("")
     try:
         from app.config import settings
         from app.data.graph_rag_prompts import ANSWER_GENERATE_SYSTEM
@@ -11450,7 +11452,6 @@ def _claude_max_enhance_answer(
         from app.llm import stage2_policy as _s2pol
         _env_provider = _s2pol.resolve_stage2_provider(_env_provider)
         _use_anthropic_sdk = False
-        _use_gemini = False
         _use_bedrock = False
         if _env_provider == "bedrock":
             try:
@@ -11464,9 +11465,6 @@ def _claude_max_enhance_answer(
                 _use_anthropic_sdk = _s.graph_rag.api_key is not None
             except Exception:  # noqa: BLE001
                 _use_anthropic_sdk = False
-        elif _env_provider == "gemini":
-            from app.llm.openai_wrapper_provider import is_gemini_provider_enabled
-            _use_gemini = is_gemini_provider_enabled()
 
 
         # R277 — arm-C minimal-composer variant (env REGENOLD_MINIMAL_COMPOSER,
@@ -11568,38 +11566,6 @@ def _claude_max_enhance_answer(
                 complex_question=complex_q,
                 stage_name="Stage 2 (Polishing)",
             )
-        elif _use_gemini:
-            from app.llm.openai_wrapper_provider import OpenAIWrapperRequest, get_gemini_provider
-            resp = get_gemini_provider().complete(
-                OpenAIWrapperRequest(
-                    system=system_prompt,
-                    user=user_message,
-                    model=os.getenv("REGENOLD_STAGE2_MODEL_GEMINI", "gemini-2.5-flash"),
-                    max_tokens=max_tokens,
-                    temperature=0.0,
-                )
-            )
-            if resp.error:
-                logger.warning("graph_rag.gemini_stage2_call_failed: %s", resp.error[:200])
-                text_raw = None
-            elif getattr(resp, "finish_reason", None) == "length":
-                logger.warning(
-                    "graph_rag.gemini_stage2_truncated — finish_reason=length "
-                    "(completion_tokens=%d) — falling back to deterministic.",
-                    resp.completion_tokens,
-                )
-                text_raw = None
-            elif _looks_structurally_truncated(resp.text):
-                logger.warning(
-                    "graph_rag.gemini_stage2_truncated_structural — "
-                    "finish_reason=%r but text ends mid-clause "
-                    "(completion_tokens=%d) — falling back to deterministic.",
-                    getattr(resp, "finish_reason", None),
-                    resp.completion_tokens,
-                )
-                text_raw = None
-            else:
-                text_raw = resp.text
         elif _use_bedrock:
             text_raw = _bedrock_complete_for_graph_rag(
                 system=system_prompt,
@@ -11670,54 +11636,6 @@ def _claude_max_enhance_answer(
                 except Exception:  # noqa: BLE001
                     pass
                 logger.warning("graph_rag.bedrock_fallback_error: %s", str(e))
-
-        if (
-            text_raw is None
-            and not _use_gemini
-            and not _fusion_used
-            # R360 — armed by a bare ``GEMINI_API_KEY``, this hatch answered
-            # Stage-2 from Gemini Flash whenever the tunnel AND Bedrock both
-            # came back empty. Off-contract, so it is refused in strict mode.
-            and _s2pol.is_stage2_provider_allowed("gemini")
-        ):
-            try:
-                from app.llm.openai_wrapper_provider import is_gemini_provider_enabled, get_gemini_provider, OpenAIWrapperRequest
-                if is_gemini_provider_enabled():
-                    try:
-                        from app.integrations.regenold.reasoning_trace import record_note
-                        record_note("stage2_primary_failed_fallback_gemini")
-                    except Exception:
-                        pass
-                    
-                    resp = get_gemini_provider().complete(
-                        OpenAIWrapperRequest(
-                            system=system_prompt,
-                            user=user_message,
-                            model=os.getenv("REGENOLD_STAGE2_MODEL_GEMINI", "gemini-2.5-flash"),
-                            max_tokens=max_tokens,
-                            temperature=0.0,
-                        )
-                    )
-                    if resp.error:
-                        logger.warning("graph_rag.gemini_fallback_stage2_call_failed: %s", resp.error[:200])
-                    elif getattr(resp, "finish_reason", None) == "length":
-                        logger.warning(
-                            "graph_rag.gemini_fallback_stage2_truncated — finish_reason=length "
-                            "(completion_tokens=%d) — falling back to deterministic.",
-                            resp.completion_tokens,
-                        )
-                    elif _looks_structurally_truncated(resp.text):
-                        logger.warning(
-                            "graph_rag.gemini_fallback_stage2_truncated_structural — "
-                            "finish_reason=%r but text ends mid-clause "
-                            "(completion_tokens=%d) — falling back to deterministic.",
-                            getattr(resp, "finish_reason", None),
-                            resp.completion_tokens,
-                        )
-                    else:
-                        text_raw = resp.text
-            except Exception as e:
-                logger.warning("graph_rag.gemini_fallback_error: %s", str(e))
 
         if text_raw is None:
             return None
@@ -12408,6 +12326,21 @@ def _tail_splice_attempt(question: str, enhanced: str, refs_block: str) -> str |
         return None
 
 
+#: Case-sensitive on purpose: "No." is a verdict, and "state of the art." ends a sentence.
+_ABBREVIATION_BEHIND_RE = re.compile(r"\b(?:Arts?|Nos?|Regs?|Dir|para|paras|pt|pp?|cf|e\.g|i\.e)$")
+_LIST_MARKER_BEHIND_RE = re.compile(r"(?:^|\n|[:.!?])\s*(?:\d{1,2}|[a-z]|[ivx]{2,4})$")
+
+
+def _ends_a_sentence(text: str, stop: re.Match[str]) -> bool:
+    """R481 — is this full stop the end of a sentence, or of "Art. 19" or a list's "1."?"""
+    if stop.group() != ".":
+        return True
+    before, after = text[: stop.start()], text[stop.end():].lstrip()
+    if _LIST_MARKER_BEHIND_RE.search(before):
+        return False
+    return not (_ABBREVIATION_BEHIND_RE.search(before) and (not after or after[0].isdigit()))
+
+
 def _salvage_truncated_polish(enhanced: str, kg_answer: str) -> str | None:
     """R402 — salvage the complete-sentence prefix of a failed-repair polish.
 
@@ -12431,8 +12364,9 @@ def _salvage_truncated_polish(enhanced: str, kg_answer: str) -> str | None:
     # Cut at the end of the last COMPLETE sentence. ``_last_sentence_of`` plus
     # the incomplete-detector already classify the tail; here we split on
     # terminal punctuation and keep only fully terminated sentences.
-    matches = list(re.finditer(r"[.!?](?=\s|$)", text))
-    if not matches:
+    matches = [m for m in re.finditer(r"[.!?](?=\s|$)", text) if _ends_a_sentence(text, m)]
+    # The reply must not be the user's question restated.
+    if not matches or matches[-1].group() == "?":
         return None
     # A polish whose final sentence is already complete never reaches this
     # helper (the guard returns early), but a mid-text ellipsis or abbreviation
@@ -12502,6 +12436,50 @@ _DEGENERATE_HARD_TOKENS = 2
 _STAGE2_LEG2_SERVED: ContextVar[bool] = ContextVar(
     "_STAGE2_LEG2_SERVED", default=False
 )
+
+#: R481 — the primary leg's text when its stream was cut mid-sentence and no other leg
+#: answered. Set by the dispatcher, reset at entry to ``_claude_max_enhance_answer``, read
+#: once by ``_recover_cut_stage2_text``.
+_STAGE2_CUT_TEXT: ContextVar[str] = ContextVar("_STAGE2_CUT_TEXT", default="")
+#: Length of the cut text handed to the repair ladder; 0 when nothing was recovered.
+_STAGE2_CUT_LEN: ContextVar[int] = ContextVar("_STAGE2_CUT_LEN", default=0)
+#: Never an answer: a reasoning tag left open by the cut, or an upstream error sent as text
+#: ("API Error: 529 ...", "[Error: ...]", "[<provider> Fallback Error: ...]").
+_CUT_TEXT_REASONING_RE = re.compile(
+    r"<\s*/?\s*(?:answer|reasoning\w*|scratchpad|think\w*)\b", re.IGNORECASE
+)
+_CUT_TEXT_ERROR_RE = re.compile(
+    r"\s*(?:API\s+Error\b|\[(?:Error|\w+\s+Fallback)\b|\{\s*\"(?:error|type)\")", re.IGNORECASE
+)
+
+
+def _recover_cut_stage2_text() -> str | None:
+    """R481 — a cut primary answer, cleaned, for ``_guard_stage2_truncation`` to repair.
+
+    The dispatcher discards a completion that ends mid-sentence, so the ladder written for that
+    shape (tail repair, salvage of the complete sentences, prior answer, draft) never saw one and
+    the deterministic draft shipped. ``None`` when ``REGENOLD_STAGE2_CUT_RECOVERY=0`` (deny-list,
+    default ON), when the ladder itself is off, or when the text is not an answer: a reasoning tag
+    is left in it, or it is an upstream error.
+    """
+    cut = _STAGE2_CUT_TEXT.get()
+    _STAGE2_CUT_TEXT.set("")
+    if (
+        not cut
+        or os.getenv("REGENOLD_STAGE2_CUT_RECOVERY", "1").strip().lower() in ("0", "false", "no", "off")
+        or not _stage2_truncation_guard_enabled()
+    ):
+        return None
+    try:
+        from app.security.prompt_guard import validate_llm_output  # noqa: PLC0415
+
+        if _CUT_TEXT_REASONING_RE.search(cut) or _CUT_TEXT_ERROR_RE.match(cut):
+            return None
+        text = validate_llm_output(cut.strip()).strip()
+        _STAGE2_CUT_LEN.set(len(text))
+        return text or None
+    except Exception:  # noqa: BLE001 — recovery must never break Stage-2
+        return None
 
 
 def _stage2_degenerate_retry_enabled() -> bool:
@@ -12779,8 +12757,9 @@ def _two_stage_generate(
     token = (
         _kg_turn.set_render_turn_count(history_turn_count) if _kg_turn else None
     )
+    _STAGE2_CUT_LEN.set(0)
     try:
-        return _two_stage_generate_inner(
+        text, stage2_used = _two_stage_generate_inner(
             question,
             context,
             query,
@@ -12789,6 +12768,11 @@ def _two_stage_generate(
             resolved_question,
             guard_question,
         )
+        # R481 — a cut answer that could not be completed is a degraded serve on every exit
+        # below (its first sentences, or the draft): keep the warning, never cache it (R417).
+        if (cut_len := _STAGE2_CUT_LEN.get()) and (not stage2_used or len(text) < cut_len):
+            context.stage2_call_failed = True
+        return text, stage2_used
     finally:
         if _kg_turn is not None and token is not None:
             _kg_turn.reset_render_turn_count(token)
@@ -12971,6 +12955,18 @@ def _two_stage_generate_inner(
         original_question=question,
         guard_question=guard_question,
     )
+
+    if enhanced is None:
+        # R481 — a cut stream is an answer with a broken last sentence, not a failed call.
+        enhanced = _recover_cut_stage2_text()
+        if enhanced is not None:
+            logger.warning("stage2_cut_recovery: %d chars handed to the repair ladder", len(enhanced))
+            try:
+                from app.integrations.regenold.reasoning_trace import record_note  # noqa: PLC0415
+
+                record_note("stage2_cut_text_recovered")
+            except Exception:  # noqa: BLE001 — trace is best-effort
+                pass
 
     if enhanced is None:
         # Wrapper call failed (network error, timeout, 429, wrapper auth

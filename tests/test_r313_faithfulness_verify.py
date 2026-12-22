@@ -312,10 +312,9 @@ class TestEngineWiring:
     def test_stage2_complete_helper_exists_and_is_fail_soft(self, monkeypatch):
         from app.engines import _graph_rag_impl as impl
 
-        monkeypatch.setenv("P2P_GRAPH_RAG_PROVIDER", "gemini")
         monkeypatch.setattr(
-            "app.llm.openai_wrapper_provider.is_gemini_provider_enabled",
-            lambda: False,
+            impl, "_openai_wrapper_complete_for_graph_rag",
+            lambda **_kwargs: (_ for _ in ()).throw(RuntimeError("wrapper down")),
         )
         assert impl._stage2_complete(system="s", user="u", max_tokens=64) is None
 

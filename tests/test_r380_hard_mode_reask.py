@@ -147,7 +147,6 @@ class TestSelfContainedSkip:
                 raise RuntimeError("provider must not be dialled for a self-contained turn")
 
         monkeypatch.setattr(owp, "is_groq_intent_provider_enabled", lambda: False)
-        monkeypatch.setattr(owp, "is_gemini_provider_enabled", lambda: False)
         monkeypatch.setattr(owp, "is_mistral_provider_enabled", lambda: False)
         monkeypatch.setattr(owp, "is_openai_wrapper_enabled", lambda: True)
         monkeypatch.setattr(owp, "get_openai_wrapper_provider", lambda: _Stub())
@@ -192,8 +191,8 @@ class TestSelfContainedSkip:
         import app.llm.openai_wrapper_provider as owp
         from app.routes import regenold as R
 
-        for name in ("is_groq_intent_provider_enabled", "is_gemini_provider_enabled",
-                     "is_mistral_provider_enabled", "is_openai_wrapper_enabled"):
+        for name in ("is_groq_intent_provider_enabled", "is_mistral_provider_enabled",
+                     "is_openai_wrapper_enabled"):
             monkeypatch.setattr(owp, name, lambda: False)
         monkeypatch.setenv("REGENOLD_DENOISE_SELF_CONTAINED_SKIP", "1")
         monkeypatch.setenv("REGENOLD_QUERY_DENOISER", "1")

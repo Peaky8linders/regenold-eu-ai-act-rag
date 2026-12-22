@@ -79,10 +79,9 @@ def _enable_groq(monkeypatch, text: str = "", error: str | None = None) -> _Fake
     monkeypatch.setattr(owp, "is_groq_provider_enabled", lambda: True)
     monkeypatch.setattr(owp, "get_groq_provider", lambda: fake)
     # R267.1 — these tests assert Groq is the SOLE general-assistant provider
-    # (fake.calls == 1 / Groq-error -> decline). Disable the Gemini + Mistral
-    # fallbacks so the assertions hold regardless of whether GEMINI_API_KEY /
-    # MISTRAL_API_KEY happen to be present in the runner env.
-    monkeypatch.setattr(owp, "is_gemini_provider_enabled", lambda: False)
+    # (fake.calls == 1 / Groq-error -> decline). Disable the Mistral
+    # fallback so the assertions hold regardless of whether MISTRAL_API_KEY
+    # happens to be present in the runner env.
     monkeypatch.setattr(owp, "is_mistral_provider_enabled", lambda: False)
     return fake
 
@@ -226,6 +225,7 @@ def test_general_assistant_with_telemetry_does_not_500(monkeypatch: pytest.Monke
     # -> HTTP 500 (the exact production error the operator hit).
     monkeypatch.delenv("REGENOLD_GENERAL_ANSWER", raising=False)
     monkeypatch.setattr(route, "decide_ambiguous_oos", lambda q: (False, ""))
+    _mock_safety(monkeypatch, "safe")  # R482: no verdict is a decline, not an answer
     _enable_groq(monkeypatch, "The capital of France is Paris.")
     r = _client().post(
         "/api/v1/regenold/eu-ai-act/ask?include_reasoning=true&include_telemetry=true",

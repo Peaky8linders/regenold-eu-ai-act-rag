@@ -35,7 +35,7 @@ class GraphRAGConfig:
         # R290 — delegate to the LIVE multi-branch provider gate. This is NOT
         # a simple boolean env: it keys off P2P_GRAPH_RAG_PROVIDER plus
         # whether a key/wrapper is wired (cli->False, groq->groq_enabled,
-        # gemini->gemini_enabled, anthropic->api_key present, auto->wrapper).
+        # anthropic->api_key present, auto->wrapper).
         from app.engines._graph_rag_impl import _stage2_provider_enabled
 
         return _stage2_provider_enabled()

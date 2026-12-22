@@ -1198,7 +1198,141 @@ def _fit_complete_lines(block: str, budget: int) -> tuple[str, bool]:
     return res, True
 
 
+def _kg_budget_trim_enabled() -> bool:
+    """``REGENOLD_KG_BUDGET_TRIM`` — DEFAULT OFF (R481), an opt-in.
+
+    ON: an over-budget graph block is trimmed by whole lines and kept. OFF: the
+    pre-R481 budget (:func:`_budget_context_parts_r323`), which loses a block it
+    has to trim. The loss is a defect of the code, and repairing it made the
+    answers worse: what comes back is almost only the PROVISION STRUCTURE outline
+    (about 14,500 characters), and over 113 live pairs it dropped gold references
+    on 7 rows and recovered none (p = 0.016), with correctness level at 21 to 21.
+    ``docs/measurements/r481/CHECKPOINT.md`` section 5.
+    """
+    return os.getenv("REGENOLD_KG_BUDGET_TRIM", "0").strip().lower() in (
+        "1", "true", "yes", "on",
+    )
+
+
+#: Characters charged per kept block for the separator the evidence join adds
+#: (the pre-R481 budget charged the same).
+_BLOCK_SEPARATOR_COST = 2
+
+
+def _fit_whole_lines(block: str, budget: int) -> str:
+    """The longest whole-line prefix of ``block`` within ``budget`` chars (R481).
+
+    Unlike :func:`_fit_complete_lines` it keeps the block's leading separator,
+    drops a trailing sub-heading left with nothing under it ("- Article 9
+    (title):"), and returns "" rather than a header with no item under it.
+    """
+    if len(block) <= budget:
+        return block
+    lead = block[: len(block) - len(block.lstrip("\n"))]
+    lines = block[len(lead):].rstrip().splitlines()
+    kept: list[str] = []
+    size = len(lead)
+    for line in lines:
+        cost = len(line) + (1 if kept else 0)
+        if size + cost > budget:
+            break
+        kept.append(line)
+        size += cost
+    while len(kept) > 1 and (not kept[-1].strip() or kept[-1].rstrip().endswith(":")):
+        kept.pop()
+    if len(kept) < 2:
+        return ""
+    return lead + "\n".join(kept)
+
+
+def _fill_pool(blocks: list[tuple[int, str]], budget: int) -> tuple[dict[int, str], int, bool]:
+    """Share ``budget`` across ``blocks`` max-min fairly (R481).
+
+    Smallest block first, each gets the lesser of its size and an equal share of
+    what is left, so a small block is never starved by a large one before it and
+    the slack a whole-line cut leaves flows to the blocks after it. Returns the
+    kept blocks by their original index, the budget left, and whether any block
+    was trimmed or dropped.
+    """
+    kept: dict[int, str] = {}
+    left = max(0, budget)
+    trimmed = False
+    order = sorted(blocks, key=lambda item: (len(item[1]), item[0]))
+    for pos, (index, block) in enumerate(order):
+        share = left // (len(order) - pos)
+        fitted = _fit_whole_lines(block, max(0, share - _BLOCK_SEPARATOR_COST))
+        if fitted != block:
+            trimmed = True
+        if fitted:
+            kept[index] = fitted
+            left -= len(fitted) + _BLOCK_SEPARATOR_COST
+    return kept, max(0, left), trimmed
+
+
+def _budget_context_parts_trimmed(parts: list[str], total_limit: int) -> tuple[list[str], bool]:
+    """R481: fit the graph blocks into ``total_limit`` by trimming, not dropping.
+
+    The pre-R481 budget lost every block it had to trim: ``_fit_complete_lines``
+    returned it ``.strip()``-ed, and the reordering step matched each output to
+    its input with ``p.startswith(candidate[:40])`` while every block starts
+    with "\\n". It also let the first over-budget block in a pool take all of the
+    pool's budget, and its reserved floor (4,000) could exceed the total limit.
+    Measured offline on the dispatched message: the PROVISION STRUCTURE block was
+    lost on 65 of 78 released Stage-2 messages and CROSS-REGULATORY MAPPINGS on
+    9; not one block was ever delivered trimmed.
+
+    The R326 split is kept: the reserved blocks get ``max(4000, limit // 2)``
+    (now capped at the limit), the others the rest plus what the reserved pool
+    leaves, and what the others leave goes back to a trimmed reserved pool.
+    Within a pool the budget is shared by :func:`_fill_pool`. Blocks keep their
+    original order. Input that fits the limit is returned unchanged.
+    """
+    if not parts:
+        return [], False
+    if sum(len(p) + _BLOCK_SEPARATOR_COST for p in parts) <= total_limit:
+        return list(parts), False
+    reserved = [(i, p) for i, p in enumerate(parts) if any(m in p for m in _R326_RESERVED_MARKERS)]
+    others = [(i, p) for i, p in enumerate(parts) if not any(m in p for m in _R326_RESERVED_MARKERS)]
+    if not reserved or not others:
+        kept, _, trimmed = _fill_pool(reserved or others, total_limit)
+    else:
+        reserved_budget = min(total_limit, max(4000, total_limit // 2))
+        kept_r, left_r, trimmed_r = _fill_pool(reserved, reserved_budget)
+        kept_o, left_o, trimmed_o = _fill_pool(others, total_limit - reserved_budget + left_r)
+        if left_o > 0 and trimmed_r:
+            kept_r, _, trimmed_r = _fill_pool(reserved, reserved_budget - left_r + left_o)
+        kept = {**kept_r, **kept_o}
+        trimmed = trimmed_r or trimmed_o
+    return [kept[i] for i in sorted(kept)], trimmed
+
+
+def _budget_note(before: list[str], after: list[str]) -> str:
+    """Trace text for the R481 budget: how many blocks it shortened and how many it dropped.
+
+    The pre-R481 note read ``dropped_over_budget=True`` whenever the budget cut anything, which
+    was accurate only while a trimmed block was always lost. Blocks are matched by their header.
+    """
+    kept = {block.strip().splitlines()[0]: block for block in after if block.strip()}
+    trimmed = dropped = 0
+    for block in before:
+        if not block.strip():
+            continue
+        out = kept.get(block.strip().splitlines()[0])
+        if out is None:
+            dropped += 1
+        elif len(out) < len(block):
+            trimmed += 1
+    return f" over_budget trimmed={trimmed} dropped={dropped}"
+
+
 def _budget_context_parts(parts: list[str], total_limit: int) -> tuple[list[str], bool]:
+    if _kg_budget_trim_enabled():
+        return _budget_context_parts_trimmed(parts, total_limit)
+    return _budget_context_parts_r323(parts, total_limit)
+
+
+def _budget_context_parts_r323(parts: list[str], total_limit: int) -> tuple[list[str], bool]:
+    """The pre-R481 budget, unchanged (``REGENOLD_KG_BUDGET_TRIM=0``)."""
     if not parts:
         return [], False
 
@@ -1481,6 +1615,7 @@ def render_kg_context(refs: list[str], question: str = "") -> list[str]:
         )
     else:
         max_chars = _int_env("REGENOLD_KG_MAX_CHARS", _DEFAULT_MAX_CHARS, 1200, 60000)
+    before = list(parts)
     parts, dropped = _budget_context_parts(parts, max_chars)
 
     if parts:
@@ -1489,7 +1624,9 @@ def render_kg_context(refs: list[str], question: str = "") -> list[str]:
                 record_note,
             )
             note = f"kg_context sections={len(parts)} refs={len(refs or [])}"
-            if dropped:
+            if dropped and _kg_budget_trim_enabled():
+                note += _budget_note(before, parts)
+            elif dropped:
                 note += f" dropped_over_budget={dropped}"
             record_note(note)
         except Exception:  # noqa: BLE001

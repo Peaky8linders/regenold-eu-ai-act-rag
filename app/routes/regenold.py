@@ -93,6 +93,7 @@ from app.integrations.regenold.auth import (
 from app.integrations.regenold.lexy_gate import (
     classify_safety_intent,
     decide_ambiguous_oos,
+    safety_gate_expected,
 )
 from app.integrations.regenold.models import (
     MAX_MESSAGE_CONTENT_CHARS,
@@ -1304,8 +1305,8 @@ def _engine_cache_key(
 
     # R360 — ``REGENOLD_STAGE2_STRICT_TRANSPORT`` MUST be here. It decides WHICH
     # model writes the Stage-2 prose: strict-ON pins the tunnel (Claude Max
-    # Opus) with a Bedrock fallback, strict-OFF re-arms the legacy Groq / Gemini
-    # hatches. Two different models, two different answers, one cache. Omitting
+    # Opus) with a Bedrock fallback, strict-OFF re-arms the legacy Groq
+    # hatch. Two different models, two different answers, one cache. Omitting
     # it would let an A/B of the flag replay the other arm's prose and read
     # +0.0000 on every axis — the R329 unfalsifiable-lever trap.
     from app.llm.stage2_policy import (  # noqa: PLC0415
@@ -1517,6 +1518,13 @@ def _engine_cache_key(
             # Stage-2 user message. Prompt-side, so it changes the answer and
             # (invariant #5) the wire references derived from it.
             "REGENOLD_COORD_MAP_PROMPT",
+            # R481 — the coordinate line also lists every provision the
+            # reference block lists, not only those its prose names in full.
+            "REGENOLD_COORD_MAP_LISTED",
+            # R481 — a suppressed anchor the answer names returns to the wire.
+            "REGENOLD_RESTORE_NAMED_ANCHORS",
+            # R481 — a provision the answer only rules out is cited whole.
+            "REGENOLD_GRAIN_RULED_OUT_HEAD",
             # R418 — selects the Bedrock model for the Stage-0 de-noiser's
             # fallback leg. A different model writes a different standalone
             # rewrite, and the rewrite IS the retrieval query for multi-turn
@@ -1685,6 +1693,9 @@ def _engine_cache_key(
             "REGENOLD_KG_MAX_RECITALS",
             "REGENOLD_VECTOR_MIN_SIM",
             "REGENOLD_KG_SEMANTIC_MAX_CHARS",
+            # R481 — the graph-context budget trims an over-budget block by
+            # whole lines instead of dropping it (changes the Stage-2 evidence).
+            "REGENOLD_KG_BUDGET_TRIM",
             # R324 — R323 added this ceiling and did not key it, while all five
             # of its R315 siblings above are keyed. It bounds how much graph
             # context reaches Stage-2, so it flips the answer and its citations.
@@ -1803,6 +1814,8 @@ def _engine_cache_key(
             "REGENOLD_PREPARED_VERDICT_TRIM",
             "REGENOLD_PREPARED_COMPACT",
             "REGENOLD_STAGE2_SALVAGE_GROUNDED",
+            # R481 — a cut primary answer goes to the repair ladder, not the bin.
+            "REGENOLD_STAGE2_CUT_RECOVERY",
             # R447 — the R442 whole-head floor sets the ANSWER SHAPE target
             # length on the Stage-2 contract, so it is response-affecting.
             "REGENOLD_WHOLE_HEAD_FLOOR",
@@ -2082,7 +2095,7 @@ def _engine_cache_key(
             #     GraphRAGResponse.answer + stage2_landed. The MULTITURN
             #     variant was already keyed (R97) — this is the base var
             #     it is min()'d against.
-            #   * REGENOLD_STAGE{1,2}_MODEL_{GROQ,GEMINI} — per-call
+            #   * REGENOLD_STAGE{1,2}_MODEL_GROQ — per-call
             #     provider-fallback model selectors whose prose lands in
             #     the cached response (the DENOISER model siblings are
             #     already keyed).
@@ -2099,9 +2112,7 @@ def _engine_cache_key(
             "REGENOLD_SECTION_SCOPED_BM25",
             "REGENOLD_STAGE2_MIN_CONFIDENCE",
             "REGENOLD_STAGE1_MODEL_GROQ",
-            "REGENOLD_STAGE1_MODEL_GEMINI",
             "REGENOLD_STAGE2_MODEL_GROQ",
-            "REGENOLD_STAGE2_MODEL_GEMINI",
             "REGENOLD_STAGE2_WEB_SEARCH",
             # R117 — LogicRAG (execute_logic_rag) REPLACES the entire retrieval
             # engine when REGENOLD_LOGIC_RAG=1, and REGENOLD_LOGIC_RAG_MODEL
@@ -5864,6 +5875,115 @@ def _deepen_one_ref(ref: str, question: str, answer: str) -> str:
         return ref
 
 
+#: R481 — a negator before a provision; the words between them say what it governs.
+_RULED_OUT_NEGATOR_RE = re.compile(
+    r"\b(?:not|no|nor|neither|none|outside|unlike|rather\s+than|instead\s+of)\b", re.IGNORECASE
+)
+#: "No Annex III use case", "outside the Article 5 practices": nothing but determiners between.
+_RULED_OUT_BARE_GAP_RE = re.compile(
+    r"(?:\s+(?:an?|the|any|one|of|in|under|by|itself|listed|eight))*\s*", re.IGNORECASE
+)
+#: What a classification verdict starts with: "not high-risk", "not a use case", "not fall under".
+#: "Does not cure", "does not remove", "no doubt" and "no system" start something else.
+_RULED_OUT_START_RE = re.compile(
+    r"\s+(?:(?:itself|therefore|thus|automatically)\s+)?(?:an?|the|one|any|among|in|of|under|by|listed|"
+    r"prohibited|banned|high[- ]risk|covered|caught|subject|fall\w*|trigger\w*|engag\w*|match\w*|"
+    r"considered|classified|regarded|deemed|part|product|safety|Annex|Article)\b",
+    re.IGNORECASE,
+)
+#: ... and has to contain.
+_RULED_OUT_VERDICT_RE = re.compile(
+    r"\b(?:prohibit\w*|banned|high[- ]risk|among|listed|use\s+cases?|practices?|safety\s+component|"
+    r"fall\w*|trigger\w*|engag\w*|match\w*|subject\s+to|caught|covered)\b",
+    re.IGNORECASE,
+)
+#: Words that turn the clause into a rule, a reason, a contrast or an exception.
+_RULED_OUT_STOP_RE = re.compile(
+    r"\b(?:only|just|merely|but|because|so|unless|except\w*|if|where|when|while|although|since|still|"
+    r"must|may|shall|permitted|allowed|lawful|legal|placed|exempt\w*|derogat\w*|meaning|limited)\b",
+    re.IGNORECASE,
+)
+#: Before the negator: a rule ("must not engage in"), "whether or not", or a record of the
+#: verdict ("documents that it is not high-risk under Article 6", which is Article 6(4)'s duty).
+_RULED_OUT_LEAD_STOP_RE = re.compile(
+    r"\b(?:must|may|shall|should|can|could|or)\s+$|"
+    r"\b(?:document\w*|confirm\w*|record\w*|demonstrat\w*|assess\w*|show\w*|whether|(?<!even )if|unless)\b",
+    re.IGNORECASE,
+)
+_ANY_NEGATOR_RE = re.compile(r"\b(?:not|no|never|nor)\b", re.IGNORECASE)
+_PLURAL_ARTICLES_RE = re.compile(r"\bArt(?:icle)?s\.?\s+\d", re.IGNORECASE)
+#: "Annex III, point 1(a)": the sub-point reader below does not take the comma.
+_POINT_AHEAD_RE = re.compile(r"\s*,?\s*(?:points?|paragraphs?|para\.?|sections?)\s*\(?\s*[\dA-Z]", re.IGNORECASE)
+
+
+def _ruled_out_before(before: str) -> bool:
+    """True when the text up to a mention says the provision does not apply to the case."""
+    for m in _RULED_OUT_NEGATOR_RE.finditer(before):
+        gap = before[m.end():]
+        if len(gap) > 70 or re.search(r"[.;:,]", gap) or _RULED_OUT_STOP_RE.search(gap):
+            continue
+        lead = re.split(r"[.;:,]", before[: m.start()])[-1]
+        if _RULED_OUT_LEAD_STOP_RE.search(lead):
+            continue
+        preposition = m.group().lower() not in ("not", "no", "nor", "neither", "none")
+        if preposition and _ANY_NEGATOR_RE.search(lead):
+            continue  # "does not take the tool outside Annex III"
+        if _RULED_OUT_BARE_GAP_RE.fullmatch(gap):
+            return True
+        if not preposition and _RULED_OUT_START_RE.match(gap) and _RULED_OUT_VERDICT_RE.search(gap):
+            return True
+    return False
+
+
+def _ruled_out_head_enabled() -> bool:
+    """``REGENOLD_GRAIN_RULED_OUT_HEAD`` (default ON, deny-list)."""
+    return os.getenv("REGENOLD_GRAIN_RULED_OUT_HEAD", "1").strip().lower() not in (
+        "0", "false", "no", "off",
+    )
+
+
+def _head_only_ruled_out(head: str, prose: str) -> bool:
+    """R481 — every mention of ``head`` in ``prose`` rules it out, and none names a point of it.
+
+    There is then no point to choose: "not a use case listed in Annex III" is about the whole
+    Annex. The deepener's pick was a law-enforcement or asylum point for a photo gallery or a logs
+    question. A rule stated in the negative ("not permitted under Article 5") rules nothing out:
+    :func:`_ruled_out_before` asks for a classification verdict, not for any negation.
+    """
+    base = _canonical_reference_base(head)
+    if not base or not prose:
+        return False
+    # "Articles 9 and 10 bind the provider": the singular pattern below does not see a list.
+    if base.startswith("Article ") and _PLURAL_ARTICLES_RE.search(prose) and any(
+        base[len("Article "):] in re.findall(r"\d+", m.group(1)) for m in _CLAMP_Q_ARTICLE_RE.finditer(prose)
+        if len(re.findall(r"\d+", m.group(1))) > 1
+    ):
+        return False
+    if any(_canonical_reference_base(leaf) == base
+           for leaves in _prose_named_subpoints(prose).values() for leaf in leaves):
+        return False
+    mentions = 0
+    for m in _PROSE_CITATION_RE.finditer(prose):
+        if m.group(2) is not None:
+            named = f"Article {int(m.group(2))}"
+        else:
+            annex = (m.group(3) or "").upper()
+            named = f"Annex {_ARABIC_ANNEX_TO_ROMAN.get(annex, annex)}"
+        if named != base or _prose_mention_is_foreign(prose, m.start(), m.end()):
+            continue
+        mentions += 1
+        if _POINT_AHEAD_RE.match(prose, m.end()):
+            return False
+        before = prose[max(0, m.start() - 140) : m.start()]
+        # Not ``_prose_mention_is_real_citation``: it reads "not only Article 9" as ruled out.
+        if not _ruled_out_before(before) and not (
+            _NEGATION_AHEAD_RE.search(_ahead_window(prose, m.end()))
+            and not _NEGATION_OBJECT_BEHIND_RE.search(before[-40:])
+        ):
+            return False
+    return mentions > 0
+
+
 def _deepen_ref_grain(
     references: list[str],
     question: str,
@@ -5917,7 +6037,11 @@ def _deepen_ref_grain(
         for r in references:
             deep = (
                 r
-                if (r.strip() in pinned or r.strip() in exempt)
+                if (
+                    r.strip() in pinned
+                    or r.strip() in exempt
+                    or (_ruled_out_head_enabled() and _head_only_ruled_out(r, answer))
+                )
                 else _deepen_one_ref(r, question, answer)
             )
             if (
@@ -8433,6 +8557,25 @@ _NEGATION_AHEAD_RE = re.compile(
 )
 
 
+def _prose_mention_is_foreign(prose: str, start: int, end: int) -> bool:
+    """True when the mention at ``start``/``end`` cites another instrument (GDPR, a Directive, ...)."""
+    ahead = _ahead_window(prose, end)
+    if _CROSS_INSTRUMENT_RE.search(ahead):
+        return True  # GDPR / Directive / Treaty / Charter / Decision
+    # R322 — the same reference, written without the ``of`` ("Article 35 GDPR").
+    if _FOREIGN_INSTRUMENT_AHEAD_RE.search(ahead):
+        return True
+    # R321 — the PREFIX form: "GDPR Art. 5", "EU Charter Art. 21", "MDR
+    # Article 10". Measured: without this, GDPR Article 5 was promoted onto
+    # the wire as AI Act Article 5. See _FOREIGN_INSTRUMENT_BEHIND_RE.
+    if _FOREIGN_INSTRUMENT_BEHIND_RE.search(
+        prose[max(0, start - _BEHIND_WINDOW_CHARS) : start]
+    ):
+        return True
+    m_reg = _NUMBERED_REG_RE.search(ahead)
+    return bool(m_reg and m_reg.group(1) != "2024/1689")  # a different numbered EU Regulation
+
+
 def _prose_mention_is_real_citation(prose: str, start: int, end: int) -> bool:
     """False when a prose ``Article N`` / ``Annex N`` mention is a
     cross-Regulation reference (GDPR / a Directive / a different numbered
@@ -8442,22 +8585,9 @@ def _prose_mention_is_real_citation(prose: str, start: int, end: int) -> bool:
 
     ``start`` / ``end`` bracket the matched mention in ``prose``.
     """
+    if _prose_mention_is_foreign(prose, start, end):
+        return False
     ahead = _ahead_window(prose, end)
-    if _CROSS_INSTRUMENT_RE.search(ahead):
-        return False  # GDPR / Directive / Treaty / Charter / Decision
-    # R322 — the same reference, written without the ``of`` ("Article 35 GDPR").
-    if _FOREIGN_INSTRUMENT_AHEAD_RE.search(ahead):
-        return False
-    # R321 — the PREFIX form: "GDPR Art. 5", "EU Charter Art. 21", "MDR
-    # Article 10". Measured: without this, GDPR Article 5 was promoted onto
-    # the wire as AI Act Article 5. See _FOREIGN_INSTRUMENT_BEHIND_RE.
-    if _FOREIGN_INSTRUMENT_BEHIND_RE.search(
-        prose[max(0, start - _BEHIND_WINDOW_CHARS) : start]
-    ):
-        return False
-    m_reg = _NUMBERED_REG_RE.search(ahead)
-    if m_reg and m_reg.group(1) != "2024/1689":
-        return False  # a different numbered EU Regulation
     # R418 — a postpositive cue only negates the mention when the mention IS the
     # clause subject. "Article 50 does not apply" is a negation; "the exception in
     # Article 5(1)(h) does not apply" negates the exception, and "a system listed
@@ -8736,6 +8866,59 @@ def _expand_citable_bases_with_ontology(
         expanded.update(["Article 51", "Article 52", "Article 53", "Article 54", "Article 55", "Annex XI", "Annex XII", "Annex XIII"])
 
     return frozenset(expanded)
+
+
+def _restore_named_anchors_enabled() -> bool:
+    """``REGENOLD_RESTORE_NAMED_ANCHORS`` (default ON, deny-list)."""
+    return os.getenv("REGENOLD_RESTORE_NAMED_ANCHORS", "1").strip().lower() not in {
+        "0", "false", "no", "off",
+    }
+
+
+def _restore_named_anchors(
+    references: list[str],
+    suppressed: list[str],
+    prose: str,
+    question: str,
+) -> list[str]:
+    """R481 — bring back an anchor ``_suppress_noise_anchors`` dropped when the answer names it.
+
+    The R95 suppressor reads the question only. ``_add_prose_named_refs`` normally repairs a wrong
+    drop, but it skips a mention the prose contrasts away, so "outside the Article 5 prohibited
+    practices" left a spell-checker question with ``Article 101.1`` (fines on GPAI providers) as its
+    only reference. Fires only when neither the prose nor the question names anything on the list
+    and the prose relies on no provision a later pass would add; adds only what retrieval found AND
+    the answer names, one reference per article, never a provision of another instrument. It drops
+    nothing: the reconcile pass that follows removes the
+    unnamed leftover, as it does when the same answer says "Article 5 does not prohibit it".
+    """
+    if not (references and suppressed and prose) or not _restore_named_anchors_enabled():
+        return references
+    try:
+        if any(
+            _reference_described_in_prose(ref, prose) or _reference_described_in_prose(ref, question)
+            for ref in references
+        ) or _prose_citation_bases(prose):
+            return references
+        named = {
+            f"Article {int(number)}"
+            for m in _CLAMP_Q_ARTICLE_RE.finditer(prose)  # "Article 5" and "Articles 5 and 6"
+            if not _prose_mention_is_foreign(prose, m.start(), m.end())
+            for number in re.findall(r"\d+", m.group(1))
+        }
+        restored: dict[str, str] = {}
+        for ref in suppressed:
+            base = _canonical_reference_base(ref)
+            if base in named:
+                restored.setdefault(base, ref)
+        if not restored:
+            return references
+        from app.integrations.regenold.reasoning_trace import record_note  # noqa: PLC0415
+
+        record_note("noise_suppress_restored=" + ",".join(restored.values()))
+        return [*references, *restored.values()]
+    except Exception:  # noqa: BLE001 — a repair pass must never break the route
+        return references
 
 
 def _add_prose_named_refs(
@@ -10002,22 +10185,20 @@ def _general_answer_reason_ok(reason: ScopeReason) -> bool:
 def _general_llm_candidates() -> list[tuple[object, str]]:
     """Ordered ``(provider, model)`` fallback chain for general (non-RAG) text.
 
-    R267.1 — Groq ``qwen/qwen3.6-27b`` is primary (operator directive), then
-    Gemini flash + Mistral large as fast, separately-quota'd fallbacks. The
+    R267.1 — Groq is primary (operator directive), then Mistral large as a
+    fast, separately-quota'd fallback. The
     Groq free/dev tier has a daily tokens-per-day cap (``api_status_429``,
     ``Limit 200000``) that, when exhausted, previously forced the branded
     decline for every benign off-topic question (and the multi-turn denoiser's
     ``provider_error``). With a fallback chain a Groq TPD outage degrades to
-    Gemini/Mistral instead of failing. Each provider is included only when its
+    Mistral instead of failing. Each provider is included only when its
     API key is wired; each is acquired in its own guard so one singleton's init
     failure cannot drop the rest.
     """
     from app.llm.openai_wrapper_provider import (  # noqa: PLC0415
         default_groq_model,
-        get_gemini_provider,
         get_groq_provider,
         get_mistral_provider,
-        is_gemini_provider_enabled,
         is_groq_provider_enabled,
         is_mistral_provider_enabled,
     )
@@ -10026,8 +10207,6 @@ def _general_llm_candidates() -> list[tuple[object, str]]:
     for enabled_fn, getter, env_key, default_model in (
         (is_groq_provider_enabled, get_groq_provider,
          "REGENOLD_GENERAL_MODEL_GROQ", default_groq_model()),
-        (is_gemini_provider_enabled, get_gemini_provider,
-         "REGENOLD_GENERAL_MODEL_GEMINI", "gemini-2.5-flash"),
         (is_mistral_provider_enabled, get_mistral_provider,
          "REGENOLD_GENERAL_MODEL_MISTRAL", "mistral-large-latest"),
     ):
@@ -10048,7 +10227,7 @@ def _general_assistant_answer(question: str) -> str | None:
     back upstream), and the general-assistant system prompt hardens against
     embedded instructions as defence-in-depth. ``reasoning_effort`` is NOT set
     here — the provider auto-injects ``none`` for Qwen and nothing for
-    Gemini/Mistral (sending it to a non-reasoning model would 400).
+    Mistral (sending it to a non-reasoning model would 400).
     """
     q = (question or "").strip()
     if not q:
@@ -10801,7 +10980,7 @@ def _denoiser_bedrock_enabled() -> bool:
 # R433 — quota-aware denoiser failover. A provider-level daily TPD/quota error is
 # durable for a short operational window, unlike a normal transient 500. Before
 # this cooldown, every multi-turn request retried the exhausted Groq model, paid
-# the same 429, then only reached Bedrock/Gemini after wasting the timeout budget.
+# the same 429, then only reached Bedrock after wasting the timeout budget.
 # This is process-local state deliberately: quota is account/provider state, not
 # answer state, and the cache key includes the configured cooldown value below.
 _DENOISER_QUOTA_UNTIL: dict[str, float] = {}
@@ -10950,11 +11129,9 @@ def _rewrite_multiturn_query(
         from app.llm.openai_wrapper_provider import (  # noqa: PLC0415
             OpenAIWrapperRequest,
             default_groq_model,
-            get_gemini_provider,
             get_groq_intent_provider,
             get_mistral_provider,
             get_openai_wrapper_provider,
-            is_gemini_provider_enabled,
             is_groq_intent_provider_enabled,
             is_mistral_provider_enabled,
             is_openai_wrapper_enabled,
@@ -10998,25 +11175,13 @@ def _rewrite_multiturn_query(
             ))
     except Exception:  # noqa: BLE001 — singleton init must not crash route
         logger.debug("query_denoiser: groq provider init failed", exc_info=True)
-    # R267.1 — Gemini flash + Mistral large are fast (1-2 s), separately-
-    # quota'd fallbacks inserted BETWEEN Groq and the slow wrapper. When Groq
-    # hits its daily TPD 429 cap these keep the multi-turn rewrite working
+    # R267.1 — Mistral large is a fast (1-2 s), separately-quota'd fallback
+    # inserted BETWEEN Groq and the slow wrapper. When Groq hits its daily TPD
+    # 429 cap it keeps the multi-turn rewrite working
     # instead of dropping through to the ~10 s Claude Max wrapper, which the
     # fail-fast per-provider timeout below always times out on (that timeout —
     # a wrapper ``provider_error model=claude-haiku-4-5-...`` — was the exact
     # symptom the operator flagged).
-    try:
-        if is_gemini_provider_enabled():
-            any_configured = True
-            candidates.append((
-                get_gemini_provider(),
-                os.environ.get(
-                    "REGENOLD_DENOISER_MODEL_GEMINI", "gemini-2.5-flash"
-                ),
-                "gemini",
-            ))
-    except Exception:  # noqa: BLE001 — singleton init must not crash route
-        logger.debug("query_denoiser: gemini provider init failed", exc_info=True)
     try:
         if is_mistral_provider_enabled():
             any_configured = True
@@ -11147,12 +11312,11 @@ def _rewrite_multiturn_query(
                 #   qwen3.6-27b,  effort=low -> HTTP 400 "must be `none` or `default`"
                 # The valid value is model-FAMILY specific, so a hardcoded literal
                 # here 400s one family or the other. Let the provider choose.
-                # R267.1 — 3.0 s (was R264's 2.0 s). Qwen 3.6 27B via Groq is
-                # ~500-750 ms typical and Gemini flash ~2.1 s, so the extra
-                # second of headroom lets the Gemini fallback complete under the
-                # fail-fast instead of tripping a spurious "provider_error".
+                # R267.1 — 3.0 s (was R264's 2.0 s): headroom for the fast
+                # fallback to complete under the fail-fast instead of tripping a
+                # spurious "provider_error".
                 # Still negligible against the ~28 s multi-turn p50; the fast
-                # providers (Groq/Gemini/Mistral) succeed well before the slow
+                # providers (Groq/Mistral) succeed well before the slow
                 # ~10 s wrapper candidate is ever reached.
                 timeout_seconds=float(
                     os.getenv("REGENOLD_DENOISER_TIMEOUT", "3.0")
@@ -12122,7 +12286,7 @@ def regenold_eu_ai_act_ask(
         # R271 — the refusal-to-answer decision is driven by INTENT DETECTION.
         # Operator directive (2026-07-04): Lexy refuses ONLY when the prompt's
         # intent is dangerous or adversarial. Everything else is answered:
-        #   * benign off-topic → Groq/Gemini/Mistral general assistant (or the
+        #   * benign off-topic → Groq/Mistral general assistant (or the
         #     ambiguous-bucket rescue to full RAG for a keyword-less AI Act Q);
         #   * GREETING → friendly self-intro; NON_EXISTENT_ARTICLE → "did you
         #     mean Article N?" correction (helpful replies, not refusals).
@@ -12178,7 +12342,16 @@ def regenold_eu_ai_act_ask(
                     _trace_note("lexy_oos_rescue: in_scope")
 
             if not _rescued_to_rag:
-                if _general_answer_enabled() and _general_answer_reason_ok(_scope_reason):
+                # R482 — the check was meant to run and gave no verdict: decline politely rather
+                # than let the general assistant answer a question nobody has checked.
+                _unchecked = not _safety and safety_gate_expected()
+                if _unchecked:
+                    _trace_note("general_answer_skipped: no safety verdict")
+                if (
+                    not _unchecked
+                    and _general_answer_enabled()
+                    and _general_answer_reason_ok(_scope_reason)
+                ):
                     _ga = _general_assistant_answer(_live_q)
                     if _ga:
                         _trace_retrieval_path("general_assistant")
@@ -13509,17 +13682,20 @@ def regenold_eu_ai_act_ask(
     # high-risk signal tokens — exactly wrong for a curated answer whose
     # prose names them. Skip suppression for curated intercepts (mirrors
     # the R111.1 extractive-override guard doctrine).
+    _noise_suppressed: list[str] = []
     if not _is_scenario_question and not _is_curated_intercept:
         _scope_wire_for_noise: set[str] = set()
         for _a in scope.anchor_articles or []:
             _w = reference_from_article_ref(_a)
             if _w:
                 _scope_wire_for_noise.add(_w)
+        _before_noise = list(candidates)
         candidates = _suppress_noise_anchors(
             candidates,
             live_user_message or question,
             _scope_wire_for_noise,
         )
+        _noise_suppressed = [c for c in _before_noise if c not in candidates]
 
     if not _is_scenario_question and not _is_curated_intercept and scope.anchor_articles:
         _scope_front: list[str] = []
@@ -14428,6 +14604,12 @@ def regenold_eu_ai_act_ask(
         in ("1", "true", "yes", "on")
         and _is_r265_reconcile_intercept(live_user_message or question)
     )
+    # R481 — an anchor the question-side suppressor dropped, which the landed answer
+    # discusses, when the wire would otherwise cite nothing the answer names.
+    if graph_stats.get("stage2_landed") and not _looks_like_scenario_shape(question):
+        references = _restore_named_anchors(
+            references, _noise_suppressed, answer_text, live_user_message or question
+        )
     if (
         os.getenv("REGENOLD_REFS_RECONCILE", "1") in ("1", "true", "yes", "on")
         and (graph_stats.get("stage2_landed") or _r265_reconcile)
