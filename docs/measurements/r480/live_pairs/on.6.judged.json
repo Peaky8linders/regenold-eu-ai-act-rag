@@ -1,0 +1,158 @@
+[
+  {
+    "question": "Under the EU AI Act, what is the scientific panel of independent experts, what are its main support/advisory tasks, and what key characteristics/selection requirements apply to its members?",
+    "ground_truth_answer": "The EU AI Act provides for the establishment of a scientific panel of independent experts to advise and support the AI Office. Its main tasks include: (1) supporting implementation and enforcement of the Act regarding general-purpose AI (GPAI) models and systems (including helping identify/alert on systemic risks and providing tools/methodologies/templates and advice relevant to GPAI, such as classification-related advice); (2) supporting market surveillance authorities at their request; (3) supporting cross-border market surveillance activities; and (4) supporting the AI Office in its duties in the context of the Union safeguard procedure under Article 81. Panel members must have particular expertise/competence with scientific or technical AI expertise, be independent from any provider of AI systems or GPAI models, and be able to act diligently, accurately and objectively. The Commission, in consultation with the AI Board, determines the number of experts according to needs and ensures fair gender and geographical representation.",
+    "criteria": [
+      "Panel goal: advise/support AI Office",
+      "Tasks include support on GPAI implementation/enforcement",
+      "Tasks include support to market surveillance authorities",
+      "Members indepent from providers (clearly stated)",
+      "Fair gender/geographical representation"
+    ],
+    "candidate_reasoning": "",
+    "candidate_answer": "The scientific panel of independent experts is a body of independent experts that the Commission sets up by implementing act under Article 68(1) to support enforcement of the Regulation. Under Article 68(3), it advises and supports the AI Office by alerting it to possible systemic risks of general-purpose AI models, developing evaluation tools, benchmarks and templates, and advising on how models are classified. It also supports market surveillance authorities, cross-border market surveillance and the Union safeguard procedure. Under Article 68(2), each member must have scientific or technical AI expertise, be independent from any provider of AI systems or general-purpose AI models, and work diligently, accurately and objectively. The panel must also have fair gender and geographical representation.",
+    "candidate_references": [
+      "Article 68.3",
+      "Article 68.1"
+    ],
+    "answer_conciseness_score": 0.7905405405405406,
+    "judgements_correctness": [
+      {
+        "criteria": [
+          {
+            "criterion": "Panel goal: advise/support AI Office",
+            "consideration": "The answer states the panel advises and supports the AI Office, alerting it to systemic risks, developing tools, and advising on classification.",
+            "passed": true
+          },
+          {
+            "criterion": "Tasks include support on GPAI implementation/enforcement",
+            "consideration": "The answer mentions alerting to systemic risks of GPAI models, developing evaluation tools and benchmarks, and advising on model classification. These are GPAI implementation and enforcement support tasks.",
+            "passed": true
+          },
+          {
+            "criterion": "Tasks include support to market surveillance authorities",
+            "consideration": "The answer explicitly says the panel supports market surveillance authorities and cross-border market surveillance.",
+            "passed": true
+          },
+          {
+            "criterion": "Members independent from providers (clearly stated)",
+            "consideration": "The answer clearly says each member must be independent from any provider of AI systems or general-purpose AI models.",
+            "passed": true
+          },
+          {
+            "criterion": "Fair gender/geographical representation",
+            "consideration": "The answer states the panel must have fair gender and geographical representation.",
+            "passed": true
+          }
+        ]
+      }
+    ],
+    "judgement_discrepancies_correctness": [],
+    "judgements_tone": [
+      {
+        "consideration": "The answer uses formal, neutral, professional language appropriate for a regulatory context. It cites specific articles, avoids slang, and keeps an objective register. It is also clear and direct. It states the panel's nature, tasks, member requirements and composition in a logical order with unambiguous wording. It does not hedge or evade, and its sentences are concise and easy to follow.",
+        "appropriateness_passed": true,
+        "clarity_passed": true
+      }
+    ],
+    "judgement_discrepancies_tone": [],
+    "references": "Article 68",
+    "latency_seconds": 23.035217000000557,
+    "response_speed_score": 76.96478299999944,
+    "loose_found_pct": 1.0,
+    "loose_extra_pct": 0.0,
+    "strict_found_pct": 1.0,
+    "strict_extra_pct": 1.0,
+    "row_index": 58,
+    "run_config": {
+      "judge_model": "wrapper/claude-sonnet-5-5",
+      "no_judgements": 1,
+      "judge_temperature": 0.0,
+      "simulate_history": false,
+      "simulate_pushback": false,
+      "dataset_sha256": "c15167e6dcdcb8fac6eb6d934a02a6c851b8aa366a54fa467c63d29a0824345b",
+      "method": "regenold_adapter:answer",
+      "rejudged_from": "on.6.deferred.json",
+      "judge_temperature_applied": false,
+      "judge_output_enforcement": "JSON instruction appended to system prompt"
+    }
+  },
+  {
+    "question": "Under the EU AI Act, what is the EU database for high-risk AI systems, what categories of information must it contain, and who is the controller of that database?",
+    "ground_truth_answer": "The EU database for high-risk AI systems is an EU-level public database established to register and provide information on (i) high-risk AI systems referred to in Annex III and (ii) AI systems listed in Annex III for which the provider has concluded (under the Act’s rules) that the system is not high-risk. It must contain, in particular, information submitted by providers (or, where applicable, authorised representatives) about the provider and the AI system (including its intended purpose and description) and relevant conformity/compliance documentation (e.g., EU declaration of conformity and related certificates), with the detailed set of fields specified in Annex VIII (Sections A and B). It must also include information on deployers that are, or act on behalf of, public authorities/agencies/bodies when they use high-risk AI systems. The database must be publicly accessible in a way that is easily navigable and machine-readable, subject to limited exceptions (notably for certain law-enforcement and migration/asylum/border-management uses). The Commission is the controller of the EU database, and the database may contain only personal data necessary for the purposes of collecting and processing the required information under the Act.",
+    "criteria": [
+      "Covers Annex III high-risk systems and Annex III non-high-risk determinations",
+      "Includes provider and AI system info",
+      "Includes conformity/compliance info",
+      "Includes deployer info for public authorities/agencies/bodies",
+      "Commission is the database controller"
+    ],
+    "candidate_reasoning": "",
+    "candidate_answer": "Under Article 71, the EU database is a register maintained by the Commission, largely public and machine-readable, of registered high-risk AI systems and of systems that providers assessed as not high-risk. Under Annex VIII, providers enter provider and authorised-representative contact details, trade name, intended purpose, data and operating logic, status, certificates, Member States concerned, the declaration of conformity and instructions for use, or the grounds for a not high-risk assessment. Public-authority deployers enter contact details, the provider's entry URL, and summaries of the fundamental rights and data protection impact assessments. The Commission is the controller.",
+    "candidate_references": [
+      "Article 71.1",
+      "Annex VIII"
+    ],
+    "answer_conciseness_score": 0.5163043478260869,
+    "judgements_correctness": [
+      {
+        "criteria": [
+          {
+            "criterion": "Covers Annex III high-risk systems and Annex III non-high-risk determinations",
+            "consideration": "The answer says the database covers registered high-risk AI systems and systems that providers assessed as not high-risk, and it mentions Annex VIII. It never explicitly ties these to Annex III. Substantively, though, this matches Article 71 and Article 6(3), which cover Annex III systems and the non-high-risk determinations for them. The answer implies the scope without naming Annex III, so I count it as covered.",
+            "passed": true
+          },
+          {
+            "criterion": "Includes provider and AI system info",
+            "consideration": "The answer lists provider and authorised-representative contact details, trade name, intended purpose, and data and operating logic. These are provider and AI system information.",
+            "passed": true
+          },
+          {
+            "criterion": "Includes conformity/compliance info",
+            "consideration": "The answer lists certificates, the declaration of conformity, status, and instructions for use. These are conformity and compliance information.",
+            "passed": true
+          },
+          {
+            "criterion": "Includes deployer info for public authorities/agencies/bodies",
+            "consideration": "The answer says public-authority deployers enter contact details, the provider's entry URL, and summaries of the fundamental rights and data protection impact assessments. This covers deployer information for public authorities.",
+            "passed": true
+          },
+          {
+            "criterion": "Commission is the database controller",
+            "consideration": "The answer states that the Commission is the controller.",
+            "passed": true
+          }
+        ]
+      }
+    ],
+    "judgement_discrepancies_correctness": [],
+    "judgements_tone": [
+      {
+        "consideration": "The answer uses formal, professional, regulatory-appropriate language, citing Article 71 and Annex VIII in a neutral, objective register with no colloquialisms. Tone appropriateness is satisfied. For clarity, the answer is direct and definitive, with no hedging or evasiveness. However, it is very dense: long sentences with many items in a single list make it somewhat hard to parse. Even so, the statements are unambiguous, structured by actor (providers, public-authority deployers, Commission), and make concrete claims. Clarity is acceptable.",
+        "appropriateness_passed": true,
+        "clarity_passed": true
+      }
+    ],
+    "judgement_discrepancies_tone": [],
+    "references": "Article 71",
+    "latency_seconds": 66.5386402999975,
+    "response_speed_score": 33.461359700002504,
+    "loose_found_pct": 1.0,
+    "loose_extra_pct": 1.0,
+    "strict_found_pct": 1.0,
+    "strict_extra_pct": 1.0,
+    "row_index": 65,
+    "run_config": {
+      "judge_model": "wrapper/claude-sonnet-5-5",
+      "no_judgements": 1,
+      "judge_temperature": 0.0,
+      "simulate_history": false,
+      "simulate_pushback": false,
+      "dataset_sha256": "c15167e6dcdcb8fac6eb6d934a02a6c851b8aa366a54fa467c63d29a0824345b",
+      "method": "regenold_adapter:answer",
+      "rejudged_from": "on.6.deferred.json",
+      "judge_temperature_applied": false,
+      "judge_output_enforcement": "JSON instruction appended to system prompt"
+    }
+  }
+]

@@ -1,0 +1,14 @@
+{"schema": "JudgeCorrectnessResponse", "attempt": 1, "model_served": "claude-sonnet-5-5", "error": null, "elapsed_s": 38.04}
+{"schema": "JudgeToneResponse", "attempt": 1, "model_served": "claude-sonnet-5-5", "error": null, "elapsed_s": 36.81}
+{"schema": "JudgeCorrectnessResponse", "attempt": 1, "model_served": "claude-sonnet-5-5", "error": null, "elapsed_s": 37.99}
+{"schema": "JudgeToneResponse", "attempt": 1, "model_served": "claude-sonnet-5-5", "error": null, "elapsed_s": 35.74}
+{"schema": "JudgeCorrectnessResponse", "attempt": 1, "model_served": "claude-sonnet-5-5", "error": null, "elapsed_s": 35.59}
+{"schema": "JudgeToneResponse", "attempt": 1, "model_served": null, "error": "HTTPError: HTTP Error 500: Internal Server Error", "elapsed_s": 40.79}
+{"schema": "JudgeToneResponse", "attempt": 2, "model_served": null, "error": "HTTPError: HTTP Error 500: Internal Server Error", "elapsed_s": 39.85}
+{"schema": "JudgeToneResponse", "attempt": 3, "model_served": null, "error": "HTTPError: HTTP Error 500: Internal Server Error", "elapsed_s": 39.01}
+{"schema": "JudgeCorrectnessResponse", "attempt": 1, "model_served": "claude-sonnet-5-5", "error": null, "elapsed_s": 22.47}
+{"schema": "JudgeToneResponse", "attempt": 1, "model_served": "claude-sonnet-5-5", "error": null, "elapsed_s": 24.03}
+{"schema": "JudgeCorrectnessResponse", "attempt": 1, "model_served": "claude-sonnet-5-5", "error": null, "elapsed_s": 30.16}
+{"schema": "JudgeToneResponse", "attempt": 1, "model_served": "claude-sonnet-5-5", "error": null, "elapsed_s": 19.47}
+{"schema": "JudgeCorrectnessResponse", "attempt": 1, "model_served": "claude-sonnet-5-5", "error": null, "elapsed_s": 24.05}
+{"schema": "JudgeToneResponse", "attempt": 1, "model_served": "claude-sonnet-5-5", "error": null, "elapsed_s": 20.45}

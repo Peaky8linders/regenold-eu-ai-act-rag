@@ -1,0 +1,4 @@
+{"schema": "JudgeCorrectnessResponse", "attempt": 1, "model_served": "claude-sonnet-5-5", "error": null, "elapsed_s": 22.68}
+{"schema": "JudgeToneResponse", "attempt": 1, "model_served": "claude-sonnet-5-5", "error": null, "elapsed_s": 29.87}
+{"schema": "JudgeCorrectnessResponse", "attempt": 1, "model_served": "claude-sonnet-5-5", "error": null, "elapsed_s": 21.57}
+{"schema": "JudgeToneResponse", "attempt": 1, "model_served": "claude-sonnet-5-5", "error": null, "elapsed_s": 24.91}

@@ -1,0 +1,98 @@
+{
+ "released": {
+  "asked": 110,
+  "generated": 78,
+  "changed": {
+   "lead": {
+    "48": {
+     "question": "Under the EU AI Act (Regulation (EU) 2024/1689) Article 95, who may draw up codes of conduct, and which bodies must encourage and facilitate their drawing up?",
+     "chars": 1180
+    },
+    "58": {
+     "question": "Under the EU AI Act, what is the scientific panel of independent experts, what are its main support/advisory tasks, and what key characteristics/selection requirements apply to its members?",
+     "chars": 1900
+    },
+    "65": {
+     "question": "Under the EU AI Act, what is the EU database for high-risk AI systems, what categories of information must it contain, and who is the controller of that database?",
+     "chars": 1043
+    },
+    "94": {
+     "question": "Who, if at all, needs to establish the post-market monitoring system for a high-risk AI system? Provider/deployer/AI office? Is it possible that the monitoring system may need to also include info on interaction with other AI systems than the high-risk one in consideration? ",
+     "chars": 1404
+    }
+   },
+   "annex": {
+    "36": {
+     "question": "When registering a high-risk AI system in the EU database under the EU AI Act, what specific information must the provider submit? List the required items.",
+     "chars": 3041
+    },
+    "65": {
+     "question": "Under the EU AI Act, what is the EU database for high-risk AI systems, what categories of information must it contain, and who is the controller of that database?",
+     "chars": 4540
+    }
+   },
+   "both": {
+    "36": {
+     "question": "When registering a high-risk AI system in the EU database under the EU AI Act, what specific information must the provider submit? List the required items.",
+     "chars": 3041
+    },
+    "48": {
+     "question": "Under the EU AI Act (Regulation (EU) 2024/1689) Article 95, who may draw up codes of conduct, and which bodies must encourage and facilitate their drawing up?",
+     "chars": 1180
+    },
+    "58": {
+     "question": "Under the EU AI Act, what is the scientific panel of independent experts, what are its main support/advisory tasks, and what key characteristics/selection requirements apply to its members?",
+     "chars": 1900
+    },
+    "65": {
+     "question": "Under the EU AI Act, what is the EU database for high-risk AI systems, what categories of information must it contain, and who is the controller of that database?",
+     "chars": 5583
+    },
+    "94": {
+     "question": "Who, if at all, needs to establish the post-market monitoring system for a high-risk AI system? Provider/deployer/AI office? Is it possible that the monitoring system may need to also include info on interaction with other AI systems than the high-risk one in consideration? ",
+     "chars": 1404
+    }
+   }
+  }
+ },
+ "pool": {
+  "asked": 400,
+  "generated": 265,
+  "changed": {
+   "lead": {
+    "p117": {
+     "question": "What must importers do? What about distributors of high-risk AI?",
+     "chars": 1638
+    },
+    "p351": {
+     "question": "Under the EU AI Act, what is the EU database for high-risk AI systems, what categories of information must it contain, and who is the controller?",
+     "chars": 1043
+    },
+    "p386": {
+     "question": "We are a bank using AI credit scoring. What information must we give to customers, and do we need to register in the EU database?",
+     "chars": 1043
+    }
+   },
+   "annex": {
+    "p351": {
+     "question": "Under the EU AI Act, what is the EU database for high-risk AI systems, what categories of information must it contain, and who is the controller?",
+     "chars": 4623
+    }
+   },
+   "both": {
+    "p117": {
+     "question": "What must importers do? What about distributors of high-risk AI?",
+     "chars": 1638
+    },
+    "p351": {
+     "question": "Under the EU AI Act, what is the EU database for high-risk AI systems, what categories of information must it contain, and who is the controller?",
+     "chars": 5666
+    },
+    "p386": {
+     "question": "We are a bank using AI credit scoring. What information must we give to customers, and do we need to register in the EU database?",
+     "chars": 1043
+    }
+   }
+  }
+ }
+}
