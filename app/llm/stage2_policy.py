@@ -178,7 +178,11 @@ def resolve_stage2_provider(env_provider: str | None) -> str:
     is not a transport at all (it is the deterministic no-LLM path); callers
     gate on ``_stage2_provider_enabled`` before ever asking this.
     """
+    from app.llm import _REMOVED_PROVIDERS  # noqa: PLC0415
+
     raw = (env_provider or "").strip().lower()
+    if raw in _REMOVED_PROVIDERS:  # as if unset: there is no such route to refuse or to restore
+        return STAGE2_PRIMARY
     if not strict_transport_enabled():
         return raw
     if raw and raw not in STAGE2_CHAIN and raw not in ("", "auto", "cli"):

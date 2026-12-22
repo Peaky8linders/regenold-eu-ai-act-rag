@@ -52,6 +52,10 @@ def test_the_switch_restores_the_invented_point(monkeypatch: pytest.MonkeyPatch)
         ("It is minimal risk, not high-risk under Article 6.", "Article 6"),
         ("It is not among the practices prohibited under Article 5.", "Article 5"),
         ("Spell checking does not trigger Article 50.", "Article 50"),
+        ("The tool is neither prohibited under Article 5 nor listed in Annex III.", "Article 5"),
+        ("It is a minimal-risk system that is not covered by Annex III.", "Annex III"),
+        ("No Article 50 transparency duty applies.", "Article 50"),
+        ("It is not a prohibited practice under Article 5.", "Article 5"),
     ],
 )
 def test_a_ruled_out_mention_is_recognised(prose: str, head: str) -> None:
@@ -91,6 +95,21 @@ def test_a_ruled_out_mention_is_recognised(prose: str, head: str) -> None:
         ("The buyer is not a provider within the meaning of Article 3.", "Article 3"),
         ("Deployers must not engage in the practices listed in Article 5.", "Article 5"),
         ("No provider may use the practices prohibited by Article 5.", "Article 5"),
+        # Second review: the negation governs something else, or is itself negated.
+        ("Outside law enforcement it is high-risk under Article 6 with Annex III.", "Annex III"),
+        ("It sits outside the high-risk tier and is subject to the Article 50 duties.", "Article 50"),
+        ("Employee consent does not cure a practice prohibited under Article 5.", "Article 5"),
+        ("Keeping a human in the loop does not take the tool outside Annex III.", "Annex III"),
+        ("A chatbot vendor outside the Union falls under Article 2.", "Article 2"),
+        ("There is no doubt that the practice falls under Article 5.", "Article 5"),
+        ("No system listed in Annex III may be placed on the market without an assessment.", "Annex III"),
+        ("Registration does not remove the practice from those prohibited by Article 5.", "Article 5"),
+        ("It does not matter that the use case is listed in Annex III.", "Annex III"),
+        ("The provider documents that the system is not high-risk under Article 6.", "Article 6"),
+        ("Keep a classification assessment confirming the system is not high-risk under Article 6.", "Article 6"),
+        # A point written after a comma is a point the answer names.
+        ("It is not listed in Annex III, point 4(a).", "Annex III"),
+        ("It is not prohibited by Article 5, paragraph 1.", "Article 5"),
         # Relied on in the plural, ruled out in the singular.
         ("Articles 9 and 10 bind the provider. The use falls outside Article 9 for the deployer.", "Article 9"),
         # The negation is about something listed in the provision, not the provision.

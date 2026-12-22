@@ -360,18 +360,27 @@ Full record: `docs/measurements/r481/CHECKPOINT.md`.
   budget and blocks); check the wrapper log for `limit hit`; stop when the machine is loaded (answers hit the 150 s
   limit at 100 % CPU).
 
-## R482 — Gemini is gone: no client, no calls, no key
+## R482 — Gemini is gone, and the safety check it was backing up is repaired
 
 Operator directive, 22 December 2026. A `GEMINI_API_KEY` in the environment was enough to send user text to Google:
-the safety gate, the general assistant and the multi-turn rewrite each fell back to it after Groq. The client, those
-calls, four legacy Stage-2 branches, the fusion member and the judge option are removed; the chains are now
-Groq → Mistral → the wrapper (the rewrite also has Bedrock). `P2P_GRAPH_RAG_PROVIDER=gemini` logs a warning and uses
-the default route, because `app.main` resolves the provider at import and an error would stop the service from
-starting. `tests/test_r482_no_gemini.py` fails if a client name or the endpoint comes back.
+the safety check, the general assistant and the multi-turn rewrite each fell back to it after Groq. The client, those
+calls, four legacy Stage-2 branches, the fusion member and the judge option are removed.
 
-The wrapper had its own Gemini call: any CLI error with the word "limit" in it sent the whole prompt to Google, with
-the key in a URL that went to its log. It now answers 429 (`rate_limit_error` in a stream), which our client hands
-straight to the Bedrock leg.
+* **The chains now.** Safety check: Groq → Mistral → the wrapper. General assistant: Groq → Mistral, then the branded
+  decline. Multi-turn rewrite: Groq → Mistral → Bedrock → the wrapper. Ambiguous-scope check: the wrapper only. The
+  Mistral key answers 403 and **the Groq account allows 100 requests a day** (429 `requests per day (RPD): Limit 100`,
+  22 December), which one live A/B uses up. Past that the safety check has only the wrapper, slower than its 8 s
+  limit, so off-topic questions get the decline and a dependent follow-up is not rewritten.
+* **The safety check could not say DANGEROUS.** At 24 tokens the live Groq model answered `DANGERO` for a pipe-bomb
+  question, the check read nothing, and Gemini was what caught it. The budget is 200 now, and **no verdict means no
+  general answer**: when the check is on and has a provider but returns nothing, Lexy sends the branded decline
+  (`lexy_gate.safety_gate_expected`). Test a one-word classifier with its longest word.
+* **A removed provider is not a typo.** `P2P_GRAPH_RAG_PROVIDER=gemini` logs a warning and uses the default route:
+  `app.main` resolves the provider at import, so an error there would stop the service from starting.
+* `tests/test_r482_no_gemini.py` fails if a client name or the endpoint comes back.
+* **The wrapper had its own Gemini call:** any CLI error with the word "limit" in it sent the whole prompt to Google,
+  with the key in a URL that went to its log. It now answers 429 (`rate_limit_error` in a stream) from the CLI's own
+  structured fields (`error`, `api_error_status`), and our client hands that straight to the Bedrock leg.
 
 ## ⛔ R475 — the released benchmark is the instrument; our length targets were set on the wrong key
 
@@ -2343,7 +2352,7 @@ the branch arm, at n≥30 per split, before the benchmark window.
 | `REGENOLD_KG_BUDGET_TRIM` | **`0`** | R481, an opt-in. The Stage-2 graph-context budget (`kg_context._budget_context_parts`) trims an over-budget block to a whole-line prefix instead of losing it, and shares each pool max-min fairly. Graph-live probe stratum: restores PROVISION STRUCTURE on 59 of 91 Stage-2 messages, RECITAL ANCHORS 13, QUESTION-FOCUSED SUB-PROVISIONS 5, CROSS-REGULATORY MAPPINGS 5; +14.1k chars where it changes. **Measured and left OFF:** 113 live pairs in two draws, gold references dropped on 7 rows and recovered on 0 (p = 0.016), reference loose 0.802 → 0.760, correctness 21 to 21. Allow-list; off runs the pre-R481 function unchanged. Registered in `_engine_cache_key` |
 | `REGENOLD_COORD_MAP_LISTED` | **`0`** | R481, an opt-in. The R397 VALID COORDINATES line names every provision the reference block lists as an item (`- [kb-...-Art. N]`), in block order and uncapped, before the prose heads it already named. Listed provisions missing: 393 of 819 → 0 (probe stratum, graph live). **Measured and left OFF:** 59 live pairs, gold heads dropped 25 → 27 (4 worse, 2 better, p = 0.69), no axis better. Needs `REGENOLD_COORD_MAP_PROMPT`. Allow-list. Registered in `_engine_cache_key` |
 | `REGENOLD_RESTORE_NAMED_ANCHORS` | **`1`** | R481. `_suppress_noise_anchors` (R95) reads the question only; an anchor it dropped returns when the landed answer names it, nothing on the wire is named by the answer or the question, and the answer relies on no provision a later pass would add. Adds only, one per article, never another law's article; the reconcile pass then drops the unnamed leftover. "Outside the Article 5 prohibited practices" had shipped `Article 101.1` alone. Same-text replay of 172 live answers: 1 wire changed, 1 gold head recovered, 0 lost. Deny-list. Registered in `_engine_cache_key` |
-| `REGENOLD_GRAIN_RULED_OUT_HEAD` | **`1`** | R481. The R386 deepener leaves a head whole when every mention in the answer rules it out with a classification verdict ("not high-risk under", "not a use case listed in", "outside the ... practices") and the prose names no point of it. A prohibition stated in the negative ("not permitted under Article 5") does not count. Same-text replay of 168 live answers: 8 wires changed, no axis lower; 0 of 9 such points are in the released key, the whole provision is in 6. Deny-list. Registered in `_engine_cache_key` |
+| `REGENOLD_GRAIN_RULED_OUT_HEAD` | **`1`** | R481. The R386 deepener leaves a head whole when every mention in the answer rules it out with a classification verdict ("not high-risk under", "not a use case listed in", "outside the ... practices") and the prose names no point of it. A prohibition stated in the negative ("not permitted under Article 5") does not count. Same-text replay of 312 live answers: 16 wires changed, no axis lower; 0 of 9 such points are in the released key, the whole provision is in 6. Deny-list. Registered in `_engine_cache_key` |
 | `REGENOLD_STAGE2_CUT_RECOVERY` | **`1`** | R481. A primary answer whose stream was cut mid-sentence goes to the repair ladder (tail repair, salvage, prior answer, draft) when no other leg answered; before, the dispatcher discarded it and the draft shipped. An undelivered verdict, a reasoning tag or an upstream error text is still discarded, and an answer that could not be completed keeps the warning and is not cached. Seen once in 170 live answers. Deny-list. Registered in `_engine_cache_key` |
 | `REGENOLD_CLOSED_SET_COMPLETENESS_GUARD` | `0` | R409 — post-generation check that a list question's engaged closed statutory set is fully stated; one bounded repair call via `_stage2_complete`, accepted only if it closes gaps without dropping or adding a named provision. Targets the 22 OMITTED_ENUMERATED_ITEM criteria of the R407 triage. Counters: `completeness_guard_stats()` |
 | ↑ **engagement is now QUESTION-side (R410)** | `0` | The gate used the ANSWER's citations (`prefix_closure(answer_paths)`), so naming any member engaged its whole group: `rg_055` cites Article 5(1)(h) and was asked for Article 5(1)(a)-(g); `rg_064` cites 60(4)(e) and was asked for 60(4)(a)-(k). A group is now engaged only when the question names the parent coordinate exactly **or carries a distinctive chapeau bigram** (both words in <= 1 member of the head). Token overlap does NOT work — the false positives score higher than the true positives (16/15 shared stems for rg_055/rg_064 vs 8/7 for rg_046/rg_052). Measured: fires 13 -> 2, FP on a PASSED row **7/71 -> 0/71**, target-criteria coverage **unchanged at 7/22** (rg_046 Article 13(3), rg_052 Article 17(1)). On the hard split it fired on 1/37 (`mt_v2_004`, one of the four gold-drop offenders of the failed gate) and now fires on **0/37** — the harmful fire is gone. Probe: `docs/measurements/r409/closed_set_engagement_probe.py` |

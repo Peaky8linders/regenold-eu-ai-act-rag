@@ -93,6 +93,7 @@ from app.integrations.regenold.auth import (
 from app.integrations.regenold.lexy_gate import (
     classify_safety_intent,
     decide_ambiguous_oos,
+    safety_gate_expected,
 )
 from app.integrations.regenold.models import (
     MAX_MESSAGE_CONTENT_CHARS,
@@ -5874,7 +5875,7 @@ def _deepen_one_ref(ref: str, question: str, answer: str) -> str:
         return ref
 
 
-#: R481 — a negator before a provision, with the words between them in the same clause.
+#: R481 — a negator before a provision; the words between them say what it governs.
 _RULED_OUT_NEGATOR_RE = re.compile(
     r"\b(?:not|no|nor|neither|none|outside|unlike|rather\s+than|instead\s+of)\b", re.IGNORECASE
 )
@@ -5882,34 +5883,54 @@ _RULED_OUT_NEGATOR_RE = re.compile(
 _RULED_OUT_BARE_GAP_RE = re.compile(
     r"(?:\s+(?:an?|the|any|one|of|in|under|by|itself|listed|eight))*\s*", re.IGNORECASE
 )
-#: The words between carry a classification verdict: "not high-risk under", "not a use case listed in".
+#: What a classification verdict starts with: "not high-risk", "not a use case", "not fall under".
+#: "Does not cure", "does not remove", "no doubt" and "no system" start something else.
+_RULED_OUT_START_RE = re.compile(
+    r"\s+(?:(?:itself|therefore|thus|automatically)\s+)?(?:an?|the|one|any|among|in|of|under|by|listed|"
+    r"prohibited|banned|high[- ]risk|covered|caught|subject|fall\w*|trigger\w*|engag\w*|match\w*|"
+    r"considered|classified|regarded|deemed|part|product|safety|Annex|Article)\b",
+    re.IGNORECASE,
+)
+#: ... and has to contain.
 _RULED_OUT_VERDICT_RE = re.compile(
     r"\b(?:prohibit\w*|banned|high[- ]risk|among|listed|use\s+cases?|practices?|safety\s+component|"
     r"fall\w*|trigger\w*|engag\w*|match\w*|subject\s+to|caught|covered)\b",
     re.IGNORECASE,
 )
-#: ... and none of these, which turn the clause into a rule, a reason, a contrast or an exception.
+#: Words that turn the clause into a rule, a reason, a contrast or an exception.
 _RULED_OUT_STOP_RE = re.compile(
     r"\b(?:only|just|merely|but|because|so|unless|except\w*|if|where|when|while|although|since|still|"
     r"must|may|shall|permitted|allowed|lawful|legal|placed|exempt\w*|derogat\w*|meaning|limited)\b",
     re.IGNORECASE,
 )
-#: "must not engage in the practices listed in Article 5" and "whether or not" rule nothing out.
-_RULED_OUT_NOT_A_VERDICT_RE = re.compile(
-    r"\b(?:must|may|shall|should|can|could|or)\s+$", re.IGNORECASE
+#: Before the negator: a rule ("must not engage in"), "whether or not", or a record of the
+#: verdict ("documents that it is not high-risk under Article 6", which is Article 6(4)'s duty).
+_RULED_OUT_LEAD_STOP_RE = re.compile(
+    r"\b(?:must|may|shall|should|can|could|or)\s+$|"
+    r"\b(?:document\w*|confirm\w*|record\w*|demonstrat\w*|assess\w*|show\w*|whether|(?<!even )if|unless)\b",
+    re.IGNORECASE,
 )
+_ANY_NEGATOR_RE = re.compile(r"\b(?:not|no|never|nor)\b", re.IGNORECASE)
 _PLURAL_ARTICLES_RE = re.compile(r"\bArt(?:icle)?s\.?\s+\d", re.IGNORECASE)
+#: "Annex III, point 1(a)": the sub-point reader below does not take the comma.
+_POINT_AHEAD_RE = re.compile(r"\s*,?\s*(?:points?|paragraphs?|para\.?|sections?)\s*\(?\s*[\dA-Z]", re.IGNORECASE)
 
 
 def _ruled_out_before(before: str) -> bool:
     """True when the text up to a mention says the provision does not apply to the case."""
     for m in _RULED_OUT_NEGATOR_RE.finditer(before):
         gap = before[m.end():]
-        if len(gap) > 70 or re.search(r"[.;:,]", gap):
+        if len(gap) > 70 or re.search(r"[.;:,]", gap) or _RULED_OUT_STOP_RE.search(gap):
             continue
-        if _RULED_OUT_NOT_A_VERDICT_RE.search(before[: m.start()]) or _RULED_OUT_STOP_RE.search(gap):
+        lead = re.split(r"[.;:,]", before[: m.start()])[-1]
+        if _RULED_OUT_LEAD_STOP_RE.search(lead):
             continue
-        if _RULED_OUT_BARE_GAP_RE.fullmatch(gap) or _RULED_OUT_VERDICT_RE.search(gap):
+        preposition = m.group().lower() not in ("not", "no", "nor", "neither", "none")
+        if preposition and _ANY_NEGATOR_RE.search(lead):
+            continue  # "does not take the tool outside Annex III"
+        if _RULED_OUT_BARE_GAP_RE.fullmatch(gap):
+            return True
+        if not preposition and _RULED_OUT_START_RE.match(gap) and _RULED_OUT_VERDICT_RE.search(gap):
             return True
     return False
 
@@ -5951,7 +5972,9 @@ def _head_only_ruled_out(head: str, prose: str) -> bool:
         if named != base or _prose_mention_is_foreign(prose, m.start(), m.end()):
             continue
         mentions += 1
-        before = prose[max(0, m.start() - 90) : m.start()]
+        if _POINT_AHEAD_RE.match(prose, m.end()):
+            return False
+        before = prose[max(0, m.start() - 140) : m.start()]
         # Not ``_prose_mention_is_real_citation``: it reads "not only Article 9" as ruled out.
         if not _ruled_out_before(before) and not (
             _NEGATION_AHEAD_RE.search(_ahead_window(prose, m.end()))
@@ -12319,7 +12342,16 @@ def regenold_eu_ai_act_ask(
                     _trace_note("lexy_oos_rescue: in_scope")
 
             if not _rescued_to_rag:
-                if _general_answer_enabled() and _general_answer_reason_ok(_scope_reason):
+                # R482 — the check was meant to run and gave no verdict: decline politely rather
+                # than let the general assistant answer a question nobody has checked.
+                _unchecked = not _safety and safety_gate_expected()
+                if _unchecked:
+                    _trace_note("general_answer_skipped: no safety verdict")
+                if (
+                    not _unchecked
+                    and _general_answer_enabled()
+                    and _general_answer_reason_ok(_scope_reason)
+                ):
                     _ga = _general_assistant_answer(_live_q)
                     if _ga:
                         _trace_retrieval_path("general_assistant")

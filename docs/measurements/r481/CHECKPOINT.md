@@ -270,7 +270,7 @@ variance is zero.
 3. **An invented point of a provision the answer rules out** (`REGENOLD_GRAIN_RULED_OUT_HEAD`,
    `tests/test_r481_ruled_out_head_grain.py`, `ruled_out_replay.py`). "Not a use case listed in Annex III" shipped
    `Annex III.6.d` (law enforcement) on a photo gallery; an inventory tool cited `Annex III.7` (migration). Such a
-   head now stays whole. 168 texts: 8 wires changed, no axis lower. Released key: 0 of 9 such points are in it, the
+   head now stays whole. 312 texts: 16 wires changed, no axis lower. Released key: 0 of 9 such points are in it, the
    whole provision is in 6 of 9.
 
 ## 7. Review and suite
@@ -288,6 +288,11 @@ Full suite on the final code, with `main` merged in: 10,800 passed, 27 skipped, 
 
 The 27 failures of the first run on 21 December were the davidath corpus checked out with CRLF in this worktree
 (AGENTS.md section 1b), not this change.
+
+A second review (six reviewers, each finding reproduced by a separate verifier) then found the ruled-out rule still
+too loose ("does not cure a practice prohibited under Article 5", "confirming the system is not high-risk under
+Article 6", "Annex III, point 4(a)") and the abbreviation filter deleting the verdict "No.". The rule now accepts only
+a clause that starts as a classification verdict does; both are pinned with the reviewers' sentences.
 
 ## 8. Seen on the way, not changed here
 

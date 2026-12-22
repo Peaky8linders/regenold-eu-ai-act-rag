@@ -225,6 +225,7 @@ def test_general_assistant_with_telemetry_does_not_500(monkeypatch: pytest.Monke
     # -> HTTP 500 (the exact production error the operator hit).
     monkeypatch.delenv("REGENOLD_GENERAL_ANSWER", raising=False)
     monkeypatch.setattr(route, "decide_ambiguous_oos", lambda q: (False, ""))
+    _mock_safety(monkeypatch, "safe")  # R482: no verdict is a decline, not an answer
     _enable_groq(monkeypatch, "The capital of France is Paris.")
     r = _client().post(
         "/api/v1/regenold/eu-ai-act/ask?include_reasoning=true&include_telemetry=true",

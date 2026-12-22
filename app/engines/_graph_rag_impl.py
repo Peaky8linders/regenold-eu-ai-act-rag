@@ -570,13 +570,13 @@ def _valid_coordinate_line(context_text: str, limit: int = 10) -> str:
     head rather than a block. Returns "" when the flag is off or nothing in the
     context resolves — never a dangling label.
 
-    R481 (``REGENOLD_COORD_MAP_LISTED``, default ON): the heads above came only
+    R481 (``REGENOLD_COORD_MAP_LISTED``, an opt-in): the heads above came only
     from prose written "Article N", while the reference block lists each
     provision as "[kb-...-Art. N]", so a listed provision whose summary never
     spelled out its own name got no range. Measured offline on the dispatched
     message: the first listed provision was missing on 18 of 78 released
     Stage-2 messages, and 346 of the 712 listed provisions that have ranges.
-    Every listed provision now comes first, in block order and uncapped (at
+    With the switch on, every listed provision comes first, in block order and uncapped (at
     most 21 per message on the released set), followed by the prose heads the
     old line named; the new line is a superset of the old one. A provision with
     no numbered paragraph (Article 16, Annex II) still gets no range.
@@ -12326,6 +12326,21 @@ def _tail_splice_attempt(question: str, enhanced: str, refs_block: str) -> str |
         return None
 
 
+#: Case-sensitive on purpose: "No." is a verdict, and "state of the art." ends a sentence.
+_ABBREVIATION_BEHIND_RE = re.compile(r"\b(?:Arts?|Nos?|Regs?|Dir|para|paras|pt|pp?|cf|e\.g|i\.e)$")
+_LIST_MARKER_BEHIND_RE = re.compile(r"(?:^|\n|[:.!?])\s*(?:\d{1,2}|[a-z]|[ivx]{2,4})$")
+
+
+def _ends_a_sentence(text: str, stop: re.Match[str]) -> bool:
+    """R481 — is this full stop the end of a sentence, or of "Art. 19" or a list's "1."?"""
+    if stop.group() != ".":
+        return True
+    before, after = text[: stop.start()], text[stop.end():].lstrip()
+    if _LIST_MARKER_BEHIND_RE.search(before):
+        return False
+    return not (_ABBREVIATION_BEHIND_RE.search(before) and (not after or after[0].isdigit()))
+
+
 def _salvage_truncated_polish(enhanced: str, kg_answer: str) -> str | None:
     """R402 — salvage the complete-sentence prefix of a failed-repair polish.
 
@@ -12349,12 +12364,9 @@ def _salvage_truncated_polish(enhanced: str, kg_answer: str) -> str | None:
     # Cut at the end of the last COMPLETE sentence. ``_last_sentence_of`` plus
     # the incomplete-detector already classify the tail; here we split on
     # terminal punctuation and keep only fully terminated sentences.
-    # A full stop that ends an abbreviation ("under Art. 19") ends no sentence (R481).
-    matches = [
-        m for m in re.finditer(r"[.!?](?=\s|$)", text)
-        if not re.search(r"\b(?:Arts?|e\.g|i\.e|cf|No|para|paras|pt)$", text[: m.start()], re.IGNORECASE)
-    ]
-    if not matches:
+    matches = [m for m in re.finditer(r"[.!?](?=\s|$)", text) if _ends_a_sentence(text, m)]
+    # The reply must not be the user's question restated.
+    if not matches or matches[-1].group() == "?":
         return None
     # A polish whose final sentence is already complete never reaches this
     # helper (the guard returns early), but a mid-text ellipsis or abbreviation

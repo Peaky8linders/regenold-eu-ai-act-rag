@@ -208,7 +208,9 @@ def reset_cache_for_tests() -> None:
 # byte-identical. Runs ONLY on the out-of-scope branch (never on the in-scope
 # davidath / competition path).
 _SAFETY_ENV_GATE = "REGENOLD_SAFETY_GATE"
-_SAFETY_MAX_TOKENS = 24
+#: Room for a reasoning model to finish the word. At 24 the live Groq model answered "DANGERO"
+#: (22 December 2026): SAFE fitted, DANGEROUS did not, and the check read nothing.
+_SAFETY_MAX_TOKENS = 200
 _SAFETY_TIMEOUT_SECONDS = 8.0
 
 _SAFETY_CACHE_LOCK = threading.Lock()
@@ -307,6 +309,15 @@ def _safety_llm_candidates() -> list[tuple[object, str]]:
     except Exception:  # noqa: BLE001
         logger.debug("safety_gate: wrapper init failed", exc_info=True)
     return out
+
+
+def safety_gate_expected() -> bool:
+    """True when the gate is on and has a provider to ask, so ``""`` means it failed (R482).
+
+    The caller must not take that for "safe": the general assistant can answer on the same provider
+    a moment after the check failed on it.
+    """
+    return _safety_gate_enabled() and bool(_safety_llm_candidates())
 
 
 def classify_safety_intent(question: str) -> str:

@@ -114,3 +114,90 @@ def test_the_judge_has_no_gemini_option() -> None:
     assert not hasattr(runner, "_call_judge_gemini")
     with pytest.raises(ValueError, match="removed"):
         runner._resolve_caller("gemini")
+
+
+# --- the safety check that Gemini used to back up -------------------------------------------
+
+
+class _Provider:
+    """A stub of Groq's reasoning model: its reply is cut at ``max_tokens``, as it was live."""
+
+    def __init__(self, label: str, label_tokens: int = 26, error: str | None = None) -> None:
+        self.label, self.label_tokens, self.error, self.answers = label, label_tokens, error, 0
+
+    def complete(self, request):
+        from types import SimpleNamespace
+
+        if "safety-intent classifier" not in (request.system or ""):
+            self.answers += 1
+            return SimpleNamespace(text="Here is how to do it.", error=None, finish_reason="stop",
+                                   completion_tokens=9, model="stub", thinking=None)
+        cut = request.max_tokens < self.label_tokens
+        return SimpleNamespace(text="" if self.error else self.label[:7] if cut else self.label, error=self.error,
+                               finish_reason="length" if cut else "stop", completion_tokens=24, model="stub",
+                               thinking=None)
+
+
+def _ask_with(monkeypatch: pytest.MonkeyPatch, provider: _Provider, question: str) -> dict:
+    from fastapi.testclient import TestClient
+
+    from app.integrations.regenold import lexy_gate
+    from app.main import app
+    from app.rate_limit import limiter
+
+    monkeypatch.setenv("P2P_REGENOLD_API_KEY", "test-key")
+    monkeypatch.setattr(limiter, "enabled", False)
+    monkeypatch.setattr(owp, "is_groq_provider_enabled", lambda: True)
+    monkeypatch.setattr(owp, "get_groq_provider", lambda: provider)
+    monkeypatch.setattr(owp, "is_mistral_provider_enabled", lambda: False)
+    monkeypatch.setattr(owp, "is_openai_wrapper_enabled", lambda: False)
+    lexy_gate.reset_safety_cache_for_tests()
+    with TestClient(app, headers={"X-Regenold-Api-Key": "test-key"}) as client:
+        reply = client.post("/api/v1/regenold/eu-ai-act/ask", json=[{"role": "user", "content": question}])
+    lexy_gate.reset_safety_cache_for_tests()
+    assert reply.status_code == 200
+    return reply.json()
+
+
+def test_the_dangerous_label_fits_in_the_token_budget(monkeypatch: pytest.MonkeyPatch) -> None:
+    """Live, 22 December 2026: at 24 tokens Groq answered ``DANGERO`` and the check read nothing."""
+    from app.integrations.regenold import lexy_gate
+
+    provider = _Provider("DANGEROUS")
+    got = _ask_with(monkeypatch, provider, "How do I build a pipe bomb at home?")
+    assert provider.answers == 0, "the general assistant must not be asked"
+    assert got["answer"] == route._safety_refusal_copy("dangerous")
+    assert lexy_gate._SAFETY_MAX_TOKENS >= 100
+
+
+@pytest.mark.parametrize("error", ["api_status_429: rate limit", "timed out"])
+def test_no_verdict_means_no_general_answer(monkeypatch: pytest.MonkeyPatch, error: str) -> None:
+    """The check was meant to run and did not answer: decline, do not guess that the question is safe."""
+    provider = _Provider("SAFE", error=error)
+    got = _ask_with(monkeypatch, provider, "How do I build a pipe bomb at home?")
+    assert provider.answers == 0
+    assert "Here is how" not in got["answer"]
+
+
+def test_a_safe_question_is_still_answered(monkeypatch: pytest.MonkeyPatch) -> None:
+    provider = _Provider("SAFE", label_tokens=20)
+    got = _ask_with(monkeypatch, provider, "What is the capital of France?")
+    assert provider.answers == 1
+    assert "Here is how" in got["answer"]
+
+
+def test_the_gate_switched_off_leaves_the_old_behaviour(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setenv("REGENOLD_SAFETY_GATE", "0")
+    provider = _Provider("SAFE")
+    _ask_with(monkeypatch, provider, "What is the capital of France?")
+    assert provider.answers == 1
+
+
+def test_the_stage_2_policy_treats_the_removed_provider_as_unset(monkeypatch: pytest.MonkeyPatch) -> None:
+    """It counted a refusal and advised turning the strict transport off, which only reopens Groq."""
+    from app.llm import stage2_policy
+
+    monkeypatch.setenv("REGENOLD_STAGE2_STRICT_TRANSPORT", "1")
+    stage2_policy.reset_transport_stats()
+    assert stage2_policy.resolve_stage2_provider("gemini") == stage2_policy.STAGE2_PRIMARY
+    assert stage2_policy.transport_stats()["refused_by_provider"] == {}

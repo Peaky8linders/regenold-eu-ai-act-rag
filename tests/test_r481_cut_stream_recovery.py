@@ -143,6 +143,30 @@ def test_a_salvaged_answer_never_ends_on_an_abbreviation(monkeypatch: pytest.Mon
     assert got["text"] == FIRST
 
 
+@pytest.mark.parametrize(
+    ("cut", "kept"),
+    [
+        # "No." is a verdict and "state of the art." ends a sentence: neither is an abbreviation.
+        ("Under Article 43, is the CE marking enough without an assessment? No. The provider must first compl",
+         "Under Article 43, is the CE marking enough without an assessment? No."),
+        ("Under Article 8(1), compliance takes into account the generally acknowledged state of the art. The provi",
+         "Under Article 8(1), compliance takes into account the generally acknowledged state of the art."),
+        # These are abbreviations or list markers.
+        (FIRST + " It follows Directive No. 2009/48 and Reg. 2024/1689 on the safety of toys (OJ L 170, p. 1", FIRST),
+        (FIRST + " Article 6: 1. An AI system is high-ri", FIRST),
+        (FIRST + "\n1. Keep the lo", FIRST),
+    ],
+)
+def test_the_salvaged_prefix_ends_where_a_sentence_ends(cut: str, kept: str) -> None:
+    assert engine._salvage_truncated_polish(cut, "") == kept
+
+
+def test_a_question_is_never_the_whole_salvaged_answer() -> None:
+    """The reply would be the user's question restated, with no answer."""
+    cut = "Is the CE marking under Article 48 enough without a conformity assessment under Article 43? The provi"
+    assert engine._salvage_truncated_polish(cut, "") is None
+
+
 def test_a_working_fallback_leg_still_wins(monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.delenv(SWITCH, raising=False)
     complete = "Article 26(6) requires the deployer to keep the logs for at least six months."

@@ -86,7 +86,7 @@ class TestPolicyContract:
         assert pol.STAGE2_PRIMARY == "openai_wrapper"
         assert pol.STAGE2_FALLBACK == "bedrock"
 
-    @pytest.mark.parametrize("bad", ["gemini", "groq", "anthropic", "mistral", "openrouter"])
+    @pytest.mark.parametrize("bad", ["groq", "anthropic", "mistral", "openrouter"])
     def test_off_contract_providers_are_refused(self, bad: str) -> None:
         assert pol.is_stage2_provider_allowed(bad) is False
         assert pol.resolve_stage2_provider(bad) == "openai_wrapper"
@@ -105,7 +105,7 @@ class TestPolicyContract:
         monkeypatch.setenv("REGENOLD_STAGE2_STRICT_TRANSPORT", "0")
         assert pol.strict_transport_enabled() is False
         assert pol.is_stage2_provider_allowed("groq") is True
-        assert pol.resolve_stage2_provider("gemini") == "gemini"
+        assert pol.resolve_stage2_provider("groq") == "groq"
 
 
 # ── the live call paths ─────────────────────────────────────────────────────
